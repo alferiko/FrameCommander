@@ -19,6 +19,7 @@ internal sealed partial class MainForm
         utilities=new DeviceTools(next,remoteGate,customRoot,reason=>{
             if(session==next)Event("notice",reason);
         });
+        utilities.MediaError=error=>diagnostics.Background("media",error);
         Event("mediaProgress",new DeviceTools.MediaProgress("idle"));
         utilities.MediaProgressChanged+=progress=>{
             if(shuttingDown||IsDisposed)return;
@@ -46,7 +47,12 @@ internal sealed partial class MainForm
                     Event("sample",packet);
                 });
             },
-            error=>{if(next==session)Event(next.Connected?"monitorError":"lost",error);}));
+            error=>{
+                if(next!=session)return;
+                var connected=next.Connected;
+                diagnostics.Background(connected?"monitor":"lost");
+                Event(connected?"monitorError":"lost",error);
+            }));
         return new{home=next.Home,profiles=profiles.ForUi(),layout=DisplayPreferences.Read(customRoot,next.Device)};
     }
     internal static Radio[] Radios(Session? device){

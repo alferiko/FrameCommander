@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="./README.md">English</a> · <strong>Русский</strong><br>
+  <a href="https://alferiko.github.io/FrameCommander/ru/"><strong>Сайт Frame Commander</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/alferiko/FrameCommander/releases/latest"><strong>Последний выпуск</strong></a> &nbsp;·&nbsp;
   <a href="../README.md">Руководство</a> &nbsp;·&nbsp;
   <a href="../BUILD.md">Сборка из исходников</a> &nbsp;·&nbsp;
@@ -12,16 +13,33 @@
 
 **Frame Commander** позволяет управлять **Steam Frame** с компьютера. Запустите игру, перенесите запись на ПК или проверьте, почему трансляция идёт с задержкой. Программа использует SSH и SFTP через Wi-Fi, беспроводной адаптер Valve или кабель USB-C.
 
-## Скачать 0.6.1
+**[150 модулей для Steam Frame](#модули-сообщества)** · 90 устанавливаются в два клика.
+
+## Скачать 0.6.2
 
 | Сборка | Когда выбрать |
 | --- | --- |
-| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
-| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
-| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
-| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
+| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
+| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
+| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
+| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
 
-Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.1) · [Установка в Windows](../setup/README.md)
+Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.2) · [Установка в Windows](../setup/README.md)
+
+## Модули сообщества
+
+**В каталоге 150 модулей для Steam Frame. 90 из них можно установить в два клика.**
+
+Подключите гарнитуру и откройте **Модули → Автоустановка**. Найдите, например, **Full Keyboard** или **FramePlayerX**.
+
+1. Нажмите **Установить** рядом с модулем.
+2. Проверьте источник и список изменений, затем подтвердите установку.
+
+После установки откроется краткая инструкция. Повторно её можно открыть по ссылке **Как включить**. Для ещё 25 модулей есть мастер установки, 35 устанавливаются вручную.
+
+[![Каталог модулей Steam Frame с кнопками установки, звёздами GitHub и числом загрузок](./screenshots/modules-ru.png)](./screenshots/modules-ru.png)
+
+[Поиск, обновление и удаление модулей](../README.md#модули-сообщества) · [Каталог на сайте](https://alferiko.github.io/FrameCommander/ru/#modules)
 
 ## Первое подключение
 
@@ -50,7 +68,6 @@
 - **Игры и приложения.** Просматривайте каталог Steam, запускайте и завершайте игры. Добавляйте приложения Linux, Windows через Proton и Android. Доступны F-Droid, Flatpak и экспериментальный импорт покупок из Meta. Совместимость зависит от игры.
 - **Трансляции.** Передавайте изображение и звук в OBS или Discord. Доступны режимы до 1080p и 60 кадров/с, а при поддержке устройством — аппаратное кодирование Qualcomm Iris. В гарнитуре можно открыть рабочий стол ПК и видео VR180/360.
 - **Диагностика.** Сравнивайте задержку и скорость передачи данных по разным соединениям. Следите за уровнем шума, занятостью канала, нагрузкой, температурой и расходом батареи. Набор показателей зависит от драйверов.
-- **Модули сообщества.** Сортируйте проекты по звёздам и загрузкам, переходите к исходникам и читайте инструкции. Поддерживаемые модули программа умеет находить на гарнитуре, устанавливать, обновлять и удалять.
 - **Обслуживание SteamOS.** Открывайте несколько вкладок SSH, используйте клавиатуру и тачпад с ПК. Копируйте снимки и видео, экспортируйте клипы и сохраняйте резервные копии поддерживаемых игр и настроек.
 
 > Резервные копии **не зашифрованы** и могут содержать данные для входа. Храните их в закрытой папке. Перед установкой стороннего модуля проверьте его исходный код.
@@ -58,6 +75,8 @@
 ## Обновления и проект
 
 Откройте **Справка → Обновления Frame Commander**. Программа подберёт пакет для вашей установки, сверит размер и SHA-256 и запросит подтверждение перед установкой.
+
+Откройте **Справка → Сообщить об ошибке**. Проверьте содержимое отчёта, сохраните ZIP и прикрепите его к обращению на GitHub. Вложения в этом репозитории общедоступны.
 
 Спасибо **spoopyghosty0** и участникам [FramePort](https://github.com/spoopyghosty0/frameport) за базу совместимости Quest, профили установки и патчер.
 

@@ -816,3 +816,18 @@ article time{color:var(--light);font-size:12px;margin-right:12px}
 @media(max-width:760px){#toolStage{margin:0 -10px}}
 @media(max-width:890px){#tool .headline{gap:7px}#tool .headline button:not(.sq){font-size:13px;padding:0 10px}}
 @media(max-height:600px){#tool{padding-top:10px}#tool .headline,#toolTabs,#gameTabs{margin-bottom:10px}}
+
+/* Local diagnostics and handoff to GitHub. */
+#dialog:has(#diagnosticView){width:min(690px,92vw);max-height:92vh}
+#diagnosticView{white-space:normal;font-size:14px;line-height:1.45}
+#diagnosticView .reportFile,#diagnosticView button,#diagnosticView .reportActions{display:flex;align-items:center;gap:8px}
+#diagnosticView .reportFile{color:#d8eaff;padding:10px 0}
+#diagnosticView summary{cursor:pointer;color:var(--light);padding:4px 0 7px}
+#diagnosticView pre{max-height:clamp(110px,22vh,260px);overflow:auto;background:#111a23;color:#c7e4f6;padding:12px;margin:0;font:13px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#diagnosticView .reportNote{margin:13px 0 10px;padding:10px 13px;background:#ffc75a0a;border-left:2px solid #ffc96a;color:#f6d79d}
+#diagnosticView .reportActions{flex-wrap:wrap;margin-top:12px}
+#diagnosticView button{min-height:36px;padding:7px 14px}
+#diagnosticView svg{width:17px;height:17px}
+#reportStatus{color:#b6d6ef}
+#reportStatus.failed{color:#ffb399}
+#dialog:has(#diagnosticView) .dialogbar{margin-top:14px}

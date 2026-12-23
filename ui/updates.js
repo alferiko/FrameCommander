@@ -1,17 +1,24 @@
-let releasePending=false
+let releasePending=false, releaseQuery=null
 async function checkCommanderUpdates(background=false) {
-  if(releasePending || $('dialog').open)return
-  releasePending=true
+  const box=$('dialog')
+  if(releasePending)return
+  if(box.open){
+    // A pairing prompt can still be open when the startup timer fires.
+    if(background)box.addEventListener('close',()=>checkCommanderUpdates(true),{once:true})
+    return
+  }
+  if(!background)releasePending=true
   try {
     if(!background)notify(tr('release.checking'))
-    const info=await call('checkRelease')
+    // An explicit check during the startup request should still open the result dialog.
+    const info=await (releaseQuery??=call('checkRelease'))
     if(background){
-      if(info.newer)notify(tr('release.new')+' · '+info.version,false,null,
+      if(!releasePending&&info.newer)notify(tr('release.new')+' · '+info.version,false,null,
         {label:tr('release.title'),run:()=>checkCommanderUpdates()})
       return
     }
     $('toast').hidden=true
-    if($('dialog').open)return
+    if(box.open)return
     const link='<a href="'+esc(info.page)+'" target="_blank" rel="noopener noreferrer">'+esc(tr('release.page'))+'</a>'
     const title=tr('release.title')
     const versions='Frame Commander '+esc(appVersion)+(info.newer?' → '+esc(info.version):'')
@@ -24,17 +31,25 @@ async function checkCommanderUpdates(background=false) {
     const description=versions+'\n'+esc(asset.file)+' · '+(asset.size/1048576).toFixed(1)+' MiB\n\n'+
       esc(tr(info.installer?'release.setup':'release.portable'))+'\n\n'+link
     if(!await dialog(title,description,tr('release.install')))return
-    let finished=false
+    let finished=false,canceled=false
     const closing=dialog(title,esc(asset.file)+'\n\n'+esc(tr('release.wait')))
-    closing.then(()=>{if(!finished)call('cancelRelease').catch(()=>{})})
+    const waitHandler=box.onclose
+    closing.then(()=>{
+      if(finished)return
+      canceled=true
+      call('cancelRelease').catch(()=>{})
+    })
     try{
       await call('installRelease',{version:info.version,digest:asset.digest})
     }catch(error){
-      if(!error.canceled)notify(error.message===tr('release.busy')?error.message:tr('release.error'),true)
+      if(!canceled)notify(error.message===tr('release.busy')?error.message:tr('release.error'),true)
     }finally{
       finished=true
-      if($('dialog').open)$('dialog').close('no')
+      if(box.open && box.onclose===waitHandler)box.close('no')
     }
   }catch{if(!background)notify(tr('release.failed'),true)}
-  finally{releasePending=false}
+  finally{
+    releaseQuery=null
+    if(!background)releasePending=false
+  }
 }

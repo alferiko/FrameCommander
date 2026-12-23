@@ -9,7 +9,7 @@
     <AssemblyName>Frame Commander</AssemblyName>
     <ApplicationIcon>frame.ico</ApplicationIcon>
     <Product>Frame Commander</Product>
-    <Version>0.6.1</Version>
+    <Version>0.6.2</Version>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <RootNamespace>FrameControlCenter</RootNamespace>

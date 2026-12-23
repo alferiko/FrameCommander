@@ -22,8 +22,8 @@ internal static class LinuxDesktop
             SynchronizationContext.SetSynchronizationContext(new GtkContext());
             return new MainForm(!args.Contains("--no-autoconnect")).RunWindow();
         }
-        catch(DllNotFoundException ex){Console.Error.WriteLine(L10n.T("linux.dependencies")+"\n"+ex.Message);return 2;}
-        catch(Exception ex){Console.Error.WriteLine(ex.Message);return 1;}
+        catch(DllNotFoundException ex){DiagnosticJournal.Fatal(ex);Console.Error.WriteLine(L10n.T("linux.dependencies")+"\n"+ex.Message);return 2;}
+        catch(Exception ex){DiagnosticJournal.Fatal(ex);Console.Error.WriteLine(ex.Message);return 1;}
     }
 }
 

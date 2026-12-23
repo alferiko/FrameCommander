@@ -23,3 +23,7 @@
 ## Reporting in English
 
 Use a private security advisory if available. Otherwise ask the maintainer for a private channel without disclosing details. Include the version, platform and a minimal reproduction with dummy data. Never attach credentials, unredacted logs, profiles, backups or personal captures.
+
+## Отчёты об ошибках
+
+Архивы в `Diagnostics` содержат только предварительно показанный технический журнал. Программа не отправляет их автоматически. При прикреплении ZIP к публичной задаче файл становится общедоступным сразу. Не добавляйте пароли, токены, реальные адреса, данные сохранений или полные логи терминала. Не публикуйте сведения об уязвимостях в Issues.

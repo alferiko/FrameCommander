@@ -4,6 +4,7 @@
 
 <p align="center">
   <strong>English</strong> · <a href="./README.ru.md">Русский</a><br>
+  <a href="https://alferiko.github.io/FrameCommander/"><strong>Frame Commander website</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/alferiko/FrameCommander/releases/latest"><strong>Latest release</strong></a> &nbsp;·&nbsp;
   <a href="#first-connection">First connection</a> &nbsp;·&nbsp;
   <a href="../BUILD.md#english">Build from source</a> &nbsp;·&nbsp;
@@ -12,16 +13,33 @@
 
 **Frame Commander** is an independent desktop app for **Steam Frame**. Start a game from your PC, copy a recording off the headset or check why a stream is stuttering. Connect over Wi-Fi, a Valve wireless adapter or a USB-C data cable using SSH and SFTP.
 
-## Download 0.6.1
+**[150 Steam Frame modules](#community-modules)** · Install 90 in two clicks.
+
+## Download 0.6.2
 
 | Package | When to choose it |
 | --- | --- |
-| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
-| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
-| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
-| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
+| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
+| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
+| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
+| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
 
-All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.1) · [Windows setup](../setup/README.md)
+All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.2) · [Windows setup](../setup/README.md)
+
+## Community modules
+
+**Browse 150 modules for Steam Frame. Install 90 of them in two clicks.**
+
+Connect your headset and open **Modules → Automatic install**. Try **Full Keyboard** for typing in VR or **FramePlayerX** for watching videos.
+
+1. Click **Install** next to the module.
+2. Review the source and proposed changes, then confirm the installation.
+
+A short setup guide opens when the installation finishes. Select **How to enable** to read it again. Another 25 modules have setup wizards and 35 support manual installation.
+
+[![Steam Frame module catalog with Install buttons, GitHub stars and downloads](./screenshots/modules-en.png)](./screenshots/modules-en.png)
+
+Sort by stars or downloads, check the author’s repository and manage supported modules from the headset tab. [Explore modules on the website](https://alferiko.github.io/FrameCommander/#modules)
 
 ## First connection
 
@@ -50,7 +68,6 @@ Pin the sensors you care about to the home screen. Check controller batteries an
 - **Manage games and apps.** Browse Steam, launch or stop installed games and add Linux, Proton and Android titles. Explore F-Droid, Flatpak and experimental imports from your own Meta library. Compatibility varies by title.
 - **Share a session.** Mirror the headset with audio for OBS or Discord. Choose up to 1080p and 60 FPS, with Qualcomm Iris hardware encoding where available. View the PC desktop in VR or open a VR180/360 video.
 - **Find a bottleneck.** Compare latency and transfer rates across connections. Check the Wi-Fi noise floor and channel utilization alongside CPU, GPU and battery readings. Available metrics depend on the drivers.
-- **Install community modules.** Sort projects by stars or downloads, open the original repositories and follow setup instructions. Supported modules can be detected, installed, updated and removed from the app.
 - **Work on SteamOS.** Use multiple interactive SSH terminals, send keystrokes or move the pointer remotely. Import screenshots and recordings, export clips and back up supported saves and settings.
 
 > Backups may contain account data and are **unencrypted**. Keep them private. Review third-party modules before installation.
@@ -58,6 +75,8 @@ Pin the sensors you care about to the home screen. Check controller batteries an
 ## Updates and project
 
 Check for stable releases from the **Help** menu. Frame Commander selects the package for your installation, verifies its size and SHA-256 digest and asks before installing.
+
+Open **Help → Report a bug** to preview a diagnostic report, save it as a ZIP and attach it to a GitHub issue. Attachments in this repository are public.
 
 Thanks to **spoopyghosty0** and the [FramePort contributors](https://github.com/spoopyghosty0/frameport) for the Quest compatibility database, install profiles and patcher.
 

@@ -173,6 +173,7 @@ internal sealed partial class DeviceTools
             finally{mediaLock.Release();}
         }
     }
+    internal Action<Exception?>? MediaError { get; set; }
     public async Task StartSync()
     {
         try{
@@ -184,13 +185,16 @@ internal sealed partial class DeviceTools
                         int count=result.GetProperty("results").GetArrayLength();
                         if(count>0)notice(new {text=L10n.T("native.newScreenshotsAndRecordingsSaved") + " "+count,
                             path=result.GetProperty("results")[0].GetString(),folder=count>1});
-                        if(result.GetProperty("failures").GetArrayLength()>0)notice(result.GetProperty("failures")[0].GetString()!);
-                    }catch(Exception e)when(!ct.IsCancellationRequested){notice(L10n.T("native.autoCopy") + " "+e.Message);}
+                        if(result.GetProperty("failures").GetArrayLength()>0){
+                            MediaError?.Invoke(null);
+                            notice(result.GetProperty("failures")[0].GetString()!);
+                        }
+                    }catch(Exception e)when(!ct.IsCancellationRequested){MediaError?.Invoke(e);notice(L10n.T("native.autoCopy") + " "+e.Message);}
                 }
                 await Task.Delay(TimeSpan.FromSeconds(45),ct);
             }
         }catch(OperationCanceledException){}
-        catch(Exception e){if(!ct.IsCancellationRequested)notice(e.Message);}
+        catch(Exception e){if(!ct.IsCancellationRequested){MediaError?.Invoke(e);notice(e.Message);}}
     }
     async Task<object> Sync(JsonElement d)
     {

@@ -2310,5 +2310,17 @@
   "settings.installedModules": "Installed modules",
   "settings.autoModules": "Auto-install modules",
   "settings.guidedModules": "Modules with a wizard",
-  "settings.manualModules": "Manual install modules"
+  "settings.manualModules": "Manual install modules",
+  "diagnostics.title": "Report a bug",
+  "diagnostics.privacy": "The archive contains app and system versions, operation names, timings and error codes. It excludes commands, messages, file paths, addresses and login details.",
+  "diagnostics.preview": "Archive contents",
+  "diagnostics.public": "GitHub makes attachments public as soon as you attach them, even before you submit the issue. Review the file before uploading it to",
+  "diagnostics.local": "You can save the ZIP locally. To report an issue, open the GitHub form and the archive folder, then drag the ZIP into the description.",
+  "diagnostics.save": "Save ZIP",
+  "diagnostics.folder": "Show in folder",
+  "diagnostics.github": "Open GitHub form",
+  "diagnostics.saved": "The ZIP is in the Diagnostics folder next to the app. It has only been saved locally.",
+  "diagnostics.attach": "Describe the problem in your browser, drag the ZIP into the description and wait for the upload to finish before submitting.",
+  "diagnostics.saveFailed": "Could not save the ZIP. Check available space and write access to the application folder.",
+  "diagnostics.openFailed": "ZIP saved in Diagnostics. Could not open the folder or browser."
 }

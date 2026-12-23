@@ -23,7 +23,7 @@ internal static class Program
             return;
         }
         try { Application.Run(new MainForm(autoConnect: !args.Contains("--no-autoconnect"))); }
-        catch (Exception ex) { MessageBox.Show(ex.Message, "Frame Commander", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        catch (Exception ex) { DiagnosticJournal.Fatal(ex); MessageBox.Show(ex.Message, "Frame Commander", MessageBoxButtons.OK, MessageBoxIcon.Error); }
     }
 #endif
 }
@@ -39,6 +39,8 @@ internal sealed partial class MainForm
     readonly WebView2 browser = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(23, 26, 33) };
     readonly Task<CoreWebView2Environment> environment;
 #endif
+    readonly DiagnosticJournal diagnostics;
+    readonly DiagnosticExport reports;
     readonly Profiles profiles;
     readonly string? customRoot;
     readonly Lazy<SteamStore> steam;
@@ -74,6 +76,8 @@ internal sealed partial class MainForm
     public MainForm(bool autoConnect = true, string? profileDirectory = null, SteamStore? steamStore = null,
         HttpMessageHandler? metaTransport=null)
     {
+        diagnostics = new DiagnosticJournal(profileDirectory);
+        reports = new DiagnosticExport(diagnostics,profileDirectory);
         profiles = Profiles.Load(profileDirectory);
         customRoot = profileDirectory;
         if(customRoot==null)_=Task.Run(ReleaseInstall.CleanCompleted);
@@ -260,6 +264,7 @@ internal sealed partial class MainForm
         }
         catch (Exception ex)
         {
+            DiagnosticJournal.Fatal(ex);
             MessageBox.Show(this, L10n.T("native.couldNotOpenInterfaceCheckMicrosoft") + "\n" + ex.Message, Text);
             Close();
         }
@@ -296,7 +301,17 @@ internal sealed partial class MainForm
                 return;
             }
             id = msg.GetProperty("id").GetInt32();
-            var data = await Dispatch(msg.GetProperty("op").GetString()!, msg.GetProperty("args"));
+            var operation=msg.GetProperty("op").GetString()!;
+            var args=msg.GetProperty("args");
+            long started=Stopwatch.GetTimestamp();
+            object? data;
+            try { data=await Dispatch(operation,args); }
+            catch(Exception failure)
+            {
+                diagnostics.Finish(operation,args,started,failure);
+                throw;
+            }
+            diagnostics.Finish(operation,args,started);
             Send(new { id, data });
         }
         catch (Exception ex)
@@ -456,6 +471,11 @@ internal sealed partial class MainForm
                 };
                 Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
                 return null;
+            case "diagnosticPreview": return reports.Preview();
+            case "diagnosticSave": return Path.GetFileName(reports.Save(S("id")));
+            case "diagnosticFolder": reports.Reveal(S("id")); return null;
+            case "diagnosticIssue": reports.OpenIssue(S("id")); return null;
+            case "interfaceError": diagnostics.Background("interface"); return null;
             case "checkRelease": return await CommanderUpdates.Check();
             case "installRelease": return await InstallRelease(S("version"), S("digest"));
             case "cancelRelease": updateDownload?.Cancel(); return null;

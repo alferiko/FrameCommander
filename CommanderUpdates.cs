@@ -22,9 +22,16 @@ internal static class CommanderUpdates
         }
     };
     static string Page => "https://github.com/" + Repository + "/releases";
-    static Package Kind => OperatingSystem.IsLinux() ? Package.Linux :
-        File.Exists(Path.Combine(Profiles.AppFolder,"unins000.dat")) ? Package.Setup :
-        File.Exists(Path.Combine(AppContext.BaseDirectory,"coreclr.dll")) ? Package.Portable : Package.Windows;
+    internal static Package PackageFor(string root,bool linux)
+    {
+        if(linux)return Package.Linux;
+        // Inno Setup can allocate a different number if an earlier uninstall file remains.
+        // An orphaned .dat must not convert an unpacked ZIP into an installed application.
+        foreach(string log in Directory.EnumerateFiles(root,"unins???.dat"))
+            if(Regex.IsMatch(Path.GetFileName(log),@"\Aunins[0-9]{3}\.dat\z",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant)
+                && File.Exists(Path.ChangeExtension(log,".exe")))return Package.Setup;
+        return File.Exists(Path.Combine(root,"resources","coreclr.dll")) ? Package.Portable : Package.Windows;
+    }
 
     internal static string Name(string version, Package kind) => $"FrameCommander-{version}-" + (kind switch {
         Package.Setup => "Setup-x64.exe",
@@ -45,7 +52,9 @@ internal static class CommanderUpdates
         if(ver<=current)return new(page,version,false,null,false);
         string name=Name(version,kind);
         var assets=data.GetProperty("assets").EnumerateArray().Where(a=>a.GetProperty("name").GetString()==name).ToArray();
-        if(assets.Length==1 && assets[0].GetProperty("size").TryGetInt64(out long size) && size is >0 and <=536870912 &&
+        if(assets.Length==1 &&
+            (!assets[0].TryGetProperty("state",out var state) || state.GetString()=="uploaded") &&
+            assets[0].GetProperty("size").TryGetInt64(out long size) && size is >0 and <=536870912 &&
             assets[0].TryGetProperty("digest",out var field) && field.GetString() is string hash &&
             Regex.IsMatch(hash,@"\Asha256:[a-f0-9]{64}\z"))
             return new(page,version,true,new(version,name,size,hash[7..],kind),kind==Package.Setup);
@@ -64,7 +73,7 @@ internal static class CommanderUpdates
         r.EnsureSuccessStatusCode();
         await r.Content.LoadIntoBufferAsync(2*1024*1024).WaitAsync(limit.Token);
         using var json=JsonDocument.Parse(await r.Content.ReadAsByteArrayAsync(limit.Token));
-        var result=Parse(json.RootElement,new Version(Program.Version),Kind);
+        var result=Parse(json.RootElement,new Version(Program.Version),PackageFor(Profiles.AppFolder,OperatingSystem.IsLinux()));
         // Never install into a source tree, dotnet run or an architecture we don't distribute.
         return new DirectoryInfo(AppContext.BaseDirectory).Name=="resources" &&
             System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture==System.Runtime.InteropServices.Architecture.X64

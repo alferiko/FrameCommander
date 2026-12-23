@@ -26,6 +26,7 @@ Cache/
 Pictures/
 Videos/
 Backups/
+Diagnostics/
 Резервные копии/
 *.WebView2/
 devices.json

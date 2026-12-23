@@ -1665,8 +1665,10 @@ async function action(key) {
       break
     case 'fingerprint': await dialog(tr('app.sshHostKey'),esc(getDevice().fingerprint || tr('app.theKeyWillAppearOnFirst'))); break
     case 'log':
-      await dialog(tr('index.eventLog'),logs.map(x=>'<article><time>'+esc(x.time)+'</time>'+esc(x.text)+'</article>').join('')||tr('app.noEventsYet'))
+      if(await dialog(tr('index.eventLog'),logs.map(x=>'<article><time>'+esc(x.time)+'</time>'+esc(x.text)+'</article>').join('')||tr('app.noEventsYet'),tr('diagnostics.title')))
+        await showDiagnostics()
       break
+    case 'diagnostics': return showDiagnostics()
     case 'guide':
       await dialog(tr('app.connectingSteamFrame'),
         tr('app.sshGuide'))
@@ -1823,7 +1825,7 @@ function showMenu(button) {
     app:[[tr('index.addDevice'),'act','new'],[tr('index.eventLog'),'act','log'],[tr('settings.menu'),'act','commanderSettings'],[tr('app.exit'),'win','close']],
     view:[...Object.entries(tabs).map(([id,title])=>[title,'page',id]),[tr('app.metaStore'),'tool','metaLibrary'],['F-Droid','tool','appStore'],[tr('app.communityModules'),'tool','community']],
     games:[[tr('app.installedTab'),'page','games'],[tr('app.runningTab'),'page','games:running'],[tr('index.installGame'),'page','installer'],[tr('app.devkitFolder'),'place','games'],[tr('app.valveGuide'),'help','install']],
-    help:[[tr('app.sshSetup'),'act','guide'],[tr('app.valveDocumentation'),'help','debug'],[tr('release.title'),'act','updates'],[tr('app.frameportDatabaseUpdates'),'act','framePort'],[tr('app.about'),'act','about']],
+    help:[[tr('app.sshSetup'),'act','guide'],[tr('app.valveDocumentation'),'help','debug'],[tr('release.title'),'act','updates'],[tr('diagnostics.title'),'act','diagnostics'],[tr('app.frameportDatabaseUpdates'),'act','framePort'],[tr('app.about'),'act','about']],
     profile:settings,settings
   }
   const menu=$('menu'), rect=button.getBoundingClientRect()

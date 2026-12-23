@@ -95,13 +95,29 @@ internal static class ReleaseInstall
         foreach(string expected in linux
             ? new[]{"FrameCommander","resources/frame-commander","resources/frame-commander.dll","README.md"}
             : new[]{"Frame Commander.exe","resources/Frame Commander.dll"})
-            if(!File.Exists(Path.Combine(dest,expected)))throw new InvalidDataException();
+            if(new FileInfo(Path.Combine(dest,expected)) is not { Exists:true, Length:>0 })throw new InvalidDataException();
+    }
+
+    internal static void CheckRuntime(string ready,CommanderUpdates.Package kind)
+    {
+        string resources=Path.Combine(ready,"resources");
+        string assembly=kind==CommanderUpdates.Package.Linux ? "frame-commander" : "Frame Commander";
+        string[] runtime=kind switch {
+            CommanderUpdates.Package.Windows => [],
+            CommanderUpdates.Package.Portable => ["coreclr.dll","hostfxr.dll","hostpolicy.dll"],
+            CommanderUpdates.Package.Linux => ["libcoreclr.so","libhostfxr.so","libhostpolicy.so"],
+            _ => throw new InvalidDataException()
+        };
+        foreach(string name in runtime.Append(assembly+".deps.json").Append(assembly+".runtimeconfig.json"))
+            if(new FileInfo(Path.Combine(resources,name)) is not { Exists:true, Length:>0 })throw new InvalidDataException();
     }
 
     internal static void Prepare(string file,string folder,CommanderUpdates.Package kind,CancellationToken cancel)
     {
         bool linux=kind==CommanderUpdates.Package.Linux;
-        Extract(file,Path.Combine(folder,"ready"),linux,cancel);
+        string ready=Path.Combine(folder,"ready");
+        Extract(file,ready,linux,cancel);
+        CheckRuntime(ready,kind);
         // Keep the worker outside the tree being swapped, including on Windows
         // where executable files remain locked for the process lifetime.
         Extract(file,Path.Combine(folder,"worker"),linux,cancel);
@@ -128,7 +144,7 @@ internal static class ReleaseInstall
         if(setup)File.WriteAllText(Path.Combine(folder,"complete"),child.Id.ToString());
     }
 
-    internal static void Swap(string root,string ready,string backup,bool linux)
+    internal static void Swap(string root,string ready,string backup,bool linux,Action? activate=null)
     {
         string launcher=linux?"FrameCommander":"Frame Commander.exe";
         string[] names=linux?["resources","README.md",launcher]:["resources",launcher];
@@ -146,6 +162,8 @@ internal static class ReleaseInstall
             foreach(var name in names)
                 if(name!="README.md" || File.Exists(Path.Combine(root,name)))Move(root,backup,name);
             foreach(var name in names)Move(ready,root,name);
+            // Starting the new launcher belongs to the same rollback boundary as the moves.
+            activate?.Invoke();
         }catch{
             foreach(var pair in moved){
                 if(Directory.Exists(pair.To))Directory.Move(pair.To,pair.From);
@@ -174,9 +192,18 @@ internal static class ReleaseInstall
                 !File.Exists(Path.Combine(ready,Binary)) || new DirectoryInfo(ready).LinkTarget!=null)
                 throw new InvalidDataException();
             string backup=Path.Combine(root,".fc-previous-"+stage.Name[11..]);
-            Swap(root,ready,backup,Linux);
-            File.WriteAllText(Path.Combine(stage.FullName,"complete"),Environment.ProcessId.ToString());
-            using var app=Process.Start(new ProcessStartInfo(Path.Combine(root,Binary)){WorkingDirectory=root,UseShellExecute=false});
+            Swap(root,ready,backup,Linux,()=>{
+                var marker=Path.Combine(stage.FullName,"complete");
+                File.WriteAllText(marker,Environment.ProcessId.ToString());
+                try{
+                    using var app=Process.Start(new ProcessStartInfo(Path.Combine(root,Binary)){
+                        WorkingDirectory=root,UseShellExecute=false
+                    })??throw new IOException();
+                }catch{
+                    File.Delete(marker);
+                    throw;
+                }
+            });
             return 0;
         }catch(Exception e){
             var msg="Frame Commander update failed. Check the installation folder and backup.\n"+

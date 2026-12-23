@@ -120,7 +120,7 @@ internal sealed class CommanderLanguage
     // embedded sources in dependency order and reuse them when switching languages.
     static readonly Lazy<byte[]> Styles = new(()=>Join("\n", "theme.css", "style.css", "workspace.css", "community.css", "about.css"));
     static readonly Lazy<byte[]> Scripts = new(()=>Join("\n;\n",
-        "about.js", "metrics.js", "format.js", "navigation.js", "app.js", "updates.js", "file-actions.js", "controls.js",
+        "about.js", "metrics.js", "format.js", "navigation.js", "app.js", "updates.js", "diagnostics.js", "file-actions.js", "controls.js",
         "surface.js", "catalog.js", "meta.js", "community.js", "steam.js", "video.js", "tools.js", "terminal.js", "home.js", "speed.js"));
     static byte[] Join(string separator, params string[] files) =>
         Encoding.UTF8.GetBytes(string.Join(separator,files.Select(Resources.Read)));
