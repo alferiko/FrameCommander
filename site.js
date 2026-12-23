@@ -95,3 +95,29 @@ async function updateDownloads(){
   }catch{}finally{clearTimeout(timer)}
 }
 updateDownloads()
+
+// Keep both the video and its poster off the initial load path.
+const tour=$('#tour'), player=$('#tourPlayer'), watch=$('#watchTour')
+watch.addEventListener('click',e=>{
+  if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.button!==0||!tour.showModal||!player.canPlayType('video/mp4'))return
+  e.preventDefault()
+  $('#tourError').hidden=true
+  tour.showModal()
+  player.poster=player.dataset.poster
+  player.src=watch.href
+  player.play().catch(error=>{
+    if(tour.open && error.name==='NotSupportedError')$('#tourError').hidden=false
+  })
+})
+player.addEventListener('error',()=>{
+  if(tour.open && player.hasAttribute('src'))$('#tourError').hidden=false
+})
+$('#closeTour').onclick=()=>tour.close()
+tour.onclick=e=>{if(e.target===tour)tour.close()}
+tour.addEventListener('close',()=>{
+  player.pause()
+  player.removeAttribute('src')
+  player.removeAttribute('poster')
+  player.load()
+  watch.focus({preventScroll:true})
+})

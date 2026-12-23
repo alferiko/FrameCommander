@@ -77,11 +77,23 @@
       "Передача файлов по SFTP",
       "Мониторинг гарнитуры",
       "Трансляция со звуком"
-    ]
+    ],
+    "video": {
+      "@type": "VideoObject",
+      "name": "Обзор Frame Commander",
+      "description": "Управление Steam Frame с компьютера. Запуск игры, установка Full Keyboard в два клика, перенос видео, проверка Wi-Fi и настройка трансляции в OBS и Discord.",
+      "thumbnailUrl": "https://alferiko.github.io/FrameCommander/assets/poster-ru.jpg",
+      "contentUrl": "https://alferiko.github.io/FrameCommander/assets/frame-commander-ru.mp4",
+      "uploadDate": "2026-12-24T00:30:00+02:00",
+      "duration": "PT36S",
+      "inLanguage": "ru",
+      "width": 1920,
+      "height": 1080
+    }
   }
   </script>
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="../assets/frame.ico">
   <link rel="stylesheet" href="../site.css">
   <link rel="preload" as="image" href="../assets/about.png">
@@ -127,6 +139,10 @@
         <a class="primary" id="primary" data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Setup-x64.exe"><svg><use href="#windows"/></svg><span>Скачать для Windows</span></a>
         <a class="secondary" href="#download"><span>Все сборки</span><svg><use href="#arrow"/></svg></a>
       </div>
+      <a class="watchTour" id="watchTour" href="../assets/frame-commander-ru.mp4" aria-haspopup="dialog" aria-controls="tour">
+        <span class="playIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.7v14.6L19 12Z"/></svg></span>
+        Смотреть обзор <time datetime="PT36S">0:36</time>
+      </a>
       <div class="requirements">Windows x64  ·  Linux x86-64 Preview  ·  Русский и английский</div>
     </div>
   </section>
@@ -182,6 +198,16 @@
   <a href="https://github.com/alferiko/FrameCommander/blob/main/THIRD_PARTY_NOTICES.md">Сторонние компоненты</a>
   <a href="https://github.com/alferiko/FrameCommander/blob/main/LICENSE">MIT</a>
 </div></footer>
+<dialog id="tour" aria-labelledby="tourTitle" aria-describedby="tourDescription">
+  <div class="tourHeader">
+    <strong id="tourTitle">Обзор Frame Commander</strong>
+    <span>Без звука</span>
+    <button id="closeTour" type="button" aria-label="Закрыть видео" autofocus><svg><use href="#close"/></svg></button>
+  </div>
+  <video id="tourPlayer" muted controls playsinline preload="none" width="1920" height="1080" aria-labelledby="tourTitle" aria-describedby="tourDescription" data-poster="../assets/poster-ru.jpg"></video>
+  <p id="tourError" hidden role="alert">Не удалось воспроизвести видео. <a href="../assets/frame-commander-ru.mp4" download>Открыть MP4</a></p>
+  <p id="tourDescription" class="visuallyHidden">Управление Steam Frame с компьютера. Запуск игры, установка Full Keyboard в два клика, перенос видео, проверка Wi-Fi и настройка трансляции в OBS и Discord.</p>
+</dialog>
 <dialog id="viewer" aria-label="Frame Commander">
   <button type="button" id="closeViewer" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   <img alt="Frame Commander" id="large">
