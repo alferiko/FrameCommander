@@ -19,8 +19,8 @@ nav a:hover,.git:hover,.more a:hover,.guide:hover,.line a:hover{color:var(--sky)
 .utilities{margin-left:auto}
 .git{gap:7px}
 .language{background:#0b111a;padding:3px;border-radius:4px;gap:2px}
-.language button{font-size:12px;letter-spacing:.5px;padding:4px 10px;border-radius:2px;font-weight:650}
-.language button[aria-pressed=true]{background:#263e55;color:#8cd3ff}
+.language a{font-size:12px;letter-spacing:.5px;padding:4px 10px;border-radius:2px;font-weight:650}
+.language a[aria-current=page]{background:#263e55;color:#8cd3ff}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 63% 15%,#225a89,#10243a 60%,#0d1928)}
 .art{position:absolute;inset:0 auto 0 max(calc(50% - 216px),27%);width:min(75%,958px);height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#000 29%,#000 93%,transparent)}
 .art::before{content:"";position:absolute;inset:0 auto 0 0;width:184%;background:url(assets/about.png) left 18% / cover no-repeat}
@@ -128,7 +128,7 @@ body:has(dialog[open]){overflow:hidden}
   .brand img{width:31px;height:31px}
   .utilities{gap:14px}
   .git span{display:none}
-  .language button{padding:4px 7px}
+  .language a{padding:4px 7px}
   .intro{padding:min(53vw,335px) 0 49px}
   .art{inset:0;mask-image:none;width:100%;height:min(63.3vw,415px)}
   .art::before{width:190%}
@@ -136,7 +136,6 @@ body:has(dialog[open]){overflow:hidden}
   .hero{background:#132235}
   h1{font-size:clamp(40px,7vw,56px);line-height:1.05;letter-spacing:-.045em;margin:13px 0 18px}
   h1 br{display:none}
-  h1 span:before{content:' '}
   .intro p{max-width:100%;font-size:16px}
   .ctas{margin-top:23px;flex-wrap:wrap}
   .ctas a{font-size:15px}
@@ -174,7 +173,7 @@ body:has(dialog[open]){overflow:hidden}
   #dots i{width:8px}
   footer .wrap{gap:13px}
 }
-@media(max-width:370px){.git{display:none}.brand{font-size:16px}.language button{padding:4px 6px}.utilities{gap:6px}}
+@media(max-width:370px){.git{display:none}.brand{font-size:16px}.language a{padding:4px 6px}.utilities{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .spotlight{display:grid;grid-template-columns:37% 1fr;gap:6%;align-items:center;padding-top:16px;padding-bottom:86px}

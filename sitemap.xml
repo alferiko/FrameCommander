@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://alferiko.github.io/FrameCommander/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alferiko.github.io/FrameCommander/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alferiko.github.io/FrameCommander/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alferiko.github.io/FrameCommander/"/>
+  </url>
+  <url>
+    <loc>https://alferiko.github.io/FrameCommander/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alferiko.github.io/FrameCommander/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alferiko.github.io/FrameCommander/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alferiko.github.io/FrameCommander/"/>
+  </url>
+</urlset>
