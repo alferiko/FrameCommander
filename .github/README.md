@@ -1,0 +1,66 @@
+<p align="center">
+  <img src="../ui/about.png" alt="Frame Commander" width="100%">
+</p>
+
+<p align="center">
+  <strong>English</strong> · <a href="./README.ru.md">Русский</a><br>
+  <a href="https://github.com/alferiko/FrameCommander/releases/latest"><strong>Latest release</strong></a> &nbsp;·&nbsp;
+  <a href="#first-connection">First connection</a> &nbsp;·&nbsp;
+  <a href="../BUILD.md#english">Build from source</a> &nbsp;·&nbsp;
+  <a href="https://github.com/alferiko/FrameCommander/issues">Report an issue</a>
+</p>
+
+**Frame Commander** is an independent desktop app for **Steam Frame**. Start a game from your PC, copy a recording off the headset or check why a stream is stuttering. Connect over Wi-Fi, a Valve wireless adapter or a USB-C data cable using SSH and SFTP.
+
+## Download 0.6.1
+
+| Package | When to choose it |
+| --- | --- |
+| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
+| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
+| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
+| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/FrameCommander-0.6.1-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
+
+All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.1/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.1) · [Windows setup](../setup/README.md)
+
+## First connection
+
+1. On the headset, enable **Settings → System → Developer Mode**. Under **Developer**, select **Set User Password**.
+2. Connect both devices to the same trusted network or plug a USB-C data cable into the rear port of the headset.
+3. Open Frame Commander. Try `frame` on port `22` with username `steamos`. If the name does not resolve, use the IP address shown in the headset’s network settings.
+4. Choose **Connect** and compare the SSH host key fingerprint with the one on your headset before accepting it. You can save the login and enable automatic connection later.
+
+[Headset setup guide](https://partner.steamgames.com/doc/steamhardware/steamframe/setup?l=english) · [SSH and sensors](../SSH.md) · [Security](../SECURITY.md)
+
+## Your headset at a glance
+
+Pin the sensors you care about to the home screen. Check controller batteries and free space before a session, then press **Play again** to return to your last game. The sidebar is customizable and you can switch between English and Russian.
+
+![Home with controller batteries, CPU and GPU load, temperature and storage](./screenshots/home-en.png)
+
+<p align="center"><em>Windows interface with sample data. Select a screenshot to see it at full size.</em></p>
+
+| [Files](./screenshots/files-en.png) | [Wi-Fi diagnostics](./screenshots/network-en.png) | [Tools](./screenshots/tools-en.png) |
+| :---: | :---: | :---: |
+| [![Two-pane SFTP file manager](./screenshots/files-en.png)](./screenshots/files-en.png) | [![Live signal, noise and channel charts](./screenshots/network-en.png)](./screenshots/network-en.png) | [![Streaming, input and recovery tools](./screenshots/tools-en.png)](./screenshots/tools-en.png) |
+
+## What you can do
+
+- **Move files both ways.** Drag folders between the PC and headset, preview images and decide whether to overwrite, skip or keep both files. Change permissions and ownership on SteamOS.
+- **Manage games and apps.** Browse Steam, launch or stop installed games and add Linux, Proton and Android titles. Explore F-Droid, Flatpak and experimental imports from your own Meta library. Compatibility varies by title.
+- **Share a session.** Mirror the headset with audio for OBS or Discord. Choose up to 1080p and 60 FPS, with Qualcomm Iris hardware encoding where available. View the PC desktop in VR or open a VR180/360 video.
+- **Find a bottleneck.** Compare latency and transfer rates across connections. Check the Wi-Fi noise floor and channel utilization alongside CPU, GPU and battery readings. Available metrics depend on the drivers.
+- **Install community modules.** Sort projects by stars or downloads, open the original repositories and follow setup instructions. Supported modules can be detected, installed, updated and removed from the app.
+- **Work on SteamOS.** Use multiple interactive SSH terminals, send keystrokes or move the pointer remotely. Import screenshots and recordings, export clips and back up supported saves and settings.
+
+> Backups may contain account data and are **unencrypted**. Keep them private. Review third-party modules before installation.
+
+## Updates and project
+
+Check for stable releases from the **Help** menu. Frame Commander selects the package for your installation, verifies its size and SHA-256 digest and asks before installing.
+
+Thanks to **spoopyghosty0** and the [FramePort contributors](https://github.com/spoopyghosty0/frameport) for the Quest compatibility database, install profiles and patcher.
+
+[Full manual in Russian](../README.md) · [Build guide](../BUILD.md) · [MIT license for project code](../LICENSE) · [Third-party code and media](../THIRD_PARTY_NOTICES.md)
+
+Frame Commander is a community project independent of Valve and Meta.
