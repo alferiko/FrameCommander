@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Frame Commander</AssemblyName>
+    <ApplicationIcon>frame.ico</ApplicationIcon>
+    <Product>Frame Commander</Product>
+    <Version>0.6.1</Version>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <RootNamespace>FrameControlCenter</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+    <PackageReference Include="Makaretu.Dns.New" Version="3.1.2" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <EmbeddedResource Include="ui/*.html;ui/*.js;ui/*.css;ui/headset.svg;ui/frame.png;remote/*.py;vendor/*-LICENSE.txt;vendor/FramePort-Catalog.zip;vendor/steam-client-create-shortcut;vendor/devkit_utils.py;vendor/xterm.js;vendor/xterm.css;vendor/addon-fit.js" LogicalName="%(Filename)%(Extension)" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="catalog/fdroid.en.gz" LogicalName="fdroid.en.gz" WithCulture="false" />
+    <EmbeddedResource Include="catalog/fdroid.gz" LogicalName="fdroid.gz" />
+    <EmbeddedResource Include="catalog/community.json" LogicalName="community.json" />
+    <EmbeddedResource Include="Languages/*.json" LogicalName="language.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Modules/community.json" LogicalName="modules.json" />
+    <Content Include="ui/companion_cube.glb" CopyToOutputDirectory="PreserveNewest">
+      <CopyToPublishDirectory Condition="'$(UseSharedModel)' == 'true'">Never</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Languages/*.json;Modules/community.json;ui/about.png;ui/frame-arcturus.png;ui/triage.mp3" CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <EmbeddedResource Include="README.md" LogicalName="README.md" />
+    <Compile Remove="setup/**/*.cs;linux/**/*.cs" />
+  </ItemGroup>
+  <!-- Release packages have one native launcher. Its managed entry point is
+       relative to the EXE, even when started from a shortcut in another folder. -->
+  <Target Name="CreateResourceLauncher" AfterTargets="Publish" Condition="'$(CommanderResourceLayout)' == 'true'">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)"
+                   AppHostDestinationPath="$(PublishDir)$(AssemblyName).exe"
+                   AppBinaryName="resources\$(AssemblyName)$(TargetExt)"
+                   IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+                   WindowsGraphicalUserInterface="true" />
+  </Target>
+  <Target Name="RemoveUnusedWpfControl" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(FileName)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

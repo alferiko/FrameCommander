@@ -1,0 +1,26 @@
+<!doctype html><html lang="{{language}}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame Commander</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:16px;max-width:860px;background:#1b2633;color:#e3edf8;font:15px/1.5 system-ui;color-scheme:dark}
+h1{font-size:21px}button,input,textarea,select{font:inherit;background:#10171e;color:inherit;padding:9px;border:0;border-radius:2px;max-width:100%}
+button{background:#37485b}.blue{background:linear-gradient(110deg,#009ee6,#2864bd)}textarea,img{width:100%;margin:12px 0}
+.toolLine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:8px}#touchField{background:#101820;border:1px solid #536779;text-align:center;padding:47px 6px;touch-action:none;user-select:none}p{color:#86c9ed}
+.streamQuality{display:flex;flex-wrap:wrap;gap:8px}.streamQuality label{display:grid;gap:4px;flex:auto;font-size:13px}.streamQuality+p{font-size:13px;color:#a6bdd1}
+#monitorView :is(img,video){display:block;width:100%;margin:0}[hidden]{display:none!important}
+.streamPlaying :is(.streamQuality,.streamQuality+p,#sourceState){display:none}
+</style><h1>Frame Commander</h1><main><form><p>{{phone.enterTheOneTimeCodeFrom}}</p><input inputmode="numeric" pattern="[0-9]{8}" required maxlength="8" placeholder="{{phone.connectionCode}}"><button class="blue">{{phone.signIn}}</button></form></main>
+<script>/*LANGUAGE*/
+/*SHARED_INPUT*/
+let token=''
+async function post(path,data){
+  const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Frame-UI':token},body:JSON.stringify(data)})
+  if(!res.ok)throw Error(res.status===403?tr('phone.checkTheCodeOrReconnectYour'):tr('phone.commandUnavailableOnHeadset'))
+  return res.json()
+}
+document.querySelector('form').onsubmit=async e=>{
+  e.preventDefault()
+  try{
+    token=(await post('/pair',{code:document.querySelector('input').value})).token
+    mountSurface(document.querySelector('main'),data=>post('/api/input',data))
+  }catch(e){document.querySelector('p').textContent=e.message}
+}
+</script></html>

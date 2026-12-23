@@ -1,0 +1,102 @@
+name: Release Frame Commander
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.deleted == false
+    runs-on: windows-2025
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Package the tagged revision
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Wrong checkout' }
+          ./release.ps1 -Repository $env:GITHUB_REPOSITORY -Tag $env:GITHUB_REF_NAME
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets
+          path: out/release/${{ github.ref_name }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      # No source checkout or execution of the downloaded binaries in this job.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: assets
+      - name: Verify packages, upload a draft and publish as latest
+        shell: pwsh
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $tag = $env:GITHUB_REF_NAME
+          $repo = $env:GITHUB_REPOSITORY
+          if ($tag -cnotmatch '\Av[0-9]+\.[0-9]+\.[0-9]+\z') { throw 'Invalid release tag' }
+          function Assert-ReleaseTag {
+            $ref = (gh api "repos/$repo/git/ref/tags/$tag" | ConvertFrom-Json).object
+            while ($ref.type -eq 'tag') {
+              $ref = (gh api "repos/$repo/git/tags/$($ref.sha)" | ConvertFrom-Json).object
+            }
+            if ($ref.type -ne 'commit' -or $ref.sha -ne $env:GITHUB_SHA) { throw 'Release tag moved' }
+          }
+
+          $prefix = 'FrameCommander-' + $tag.Substring(1)
+          $files = @("$prefix-win-x64.zip", "$prefix-Portable-win-x64.zip", "$prefix-Setup-x64.exe", "$prefix-linux-x64-preview.tar.gz")
+          $manifest = 'SHA256SUMS.txt'
+          $upload = $files + $manifest
+          $items = @(Get-ChildItem -Force)
+          if ($items.Count -ne $upload.Count) { throw 'Unexpected artifact contents' }
+          $hashes = @{}
+          foreach ($item in $items) {
+            if (!$item.Length -or $item.Name -cnotin $upload -or $item.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+              throw 'Invalid artifact entry'
+            }
+            $hashes[$item.Name] = (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          $expected = $files | ForEach-Object { "$($hashes[$_])  $_" }
+          if ((Get-Content -LiteralPath $manifest -Raw) -cne (($expected -join [char]10) + [char]10)) {
+            throw 'SHA-256 verification failed'
+          }
+          Assert-ReleaseTag
+          gh release create $tag @upload --repo $repo --verify-tag --draft --title "Frame Commander $tag" --generate-notes
+          $draft = gh release view $tag --repo $repo --json isDraft,databaseId | ConvertFrom-Json
+          if (!$draft.isDraft) { throw 'Expected an unpublished draft' }
+          $assets = gh api "repos/$repo/releases/$($draft.databaseId)/assets" | ConvertFrom-Json
+          if ($assets.Count -ne $upload.Count) { throw 'Draft is incomplete' }
+          foreach ($asset in $assets) {
+            if ($asset.name -cnotin $upload -or $asset.state -ne 'uploaded' -or $asset.digest -ne "sha256:$($hashes[$asset.name])") {
+              throw 'Uploaded asset failed verification'
+            }
+          }
+          Assert-ReleaseTag
+          gh release edit $tag --repo $repo --draft=false --latest

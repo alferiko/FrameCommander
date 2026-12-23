@@ -1,0 +1,3532 @@
+{
+  "updated": "2026-12-20T17:04:00+00:00",
+  "items": [
+    {
+      "repo": "chaosfox26/framey",
+      "name": "Framey",
+      "stars": 13,
+      "downloads": 0,
+      "package": {
+        "tag": "bf80954c90",
+        "file": "Framey-bf80954c90.zip",
+        "bytes": 26459,
+        "sha256": "6cf8803c93c55628ed4b0ae99fb1ac150b1bf5be2ae9aac215f7a5c7307b0a09",
+        "folder": "Framey",
+        "entry": "framey.py",
+        "source": "bf80954c906f15862f7074f9813e12361438d651",
+        "kind": "framey",
+        "keep": "framey",
+        "check": ".config/systemd/user/framey.service",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/framey.service",
+            "framey"
+          ],
+          "services": [
+            "framey.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "chaosfox26/frame-fan",
+      "name": "Framey · Fan Control",
+      "stars": 3,
+      "downloads": 0,
+      "detect": [
+        "framey/plugins/fan/plugin.json"
+      ]
+    },
+    {
+      "repo": "SgZincanya/SteamFrame-ChargeProtocol",
+      "name": "Framey · Charge Protocol",
+      "stars": 2,
+      "downloads": 54,
+      "package": {
+        "tag": "v0.9.3",
+        "file": "SteamFrame-ChargeProtocol-v0.9.3.zip",
+        "bytes": 121799,
+        "sha256": "019a2ee64355c380ba5ada7a8d29f59b4e1512dea8a2d2a9d2b46fc303594150",
+        "folder": "ChargeProtocol",
+        "entry": "plugin.json",
+        "kind": "plugin",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            "framey/plugins/frame-charge-protocol"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "adepssimius/frame-lights-out",
+      "name": "Framey · Lights Out",
+      "stars": 0,
+      "downloads": 11,
+      "package": {
+        "tag": "v1.0.1",
+        "file": "frame-lights-out.zip",
+        "bytes": 6746,
+        "sha256": "5187d4935f930a93af4500645df4ad44cace07eae11d749925eb4c8d045f7b25",
+        "folder": "FrameLightsOut",
+        "entry": "plugin.json",
+        "kind": "plugin",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            "framey/plugins/frame-lights-out"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "Inazumanotenshi/Framey-Plugins",
+      "name": "Framey Plugins",
+      "stars": 2,
+      "downloads": 74,
+      "package": {
+        "tag": "cdfd598a5b",
+        "file": "FrameyPlugins-cdfd598a5b.zip",
+        "bytes": 1674839,
+        "sha256": "23d76904c5830ab9ef78381984a67a5bfd933f3e0ba99eafdc84c2d3d7e6afa5",
+        "folder": "FrameyPlugins",
+        "entry": "battery-detective/battery-detective/plugin.json",
+        "source": "cdfd598a5b5daf194af12449fa8e6c26b59fae36",
+        "kind": "plugin",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            "framey/plugins/battery-detective",
+            "framey/plugins/launch-arguments",
+            "framey/plugins/steamgriddb"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "EpicGazel/frame-battery",
+      "name": "Frame Battery",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "7fa4a395ac",
+        "file": "FrameBattery-7fa4a395ac.zip",
+        "bytes": 181159,
+        "sha256": "ac799f3bee701c780b7941d2ba108e40c777f6535dc112e2f9539631caae78fc",
+        "folder": "FrameBattery",
+        "entry": "install.sh",
+        "source": "7fa4a395acbd8e4e5d95cdc41f0b13ed0317a9d8",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FrameBattery",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameBattery"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        "/etc/systemd/system/frame-battery.service"
+      ]
+    },
+    {
+      "repo": "SteamFramelyHomebrew/framely",
+      "name": "Framely",
+      "stars": 5,
+      "downloads": 3900,
+      "approximate": true,
+      "package": {
+        "tag": "v0.8.4",
+        "file": "framely-0.8.4-83fa68d2e1cc-linux-arm64.tar.gz",
+        "bytes": 48939061,
+        "sha256": "05a3d286c1cf8e6c80885b856a42b27dad262c0a96cd4d4cc1004123ec457878",
+        "folder": "Framely",
+        "entry": "install.sh",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/Framely",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/Framely"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/framely",
+        ".config/systemd/user/framely.service",
+        "/etc/systemd/system/framely.service"
+      ]
+    },
+    {
+      "repo": "dhies23/framely-plugin-frame-fan-panel",
+      "name": "Framely · Fan Panel",
+      "stars": 0,
+      "downloads": 25
+    },
+    {
+      "repo": "ZoliSoft/FrameWork",
+      "name": "FrameWork",
+      "stars": 14,
+      "downloads": 1700,
+      "approximate": true,
+      "package": {
+        "tag": "v1.2.1",
+        "file": "FrameWork-Frame-v1.2.1.tar.gz",
+        "bytes": 838913,
+        "sha256": "2f9eede0a5c81c048878c2a5c7ec778c66f99fbee315b286ab953a103261b2f7",
+        "folder": "FrameWork",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/framework",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/framework.service",
+            ".local/share/applications/framework.desktop",
+            ".local/share/framework"
+          ],
+          "services": [
+            "framework.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Frametop/frametop",
+      "name": "Frametop",
+      "stars": 472,
+      "downloads": 11985,
+      "package": {
+        "tag": "v0.4.2",
+        "file": "FrametopInstaller.flatpak",
+        "bytes": 59388,
+        "sha256": "15cb99bd0175df5abe4347298f74cc4f31db05feadefc7d534715f641978a387",
+        "folder": "Frametop",
+        "entry": "FrametopInstaller.flatpak",
+        "kind": "wizard-flatpak",
+        "args": [
+          "io.github.frametop.Installer"
+        ],
+        "uninstall": {
+          "method": "flatpak",
+          "paths": [],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/ft-ondesktop",
+        ".local/share/frametop/releases/current/scripts/report.sh",
+        ".config/systemd/user/frametop.service"
+      ]
+    },
+    {
+      "repo": "AlistairBishop06/frametop-hands-only",
+      "name": "FrameHands",
+      "stars": 93,
+      "downloads": 5758,
+      "package": {
+        "tag": "v1.2.0",
+        "file": "framehands-aarch64.tar.gz",
+        "bytes": 57924784,
+        "sha256": "8d290990b2787307daa2e5f2592b6737c1096c5b3a9a2b7a97127b902ac53689",
+        "folder": "FrameHands",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/bin/framehands",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/framehands-camd.service",
+            ".config/systemd/user/framehands-dashboard.service",
+            ".config/systemd/user/framehands-game-monitor.service",
+            ".config/systemd/user/framehands-input.service",
+            ".config/systemd/user/framehands-track.service",
+            ".config/systemd/user/framehands-view.service",
+            ".config/systemd/user/framehands-watchdog.service",
+            ".config/systemd/user/steamvr.service.d/zz-framehands-camera.conf",
+            ".local/bin/framehands",
+            ".local/share/applications/framehands-dashboard.desktop",
+            ".local/share/framehands"
+          ],
+          "services": [
+            "framehands-camd.service",
+            "framehands-dashboard.service",
+            "framehands-game-monitor.service",
+            "framehands-input.service",
+            "framehands-track.service",
+            "framehands-view.service",
+            "framehands-watchdog.service"
+          ],
+          "driver": ".local/share/framehands/app/pointer/driver/fh_pointer"
+        }
+      }
+    },
+    {
+      "repo": "tovakai/frametop",
+      "name": "Frametop · плагины",
+      "stars": 7,
+      "downloads": 0
+    },
+    {
+      "repo": "wayvr-org/wayvr",
+      "name": "WayVR",
+      "stars": 1561,
+      "downloads": 65652,
+      "package": {
+        "tag": "v26.12.0",
+        "file": "WayVR-v26.12.0-frame-desktop.AppImage",
+        "bytes": 24771080,
+        "sha256": "4e2bdf754145b6d4adb6ca8764af2410509a93a915494f7b7392193063962757",
+        "folder": "WayVR",
+        "entry": "WayVR-v26.12.0-frame-desktop.AppImage",
+        "kind": "desktop",
+        "keep": ".local/opt/WayVR",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/WayVR",
+            ".local/share/applications/fc-WayVR.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "nomadsgalaxy/Command-Center",
+      "name": "Command Center",
+      "stars": 12,
+      "downloads": 0,
+      "detect": [
+        ".config/systemd/user/control-center.service"
+      ]
+    },
+    {
+      "repo": "guix8/framedock",
+      "name": "FrameDock",
+      "stars": 17,
+      "downloads": 244,
+      "package": {
+        "tag": "v0.1.3",
+        "file": "framedock-0.1.3-steamframe-aarch64.tar.gz",
+        "bytes": 1020091,
+        "sha256": "edcd053a2314a6f8e7ea90a9789526b13c5b6f3a68f6d7c6c64c2d25035c5b33",
+        "folder": "FrameDock",
+        "entry": "contrib/install.sh",
+        "kind": "script",
+        "args": [
+          "--app-only",
+          "--no-autostart",
+          "--no-restart"
+        ],
+        "check": ".local/bin/framedock",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/framedock.service",
+            ".local/bin/framedock",
+            ".local/bin/framedockctl",
+            ".local/libexec/framedock",
+            ".local/share/applications/framedock.desktop",
+            ".local/share/framedock"
+          ],
+          "services": [
+            "framedock.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "EncidXVII/WristXR",
+      "name": "WristXR",
+      "stars": 4,
+      "downloads": 300,
+      "package": {
+        "tag": "v0.9.3",
+        "file": "WristXR-0.9.3-linux-arm64.tar.gz",
+        "bytes": 7725689,
+        "sha256": "b227c5a78579a14b3b431c82c4e1655a82fe72dbb83d152b1743c6232a5955de",
+        "folder": "WristXR",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/wristxr/wristxr",
+        "interpreter": "bash",
+        "launcher": ".local/share/wristxr/wristxr",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/fc-WristXR.desktop",
+            ".local/share/wristxr"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "Brobert-in-aus/cuff",
+      "name": "Cuff",
+      "stars": 20,
+      "downloads": 42,
+      "detect": [
+        ".local/share/cuff/app/install.sh"
+      ]
+    },
+    {
+      "repo": "Toastconcern/FrameStudio",
+      "name": "FrameStudio",
+      "stars": 36,
+      "downloads": 481,
+      "package": {
+        "tag": "v0.3.0",
+        "file": "FrameHome-installer.zip",
+        "bytes": 5598146,
+        "sha256": "9ff3844a8ba3120f75654606a55d3c492f8c9b0835541e766b3d6a5f85869eae",
+        "folder": "FrameHome",
+        "entry": "payload/install.sh",
+        "kind": "wizard",
+        "interpreter": "bash",
+        "keep": "Downloads/FrameCommander/FrameHome",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameHome"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/opt/frame-studio/uninstall.sh"
+      ]
+    },
+    {
+      "repo": "Puffy288/steamvr-home-frame",
+      "name": "SteamVR Home для Frame",
+      "stars": 3,
+      "downloads": 51,
+      "package": {
+        "tag": "v0.1.0",
+        "file": "SteamVR-Home-Frame-Install.run",
+        "bytes": 1184440,
+        "sha256": "a7d029f07715e53a2acd683e190976cc312b2689fa83e54b435c7f9bc26d5b25",
+        "folder": "SteamVRHome",
+        "entry": "SteamVR-Home-Frame-Install.run",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/SteamVRHome",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/SteamVRHome"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/share/steamvr-home-frame/Launch.sh"
+      ]
+    },
+    {
+      "repo": "kblood/FrameHome",
+      "name": "Frame Home",
+      "stars": 2,
+      "downloads": 0
+    },
+    {
+      "repo": "Toastconcern/FrameEnvironments",
+      "name": "Frame Environments",
+      "stars": 0,
+      "downloads": 0
+    },
+    {
+      "repo": "breferrari/frame-webapps",
+      "name": "Frame Web Apps",
+      "stars": 34,
+      "downloads": 59,
+      "package": {
+        "tag": "v0.2.2",
+        "file": "frame-webapps-v0.2.2-steamos-arm64.tar.gz",
+        "bytes": 97152,
+        "sha256": "2b93620577221d1ad9a358108e269062f0bac81f6bae97f2e4e055e1f3b95b19",
+        "folder": "FrameWebApps",
+        "entry": "bin/frame-webapp",
+        "kind": "script",
+        "args": [
+          "setup"
+        ],
+        "keep": ".local/share/frame-webapps",
+        "check": ".local/bin/frame-webapp",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-webapps-chromium-lock.service",
+            ".local/bin/frame-webapp",
+            ".local/share/applications/frame-webapps-manager.desktop",
+            ".local/share/applications/web-apps.desktop",
+            ".local/share/frame-webapps"
+          ],
+          "services": [
+            "frame-webapps-chromium-lock.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "sasaken1102r/frame-perf-overlay",
+      "name": "Frame Perf Overlay",
+      "stars": 66,
+      "downloads": 8302,
+      "package": {
+        "tag": "v0.4.0",
+        "file": "frame-perf-overlay-0.4.0.tar.gz",
+        "bytes": 432797,
+        "sha256": "725a5f65bf4eb683761664bac758c4d5c68cf7525374ebf1df885daa54d4a606",
+        "folder": "FramePerf",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--no-autostart"
+        ],
+        "check": ".local/bin/frame-perf-overlay",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-perf-overlay.service",
+            ".local/bin/frame-perf-overlay",
+            ".local/share/applications/frame-perf-overlay.desktop",
+            ".local/share/frame-perf-overlay"
+          ],
+          "services": [
+            "frame-perf-overlay.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "EncidXVII/SweatXR",
+      "name": "SweatXR",
+      "stars": 3,
+      "downloads": 407,
+      "package": {
+        "tag": "v0.8.5",
+        "file": "sweatxr-linux-arm64.AppImage",
+        "bytes": 11336200,
+        "sha256": "485df22c795d35a4038c2a41980fec707d2c8a6fc7449513094955e15f5f05c0",
+        "folder": "SweatXR",
+        "entry": "sweatxr-linux-arm64.AppImage",
+        "uninstall": {
+          "method": "steam",
+          "paths": [
+            "devkit-game/SweatXR",
+            "devkit-game/SweatXR-argv.json",
+            "devkit-game/SweatXR-env.json",
+            "devkit-game/SweatXR-settings.json"
+          ],
+          "services": [],
+          "shortcut": "SweatXR"
+        }
+      }
+    },
+    {
+      "repo": "kazu0617/frame-dfr-overlay",
+      "name": "Frame DFR Overlay",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "ba3261c4b0",
+        "file": "FrameDFR-ba3261c4b0.zip",
+        "bytes": 313745,
+        "sha256": "bac2091d84e15ad8273cf3e81bbfe04115dcdb6a4f88bf848da4a973df6992c4",
+        "folder": "FrameDFR",
+        "entry": "install.sh",
+        "source": "ba3261c4b0c5681d427c91ffde0533c6ed2c2548",
+        "kind": "script",
+        "args": [
+          "--no-autostart"
+        ],
+        "check": ".local/bin/frame-dfr-overlay",
+        "build": "cmake",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-dfr-overlay.service",
+            ".local/bin/frame-dfr-overlay",
+            ".local/share/applications/frame-dfr-overlay.desktop",
+            ".local/share/frame-dfr-overlay"
+          ],
+          "services": [
+            "frame-dfr-overlay.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "MWGIH/SFrameOverlay",
+      "name": "SFrameOverlay",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "6f678e57a8",
+        "file": "SFrameOverlay-6f678e57a8.zip",
+        "bytes": 30040,
+        "sha256": "bc57ecc7b7b1e0f7f9c2ddcf7ebcfb2b574c43e1c5255dcaa8a81802c7213cd8",
+        "folder": "SFrameOverlay",
+        "entry": "install.sh",
+        "source": "6f678e57a85b40458c4ec0f3512cba0071ede69b",
+        "kind": "script",
+        "check": ".local/share/frame-fps-overlay/frame_fps_overlay.py",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-fps-overlay.service",
+            ".local/share/frame-fps-overlay"
+          ],
+          "services": [
+            "frame-fps-overlay.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Poyotoron/Frame-Utils",
+      "name": "Frame Utils",
+      "stars": 0,
+      "downloads": 3,
+      "package": {
+        "tag": "v1.0.0",
+        "file": "poyo-frame-utils-1.0.0-aarch64.flatpak",
+        "bytes": 4464952,
+        "sha256": "8865576157f967ec93d92abeeb5a85937fdd8a2aa4a0da975622136170f75e3f",
+        "folder": "FrameUtils",
+        "entry": "poyo-frame-utils-1.0.0-aarch64.flatpak",
+        "kind": "flatpak",
+        "args": [
+          "io.github.poyotoron.FrameUtils"
+        ],
+        "uninstall": {
+          "method": "flatpak",
+          "paths": [],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "cympfh/frame-care",
+      "name": "Frame Care",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "c9d9e3e64e",
+        "file": "FrameCare-c9d9e3e64e.zip",
+        "bytes": 186426,
+        "sha256": "b194aa30b4ba706c6798761b55f1c554c53e7373f9a04c61f836372deb7575a2",
+        "folder": "FrameCare",
+        "entry": "install.sh",
+        "source": "c9d9e3e64ecc06c19a64f299c04e5a04a2c88e29",
+        "kind": "script",
+        "check": ".local/opt/frame-care",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-care.service",
+            ".local/opt/frame-care"
+          ],
+          "services": [
+            "frame-care.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "cympfh/frame-vitals-osc",
+      "name": "Frame Vitals OSC",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "71917db96f",
+        "file": "FrameVitals-71917db96f.zip",
+        "bytes": 14720,
+        "sha256": "0aa3154513b5d5296800555cbb8f0a89d3af7d4ffbbb0f9360e9db4467ea72a4",
+        "folder": "FrameVitals",
+        "entry": "install.sh",
+        "source": "71917db96f83ef1cd0e2239c37508c4b8fb30834",
+        "kind": "script",
+        "check": ".local/opt/frame-vitals-osc",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-vitals-osc.service",
+            ".local/opt/frame-vitals-osc"
+          ],
+          "services": [
+            "frame-vitals-osc.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "cympfh/frame-doctor",
+      "name": "Frame Doctor",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "b58fcfabcb",
+        "file": "FrameDoctor-b58fcfabcb.zip",
+        "bytes": 20028,
+        "sha256": "bd6c0d2d4e167f5dda555a594554095c35582b6ddef3902899317b7d819b9784",
+        "folder": "FrameDoctor",
+        "entry": "install.sh",
+        "source": "b58fcfabcb25474404fc90bfea79c0deffb0a8e3",
+        "kind": "script",
+        "check": ".local/bin/frame-doctor",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/frame-doctor"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "geri43/steam-frame-sensor-logger",
+      "name": "Frame Sensor Logger",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "1005ab29a1",
+        "file": "FrameSensorLogger-1005ab29a1.zip",
+        "bytes": 238193,
+        "sha256": "c986ed68b81b12baeccdd17224c76275c132bd0cc3e924f80c23a8d2f2b22058",
+        "folder": "FrameSensorLogger",
+        "entry": "frame_sensor_logger.py",
+        "source": "1005ab29a134b3da01bc82885fc590a62085cae9",
+        "kind": "terminal",
+        "keep": ".local/opt/FrameSensorLogger",
+        "interpreter": "python3",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/FrameSensorLogger",
+            ".local/share/applications/fc-FrameSensorLogger.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "frame-commons/charge-watch",
+      "name": "Charge Watch",
+      "stars": 13,
+      "downloads": 0,
+      "package": {
+        "tag": "b0822de735",
+        "file": "ChargeWatch-b0822de735.zip",
+        "bytes": 2023094,
+        "sha256": "b7f4d17700e0ac3b13f7ef9e35b403810ca7c399ddd1f52d3fa343f5a1405e2c",
+        "folder": "ChargeWatch",
+        "entry": "install.sh",
+        "source": "b0822de73592e13d649047437d25d84134faaf46",
+        "kind": "script",
+        "check": ".config/systemd/user/charge-watch.service",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/charge-watch.service",
+            ".local/bin/charge-watch",
+            ".local/share/charge-watch"
+          ],
+          "services": [
+            "charge-watch.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "kekkodance/frame-rechargeables",
+      "name": "Frame Rechargeables",
+      "stars": 25,
+      "downloads": 886,
+      "detect": [
+        ".config/systemd/user/steamvr.service.d/zz-frame-rechargeables.conf",
+        ".local/share/frame-rechargeables/uninstall.sh"
+      ]
+    },
+    {
+      "repo": "royal32/Frame-HEV-Power-Level-SFX",
+      "name": "HEV Power Level",
+      "stars": 26,
+      "downloads": 958,
+      "package": {
+        "tag": "v0.1.2",
+        "file": "frame-hev-0.1.2-linux-arm64.zip",
+        "bytes": 84319,
+        "sha256": "907f2ad52ac1560624c09c036910ee9512d52abfeff35c5f1bd003f544306538",
+        "folder": "HEVPower",
+        "entry": "frame-hev-setup",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/HEVPower",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/HEVPower"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/frame-hev"
+      ]
+    },
+    {
+      "repo": "dhies23/steam-frame-fan-panel",
+      "name": "Frame Fan Panel",
+      "stars": 0,
+      "downloads": 24,
+      "detect": [
+        "/etc/systemd/system/sf-fan-qamd.service"
+      ]
+    },
+    {
+      "repo": "KrazenLabs/power-bank-meter",
+      "name": "Power Bank Meter",
+      "stars": 2,
+      "downloads": 113,
+      "package": {
+        "tag": "v0.2.0",
+        "file": "power-bank-meter-0.2.0-aarch64.tar.gz",
+        "bytes": 714932,
+        "sha256": "314eb8d26a7e1f910af5d43ff41da1ea74384599094266614489bb5056449be5",
+        "folder": "PowerBankMeter",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--auto-update",
+          "0"
+        ],
+        "check": ".local/share/power-bank-meter/current",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/power-bank-meter.service",
+            ".config/systemd/user/power-bank-meter.timer",
+            ".local/share/framekit/panel.d/power-bank-meter.json",
+            ".local/share/power-bank-meter"
+          ],
+          "services": [
+            "power-bank-meter.service",
+            "power-bank-meter.timer"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Duinrahaic/frame-power-alert",
+      "name": "Frame Power Alert",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "452dcd96b0",
+        "file": "FramePowerAlert-452dcd96b0.zip",
+        "bytes": 233718,
+        "sha256": "8533589e986b1e6f0841ff6c81abac0f332449a886b3d6427991f89ae15c6c90",
+        "folder": "FramePowerAlert",
+        "entry": "install.sh",
+        "source": "452dcd96b069eb06357a74e1053d404ced6d10cc",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FramePowerAlert",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FramePowerAlert"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/frame-power-alert"
+      ]
+    },
+    {
+      "repo": "y0usaf/frame-charge",
+      "name": "Frame Charge",
+      "stars": 0,
+      "downloads": 0,
+      "detect": [
+        "/etc/systemd/system/deckard-charger.service"
+      ]
+    },
+    {
+      "repo": "HresTonoseZ/software-vr-frame-awake",
+      "name": "Frame Awake",
+      "stars": 0,
+      "downloads": 64,
+      "package": {
+        "tag": "v1.1.3",
+        "file": "frameawake-aarch64.tar.gz",
+        "bytes": 1103280,
+        "sha256": "620289a8069616714b969aa4cfe46df32e76380cf7ec601e1f05ae7fd03bd5d4",
+        "folder": "FrameAwake",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/frameawake/app/frameawake",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frameawake.service",
+            ".local/bin/frameawake",
+            ".local/share/applications/frameawake.desktop",
+            ".local/share/frameawake/app",
+            "Desktop/FrameAwake.desktop"
+          ],
+          "services": [
+            "frameawake.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "TaiKeid/steam-frame-full-keyboard",
+      "name": "Full Keyboard",
+      "stars": 152,
+      "downloads": 11493,
+      "package": {
+        "tag": "0.21.0",
+        "file": "framekeyboard-0.21.0-aarch64.tar.gz",
+        "bytes": 68976000,
+        "sha256": "e6c48e738a246dd0731288b062ef95b095eb3ab1612eb644ec81978edb0181be",
+        "folder": "FullKeyboard",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/bin/framekeyboard",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/framekeyboard",
+            ".local/share/applications/framekeyboard.desktop",
+            ".local/share/framekeyboard/current",
+            ".local/share/framekeyboard/install.lock",
+            ".local/share/framekeyboard/releases"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "hardwaresteam/BetterFrameKeyboard",
+      "name": "BetterFrame Keyboard",
+      "stars": 76,
+      "downloads": 852,
+      "package": {
+        "tag": "v1.1.3",
+        "file": "betterframe-keyboard-1.1.3.zip",
+        "bytes": 30063439,
+        "sha256": "68b53483f4687cadc76ce9d09484d74897400b8ccf1910dd6e8af6080fa52394",
+        "folder": "BetterFrameKeyboard",
+        "entry": "install.sh",
+        "kind": "script",
+        "keep": "betterframe-keyboard",
+        "check": ".config/systemd/user/betterframe-keyboard.service",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/betterframe-keyboard.service",
+            ".config/systemd/user/betterframe-overlay.service",
+            "betterframe-keyboard"
+          ],
+          "services": [
+            "betterframe-keyboard.service",
+            "betterframe-overlay.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "sasaken1102r/frame-jp-keyboard",
+      "name": "Frame JP Keyboard",
+      "stars": 7,
+      "downloads": 5093,
+      "package": {
+        "tag": "v0.10.1",
+        "file": "frame-jp-keyboard-0.10.1.tar.gz",
+        "bytes": 190858,
+        "sha256": "848cf1c0d6a71944ae0ad49b4144c4d9c4be50d4226e7f49fcfa1109dce16a2c",
+        "folder": "FrameJPKeyboard",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/frame-jp-keyboard",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-jp-keyboard.service",
+            ".local/share/applications/frame-jp-keyboard.desktop",
+            ".local/share/frame-jp-keyboard"
+          ],
+          "services": [
+            "frame-jp-keyboard.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "CarbonSheild/ft-duokeys",
+      "name": "DuoKeys",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "01131f4622",
+        "file": "DuoKeys-01131f4622.zip",
+        "bytes": 34038,
+        "sha256": "b065c4b278e6d1f6f34a108ae805c6c90c21cca3a5cd7e4cb7390bba444bf1d2",
+        "folder": "DuoKeys",
+        "entry": "install.sh",
+        "source": "01131f4622fab43740ca4ec5dd547985684877a8",
+        "kind": "script",
+        "keep": "ft-duokeys",
+        "check": ".config/systemd/user/ft-duokeys.service",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/ft-duokeys.service",
+            "ft-duokeys"
+          ],
+          "services": [
+            "ft-duokeys.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Malorn44/steam-frame-polykey",
+      "name": "PolyKey",
+      "stars": 2,
+      "downloads": 63,
+      "package": {
+        "tag": "v0.3.0",
+        "file": "polykey-0.3.0.tar.gz",
+        "bytes": 1304549,
+        "sha256": "b100a54dd74a18b39f10e31e362bc5eb10dd896f973e88ca8e1920a0b842d2f6",
+        "folder": "PolyKey",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--tarball",
+          "@archive"
+        ],
+        "check": ".local/share/polykey/current",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/polykey.service",
+            ".local/share/polykey"
+          ],
+          "services": [
+            "polykey.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "sasaken1102r/frame-aux-shortcuts",
+      "name": "Frame AUX Shortcuts",
+      "stars": 14,
+      "downloads": 5083,
+      "package": {
+        "tag": "v0.5.1",
+        "file": "frame-aux-shortcuts-0.5.1.tar.gz",
+        "bytes": 592128,
+        "sha256": "e3e68b52fbeb380d489e42a1e75af8ee438ca681c67f81b846ccb02d08610cec",
+        "folder": "AuxShortcuts",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--no-autostart"
+        ],
+        "check": ".local/bin/frame-aux-shortcuts",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-aux-shortcuts-panel.service",
+            ".config/systemd/user/frame-aux-shortcuts.service",
+            ".local/bin/frame-aux-shortcuts",
+            ".local/bin/frame-aux-shortcuts-panel",
+            ".local/share/applications/frame-aux-shortcuts.desktop",
+            ".local/share/frame-aux-shortcuts"
+          ],
+          "services": [
+            "frame-aux-shortcuts.service",
+            "frame-aux-shortcuts-panel.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "RxVreality/UTMTFTM",
+      "name": "UTMTFTM",
+      "stars": 18,
+      "downloads": 1122,
+      "package": {
+        "tag": "v0.6.8",
+        "file": "UTMTFTM-0.6.8-linux-arm64.tar.gz",
+        "bytes": 1907018,
+        "sha256": "8db52e69f0106db164cb2cdb881ea8a89e87319a64f0668d91602967f235f7f3",
+        "folder": "UTMTFTM",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--no-restart"
+        ],
+        "check": ".local/share/UTMTFTM/app",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/UTMTFTM/app",
+            ".local/share/applications/utmtftm.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "NotZoeyDev/FrameMover",
+      "name": "FrameMover",
+      "stars": 46,
+      "downloads": 1091,
+      "package": {
+        "tag": "v1.3.0",
+        "file": "FrameMover-installer-aarch64.AppImage",
+        "bytes": 993800,
+        "sha256": "5556dc1106c5f949c0579be7426da78cea6232f42f7f33b41a93b2090fdbe12d",
+        "folder": "FrameMover",
+        "entry": "FrameMover-installer-aarch64.AppImage",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FrameMover",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameMover"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/frame-mover",
+        ".local/share/applications/frame-mover.desktop"
+      ]
+    },
+    {
+      "repo": "new-waifu/Recline-VR",
+      "name": "Recline VR",
+      "stars": 28,
+      "downloads": 157,
+      "package": {
+        "tag": "v1.4.1",
+        "file": "recline-vr-v1.4.1.zip",
+        "bytes": 5068990,
+        "sha256": "e15c3cadea347072c8ce1f1a64d74bde12477fba96779d0c0a28e52ba72a80ea",
+        "folder": "ReclineVR",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/recline-vr/driver.vrdrivermanifest",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/recline-vr"
+          ],
+          "services": [],
+          "driver": ".local/share/recline-vr"
+        }
+      }
+    },
+    {
+      "repo": "Andalu30/frame-unboundedMouse-vibed",
+      "name": "Unbounded Mouse",
+      "stars": 7,
+      "downloads": 0,
+      "package": {
+        "tag": "756932c24b",
+        "file": "UnboundedMouse-756932c24b.zip",
+        "bytes": 9136996,
+        "sha256": "2d0773d5b0384d4295555ea86ee8ac38bea939794315b6af9620ae2544e6a7ad",
+        "folder": "UnboundedMouse",
+        "entry": "install.sh",
+        "source": "756932c24b77ddb12112abafd25bc4dafcfef1b3",
+        "kind": "script",
+        "keep": ".local/share/UnboundedMouse",
+        "build": "cmake",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/UnboundedMouse"
+          ],
+          "services": [],
+          "driver": ".local/share/UnboundedMouse/driver/mouselaser"
+        }
+      }
+    },
+    {
+      "repo": "heyjva/frame-mouselaser",
+      "name": "Frame Mouse Laser",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "4f1ae56ed3",
+        "file": "MouseLaser-4f1ae56ed3.zip",
+        "bytes": 9098243,
+        "sha256": "23ed17995f3d6b4b2a3c886380e7554849c4e33a3c7e84994ec06e340ce09748",
+        "folder": "MouseLaser",
+        "entry": "install.sh",
+        "source": "4f1ae56ed3702ff03d5481af53460612ffb5ce2c",
+        "kind": "script",
+        "keep": ".local/share/MouseLaser",
+        "build": "cmake",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/MouseLaser"
+          ],
+          "services": [],
+          "driver": ".local/share/MouseLaser/driver/mouselaser"
+        }
+      }
+    },
+    {
+      "repo": "FarhanTheTinkerer/FrameEyePointer",
+      "name": "Frame Eye Pointer",
+      "stars": 1,
+      "downloads": 26,
+      "package": {
+        "tag": "frame-latest",
+        "file": "FrameEyePointer-steamframe-arm64.tar.gz",
+        "bytes": 1552736,
+        "sha256": "a48ec71fe2823a2e93ce554fce3485fdac52065e51d0913be1a6845724dbe3e8",
+        "folder": "FrameEyePointer",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/frameeyepointer/frameeyepointerd",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frameeyepointer.service",
+            ".local/share/frameeyepointer"
+          ],
+          "services": [
+            "frameeyepointer.service"
+          ],
+          "driver": ".local/share/frameeyepointer/driver/frameeyepointer"
+        }
+      }
+    },
+    {
+      "repo": "turboncelucionce/steam-frame-drawing-tablet",
+      "name": "Drawing Tablet",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "0ea517f536",
+        "file": "FrameTablet-0ea517f536.zip",
+        "bytes": 26068,
+        "sha256": "ab58eb6c7c4626cf6887d2ca36eaa438c499b32c41a18345985bd573190dc238",
+        "folder": "FrameTablet",
+        "entry": "install.sh",
+        "source": "0ea517f5363a51a96aba5aee1b0f0852833d8c91",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FrameTablet",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameTablet"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "boholder/steam-frame-ui-haptic-switch",
+      "name": "UI Haptic Switch",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "2c71387598",
+        "file": "HapticSwitch-2c71387598.zip",
+        "bytes": 134243,
+        "sha256": "c314e88b983e025a5e1ec0af3f0ec8960f51765375b1a1e149877af79d0a5298",
+        "folder": "HapticSwitch",
+        "entry": "install.sh",
+        "source": "2c71387598ce8af96ea883e520d8ee0bf8178e6e",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/HapticSwitch",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/HapticSwitch"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".config/systemd/user/sf-ui-haptic-switch.service"
+      ]
+    },
+    {
+      "repo": "KrazenLabs/base-station-control",
+      "name": "Base Station Control",
+      "stars": 0,
+      "downloads": 203,
+      "package": {
+        "tag": "v0.4.1",
+        "file": "base-station-control-0.4.1-aarch64.tar.gz",
+        "bytes": 781100,
+        "sha256": "9a3bb1999bdec0cb67ea064c2e151e237c1ebb7ee95c1ed489de08a06d44ecd2",
+        "folder": "BaseStationControl",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--auto-update",
+          "0"
+        ],
+        "check": ".local/share/base-station-control/current",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/base-station-control.service",
+            ".config/systemd/user/base-station-control.timer",
+            ".local/share/base-station-control",
+            ".local/share/framekit/panel.d/base-station-control.json"
+          ],
+          "services": [
+            "base-station-control.service",
+            "base-station-control.timer"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "PhoenixSheppy/lhctl",
+      "name": "lhctl",
+      "stars": 1,
+      "downloads": 80,
+      "package": {
+        "tag": "v0.1.5-build.11",
+        "file": "lhctl.flatpak",
+        "bytes": 631744,
+        "sha256": "0b1a9faacc507963a044dde8e4048a2af9e1043618522887e8b6719b57b9f047",
+        "folder": "LighthouseCtl",
+        "entry": "lhctl.flatpak",
+        "kind": "flatpak",
+        "args": [
+          "com.phoenixnet_labs.LighthouseCtl"
+        ],
+        "uninstall": {
+          "method": "flatpak",
+          "paths": [],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "TakeyaSaito/frame-remote",
+      "name": "Frame Remote",
+      "stars": 3,
+      "downloads": 0,
+      "detect": [
+        ".local/share/frame-remote/frame-remote-server"
+      ]
+    },
+    {
+      "repo": "sasaken1102r/frameeyeosc",
+      "name": "FrameEyeOSC",
+      "stars": 168,
+      "downloads": 46382,
+      "package": {
+        "tag": "v0.10.4",
+        "file": "frameeyeosc-0.10.4-steamframe-aarch64.tar.gz",
+        "bytes": 3278539,
+        "sha256": "259c4830023d61849ce21dba7fd9fee3bc8d418c3b2463c1eb61459a25b9dfe7",
+        "folder": "FrameEyeOSC",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--with-panel"
+        ],
+        "check": ".local/bin/frameeyeosc",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/eyecam.service",
+            ".config/systemd/user/frameeyeosc-panel.service",
+            ".config/systemd/user/frameeyeosc.service",
+            ".local/bin/eyecam-rec",
+            ".local/bin/frameeyeosc",
+            ".local/bin/frameeyeosc-panel",
+            ".local/share/applications/frameeyeosc-panel.desktop",
+            ".local/share/frameeyeosc"
+          ],
+          "services": [
+            "frameeyeosc.service",
+            "frameeyeosc-panel.service",
+            "eyecam.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Project-Babble/Babble-Frame-Runtime",
+      "name": "Babble Frame Runtime",
+      "stars": 95,
+      "downloads": 23518,
+      "package": {
+        "tag": "V1.4-Release-2",
+        "file": "babble-frame-runtime.linuxarm64.V1.4-Release-2.tar.xz",
+        "bytes": 14025996,
+        "sha256": "b08fc06b9a3cf39b568bcca172255aa2888e910c0df3bd9582c47fb65c6cec7e",
+        "folder": "BabbleFrame",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--no-restart"
+        ],
+        "check": ".local/share/babble-frame-runtime/babble/driver.vrdrivermanifest",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/babble-frame-runtime/babble"
+          ],
+          "services": [],
+          "driver": ".local/share/babble-frame-runtime/babble"
+        }
+      }
+    },
+    {
+      "repo": "finaea/Babble-Frame-Runtime",
+      "name": "Babble · сглаживание",
+      "stars": 7,
+      "downloads": 373,
+      "package": {
+        "tag": "V1.4-Release-102",
+        "file": "babble-frame-runtime.linuxarm64.V1.4-Release-102.tar.xz",
+        "bytes": 14144328,
+        "sha256": "85c435e3c716e7b37cef562e13876fa39a99bb40e7448846bcbdea2969b048b0",
+        "folder": "BabbleFinaea",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--no-restart"
+        ],
+        "check": ".local/share/babble-frame-runtime/babble/driver.vrdrivermanifest",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/babble-frame-runtime/babble"
+          ],
+          "services": [],
+          "driver": ".local/share/babble-frame-runtime/babble"
+        }
+      }
+    },
+    {
+      "repo": "Vamprigamer005/Babble-Frame-Runtime",
+      "name": "Babble · VIVE",
+      "stars": 2,
+      "downloads": 156,
+      "package": {
+        "tag": "V1.3-Release-107",
+        "file": "babble-frame-runtime.linuxarm64.V1.3-Release-107.tar.xz",
+        "bytes": 15598456,
+        "sha256": "4058284b4e36292d1f3f087f5e6d56744840153a0482d89ec3f6c9aa3a961ad4",
+        "folder": "BabbleVampri",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--no-restart"
+        ],
+        "check": ".local/share/babble-frame-runtime/babble/driver.vrdrivermanifest",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/babble-frame-runtime/babble"
+          ],
+          "services": [],
+          "driver": ".local/share/babble-frame-runtime/babble"
+        }
+      }
+    },
+    {
+      "repo": "Shark1nat0r/frame-eyecal",
+      "name": "Frame EyeCal",
+      "stars": 36,
+      "downloads": 761,
+      "package": {
+        "tag": "v2.0.2",
+        "file": "frame-eyecal.tar.gz",
+        "bytes": 405269,
+        "sha256": "12b6430a603fa177aab128b2d0ef07e57a1baed5a5e28adaf6bd30c07d0d47f1",
+        "folder": "FrameEyeCal",
+        "entry": "frame-eyecal",
+        "kind": "desktop",
+        "keep": ".local/lib/frame-eyecal",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/lib/frame-eyecal",
+            ".local/share/applications/fc-FrameEyeCal.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "Curtis-VL/FrameEyeCameraFeed",
+      "name": "Frame Eye Camera Feed",
+      "stars": 19,
+      "downloads": 1500,
+      "approximate": true
+    },
+    {
+      "repo": "spyjacob/steam-frame-hand-tracking",
+      "name": "Steam Frame Hand Tracking",
+      "stars": 20,
+      "downloads": 0,
+      "detect": [
+        "handtrack/stop.sh"
+      ]
+    },
+    {
+      "repo": "ZzzDevXR/Steam-Frame-Hand-Tracking",
+      "name": "Hand Tracking · ZzzDevXR",
+      "stars": 17,
+      "downloads": 590
+    },
+    {
+      "repo": "sframelab/frame-hands",
+      "name": "Frame Hands",
+      "stars": 3,
+      "downloads": 0
+    },
+    {
+      "repo": "wassan0330/frame-finger-correction",
+      "name": "Finger Correction",
+      "stars": 14,
+      "downloads": 506,
+      "package": {
+        "tag": "app-v0.3.1",
+        "file": "frame-finger-correction-v0.3.1-arm64.tar.gz",
+        "bytes": 130099,
+        "sha256": "3049dac3b7b5bbafafbce7b787dfad552d25f1f21b07a78a3daef377f731cc29",
+        "folder": "FrameFinger",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/frame-finger-release",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/frame-finger-correction.desktop",
+            ".local/share/frame-finger-release"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "ShigemoriYuuya/roy-controller-finger-smoother",
+      "name": "ROY Finger Smoother",
+      "stars": 9,
+      "downloads": 140
+    },
+    {
+      "repo": "SteffanDonal/SRanipatch",
+      "name": "SRanipatch",
+      "stars": 7,
+      "downloads": 330,
+      "package": {
+        "tag": "0.1.0",
+        "file": "SRanipatch-Runtime.linux-arm64.tar.gz",
+        "bytes": 51368284,
+        "sha256": "ff53244502c178f38ce60fd32019e23c7c966bfe4dfb82c235b5a8a02bd6ef66",
+        "folder": "SRanipatch",
+        "entry": "install",
+        "kind": "wizard",
+        "args": [
+          "--no-restart"
+        ],
+        "keep": "Downloads/FrameCommander/SRanipatch",
+        "interpreter": "sh",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/SRanipatch"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/sranipatch"
+      ]
+    },
+    {
+      "repo": "Futuremappermydud/nice-touch",
+      "name": "Nice Touch",
+      "stars": 4,
+      "downloads": 66,
+      "package": {
+        "tag": "1.1.3",
+        "file": "nice-touch-linux-arm64.tar.gz",
+        "bytes": 10368685,
+        "sha256": "80fc52a19b03f4bd436e3ee0c68f2269134a00db3fe74822856df3ccf7c6a68f",
+        "folder": "NiceTouch",
+        "entry": "steamvr/install.sh",
+        "kind": "script",
+        "args": [
+          "--prebuilt"
+        ],
+        "keep": ".local/share/nice-touch",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/nice-touch.service",
+            ".local/share/nice-touch"
+          ],
+          "services": [
+            "nice-touch.service"
+          ],
+          "driver": ".local/share/nice-touch/steamvr/nice_touch"
+        }
+      }
+    },
+    {
+      "repo": "nautymac/JoyConFrame",
+      "name": "JoyConFrame",
+      "stars": 3,
+      "downloads": 5
+    },
+    {
+      "repo": "cympfh/frame-gaze-gestures",
+      "name": "Frame Gaze Gestures",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "cce6adbff2",
+        "file": "FrameGaze-cce6adbff2.zip",
+        "bytes": 26871,
+        "sha256": "b2903acd2a3f31aa023f13f9258ff34c4f259e826b3a2bfc761ab7285facd37e",
+        "folder": "FrameGaze",
+        "entry": "install.sh",
+        "source": "cce6adbff2341ca940c171a77e4e5abb0bbd79b1",
+        "kind": "script",
+        "check": ".local/opt/frame-gaze-gestures",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-gaze-gestures.service",
+            ".local/opt/frame-gaze-gestures"
+          ],
+          "services": [
+            "frame-gaze-gestures.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "VioletTides/KnockThru",
+      "name": "KnockThru",
+      "stars": 41,
+      "downloads": 7270,
+      "package": {
+        "tag": "v1.3.0",
+        "file": "knockthru-1.3.0-linux-arm64.zip",
+        "bytes": 1947527,
+        "sha256": "8d5ff9d4611a7080fbaf3c23a81335e790f9842674a583a42894b3b22982e8ff",
+        "folder": "KnockThru",
+        "entry": "knockthru",
+        "helper": "knockthru-ctl",
+        "uninstall": {
+          "method": "steam",
+          "paths": [
+            "devkit-game/KnockThru",
+            "devkit-game/KnockThru-argv.json",
+            "devkit-game/KnockThru-env.json",
+            "devkit-game/KnockThru-settings.json"
+          ],
+          "services": [],
+          "shortcut": "KnockThru"
+        }
+      }
+    },
+    {
+      "repo": "KominoVR/frame-passthrough-shortcuts",
+      "name": "Frame Passthrough Shortcuts",
+      "stars": 31,
+      "downloads": 888,
+      "package": {
+        "tag": "v0.1.1",
+        "file": "frame-passthrough-shortcuts-0.1.1-linux-arm64.zip",
+        "bytes": 7380865,
+        "sha256": "55263095272fd48a36ebf8acac759c4d4c80c46d77a02878d13f96abbb0afecf",
+        "folder": "Frame_Passthrough_Shortcuts",
+        "entry": "frame-passthrough-shortcuts",
+        "helper": "frame-passthrough-control",
+        "uninstall": {
+          "method": "steam",
+          "paths": [
+            "devkit-game/Frame_Passthrough_Shortcuts",
+            "devkit-game/Frame_Passthrough_Shortcuts-argv.json",
+            "devkit-game/Frame_Passthrough_Shortcuts-env.json",
+            "devkit-game/Frame_Passthrough_Shortcuts-settings.json"
+          ],
+          "services": [],
+          "shortcut": "Frame_Passthrough_Shortcuts"
+        }
+      }
+    },
+    {
+      "repo": "Sippbox/frame-passthrough-pip",
+      "name": "Passthrough PiP",
+      "stars": 2,
+      "downloads": 50,
+      "package": {
+        "tag": "v0.9.1",
+        "file": "Passthrough_PiP-0.9.1-aarch64.AppImage",
+        "bytes": 1473032,
+        "sha256": "daa0fdf7d5e51eeeeb29808f5edae0356b3486deeaa45a2f773adcc2a3eabaf3",
+        "folder": "PassthroughPiP",
+        "entry": "Passthrough_PiP-0.9.1-aarch64.AppImage",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/PassthroughPiP",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/PassthroughPiP"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "spyjacob/steam-frame-chroma-key",
+      "name": "Frame Chroma Key",
+      "stars": 11,
+      "downloads": 0,
+      "detect": [
+        ".local/share/mrchroma/mrctl"
+      ]
+    },
+    {
+      "repo": "ZzzDevXR/Steam-Frame-Camera-Access",
+      "name": "Steam Frame Camera Access",
+      "stars": 4,
+      "downloads": 476,
+      "detect": [
+        "/etc/systemd/system/frame-camera-access.service"
+      ]
+    },
+    {
+      "repo": "ppeau/handpeek",
+      "name": "HandPeek",
+      "stars": 4,
+      "downloads": 18,
+      "detect": [
+        ".local/share/handpeek/handpeek",
+        ".local/bin/handpeek"
+      ]
+    },
+    {
+      "repo": "ugurcansakizli/frame-tint",
+      "name": "Frame Tint",
+      "stars": 5,
+      "downloads": 0,
+      "detect": [
+        ".local/bin/frametint-stop"
+      ]
+    },
+    {
+      "repo": "wazooda/cockpit-portal",
+      "name": "Cockpit Portal",
+      "stars": 4,
+      "downloads": 4
+    },
+    {
+      "repo": "philippeschots-cloud/keysight",
+      "name": "KeySight",
+      "stars": 7,
+      "downloads": 0,
+      "detect": [
+        "keysight/KeySight.arm64"
+      ]
+    },
+    {
+      "repo": "sasaken1102r/frame-mic-tuner",
+      "name": "Frame Mic Tuner",
+      "stars": 70,
+      "downloads": 16100,
+      "package": {
+        "tag": "v0.4.1",
+        "file": "frame-mic-tuner-0.4.1.tar.gz",
+        "bytes": 589375,
+        "sha256": "beec1738216e4ac98ad50f8de9ade566709460c9f183c904f244ded2d2f62de3",
+        "folder": "FrameMicTuner",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/bin/frame-mic-tuner",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-mic-tuner-denoise.service",
+            ".config/systemd/user/frame-mic-tuner.service",
+            ".local/bin/frame-mic-tuner",
+            ".local/share/applications/frame-mic-tuner.desktop",
+            ".local/share/frame-mic-tuner"
+          ],
+          "services": [
+            "frame-mic-tuner.service",
+            "frame-mic-tuner-denoise.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "baketnk/frame-yap",
+      "name": "Frame Yap",
+      "stars": 34,
+      "downloads": 868,
+      "package": {
+        "tag": "v0.1.202611032013",
+        "file": "frameyap-0.1.202611032013-linux-aarch64.tar.gz",
+        "bytes": 3351385,
+        "sha256": "17f1035802a5312ab1560c74dff3ad4c5e0786b0aa5f4e05ac31ba8526041502",
+        "folder": "FrameYap",
+        "entry": "bin/install.sh",
+        "kind": "script",
+        "args": [
+          "--archive",
+          "@archive",
+          "--sha256",
+          "@sha",
+          "--version",
+          "@version",
+          "--without-model",
+          "--no-autolaunch"
+        ],
+        "check": ".local/bin/frameyap",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/frameyap",
+            ".local/share/applications/frameyap.desktop",
+            ".local/share/frameyap"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "khvn26/steam-frame-dictation",
+      "name": "Steam Frame Dictation",
+      "stars": 28,
+      "downloads": 419,
+      "package": {
+        "tag": "v0.1.2",
+        "file": "steam-frame-dictation-aarch64-steamos-v0.1.2.tar.gz",
+        "bytes": 71369384,
+        "sha256": "0007d72d706a94f0208a70f11e8bcbff3b46053231db563e19e2079319341e8b",
+        "folder": "FrameDictation",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/steam-frame-dictation/bin/steam-frame-dictation",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-dictation.service",
+            ".local/share/steam-frame-dictation"
+          ],
+          "services": [
+            "frame-dictation.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Oliver-S3/frameassist",
+      "name": "FrameAssist",
+      "stars": 3,
+      "downloads": 24,
+      "detect": [
+        ".local/bin/frameassist"
+      ]
+    },
+    {
+      "repo": "techieyann/frame-voice",
+      "name": "Frame Voice",
+      "stars": 16,
+      "downloads": 269,
+      "package": {
+        "tag": "v0.1.1",
+        "file": "frame-voice-v0.1.1-aarch64-unknown-linux-gnu.tar.gz",
+        "bytes": 33919804,
+        "sha256": "85fcf1f95ce3cd939650440729a4cb854739b7d6daa5302b222c2767b092b8d2",
+        "folder": "FrameVoice",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "bin/frame-voice",
+          "--tray-binary",
+          "bin/frame-voice-tray"
+        ],
+        "check": ".local/bin/frame-voice",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-voice-input.service",
+            ".config/systemd/user/frame-voice-mixer.service",
+            ".config/systemd/user/frame-voice-tray-session.service",
+            ".config/systemd/user/frame-voice.service",
+            ".local/bin/frame-voice",
+            ".local/bin/frame-voice-paste",
+            ".local/bin/frame-voice-tray",
+            ".local/share/applications/dev.framevoice.config.desktop",
+            ".local/share/applications/dev.framevoice.setup.desktop",
+            ".local/share/frame-voice"
+          ],
+          "services": [
+            "frame-voice.service",
+            "frame-voice-tray-session.service",
+            "frame-voice-input.service",
+            "frame-voice-mixer.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "groffta/whisper-frame",
+      "name": "Whisper Frame",
+      "stars": 5,
+      "downloads": 116,
+      "package": {
+        "tag": "v0.2.0",
+        "file": "whisper-frame-0.2.0-aarch64.tar.gz",
+        "bytes": 15595609,
+        "sha256": "1c69942558d16d0cec2758587be0eb6c238d4a384eb564161939b40ad0115820",
+        "folder": "WhisperFrame",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/bin/whisper-ptt",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/whisper-panel.service",
+            ".config/systemd/user/whisper-ptt.service",
+            ".local/bin/whisper-panel",
+            ".local/bin/whisper-ptt",
+            ".local/lib/whisper-frame",
+            ".local/share/applications/whisper-panel.desktop",
+            ".local/share/whisper-frame"
+          ],
+          "services": [
+            "whisper-ptt.service",
+            "whisper-panel.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "marcus-universe/frame-audio-mixer",
+      "name": "Frame Audio Mixer",
+      "stars": 5,
+      "downloads": 131,
+      "package": {
+        "tag": "v2.2.0",
+        "file": "frame-audio-mixer-2.2.0.tar.gz",
+        "bytes": 4129652,
+        "sha256": "d090cc317d8aa81ce074b6c8aae75bd4d21a3a05a2c30e4f0a350370cc6a584a",
+        "folder": "FrameAudioMixer",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/bin/frame-audio-mixer",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-audio-mixer-engine.service",
+            ".config/systemd/user/frame-audio-mixer.service",
+            ".local/bin/frame-audio-mixer",
+            ".local/lib/frame-audio-mixer",
+            ".local/share/applications/frame-audio-mixer.desktop",
+            ".local/share/frame-audio-mixer"
+          ],
+          "services": [
+            "frame-audio-mixer.service",
+            "frame-audio-mixer-engine.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "DeeJanuz/frame-voice",
+      "name": "Frame Voice · локальная диктовка",
+      "stars": 4,
+      "downloads": 0,
+      "detect": [
+        ".config/systemd/user/frame-voice-whisper.service",
+        ".config/systemd/user/frame-voice-vr-input.service"
+      ]
+    },
+    {
+      "repo": "codeyumx/frame-vocal-pitch",
+      "name": "Frame Vocal Pitch",
+      "stars": 0,
+      "downloads": 0,
+      "detect": [
+        ".local/bin/frame-vocal-pitch"
+      ]
+    },
+    {
+      "repo": "HappyPhoton26/FrameVoice",
+      "name": "FrameVoice",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "b95f0b49ed",
+        "file": "VoiceVR-b95f0b49ed.zip",
+        "bytes": 61266,
+        "sha256": "fd064218c820111782dc2fcfa021af780bdd673228a2c29b699a7bbc1d97aa6c",
+        "folder": "VoiceVR",
+        "entry": "install.sh",
+        "source": "b95f0b49ed371ebadf32b570f8a06776e4397eac",
+        "kind": "wizard",
+        "keep": "FrameVoice",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "FrameVoice"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".config/systemd/user/voicevr.service"
+      ]
+    },
+    {
+      "repo": "ctrl-shift-win-b/Steam-Frame-Dynamic-Equalizer-to-Improve-Audio-Quality",
+      "name": "Dynamic Equalizer",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "0fb674981f",
+        "file": "FrameEQ-0fb674981f.zip",
+        "bytes": 30201,
+        "sha256": "fc6a31f006083ace7b93c1f342ab658af9cdef141db296c78510385109397e46",
+        "folder": "FrameEQ",
+        "entry": "bin/frame-eq",
+        "source": "0fb674981f57079ff50987268549fafc2533caaf",
+        "kind": "equalizer",
+        "keep": ".local/share/frame-eq",
+        "check": ".local/bin/frame-eq",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/pipewire/pipewire.conf.d/99-frame-speaker-eq.conf",
+            ".config/systemd/user/frame-eq-apply.service",
+            ".config/systemd/user/frame-eq-volume.service",
+            ".local/bin/frame-eq",
+            ".local/share/frame-eq"
+          ],
+          "services": [
+            "frame-eq-apply.service",
+            "frame-eq-volume.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "ji10me/frame_Noise_suppression_switch",
+      "name": "Noise Suppression Switch",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "ac4119af54",
+        "file": "FrameAudioControl-ac4119af54.zip",
+        "bytes": 105396,
+        "sha256": "2f1e10c619a2280bf034164c2879cb07277bf0165db1a64d93144dd4000700bc",
+        "folder": "FrameAudioControl",
+        "entry": "install.sh",
+        "source": "ac4119af54582570466f929aa0871383b0f9731e",
+        "kind": "script",
+        "check": ".local/bin/frame-audio-control",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-audio-control.service",
+            ".local/bin/frame-audio-control",
+            ".local/bin/frame-audio-control-backend",
+            ".local/share/applications/frame-audio-control.desktop"
+          ],
+          "services": [
+            "frame-audio-control.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "remotesojourner/frameplayerx",
+      "name": "FramePlayerX",
+      "stars": 187,
+      "downloads": 82376,
+      "package": {
+        "tag": "v0.24.0",
+        "file": "frameplayerx-0.24.0-aarch64.zip",
+        "bytes": 31868949,
+        "sha256": "bc5b0a2711848d76d892b653b5d94cc2a2a8e1461c1455002a6efc26d1c89d03",
+        "folder": "FramePlayerX",
+        "entry": "frameplayerx.sh",
+        "kind": "desktop",
+        "keep": ".local/opt/FramePlayerX",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/FramePlayerX",
+            ".local/share/applications/fc-FramePlayerX.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "seaweeduk/VideoFrameVR",
+      "name": "VideoFrameVR",
+      "stars": 64,
+      "downloads": 3340,
+      "package": {
+        "tag": "v0.12.0",
+        "file": "videoframevr-v0.12.0-aarch64.tar.gz",
+        "bytes": 127499696,
+        "sha256": "77bc63bda91f576b32d03167e1601b1d4617f77ab99fa8fa7a43bc66314540cf",
+        "folder": "VideoFrameVR",
+        "entry": "launch.sh",
+        "kind": "desktop",
+        "keep": ".local/opt/VideoFrameVR",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/VideoFrameVR",
+            ".local/share/applications/fc-VideoFrameVR.desktop"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        "Applications/VideoFrameVR/videoframevr.sh"
+      ]
+    },
+    {
+      "repo": "Cuteminded/JellyXR",
+      "name": "jellyXR",
+      "stars": 16,
+      "downloads": 335,
+      "package": {
+        "tag": "v0.3.0",
+        "file": "JellyXR-linux-arm64.AppImage",
+        "bytes": 80661000,
+        "sha256": "9b441df505aba5b213c3e20a70b697dc74f471f0962a63d21ef8a20c120173b9",
+        "folder": "JellyXR",
+        "entry": "JellyXR-linux-arm64.AppImage",
+        "uninstall": {
+          "method": "steam",
+          "paths": [
+            "devkit-game/JellyXR",
+            "devkit-game/JellyXR-argv.json",
+            "devkit-game/JellyXR-env.json",
+            "devkit-game/JellyXR-settings.json"
+          ],
+          "services": [],
+          "shortcut": "JellyXR"
+        }
+      }
+    },
+    {
+      "repo": "Pixelplanet/Pixel-VR-Player",
+      "name": "Pixel VR Player",
+      "stars": 12,
+      "downloads": 1396,
+      "package": {
+        "tag": "v1.24.0",
+        "file": "pixelvr-linux-arm64-v1.24.0.tar.gz",
+        "bytes": 38691561,
+        "sha256": "a1d501bc0ef387e08ab58b4faa92fe5900f44b599fee23322342ae3451789b3e",
+        "folder": "PixelVR",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": "PixelVRPlayer/pixelvr",
+        "interpreter": "bash",
+        "args": [
+          "--no-steam"
+        ],
+        "launcher": "PixelVRPlayer/run.sh",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/fc-PixelVR.desktop",
+            "PixelVRPlayer"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "guix8/framedepth",
+      "name": "FrameDepth",
+      "stars": 23,
+      "downloads": 447,
+      "package": {
+        "tag": "v0.6.39",
+        "file": "framedepth-0.6.39-steamos-arm64.tar.gz",
+        "bytes": 52232446,
+        "sha256": "1a492659b7bcdb6090f03334135d86d91d379a6d4b2fbecbc370b2f835a210cd",
+        "folder": "FrameDepth",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/framedepth",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/framedepth-companion.service",
+            ".local/share/framedepth",
+            "Downloads/framedepth-extension"
+          ],
+          "services": [
+            "framedepth-companion.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "yellkell/frameplayer",
+      "name": "FramePlayer",
+      "stars": 16,
+      "downloads": 22000,
+      "approximate": true,
+      "package": {
+        "tag": "v0.3.0-alpha.21",
+        "file": "frameplayer-0.3.0-alpha.21-aarch64.zip",
+        "bytes": 19711742,
+        "sha256": "389cca39ff4aeb8e587b0890b207a2e4068bc0c527cc5a8a5faa1304b084ae82",
+        "folder": "FramePlayer",
+        "entry": "frameplayer.sh",
+        "kind": "desktop",
+        "keep": ".local/opt/FramePlayer",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/FramePlayer",
+            ".local/share/applications/fc-FramePlayer.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "coah80/frametube",
+      "name": "FrameTube",
+      "stars": 14,
+      "downloads": 138,
+      "package": {
+        "tag": "v0.1.2",
+        "file": "FrameTube-linux-arm64.tar.gz",
+        "bytes": 121411841,
+        "sha256": "f3405a7acabfc2ddc40f66e5bd02a4d0624314c571f0be01ad58cf39587af6a7",
+        "folder": "FrameTube",
+        "entry": "frametube",
+        "kind": "desktop",
+        "keep": ".local/opt/FrameTube",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/FrameTube",
+            ".local/share/applications/fc-FrameTube.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "sframelab/frame-cinema",
+      "name": "Frame Cinema",
+      "stars": 11,
+      "downloads": 221,
+      "package": {
+        "tag": "v0.5.21",
+        "file": "FrameCinema-0.5.21-installer.sh",
+        "bytes": 919866071,
+        "sha256": "8baf8d61b167776222a4249f5b961eec6ac2bead201ae7baeac9106083f9d248",
+        "folder": "FrameCinema",
+        "entry": "FrameCinema-0.5.21-installer.sh",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FrameCinema",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameCinema"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/share/applications/FrameCinema.desktop"
+      ]
+    },
+    {
+      "repo": "banasraf/steam-frame-theater-3d",
+      "name": "Theater 3D",
+      "stars": 10,
+      "downloads": 0,
+      "package": {
+        "tag": "64e24d48b1",
+        "file": "FrameTheater-64e24d48b1.zip",
+        "bytes": 5342,
+        "sha256": "f663999fbde92678cd528789c71d4a1c663855e50d05fbb9eca8a59766251cb9",
+        "folder": "FrameTheater",
+        "entry": "install.sh",
+        "source": "64e24d48b1072b54dc34bed4eae7467eed11cdc4",
+        "kind": "script",
+        "check": ".local/share/frame-theater/theater-mode.py",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/frame-theater-2d.desktop",
+            ".local/share/applications/frame-theater-3d.desktop",
+            ".local/share/frame-theater"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "kumorig/just-video",
+      "name": "Just Video",
+      "stars": 7,
+      "downloads": 0
+    },
+    {
+      "repo": "Minty245/Steam-Frame-Ambilight",
+      "name": "Steam Frame Ambilight",
+      "stars": 7,
+      "downloads": 14,
+      "package": {
+        "tag": "v1.0.0",
+        "file": "oal-frame-aarch64.tar.gz",
+        "bytes": 288652,
+        "sha256": "14889a2a0ee74af44f0a98bbfe1512c0eba86e73a0fd631dcaf857d92c2e3573",
+        "folder": "FrameAmbilight",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/oal-frame",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/oal-frame-daemon.service",
+            ".local/bin/oalctl",
+            ".local/libexec/oal-guard",
+            ".local/share/oal-frame"
+          ],
+          "services": [
+            "oal-frame-daemon.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "MichaelScottsman/frame-sbs-toggle",
+      "name": "Frame SBS Toggle",
+      "stars": 5,
+      "downloads": 0,
+      "package": {
+        "tag": "4d443aa91e",
+        "file": "FrameStereo-4d443aa91e.zip",
+        "bytes": 15777,
+        "sha256": "b2fb7548e34be6365bd321a856b3988849ee6c79b0061571f2d5c686d3528985",
+        "folder": "FrameStereo",
+        "entry": "install-on-frame.sh",
+        "source": "4d443aa91e7ab23fce4d4b337eb4b24ae301a0fa",
+        "kind": "script",
+        "check": ".local/bin/frame-stereo",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/frame-stereo",
+            ".local/lib/frame-stereo",
+            ".local/share/applications/frame-stereo-full.desktop",
+            ".local/share/applications/frame-stereo-half.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "Erdnusschokolade/stereonaut",
+      "name": "Stereonaut",
+      "stars": 1,
+      "downloads": 89,
+      "package": {
+        "tag": "v0.5.0",
+        "file": "stereonaut-steamos-aarch64.tar.gz",
+        "bytes": 3788350,
+        "sha256": "446ea8d25f37f75d1fc0a3f451ea9252e603e5275f10baf1cbbe2e98fc9c15e3",
+        "folder": "Stereonaut",
+        "entry": "install.sh",
+        "kind": "script",
+        "keep": ".local/share/Stereonaut",
+        "check": ".local/bin/stereonaut",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/stereonaut",
+            ".local/share/Stereonaut"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "akalajzi/VRWatch",
+      "name": "VRWatch",
+      "stars": 1,
+      "downloads": 13,
+      "package": {
+        "tag": "v0.1.2",
+        "file": "VRWatch-0.1.2-Steam-Frame.tar.xz",
+        "bytes": 127544764,
+        "sha256": "aacac86daa77b6fe2d988cde3ec98b8f409005331163442e2ef9fb1985595c65",
+        "folder": "VRWatch",
+        "entry": "Install VRWatch.sh",
+        "kind": "script",
+        "check": ".local/bin/vrwatch",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/vrwatch",
+            ".local/share/applications/vrwatch.desktop",
+            ".local/share/vrwatch"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "WiVRn/WiVRn",
+      "name": "WiVRn",
+      "stars": 1939,
+      "downloads": 63040
+    },
+    {
+      "repo": "simplysanatori/moonlight-xr-steam-frame",
+      "name": "Moonlight XR · ARM64",
+      "stars": 48,
+      "downloads": 1864,
+      "package": {
+        "tag": "v1.5.0",
+        "file": "moonlight-xr-steam-frame-1.5.0-framedrop-linux-arm64.zip",
+        "bytes": 81851631,
+        "sha256": "499cbdd1222c7373a0394ee4400442731da655534b7089897485b0be81a0c659",
+        "folder": "MoonlightXR",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": "Games/MoonlightXRNative/app/moonlight-xr",
+        "interpreter": "bash",
+        "args": [
+          "--no-shortcut"
+        ],
+        "launcher": "Games/MoonlightXRNative/app/moonlight-xr.sh",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/fc-MoonlightXR.desktop",
+            "Games/MoonlightXRNative/app"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "simplysanatori/moonlight-xr-lepton",
+      "name": "Moonlight XR · Lepton",
+      "stars": 11,
+      "downloads": 128,
+      "package": {
+        "tag": "v0.4",
+        "file": "MoonlightXR-steam-frame-v0.4.apk",
+        "bytes": 98400765,
+        "sha256": "0f6963593a441e310ff6cd36ea015c0a8c6d5dfe0272ea5450fc60199f2079f7",
+        "folder": "MoonlightXR_Lepton",
+        "entry": "MoonlightXR-steam-frame-v0.4.apk",
+        "uninstall": {
+          "method": "steam",
+          "paths": [
+            "devkit-game/MoonlightXR_Lepton",
+            "devkit-game/MoonlightXR_Lepton-argv.json",
+            "devkit-game/MoonlightXR_Lepton-env.json",
+            "devkit-game/MoonlightXR_Lepton-settings.json"
+          ],
+          "services": [],
+          "shortcut": "MoonlightXR_Lepton"
+        }
+      }
+    },
+    {
+      "repo": "bangfireball/Phonecast_VR",
+      "name": "Phonecast VR",
+      "stars": 50,
+      "downloads": 687,
+      "package": {
+        "tag": "v0.9",
+        "file": "phonecast-vr-v0.9.0-steam-frame-arm64.tar.gz",
+        "bytes": 491637,
+        "sha256": "18b4a3643575920af86a0373877a2c60bfe73210fc1446a3fcc99a057e7ecc99",
+        "folder": "PhoneCast",
+        "entry": "steam-frame-installer/install-phonecast.sh",
+        "kind": "script",
+        "check": ".local/opt/phonecast-vr/phonecast-vr-stream-receiver",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/phonecast-vr",
+            ".local/share/applications/phonecast-vr.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "xhuytox/scrcpy4Frame",
+      "name": "scrcpy4Frame",
+      "stars": 28,
+      "downloads": 454,
+      "package": {
+        "tag": "v1.0.4",
+        "file": "scrcpy4frame-aarch64.flatpak",
+        "bytes": 47442960,
+        "sha256": "eb8351b5ea133118678d12f0f9aa0ac8f0e62b93dd6f911cdef8a5db0c95b6d1",
+        "folder": "Scrcpy4Frame",
+        "entry": "scrcpy4frame-aarch64.flatpak",
+        "kind": "flatpak",
+        "args": [
+          "io.github.xhuytox.Scrcpy4Frame"
+        ],
+        "uninstall": {
+          "method": "flatpak",
+          "paths": [],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "nickgkg/FrameCast",
+      "name": "FrameCast",
+      "stars": 2,
+      "downloads": 32,
+      "package": {
+        "tag": "19d6129513",
+        "file": "FrameCast-19d6129513.zip",
+        "bytes": 135175,
+        "sha256": "ef99c28f7987f2ebda93183940d4aa74186173cbf733d976708035ff28770664",
+        "folder": "FrameCast",
+        "entry": "install.sh",
+        "source": "19d61295138b39236a6740ba1dbbc33779ff4bec",
+        "kind": "script",
+        "keep": "FrameCast",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/framecast-ui.service",
+            "FrameCast"
+          ],
+          "services": [
+            "framecast-ui.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "arealjim/frame-stream",
+      "name": "Frame Stream",
+      "stars": 14,
+      "downloads": 15
+    },
+    {
+      "repo": "Wurby/sideframe",
+      "name": "Sideframe",
+      "stars": 9,
+      "downloads": 89,
+      "package": {
+        "tag": "v0.1.1",
+        "file": "sideframe-frame-0.1.1-aarch64.tar.gz",
+        "bytes": 962893,
+        "sha256": "1adba45e60f760497e3d985a0806eb32a20d44f70360ab33595bc901639e5379",
+        "folder": "SideFrame",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/bin/sideframe",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/sideframe",
+            ".local/bin/sideframe-launch",
+            ".local/bin/sideframe-window",
+            ".local/share/applications/sideframe.desktop",
+            ".local/share/sideframe"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "RxVreality/FrameGrab",
+      "name": "FrameGrab",
+      "stars": 8,
+      "downloads": 35,
+      "package": {
+        "tag": "v0.2.0",
+        "file": "FrameGrab-0.2.0-linux-arm64.tar.gz",
+        "bytes": 1552598,
+        "sha256": "f21a5a3ca09ba306cd37eae74a89c2a4aa2e1d3c6525d6f848efbc1066269165",
+        "folder": "FrameGrab",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/FrameGrab/app/framegrab",
+        "interpreter": "bash",
+        "args": [
+          "--no-steam"
+        ],
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/FrameGrab/app",
+            ".local/share/applications/framegrab.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "coah80/framecorder",
+      "name": "Framecorder",
+      "stars": 68,
+      "downloads": 2051,
+      "package": {
+        "tag": "v0.2.1",
+        "file": "framecorder-arm64.tar.gz",
+        "bytes": 5247602,
+        "sha256": "e0eb09b57834b859c4af6fa68f7b48d12ed4296a8a5cc0e6f4a716667b4477a8",
+        "folder": "Framecorder",
+        "entry": "framecorder-setup",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/Framecorder",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/Framecorder"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/framecorder-ui",
+        ".local/lib/framecorder/framecorder-grab",
+        ".config/systemd/user/framecorder-update.timer"
+      ]
+    },
+    {
+      "repo": "ShadowBrian/FrameRecorder",
+      "name": "FrameRecorder",
+      "stars": 1,
+      "downloads": 7,
+      "package": {
+        "tag": "v1.0.0",
+        "file": "FrameRecorder-portable-nocaptions.tar.gz",
+        "bytes": 1526028,
+        "sha256": "eddc1c72006c6c2eaa1eceb237e611d879ef829b721cd7002563082af2f39132",
+        "folder": "FrameRecorder",
+        "entry": "setup.sh",
+        "kind": "script",
+        "keep": "FrameRecorder",
+        "check": ".local/share/applications/frame_recorder.desktop",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/frame_recorder.desktop",
+            "FrameRecorder"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "420noscope-exe/OBS-Studio-for-Steam-Frame",
+      "name": "OBS Studio для Frame",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "103ae76d86",
+        "file": "OBSFrame-103ae76d86.zip",
+        "bytes": 11033,
+        "sha256": "60f7038b752e66203e4d58703ce5b11b1adccc49fcb3ba8c5eb88ebf9605cf9b",
+        "folder": "OBSFrame",
+        "entry": "install-obs-steam-frame.sh",
+        "source": "103ae76d8653556ca46908e2f907ee17e0157d22",
+        "kind": "script",
+        "check": ".local/share/applications/com.obsproject.Studio.desktop",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/com.obsproject.Studio.desktop",
+            "bin/obs-arm64",
+            "obs-arm64"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "MWGIH/SFRecorder",
+      "name": "SFRecorder",
+      "stars": 0,
+      "downloads": 77,
+      "package": {
+        "tag": "949feb2775",
+        "file": "SFRecorder-949feb2775.zip",
+        "bytes": 109295,
+        "sha256": "fbfd0a0e57627c409099ac8c7bda8cf4144eb4bc54b3c57f98694104f37cff16",
+        "folder": "SFRecorder",
+        "entry": "install.sh",
+        "source": "949feb27758e8b504f85cf28f6b63551b5726d87",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/SFRecorder",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/SFRecorder"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/sfrecorder",
+        ".local/share/sfrecorder/uninstall.sh"
+      ]
+    },
+    {
+      "repo": "DeeJanuz/vr-recorder",
+      "name": "VR Recorder",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "78ab97e070",
+        "file": "VRRecorder-78ab97e070.zip",
+        "bytes": 92449,
+        "sha256": "c1db0a8a7521e7e5c1f71c71d2918ccf6125b8a97f527b0d6566e503444fbb94",
+        "folder": "VRRecorder",
+        "entry": "vr-recorder-app",
+        "source": "78ab97e0700b6668978722111770b4657ec2ec92",
+        "kind": "recorder",
+        "keep": "Desktop/Projects/vr-recorder",
+        "check": ".local/share/applications/vr-record.desktop",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/local.vrrecorder.App.desktop",
+            ".local/share/applications/vr-record.desktop",
+            "Desktop/Projects/vr-recorder"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "SaberMage/parsec-on-frame",
+      "name": "Parsec на Frame",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "75f007a6dd",
+        "file": "Parsec-75f007a6dd.zip",
+        "bytes": 27224,
+        "sha256": "4eb1dd0b79c7be14adca63290d4df0e887f4a7d168c68ba134a8f3552e89638e",
+        "folder": "Parsec",
+        "entry": "install.sh",
+        "source": "75f007a6dd5da7000d3f6bdc41f9f24ef162c5cf",
+        "kind": "script",
+        "check": ".local/share/parsec/parsecd",
+        "interpreter": "bash",
+        "args": [
+          "--no-steam"
+        ],
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/parsec-force-quit.desktop",
+            ".local/share/applications/parsec.desktop",
+            ".local/share/parsec"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "Zhong-Xiangshi/localsend-steamframe",
+      "name": "LocalSend для Frame",
+      "stars": 0,
+      "downloads": 3,
+      "package": {
+        "tag": "v1.0.0",
+        "file": "LocalSend-1.19.0-steamframe.AppImage",
+        "bytes": 29907464,
+        "sha256": "13e6239062d86833844b1a47f282d9040bf044612e0de0e4074e09fb6970b04a",
+        "folder": "LocalSend",
+        "entry": "LocalSend-1.19.0-steamframe.AppImage",
+        "kind": "desktop",
+        "keep": ".local/opt/LocalSend",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/LocalSend",
+            ".local/share/applications/fc-LocalSend.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "frame-commons/xr-tweak",
+      "name": "XR Tweak",
+      "stars": 0,
+      "downloads": 0,
+      "detect": [
+        ".local/share/xr-tweak/libxr_tweak.so"
+      ]
+    },
+    {
+      "repo": "beko-kerbecotton/framecolor",
+      "name": "FrameColor",
+      "stars": 22,
+      "downloads": 271,
+      "package": {
+        "tag": "v0.1.0",
+        "file": "framecolor-0.1.0-steamframe-aarch64.tar.gz",
+        "bytes": 258547,
+        "sha256": "7d450cd5d3981d904d58602eab5d56bd72b39aa279efb7932743d49202dbcaad",
+        "folder": "FrameColor",
+        "entry": "contrib/install.sh",
+        "kind": "script",
+        "check": ".local/share/framecolor",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/framecolor.service",
+            ".local/bin/framecolor",
+            ".local/bin/framecolorctl",
+            ".local/libexec/framecolor-guard",
+            ".local/share/applications/framecolor.desktop",
+            ".local/share/framecolor"
+          ],
+          "services": [
+            "framecolor.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "breferrari/vr-pixel-refresher",
+      "name": "VR Pixel Refresher",
+      "stars": 5,
+      "downloads": 27,
+      "package": {
+        "tag": "v0.3.5",
+        "file": "vr-pixel-refresher-v0.3.5-steamos-arm64.tar.gz",
+        "bytes": 349386,
+        "sha256": "d8d89ebbc480090a5b746e135d2181029bdf2a8c66baaec4654d35f5591382f2",
+        "folder": "PixelRefresher",
+        "entry": "launch.sh",
+        "kind": "desktop",
+        "keep": ".local/share/vr-pixel-refresher",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/fc-PixelRefresher.desktop",
+            ".local/share/vr-pixel-refresher"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "omuomu0909/betterframe-xp",
+      "name": "BetterFrame XP",
+      "stars": 5,
+      "downloads": 35,
+      "package": {
+        "tag": "v0.2.0",
+        "file": "betterframe-xp-0.2.0.tar.gz",
+        "bytes": 148804,
+        "sha256": "eac156e3dccefa7aa08fc2e803baf7e4590d599381c8405c0f51db2793dd2ebb",
+        "folder": "BetterFrameXP",
+        "entry": "contrib/install.sh",
+        "kind": "script",
+        "check": ".local/bin/betterframe-xp-panel",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/betterframe-xp-panel.service",
+            ".config/systemd/user/betterframe-xp-sharpen.service",
+            ".local/bin/betterframe-xp-panel",
+            ".local/bin/betterframe-xp-update",
+            ".local/bin/betterframectl",
+            ".local/share/applications/betterframe-xp-panel.desktop",
+            ".local/share/betterframe-xp"
+          ],
+          "services": [
+            "betterframe-xp-panel.service",
+            "betterframe-xp-sharpen.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "SylanaZero/steam-frame-lsfg",
+      "name": "LSFG для Frame",
+      "stars": 3,
+      "downloads": 7,
+      "package": {
+        "tag": "v1.0.0",
+        "file": "steam-frame-lsfg-installer.zip",
+        "bytes": 17440,
+        "sha256": "622dcdedd899c37ad0bc1823f31d11c29f13632bcef5b35da5a22ce037a060de",
+        "folder": "FrameLSFG",
+        "entry": "install.sh",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FrameLSFG",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameLSFG"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/lsfg-frame"
+      ]
+    },
+    {
+      "repo": "wakira/vrsfov",
+      "name": "VRS FOV",
+      "stars": 2,
+      "downloads": 0,
+      "package": {
+        "tag": "5d99899c2a",
+        "file": "VrsFov-5d99899c2a.zip",
+        "bytes": 245658,
+        "sha256": "3436a6be6fa4e5ed65c46831db681885a1a6e015caaaad12bfbc28d83a861521",
+        "folder": "VrsFov",
+        "entry": "install.sh",
+        "source": "5d99899c2add7c2d7595ac70aac60a7ebe9d16ab",
+        "kind": "script",
+        "args": [
+          "--frame"
+        ],
+        "check": ".local/share/vrsfov",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/vrsfov-gaze.service",
+            ".local/bin/vrsfov-gaze",
+            ".local/share/openxr/1/api_layers/implicit.d/XrApiLayer_vrsfov.json",
+            ".local/share/vrsfov",
+            ".local/share/vulkan/implicit_layer.d/VkLayer_vrsfov.json"
+          ],
+          "services": [
+            "vrsfov-gaze.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Cogential/frametanium",
+      "name": "Frametanium",
+      "stars": 39,
+      "downloads": 561,
+      "package": {
+        "tag": "v2.3.0",
+        "file": "frametanium-steam-frame-arm64.tar.gz",
+        "bytes": 977355,
+        "sha256": "816e2ced360e668478e22c180c760579738561434b4c1a3fc9f9ae8618d0b7a2",
+        "folder": "Frametanium",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/frametanium/service",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frametanium.service",
+            ".local/share/frametanium/service",
+            "devkit-game/Frametanium",
+            "devkit-game/Frametanium-argv.json",
+            "devkit-game/Frametanium-env.json",
+            "devkit-game/Frametanium-settings.json"
+          ],
+          "services": [
+            "frametanium.service"
+          ],
+          "shortcut": "Frametanium"
+        }
+      }
+    },
+    {
+      "repo": "simplysanatori/FrametaniumPlus",
+      "name": "Frametanium Plus",
+      "stars": 3,
+      "downloads": 104,
+      "package": {
+        "tag": "v0.2.0",
+        "file": "frametanium-plus-0.2.0-linux-arm64.tar.gz",
+        "bytes": 1480611,
+        "sha256": "796a377de647b1146479697b0580d4c8ea0151513417e742206c2890e21eb147",
+        "folder": "FrametaniumPlus",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/share/frametanium-plus/app",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/frametanium-plus",
+            ".local/bin/frametanium-plus-update-all",
+            ".local/share/applications/frametanium-plus-update-all.desktop",
+            ".local/share/applications/frametanium-plus.desktop",
+            ".local/share/frametanium-plus/app"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "saphid/chromium-webxr-steam-frame",
+      "name": "Chromium WebXR",
+      "stars": 43,
+      "downloads": 388,
+      "detect": [
+        ".local/share/chromium-xr/uninstall.sh"
+      ]
+    },
+    {
+      "repo": "simplysanatori/AzaharVR",
+      "name": "Azahar VR",
+      "stars": 24,
+      "downloads": 790,
+      "package": {
+        "tag": "v1.5.2",
+        "file": "azaharframe-1.5.2-framedrop-linux-arm64.zip",
+        "bytes": 61081523,
+        "sha256": "ab56ead2b3f2af53262aff1c799cda1ec8de32ff27cfb6d25ad02562cd308f5f",
+        "folder": "AzaharFrame",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": "Games/AzaharFrame/app/azahar",
+        "interpreter": "bash",
+        "launcher": "Games/AzaharFrame/app/azaharframe.sh",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/fc-AzaharFrame.desktop",
+            "Games/AzaharFrame/app"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "SPD13/CitraVR-steam-frame",
+      "name": "CitraVR",
+      "stars": 29,
+      "downloads": 1300,
+      "approximate": true,
+      "package": {
+        "tag": "v1.1.1",
+        "file": "CitraVR-Frame-Installer-Linux-arm64.tar.gz",
+        "bytes": 3327477,
+        "sha256": "a07343ca3949bdfcfdb4231a6d5254aa8eeb6e7c01f235838f6509c6c180ce36",
+        "folder": "CitraVR",
+        "entry": "CitraVR-Frame-Installer",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/CitraVR",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/CitraVR"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        "devkit-game/citravr-argv.json"
+      ]
+    },
+    {
+      "repo": "thejerf/baijiSteamVR",
+      "name": "Baiji SteamVR",
+      "stars": 30,
+      "downloads": 405,
+      "package": {
+        "tag": "baiji-v0.2-alpha",
+        "file": "baiji-v0.2-alpha.tar.bz2",
+        "bytes": 85016411,
+        "sha256": "a9ed0ddad925eba2779914f52bc5279535425587fbfe023342492358b0dcdb5f",
+        "folder": "BaijiVR",
+        "entry": "bin/baiji-vr",
+        "kind": "desktop",
+        "keep": "baiji",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/fc-BaijiVR.desktop",
+            "baiji"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "tpmullan/steam-frame-android",
+      "name": "Android на Steam Frame",
+      "stars": 15,
+      "downloads": 0,
+      "detect": [
+        ".local/share/waydroid-gapps/bin/wgapps"
+      ]
+    },
+    {
+      "repo": "TheMysticle/bs-manager-steam-frame",
+      "name": "BSManager для Frame",
+      "stars": 13,
+      "downloads": 568,
+      "package": {
+        "tag": "frame-v1.6.0-experimental-1.45.2",
+        "file": "bs-manager-frame-aarch64.tar.gz",
+        "bytes": 133024625,
+        "sha256": "083dc2df50a42397ab6a04c3f69fb3cf9ec711fd28b165e8481d1c04a41de384",
+        "folder": "BSManager",
+        "entry": "bs-manager-launcher.sh",
+        "kind": "bsmanager",
+        "keep": ".local/share/fc-bs-manager",
+        "check": ".local/opt/bs-manager",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/bs-manager",
+            ".local/opt/bs-manager",
+            ".local/share/applications/bs-manager.desktop",
+            ".local/share/fc-bs-manager"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "HynoR/frame-vrc",
+      "name": "Frame VRC",
+      "stars": 9,
+      "downloads": 591,
+      "package": {
+        "tag": "v0.8.1",
+        "file": "frame-vrc-0.8.1.tar.gz",
+        "bytes": 289075,
+        "sha256": "7a6fb1a400bded28b2a192cef959e342be64dc98ed0ca50a18f53ff0218fca1e",
+        "folder": "FrameVRC",
+        "entry": "install.sh",
+        "kind": "script",
+        "check": ".local/lib/frame-vrc",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/bin/frame-vrc",
+            ".local/lib/frame-vrc",
+            ".local/share/applications/frame-vrc.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "cympfh/vrc-wrist-notifier",
+      "name": "VRC Wrist Notifier",
+      "stars": 0,
+      "downloads": 24,
+      "detect": [
+        ".config/systemd/user/vrc-wrist-notifier.service"
+      ]
+    },
+    {
+      "repo": "Blackskydk/steam-frame-notify",
+      "name": "Steam Frame Notify",
+      "stars": 1,
+      "downloads": 19,
+      "package": {
+        "tag": "v0.1.5",
+        "file": "frame-notify-linux-aarch64.tar.gz",
+        "bytes": 1219944,
+        "sha256": "c92295522e08567cdda0404b9a4cce18138b599d83de30c8cb8222a39cac5cc6",
+        "folder": "FrameNotify",
+        "entry": "install.sh",
+        "kind": "script",
+        "args": [
+          "--no-autostart"
+        ],
+        "interpreter": "bash",
+        "check": ".local/share/frame-notify",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".config/systemd/user/frame-notify.service",
+            ".local/bin/frame-notify",
+            ".local/share/applications/frame-notify.desktop",
+            ".local/share/frame-notify"
+          ],
+          "services": [
+            "frame-notify.service"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "AstronautCheetah/frame-tweaks",
+      "name": "Frame Tweaks",
+      "stars": 6,
+      "downloads": 83,
+      "package": {
+        "tag": "cac303a65e",
+        "file": "FrameTweaks-cac303a65e.zip",
+        "bytes": 9991929,
+        "sha256": "b15231eb03b7b565bfaec64c9bcca204199c0a28920342fa1da451e6ee241eb1",
+        "folder": "FrameTweaks",
+        "entry": "install.sh",
+        "source": "cac303a65eae03fce156463fe08470d745d198f8",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FrameTweaks",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameTweaks"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "lhns/steam-frame-nix",
+      "name": "Steam Frame Nix",
+      "stars": 27,
+      "downloads": 0,
+      "package": {
+        "tag": "881c1de6a9",
+        "file": "SteamFrameNix-881c1de6a9.zip",
+        "bytes": 2129661,
+        "sha256": "a0106ade5a3a32b361b30bf0ba1a5dbae2ac748a790804cc64764d5248b0e424",
+        "folder": "SteamFrameNix",
+        "entry": "install.sh",
+        "source": "881c1de6a9e813b7c269be80a9bf91baf588f5f2",
+        "kind": "wizard",
+        "args": [
+          "install"
+        ],
+        "keep": "Downloads/FrameCommander/SteamFrameNix",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/SteamFrameNix"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "curiousjtuber/curiousj-framekit",
+      "name": "FrameKit",
+      "stars": 6,
+      "downloads": 4,
+      "package": {
+        "tag": "3f8547092d",
+        "file": "CuriousJFramekit-3f8547092d.zip",
+        "bytes": 372602,
+        "sha256": "43886de0b5a6861cf6d3656ed9efc8f1e52dd8b48d941abd9d1dc538d8cf701d",
+        "folder": "CuriousJFramekit",
+        "entry": "install.sh",
+        "source": "3f8547092d3f888237d426de11c978a73eb5c282",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/CuriousJFramekit",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/CuriousJFramekit"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/curiousj-framekit"
+      ]
+    },
+    {
+      "repo": "konsti219/frame-monado",
+      "name": "Frame Monado",
+      "stars": 24,
+      "downloads": 0
+    },
+    {
+      "repo": "konsti219/frame-shell",
+      "name": "Frame Shell",
+      "stars": 63,
+      "downloads": 383,
+      "detect": [
+        ".local/share/frame-shell/install.sh"
+      ]
+    },
+    {
+      "repo": "vr-hunter/frame_wifi_scan_fix",
+      "name": "Wi-Fi Scan Fix",
+      "stars": 15,
+      "downloads": 0,
+      "package": {
+        "tag": "6e65740550",
+        "file": "FrameWifiScan-6e65740550.zip",
+        "bytes": 2087,
+        "sha256": "670e35bd2d5548580d813b0e0dbb773ef5df9fd799329e49c80610d435e0a25d",
+        "folder": "FrameWifiScan",
+        "entry": "disable_bgscan.sh",
+        "source": "6e657405503445606d539badbcd1b5be689c8c19",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FrameWifiScan",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameWifiScan"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        "/etc/NetworkManager/dispatcher.d/90-wifi-no-bgscan"
+      ]
+    },
+    {
+      "repo": "SeanKuipers/frametoolbox",
+      "name": "Frame Toolbox",
+      "stars": 3,
+      "downloads": 0,
+      "package": {
+        "tag": "0da71bf556",
+        "file": "FrameToolbox-0da71bf556.zip",
+        "bytes": 12251,
+        "sha256": "ad9163ff01b720a64313f6b33c11b2a21e6702caa150f00d3ad0683df6176dc7",
+        "folder": "FrameToolbox",
+        "entry": "CMakeLists.txt",
+        "source": "0da71bf5568547a08ee10b05d47873aab160eee8",
+        "kind": "desktop",
+        "build": "cmake",
+        "keep": ".local/opt/FrameToolbox",
+        "launcher": ".local/opt/FrameToolbox/build/src/app/frametoolbox",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/opt/FrameToolbox",
+            ".local/share/applications/fc-FrameToolbox.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "redneptun/zerotier-steamframe",
+      "name": "ZeroTier для Frame",
+      "stars": 2,
+      "downloads": 0,
+      "package": {
+        "tag": "a1dd3b488c",
+        "file": "ZeroTier-a1dd3b488c.zip",
+        "bytes": 31071,
+        "sha256": "72d3cd5e9b2db979b793c5654949d7893a9e630da9ea86986593788cd8701d93",
+        "folder": "ZeroTier",
+        "entry": "install.sh",
+        "source": "a1dd3b488c677dde5520ed1142908d84293adcb5",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/ZeroTier",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/ZeroTier"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/lib/zerotier/bin/zerotier-one",
+        ".config/systemd/user/zerotier-one.service"
+      ]
+    },
+    {
+      "repo": "SaberMage/tailscale-on-frame",
+      "name": "Tailscale на Frame",
+      "stars": 1,
+      "downloads": 0,
+      "package": {
+        "tag": "0983aca432",
+        "file": "Tailscale-0983aca432.zip",
+        "bytes": 7674,
+        "sha256": "26275e8e70190ee76c2abef7fe3b6c09ee475b3ab9f70d8e017e4021bc8ac57b",
+        "folder": "Tailscale",
+        "entry": "install.sh",
+        "source": "0983aca4320c7b51bc210e727df4d2f6dc91cfbd",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/Tailscale",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/Tailscale"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        "/etc/systemd/system/tailscaled.service"
+      ]
+    },
+    {
+      "repo": "WooTHaX/steam-frame-flatpak-perm-manager",
+      "name": "Flatpak Permission Manager",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "96119e3a74",
+        "file": "FlatpakPermissions-96119e3a74.zip",
+        "bytes": 4047,
+        "sha256": "6eb0ab85bcfc0ecb54c323cac920706c004bfd366444c7c9eb3c616f2d68ecb5",
+        "folder": "FlatpakPermissions",
+        "entry": "flatpak_manager.py",
+        "source": "96119e3a7439842d7311ae53ffc140492c61225a",
+        "kind": "terminal",
+        "keep": ".local/share/fc-flatpak-permissions",
+        "interpreter": "python3",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/applications/fc-FlatpakPermissions.desktop",
+            ".local/share/fc-flatpak-permissions"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "wakira/Frame-Tune",
+      "name": "Frame Tune",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "7c5a34c904",
+        "file": "FrameTune-7c5a34c904.zip",
+        "bytes": 56789,
+        "sha256": "bddf7040a5b8cde4d35cb24b77135c951b2ff93b8fbfa544b9c23566dd4cd103",
+        "folder": "FrameTune",
+        "entry": "install.sh",
+        "source": "7c5a34c904a2be808a77ae157fa8d077b4f0984a",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/FrameTune",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameTune"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/frametune",
+        "/etc/systemd/system/frametune.service"
+      ]
+    }
+  ]
+}

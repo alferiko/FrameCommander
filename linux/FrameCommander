@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+umask 077
+root=$(dirname -- "$(readlink -f -- "$0")")
+exec "$root/resources/frame-commander" "$@"

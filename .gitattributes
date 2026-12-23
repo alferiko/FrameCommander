@@ -1,0 +1,9 @@
+* text=auto eol=lf
+ui/headset.svg text eol=crlf
+*.ico binary
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.glb binary
+*.gz binary
+*.zip binary

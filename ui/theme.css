@@ -1,0 +1,16 @@
+/* Shared by the application and the isolated tools document. */
+:root{
+  color-scheme:dark;
+  --blue:#1a9fff;--light:#66c0f4;--text:#dce1e8;--dim:#a1acba;
+  --top:#171a21;--side:#20242b;--stroke:#ffffff14;--bar:#24282f;
+  --ui-font:14px/1.45 "Motiva Sans","Segoe UI",Arial,sans-serif;
+  --ui-panel:linear-gradient(130deg,#ffffff0b,#ffffff05),#191f27bf;
+  --ui-shadow:0 1px 4px #0002;
+  --ui-primary:linear-gradient(100deg,#119fe9,#2866c3);
+  --ui-secondary:#ffffff15;--ui-field:#12181f;--ui-select:#313c48;--ui-radius:2px;
+  --ui-row:#141e2ad9;--ui-hover:#26384b;
+}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#ffffff32;border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#ffffff59;background-clip:padding-box}
+button:focus-visible,select:focus-visible{outline:2px solid var(--light);outline-offset:1px}

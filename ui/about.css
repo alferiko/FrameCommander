@@ -1,0 +1,14 @@
+/* Shared by the native dialog and the portable, offline README. */
+#aboutBanner{user-select:none;-webkit-tap-highlight-color:transparent}
+#orbit{position:fixed;top:0;left:0;pointer-events:none;z-index:99;will-change:transform;filter:drop-shadow(0 7px 12px #080f2088)}
+/* Keep the dimmer behind the model and the text on an opaque dialog. */
+body:has(#dialog.music[open])::before{content:'';position:fixed;inset:0;z-index:90;background:#050a1285;pointer-events:none}
+#dialog.music::backdrop{background:transparent}
+#body a{color:#7ed1ff;text-decoration:underline;text-underline-offset:2px}
+#body a:hover{color:white}
+#showComponents{scroll-margin:20px}
+#showComponents[aria-expanded=true] svg{transform:rotate(180deg)}
+#components{white-space:normal;font-size:13px;line-height:1.55}
+#components h4{font-size:15px;margin:17px 0 6px;color:#e3edf8}
+#components ul{padding:0;margin:0;list-style:none}
+#components li{padding:6px 0;border-bottom:1px solid #ffffff13}

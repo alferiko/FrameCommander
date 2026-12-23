@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{language}}"><meta charset="utf-8"><title>{{player.steamFrameBroadcast}}</title>
+<style>body{margin:0;background:#080e15;color:#dce1e8;font:16px "Segoe UI"}video{width:100%;height:100vh;display:block}button,p{position:absolute;inset:45% auto auto 50%;transform:translate(-50%,-50%);white-space:nowrap}button{background:#167fd5;color:white;border:0;padding:14px 26px;font:inherit;cursor:pointer}</style>
+<video id="screen" controls playsinline></video><p id="hint">{{player.connectingToStream}}</p>
+<button id="play" hidden>{{player.watchWithSound}}</button>
+<script>/*LANGUAGE*/
+
+const v=document.querySelector('video'),msg=document.querySelector('p'),start=document.querySelector('button')
+const media=new MediaSource()
+v.src=URL.createObjectURL(media)
+start.onclick=async()=>{v.muted=false;await v.play();start.hidden=true}
+media.addEventListener('sourceopen',async()=>{
+  try{
+    const source=media.addSourceBuffer('video/mp4; codecs="AVC_CODEC,mp4a.40.2"')
+    const response=await fetch('frame.mp4')
+    if(!response.ok)throw Error()
+    const reader=response.body.getReader()
+    const update=op=>new Promise((resolve,reject)=>{
+      source.onupdateend=resolve;source.onerror=reject;op()
+    })
+    for(;;){
+      const {value,done}=await reader.read()
+      if(done)break
+      await update(()=>source.appendBuffer(value))
+      if(!source.buffered.length)continue
+      const end=source.buffered.end(source.buffered.length-1)
+      if(!msg.hidden){msg.hidden=true;start.hidden=false;v.muted=true;v.play().catch(()=>{})}
+      if(end-v.currentTime>2||v.currentTime<source.buffered.start(0))v.currentTime=Math.max(source.buffered.start(0),end-.55)
+      if(end>25&&source.buffered.start(0)<end-20)await update(()=>source.remove(0,end-10))
+    }
+  }catch{}
+  msg.hidden=false;start.hidden=true;msg.textContent=tr('player.streamStopped')
+},{once:true})
+</script></html>

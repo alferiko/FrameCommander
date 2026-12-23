@@ -1,0 +1,298 @@
+'use strict'
+
+const moduleFilter={query:'',mode:'all',category:'',sort:'stars',reverse:false}
+const moduleNumbers=new Intl.NumberFormat(uiLocale)
+const moduleOrder=new Intl.Collator(uiLocale,{numeric:true,sensitivity:'base'})
+const moduleLink=(repo,caption,suffix='')=>`<a target="_blank" rel="noopener noreferrer" title="${tr('community.openOnGithub')}" href="https://github.com/`+esc(repo+suffix)+'">'+esc(caption)+' '+icon('external')+'</a>'
+function moduleMode(m){
+  return !m.package?'manual':m.package.kind?.startsWith('wizard')?'wizard':'auto'
+}
+function filteredModules(items,filter,managed=new Set()){
+  const {query,mode,category,sort,reverse}=filter
+  const words=query.toLowerCase().trim().split(/\s+/)
+  return items.filter(m=>{
+    if(mode==='installed'?!managed.has(m.repo):mode!=='all'&&mode!==moduleMode(m))return false
+    if(category&&m.category!==category)return false
+    const text=[m.name,m.repo,m.summary,m.category,m.package?.file].join(' ').toLowerCase()
+    return words.every(w=>text.includes(w))
+  }).sort((a,b)=>{
+    const compare=moduleOrder.compare(a.name,b.name)||moduleOrder.compare(a.repo,b.repo)
+    if(sort==='name')return reverse?-compare:compare
+    if(a[sort]==null||b[sort]==null)return Number(a[sort]==null)-Number(b[sort]==null)||compare
+    return (reverse?a[sort]-b[sort]:b[sort]-a[sort])||compare
+  })
+}
+
+// Guides are text from the embedded catalog. Backticks mark copyable snippets.
+function guideText(text){
+  return esc(text).replace(/«[^»]+»|\x60([^\x60]+)\x60/g,(token,snippet)=>snippet?
+    `<button type="button" class="moduleCopy" title="${tr('community.copy')}" aria-label="${tr('community.copy')} ${snippet}"><code>${snippet.replace(/\S+/g,'<span>$&</span>')}</code>${icon('copy')}</button>`:
+    '<b>'+token+'</b>')
+}
+async function copyGuideSnippet(button){
+  const code=button.querySelector('code')
+  try{
+    await navigator.clipboard.writeText(code.textContent)
+    button.classList.add('copied')
+    button.title=tr('community.copied')
+    button.querySelector('svg').outerHTML=icon('check')
+    setTimeout(()=>{
+      button.classList.remove('copied')
+      button.title=tr('community.copy')
+      button.querySelector('svg').outerHTML=icon('copy')
+    },1800)
+  }catch{
+    if(!button.isConnected)return
+    window.getSelection().selectAllChildren(code)
+    button.closest('.moduleGuide').querySelector('[role=status]').textContent=tr('community.textSelectedPressCtrlCTo')
+  }
+}
+function showModuleGuide(m){
+  if(!m.guide)return
+  const box=$('dialog')
+  if(box.open){
+    box.addEventListener('close',()=>setTimeout(()=>showModuleGuide(m),0),{once:true})
+    return
+  }
+  const steps=m.guide.steps.map(step=>'<li>'+guideText(step)+'</li>').join('')
+  dialog(`${tr('community.howToEnable')} `+m.name,`<div class="modulePrompt moduleGuide">
+    <ol>${steps}</ol><div class="moduleGuideNote">${icon('info')}<div>${guideText(m.guide.note)}</div></div>
+    <div role="status"></div></div>`)
+  const ref=m.package.source||m.package.tag
+  const file=m.guide.document.split('/').map(encodeURIComponent).join('/')
+  const docs=moduleLink(m.repo,tr('community.detailsOnGithub'),'/blob/'+encodeURIComponent(ref)+'/'+file)
+  box.querySelector('.dialogbar').insertAdjacentHTML('afterbegin',docs)
+  box.querySelector('.dialogbar button').focus({preventScroll:true})
+  box.querySelectorAll('.moduleCopy').forEach(button=>button.onclick=()=>copyGuideSnippet(button))
+}
+
+async function communityPage(ctx){
+  let catalog=await call('community')
+  if(!ctx.live())return
+  const f=moduleFilter
+  const groups={[tr('community.plugins')]:'plug',[tr('community.desktop')]:'pc',[tr('community.monitoring')]:'stats',[tr('community.power')]:'battery',
+    [tr('community.inputAndControls')]:'game',[tr('community.tracking')]:'eye',[tr('community.mixedReality')]:'vr',[tr('community.audioAndVoice')]:'audio',
+    [tr('community.media')]:'play',[tr('community.streamingAndRecording')]:'wifi',[tr('community.graphics')]:'grid',[tr('community.apps')]:'android',[tr('index.system')]:'settings'}
+  const number=n=>n==null?'—':moduleNumbers.format(n)
+  const date=value=>new Date(value).toLocaleDateString(uiLocale)
+  ctx.html(`<div id="community">
+    <div class="moduleNav"><div id="moduleModes"></div>
+      <button id="moduleUpdate" class="gray">${icon('refresh')} ${tr('community.refreshCatalog')}</button></div>
+    <div class="moduleFilters">
+      <label>${icon('search')}<input type="search" id="moduleQuery" placeholder="${tr('community.searchModulesAndAuthors')}" aria-label="${tr('community.searchModulesAndAuthors')}"></label>
+      <select id="moduleCategory" aria-label="${tr('community.moduleCategory')}"></select>
+      <div><select id="moduleSort" aria-label="${tr('community.sortModules')}">
+        <option value="stars">${tr('community.byStars')}</option><option value="downloads">${tr('community.byDownloads')}</option><option value="name">${tr('community.byName')}</option>
+      </select><button class="gray" id="moduleDirection"></button></div>
+    </div>
+    <div class="moduleInfo"><span id="moduleCount"></span>
+      <button class="text-btn" id="moduleScan" ${online?'':'hidden'}>${icon('refresh')} ${tr('community.scanHeadset')}</button>
+      <button class="text-btn" id="moduleHelp">${icon('info')} ${tr('community.aboutTheCatalog')}</button></div>
+    <div id="moduleStatus" role="status" hidden></div>
+    <div id="moduleRows"></div>
+  </div>`)
+  let refreshing=false,stop=false,managed=new Map(),scanning=false
+  const scan=$('moduleScan')
+  const query=$('moduleQuery'),categories=$('moduleCategory'),sort=$('moduleSort'),direction=$('moduleDirection')
+  const update=$('moduleUpdate'),status=$('moduleStatus'),rows=$('moduleRows'),modes=$('moduleModes')
+  query.value=f.query
+  sort.value=f.sort
+  function tabs(){
+    const options=[['all',tr('community.allModules'),catalog.items.length]]
+    for(const [key,name] of [['auto',tr('community.automaticInstall')],['wizard',tr('community.setupWizard')],['manual',tr('community.manual')]]){
+      options.push([key,name,catalog.items.filter(m=>moduleMode(m)===key).length])
+    }
+    if(online)options.push(['installed',tr('community.onHeadset'),[...managed.values()].filter(s=>s.source!=='conflict').length])
+    else if(f.mode==='installed')f.mode='all'
+    history[position]=f.mode==='all'?'tool:community':'tool:community:'+f.mode
+    highlightShortcut(history[position])
+    modes.innerHTML=options
+      .map(([id,title,count])=>`<button data-module-mode="${id}" aria-pressed="${f.mode===id}">${title} <span>${count}</span></button>`).join('')
+    const list=[...new Set(filteredModules(catalog.items,{...f,query:'',category:''},managed).map(x=>x.category))].sort(moduleOrder.compare)
+    categories.innerHTML=`<option value="">${tr('community.allCategories')}</option>`+list.map(x=>'<option>'+esc(x)+'</option>').join('')
+    if(!list.includes(f.category))f.category=''
+    categories.value=f.category
+  }
+  function draw(){
+    const data=filteredModules(catalog.items,f,managed).filter(m=>f.mode!=='installed'||managed.get(m.repo)?.source!=='conflict')
+    const ascending=(f.sort==='name')!==f.reverse
+    direction.title=ascending?tr('community.ascendingReverseOrder'):tr('community.descendingReverseOrder')
+    direction.setAttribute('aria-label',direction.title)
+    direction.innerHTML='<span class="'+(ascending?'':'descending')+'">'+icon('up')+'</span>'
+    $('moduleCount').textContent=`${tr('app.showing')} `+data.length+` ${tr('app.of')} `+catalog.items.length+(online?'':` ${tr('community.connectAHeadsetToInstall')}`)
+    rows.innerHTML=data.map(m=>{
+      const pkg=m.package,repo=esc(m.repo),title=esc(m.name)
+      const stars=number(m.stars),loads=(m.approximate?'≈ ':'')+number(m.downloads)
+      const state=managed.get(m.repo),wizard=moduleMode(m)==='wizard',installed=!!state?.canRemove
+      const badge=state?({managed:'Frame Commander',external:tr('community.externalInstallation'),system:tr('community.systemInstallation'),
+        detected:tr('community.detected'),ambiguous:tr('community.unknownVariant'),conflict:tr('community.reviewRequired')}[state.source]||tr('community.onHeadset')):
+        wizard?tr('community.setupWizard'):tr('community.automaticInstall')
+      const action=installed?(wizard?tr('community.removeWizard'):tr('app.delete')):wizard?tr('community.prepare'):tr('index.install')
+      const hint=state?.source==='conflict'?tr('community.onlySomeFilesMatchedOrMultiple'):
+        state?.source==='ambiguous'?tr('community.severalProjectsShareThisDriverAutomatic'):
+        state?.source==='system'?tr('community.installedSystemWideUseTheSystem'):
+        state?.source==='detected'?tr('community.followTheAuthorSInstructions')+(wizard?` ${tr('community.orUseTheWizardOnThe')}`:'.'):
+        state?.state==='wizard'?tr('community.wizardReady')+(state.found?.length?` ${tr('community.appFilesAlsoFound')}`:'.'):
+        state?.state==='partial'?tr('community.incompleteInstallationYouCanRemoveThe'):
+        state?(state.version?`${tr('community.installed')} `+state.version:tr('community.unknownVersion'))+({current:` ${tr('community.upToDate')}`,newer:` ${tr('community.newerThanTheCatalogVersion')}`,
+          available:` ${tr('community.updateAvailable')}`,unknown:state.canUpdate?` ${tr('community.checkVersionBeforeUpdating')}`:` ${tr('community.seeAuthorSGuide')}`}[state.state]||''):''
+      const disabled=!online||busy||scanning?'disabled':''
+      const controls=pkg&&(installed||!state||wizard&&state.source==='detected')?
+        (state?.canUpdate?'<button class="blue" data-module-upgrade '+disabled+`>${tr('index.refresh')}</button>`:'')+
+        `<button class="${installed||wizard?'gray':'blue'}" ${installed?'data-module-remove':'data-module-install'} ${disabled} title="${online?action:tr('community.connectYourHeadset')}">${action}</button><small>${pkg.source?tr('community.revision'):pkg.file.endsWith('.flatpak')?'Flatpak':pkg.file.endsWith('.apk')?'Lepton':tr('community.inCatalog')} · ${esc(pkg.tag)}</small>`:
+        moduleLink(m.repo,tr('community.guide'),'#readme')
+      return `<article data-module="${repo}" class="moduleItem ${wizard?'wizard':pkg?'supported':''}">
+        <div class="moduleSymbol">${icon(groups[m.category]||'grid')}</div>
+        <div class="moduleMain">
+          <div class="moduleTitle"><b>${title}</b>${pkg||state?'<span>'+badge+'</span>':''}</div>
+          ${hint?'<div class="moduleDetected">'+esc(hint)+'</div>':''}
+          <div class="moduleSummary">${esc(m.summary)}</div>
+          ${m.manual?'<div class="moduleReason">'+esc(m.manual)+'</div>':''}
+          <div class="moduleByline">${moduleLink(m.repo,'GitHub · '+m.repo)}<span>${esc(m.category)}</span>
+            ${m.guide?'<button class="text-btn" data-module-guide>'+icon('info')+` ${tr('community.howToEnable')}</button>`:''}</div>
+        </div>
+        <div class="moduleStats">
+          <span title="${tr('community.starsOnGithub')}" aria-label="${tr('community.githubStars')}, ${stars}">${icon('star')}${stars}</span>
+          <span title="${tr('community.downloadsAcrossAllReleases')} ${date(m.checked||catalog.updated)}" aria-label="${tr('app.downloads')}, ${loads}">${icon('download')}${loads}</span>
+          <button data-module-reload title="${tr('community.refreshStatsForThisProject')}" aria-label="${tr('community.refreshStats')} ${title}" ${refreshing?'disabled':''}>${icon('refresh')}</button>
+        </div>
+        <div class="moduleAction">${controls}</div>
+      </article>`
+    }).join('')||(f.mode==='installed'&&!f.query&&!f.category?
+      `<div class="moduleEmpty">${tr('community.noCatalogModulesFoundOnThe')}</div>`:
+      `<div class="moduleEmpty">${tr('community.noMatchingModules')} <button class="text-btn" id="clearModules">${tr('community.clearFilters')}</button></div>`)
+  }
+  function message(text){
+    status.hidden=!text
+    status.textContent=text
+  }
+  async function refresh(selected){
+    if(refreshing){stop=true;return}
+    refreshing=true
+    stop=false
+    update.textContent=tr('community.stop')
+    let count=0,skipped=0,limited=false
+    try{
+      if(!selected){
+        message(tr('community.checkingFrameCommonsCatalog'))
+        catalog=await call('communityUpdate')
+        if(!ctx.live())return
+        await readInstalled()
+        if(!ctx.live())return
+        tabs()
+      }
+      const list=selected?[selected]:filteredModules(catalog.items,f,managed).sort((a,b)=>
+        Number(a.downloads!=null)-Number(b.downloads!=null)||Number(!!a.checked)-Number(!!b.checked)||
+        (a.checked&&b.checked?Date.parse(a.checked)-Date.parse(b.checked):0))
+      draw()
+      for(const row of list){
+        if(stop||!ctx.live())break
+        message('GitHub · '+(count+skipped+1)+` ${tr('app.of')} `+list.length+' · '+row.name)
+        const result=await call('communityUpdate',{repo:row.repo})
+        if(!ctx.live())return
+        if(result.unavailable)skipped++
+        else{Object.assign(row,result.item);count++}
+        if(result.limited&&count+skipped<list.length){limited=true;break}
+      }
+      message(`${tr('community.projectsUpdated')} `+count+` ${tr('app.of')} `+list.length+'.'+(skipped?` ${tr('community.unavailable')} `+skipped+'.':'')+
+        (limited?` ${tr('community.approachingGithubRequestLimitContinueLater')}`:''))
+    }catch(error){message(error.message+(count?` ${tr('community.projectsUpdated')} `+count+'.':''))}
+    finally{
+      refreshing=false
+      if(ctx.live()){
+        update.innerHTML=icon('refresh')+` ${tr('community.refreshCatalog')}`
+        draw()
+      }
+    }
+  }
+  async function readInstalled(){
+    if(!online||scanning)return
+    scanning=true
+    scan.disabled=true
+    scan.textContent=tr('community.scanningHeadset')
+    try{
+      managed=new Map(Object.entries(await call('communityInstalled')))
+      if(ctx.live())message('')
+    }
+    catch(e){if(ctx.live())message(`${tr('community.couldNotCheckInstalledModules')} `+e.message)}
+    finally{
+      scanning=false
+      scan.disabled=false
+      scan.innerHTML=icon('refresh')+` ${tr('community.scanHeadset')}`
+    }
+  }
+  async function changeModule(m,remove,upgrade){
+    if(!online||busy||scanning||!m.package)return
+    const pkg=m.package,wizard=moduleMode(m)==='wizard',plan=pkg.uninstall,state=managed.get(m.repo)
+    if((remove&&!state?.canRemove)||(upgrade&&!state?.canUpdate))return
+    const button=remove?(wizard?tr('community.removeWizard'):tr('app.delete')):upgrade?tr('index.refresh'):wizard?tr('community.prepare'):tr('index.install')
+    const kind=pkg.kind
+    const launch=kind==='steam'?tr('community.thisAddsTheModuleToYour'):
+      kind==='wizard'?`${tr('index.onTheHeadsetOpen')} ~/`+pkg.keep+`/${tr('community.framecommanderDesktopTheScriptWillNot')}`:
+      kind==='wizard-flatpak'?tr('community.onlyTheFlatpakWizardWillBe'):
+      kind==='flatpak'?tr('community.thisInstallsFlatpakForTheCurrent'):
+      kind==='script'?tr('community.theAuthorSInstallerWillRun'):
+      kind==='plugin'?tr('community.pluginsWillBeCopiedToThe'):tr('community.componentsWillBeInstalledInYour')
+    const cleanup=wizard?tr('community.onlyThePreparedWizardWillBe'):
+      plan.method==='flatpak'?tr('community.theFlatpakAppWillBeUninstalled'):
+      state?.source==='external'?tr('community.closeTheModuleItWasInstalled'):
+      tr('community.closeTheModuleFilesRecordedAt')
+    const paths=remove?state.paths:upgrade&&!state.alternate?[...new Set([...state.paths,...plan.paths])]:upgrade?state.paths:plan.paths
+    const entries=[...paths.map(x=>'~/'+x),...plan.services.filter(x=>!remove||paths.includes('.config/systemd/user/'+x)).map(x=>`${tr('community.service')} `+x)]
+    if(plan.driver)entries.push(`${tr('community.steamvrDriver')} ~/`+plan.driver)
+    if(remove?state.shortcut:plan.shortcut)entries.push(`${tr('community.steamShortcut')} `+(remove?state.shortcut:plan.shortcut))
+    if(plan.method==='flatpak')entries.push('Flatpak · '+pkg.args[0])
+    const details='<details'+(state?.source==='external'?' open':'')+`><summary>${tr('community.filesAndComponents')}</summary><ul>`+entries.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'
+    const keyboard=remove&&pkg.folder==='FullKeyboard'?`<p>${tr('community.ifYouEnabledStartupOrStreaming')}</p>`:''
+    const upgradeInfo=upgrade?`<p>${tr('community.closeTheModuleInstalledVersion')} ${esc(state.version||tr('community.unknown'))}${tr('community.catalogVersion')} ${esc(pkg.tag)}.</p>
+        ${state.state==='unknown'?`<p>${tr('community.couldNotCompareVersionsTheCatalog')}</p>`:''}
+        ${plan.method==='flatpak'?`<p>${tr('community.appDataWillStay')}</p>`:`<p>${tr('community.oldFilesAndFoldersWillMove')}</p>`}`:''
+    const body=remove?`${keyboard}<p>${esc(cleanup)}</p>${details}`:upgradeInfo+
+      `<p>${esc(pkg.file)} · ${size(pkg.bytes)}</p>
+      <p>${tr('community.thePackageSha256WillBe')} ${esc(upgrade&&(state.alternate||kind==='steam')?tr('community.thisReplacesThePackageAtIts'):launch)}</p><p>${esc(pkg.notice)}</p>
+      ${details}<p>${tr('community.continueOnlyIfYouTrustThe')}</p>`
+    const yes=await dialog(button+' · '+m.name+'?',`<div class="modulePrompt"><p>${moduleLink(m.repo,m.repo)}</p>${body}</div>`,button,false,remove||upgrade)
+    if(!yes||!ctx.live()||!online||busy)return
+    const result=remove?(wizard?tr('community.wizardRemoved'):tr('community.moduleRemoved')):upgrade?tr('community.moduleUpdated'):wizard?tr('community.wizardPrepared'):tr('community.moduleInstalled')
+    const success=await toolJob(remove?'communityUninstall':upgrade?'communityUpgrade':'communityInstall',
+      {repo:m.repo,sha256:pkg.sha256,stamp:state?.stamp,confirmed:true},result+' · '+m.name)
+    if(success&&!remove&&!upgrade&&m.guide)showModuleGuide(m)
+    if(!ctx.live())return
+    await readInstalled()
+    if(ctx.live()){tabs();draw()}
+  }
+  query.oninput=()=>{f.query=query.value;draw()}
+  categories.onchange=()=>{f.category=categories.value;draw()}
+  sort.onchange=()=>{f.sort=sort.value;f.reverse=false;draw()}
+  direction.onclick=()=>{f.reverse=!f.reverse;draw()}
+  modes.onclick=e=>{
+    const button=e.target.closest('[data-module-mode]')
+    if(button){f.mode=button.dataset.moduleMode;tabs();draw()}
+  }
+  rows.onclick=e=>{
+    if(e.target.closest('#clearModules')){
+      f.query=query.value='';f.category='';f.mode='all';tabs();draw();return
+    }
+    const repo=e.target.closest('[data-module]')?.dataset.module
+    if(!repo)return
+    const selected=catalog.items.find(m=>m.repo===repo)
+    if(e.target.closest('[data-module-guide]'))showModuleGuide(selected)
+    if(e.target.closest('[data-module-reload]'))refresh(selected)
+    if(e.target.closest('[data-module-install],[data-module-remove],[data-module-upgrade]'))
+      changeModule(selected,!!e.target.closest('[data-module-remove]'),!!e.target.closest('[data-module-upgrade]')).catch(report)
+  }
+  scan.onclick=async()=>{if(busy||scanning)return;await readInstalled();if(ctx.live()){tabs();draw()}}
+  update.onclick=()=>refresh(null)
+  $('moduleHelp').onclick=()=>dialog(tr('app.communityModules'),`<div class="modulePrompt">
+    <p>${tr('community.builtInCatalogDated')} ${date(catalog.updated)} ${tr('community.isAvailableOfflineSourcesIncludeGithub')}, ${moduleLink('frame-commons/catalog','Frame Commons')} ${tr('community.and')} ${moduleLink('kosantosbik/awesome-steam-frame','Awesome Steam Frame')}.</p>
+    <p>${tr('community.starsShowGithubPopularityDownloadsCount')} ≈ ${tr('community.meansARoundedEstimateADash')}</p>
+    <p>${tr('community.refreshCatalogFindsNewModulesIn')}</p>
+    <p>${tr('community.automaticInstallationUsesASpecificRelease')}</p>
+    <p>${tr('community.aQuickGuideOpensAfterAutomatic')}</p>
+    <p>${tr('community.scanHeadsetChecksKnownFilesServices')}</p>
+    <p>${tr('community.updateInstallsTheVerifiedPackageFrom')}</p></div>`)
+  await readInstalled()
+  if(!ctx.live())return
+  tabs()
+  draw()
+}

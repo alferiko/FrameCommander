@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="{{language}}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame Commander · PC VR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;color:#dce7f1;background:#171d25;font:15px "Segoe UI",sans-serif;display:flex;flex-direction:column}
+header,footer{padding:14px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}header{font-size:18px}
+header span{font-size:15px;color:#75caff}main{position:relative;min-height:0;flex:1;background:#070c12}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+button{color:white;background:#374655;border:0;border-radius:2px;cursor:pointer;padding:9px 16px;font:inherit}
+button:hover{filter:brightness(1.25)}button:disabled{opacity:.55;cursor:default}
+#vr,#start{background:linear-gradient(105deg,#09a5ef,#2061b6)}#position{flex:1;min-width:100px;accent-color:#18adff}
+#stop{margin-left:auto}#note{margin:0;padding:0 20px 14px;color:#a6bacf;line-height:1.55}
+</style></head>
+<body>
+<header><b>Frame Commander</b><span id="mode"></span><button id="stop">{{app.stop}}</button></header>
+<main><canvas></canvas><video playsinline hidden preload="metadata"></video></main>
+<footer><button id="start" disabled>{{immersive.watch}}</button><input id="position" type="range" min="0" max="1" value="0" step="0.1" disabled aria-label="{{immersive.videoPosition}}">
+<button id="reset">{{video.center}}</button><button id="vr" disabled>{{immersive.enterVr}}</button></footer>
+<p id="note" role="status">{{immersive.openingPlayer}}</p>
+<script>/*LANGUAGE*/
+
+'use strict'
+const cfg=/*CONFIG*/null
+const $=id=>document.getElementById(id)
+const video=document.querySelector('video'),canvas=document.querySelector('canvas'),desktop=cfg.desktop
+const note=s=>$('note').textContent=s
+const start=$('start'),vr=$('vr'),seek=$('position')
+$('mode').textContent=desktop?tr('video.pcScreen'):'VR'+cfg.angle+' · '+({mono:tr('video.mono'),sbs:'SBS',tb:tr('immersive.topAndBottom')}[cfg.stereo])
+const gl=canvas.getContext('webgl',{antialias:false,alpha:false,depth:false})
+let done=false,session=null,space=null,drag=null,spin=0,tilt=0,ready=false,needFrame=true
+const live=new EventSource('alive')
+live.onerror=()=>end()
+window.addEventListener('pagehide',end)
+$('stop').onclick=end
+function end(){
+  if(done)return
+  done=true
+  live.close()
+  video.srcObject?.getTracks().forEach(t=>t.stop())
+  video.pause()
+  video.srcObject=null
+  video.removeAttribute('src')
+  video.load()
+  session?.end().catch(()=>{})
+  canvas.hidden=true
+  document.querySelectorAll('button,input').forEach(el=>el.disabled=true)
+  note(tr('immersive.sessionEndedYouCanCloseThis'))
+}
+function setup(){
+  if(!gl)throw Error(tr('immersive.webglRequiredCheckHardwareAccelerationIn'))
+  const program=gl.createProgram()
+  function shader(kind,source){
+    const sh=gl.createShader(kind)
+    gl.shaderSource(sh,source)
+    gl.compileShader(sh)
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(tr('immersive.couldNotInitializeGraphics'))
+    gl.attachShader(program,sh)
+  }
+  shader(gl.VERTEX_SHADER,`attribute vec2 point; varying vec2 uv;
+    void main(){ uv=point; gl_Position=vec4(point,0.,1.); }`)
+  shader(gl.FRAGMENT_SHADER,`precision highp float;
+    varying vec2 uv;
+    uniform mat4 world;
+    uniform vec4 projection;
+    uniform vec2 angles;
+    uniform vec2 sourceFormat;
+    uniform float eye;
+    uniform float aspect;
+    uniform sampler2D frame;
+    void main(){
+      vec3 direction=mat3(world)*vec3((uv+projection.zw)/projection.xy,-1.);
+      float a=angles.y,b=angles.x;
+      direction.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*direction.yz;
+      direction.xz=mat2(cos(b),sin(b),-sin(b),cos(b))*direction.xz;
+      vec2 tex;
+      if(sourceFormat.x==0.){
+        vec3 head=world[3].xyz;
+        if(direction.z>=-0.001)discard;
+        vec2 point=head.xy+direction.xy*((-1.6-head.z)/direction.z);
+        tex=vec2(.5+point.x/2.75,.5-point.y*aspect/2.75);
+        if(any(greaterThan(abs(tex-vec2(.5)),vec2(.5))))discard;
+      }else{
+        vec3 ray=normalize(direction);
+        float longitude=atan(ray.x,-ray.z);
+        float latitude=asin(clamp(ray.y,-1.,1.));
+        tex=vec2(.5+longitude/sourceFormat.x,.5-latitude/3.14159265);
+        if(tex.x<0.||tex.x>1.)discard;
+        if(sourceFormat.y==1.)tex.x=(tex.x+eye)*.5;
+        if(sourceFormat.y==2.)tex.y=(tex.y+eye)*.5;
+      }
+      gl_FragColor=texture2D(frame,tex);
+    }`)
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(tr('immersive.videoProjectionUnavailableOnThisGraphics'))
+  gl.useProgram(program)
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
+  const point=gl.getAttribLocation(program,'point')
+  gl.enableVertexAttribArray(point)
+  gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0)
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+  for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
+  for(const p of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR)
+  const loc=name=>gl.getUniformLocation(program,name)
+  gl.uniform2f(loc('sourceFormat'),desktop?0:cfg.angle*Math.PI/180,({mono:0,sbs:1,tb:2})[cfg.stereo])
+  const eye=loc('eye'),cam=loc('world'),proj=loc('projection'),angles=loc('angles'),ratio=loc('aspect')
+  const identity=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1])
+  function draw(viewport,view){
+    gl.viewport(viewport.x,viewport.y,viewport.width,viewport.height)
+    gl.uniformMatrix4fv(cam,false,view?.transform.matrix||identity)
+    gl.uniform1f(eye,view?.eye==='right'?1:0)
+    const p=view?.projectionMatrix
+    if(p)gl.uniform4f(proj,p[0],p[5],p[8],p[9])
+    else{
+      const k=1/Math.tan(cfg.fov*Math.PI/360)
+      gl.uniform4f(proj,k,k*canvas.width/canvas.height,0,0)
+    }
+    gl.uniform2f(angles,spin,tilt)
+    gl.drawArrays(gl.TRIANGLES,0,3)
+  }
+  if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(function mark(){
+    if(!done){needFrame=true;video.requestVideoFrameCallback(mark)}
+  })
+  function render(t,frame){
+    if(done||frame&&frame.session!==session||!frame&&session)return
+    if(frame)session.requestAnimationFrame(render)
+    else window.requestAnimationFrame(render)
+    if(video.readyState<2)return
+    const layer=frame&&session.renderState.baseLayer
+    gl.bindFramebuffer(gl.FRAMEBUFFER,layer?layer.framebuffer:null)
+    if(needFrame||!video.requestVideoFrameCallback){
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,video)
+      gl.uniform1f(ratio,video.videoWidth/video.videoHeight)
+      needFrame=false
+    }
+    if(!frame&&(canvas.width!==canvas.clientWidth||canvas.height!==canvas.clientHeight)){
+      canvas.width=canvas.clientWidth
+      canvas.height=canvas.clientHeight
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    if(frame){
+      const pose=frame.getViewerPose(space)
+      for(const view of pose?.views||[])draw(layer.getViewport(view),view)
+    }else draw({x:0,y:0,width:canvas.width,height:canvas.height})
+  }
+  vr.onclick=async()=>{
+    if(session)return session.end()
+    if(!navigator.xr)return note(tr('immersive.webxrUnavailableOpenThisPageIn'))
+    try{
+      const xr=await navigator.xr.requestSession('immersive-vr')
+      if(done){await xr.end();return}
+      session=xr
+      xr.onend=()=>{session=null;vr.textContent=tr('immersive.enterVr');window.requestAnimationFrame(render)}
+      await gl.makeXRCompatible()
+      xr.updateRenderState({baseLayer:new XRWebGLLayer(xr,gl,{depth:false,antialias:false})})
+      space=await xr.requestReferenceSpace('local')
+      spin=tilt=0
+      if(!desktop)xr.onselect=()=>start.click()
+      xr.requestAnimationFrame(render)
+      vr.textContent=tr('immersive.exitVr')
+      note(desktop?tr('immersive.yourScreenIsVisibleInVr'):tr('immersive.pressThePrimaryControllerButtonIn'))
+    }catch{
+      session?.end().catch(()=>{})
+      note(tr('immersive.vrUnavailableCheckThePcConnection'))
+    }
+  }
+  window.requestAnimationFrame(render)
+}
+function updateButtons(){
+  if(done)return
+  vr.disabled=!(ready&&video.readyState>=2)
+  start.textContent=desktop?tr('immersive.chooseScreen'):video.paused?tr('immersive.watch'):tr('index.pause')
+}
+video.onloadeddata=()=>{ready=true;needFrame=true;updateButtons()}
+video.onloadedmetadata=()=>{if(!desktop&&Number.isFinite(video.duration)){seek.max=video.duration;seek.disabled=false}}
+video.ontimeupdate=()=>{if(!desktop)seek.value=video.currentTime}
+video.onerror=()=>{if(!done)note(tr('immersive.theBrowserCouldNotOpenThis'))}
+video.onplay=video.onpause=updateButtons
+video.muted=desktop||!cfg.sound
+seek.oninput=()=>{video.currentTime=+seek.value}
+seek.hidden=desktop
+start.onclick=async()=>{
+  try{
+    if(desktop){
+      const stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})
+      if(done){stream.getTracks().forEach(t=>t.stop());return}
+      video.srcObject?.getTracks().forEach(t=>t.stop())
+      video.srcObject=stream
+      stream.getVideoTracks()[0].onended=end
+    }else if(!video.paused){video.pause();return}
+    await video.play()
+    note(desktop?tr('immersive.selectedScreenVisibleInThisWindow'):tr('immersive.dragToLookAroundPressThe'))
+  }catch{if(!done)note(desktop?tr('immersive.noScreenSelected'):tr('immersive.browserDoesNotSupportThisVideo'))}
+}
+$('reset').onclick=()=>{spin=tilt=0}
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{
+  if(!drag)return
+  spin-=(e.clientX-drag[0])*.005
+  tilt=Math.min(Math.PI/2,Math.max(-Math.PI/2,tilt+(e.clientY-drag[1])*.005))
+  drag=[e.clientX,e.clientY]
+}
+canvas.onlostpointercapture=()=>drag=null
+try{
+  setup()
+  if(!desktop)video.src='video'
+  updateButtons()
+  start.disabled=false
+  note(desktop?tr('immersive.selectAWindowOrMonitorIn'):tr('immersive.clickWatchToViewInVr'))
+}catch(e){note(e.message)}
+</script></body></html>

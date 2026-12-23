@@ -1,0 +1,144 @@
+'use strict'
+// Linux units, SM8650 thermal zone names and known Frame board labels are documented in SSH.md.
+// Only decorate the view. Keep the driver's identifier and path for search and troubleshooting.
+const generalMetrics = {
+  cpu:[tr('metrics.cpuLoad'),tr('metrics.timeAcrossAllCpuCoresExcluding')],
+  'temp.cpu.max':[tr('metrics.cpuTemperature'),tr('metrics.cpuTemperatureDetail')],
+  'gpu.estimate':[tr('metrics.estimatedGpuLoad'),tr('metrics.gpuTimeForVisibleDrmProcesses')],
+  ram:[tr('app.ram'),tr('metrics.percentageOfRamTheSystemCannot')],
+  'ram.used':[tr('metrics.ramInUse'),tr('metrics.totalMemoryMinusAvailableMemory')],
+  swap:[tr('metrics.swapUsage'),tr('metrics.percentageOfSwapSpaceInUse')],
+  'swap.used':[tr('metrics.swapInUse'),tr('metrics.dataStoredInSwapSpace')],
+  'psi.cpu':[tr('metrics.cpuPressure'),tr('metrics.cpuPressureDescription')],
+  'psi.memory':[tr('metrics.memoryPressure'),tr('metrics.memoryPressureDescription')],
+  'psi.io':[tr('metrics.iOPressure'),tr('metrics.ioPressureDescription')]
+}
+const batteryMetrics = {
+  capacity:[tr('metrics.batteryLevel'),tr('metrics.remainingChargeAsAPercentageOf')],
+  temp:[tr('metrics.batteryTemperature'),tr('metrics.batteryTemperatureReportedByTheController')],
+  voltage_now:[tr('metrics.batteryVoltage'),tr('metrics.currentVoltageAtTheBatteryTerminals')],
+  current_now:[tr('metrics.batteryCurrent'),tr('metrics.batteryCurrentTheDriverDeterminesThe')],
+  power_now:[tr('metrics.batteryPower'),tr('metrics.chargingOrDischargingPowerReportedBy')],
+  cycle_count:[tr('metrics.batteryCycles'),tr('metrics.totalCyclesRecordedByTheController')],
+  time_to_empty_now:[tr('metrics.timeToEmpty'),tr('metrics.estimatedBatteryLifeUnderCurrentLoad')],
+  time_to_full_now:[tr('metrics.timeToFull'),tr('metrics.estimatedTimeToFullChargeAt')]
+}
+const sensorUnits = {'°C':tr('app.temperature'),[tr('metrics.w')]:tr('metrics.power'),[tr('metrics.v')]:tr('metrics.voltage'),[tr('metrics.a')]:tr('metrics.current'),[tr('metrics.rpm')]:tr('metrics.fanSpeed'),[tr('app.mhz')]:tr('metrics.frequency'),'%':tr('app.load')}
+
+const wifiMetrics={
+  quality:[tr('metrics.signalQuality'),tr('metrics.estimatedSignalStrengthAsAPercentage')],
+  signal:[tr('metrics.signalStrength'),`${tr('metrics.receivedSignalStrengthRssiAReading')} −${tr('metrics.45DbmIsStrongerThan')} −${tr('metrics.75Dbm')}`],
+  noise:[tr('metrics.noiseFloor'),`${tr('metrics.latestNoiseMeasurementOnTheCurrent')} −${tr('metrics.95DbmIsQuieterThan')} −${tr('metrics.80Dbm')}`],
+  snr:[tr('metrics.signalToNoiseRatio'),tr('metrics.differenceBetweenSignalAndBackgroundNoise')],
+  busy:[tr('metrics.channelUtilization'),tr('metrics.timeTheChannelWasBusyDuring')],
+  average:[tr('metrics.averageSignal'),tr('metrics.signalLevelAveragedByTheDriver')],
+  rx:[tr('metrics.receiveRate'),tr('metrics.receiveLinkRateActualDownloadSpeeds')],
+  tx:[tr('metrics.transmitRate'),tr('metrics.transmitLinkRateActualUploadSpeeds')],
+  rate:[tr('metrics.linkSpeed'),tr('metrics.linkSpeedReportedByTheWindows')],
+  retry:[tr('metrics.retries'),tr('metrics.transmissionRetriesPerSecondAnIncrease')],
+  failed:[tr('metrics.transmitErrors'),tr('metrics.averageFramesPerSecondThatCould')],
+  fcs:[tr('metrics.receiveErrors'),tr('metrics.framesReceivedPerSecondWithAn')],
+  frequency:[tr('metrics.channelFrequency'),tr('metrics.wiFiChannelFrequencyReportedBy')],
+  width:[tr('metrics.channelWidth'),tr('metrics.bandwidthUsedByThisConnectionWider')]
+}
+// Keep one history for the CPU maximum, even when the hottest core changes.
+// Only use readings in this packet. Never substitute PMIC, battery or GPU heat.
+function cpuTemperature(metrics){
+  let peak=null
+  for(const [,raw,unit,value,kind,source] of metrics){
+    if(kind!=='temp'||unit!=='°C'||!Number.isFinite(value)||source.includes('/power_supply/'))continue
+    const name=raw.split(' · ').at(-1)
+    if(!/^cpu(?:ss[-_]?\d*|[-_]?\d+(?:[-_]?(?:top|middle|bottom))?)?(?:[-_]?thermal)?$/i.test(name))continue
+    if(!peak||value>peak[3])peak=['temp.cpu.max','cpu-max',unit,value,kind,source]
+  }
+  return peak
+}
+
+const wifiThermal = raw=>raw.split(' · ').some(name=>
+  /^(?:ath1[12]k|iwlwifi|wifi|wi-fi|wlan|wcss)(?:[-_]?hwmon)?(?:[-_]?\d+)?(?:[-_]?thermal)?$/i.test(name))
+function temperatureName(raw) {
+  const clean=raw.toLowerCase().replaceAll('_','-').replace(/-?thermal$/,'')
+  const zone=clean.replaceAll('-','')
+  const n=zone.match(/\d+$/)?.[0]??''
+  const pos=n?` ${tr('metrics.zone')} `+n:''
+  const core=clean.match(/^cpu-?(\d+)(?:-?(top|middle|bottom))?$/)
+  if(core){
+    const part={top:tr('metrics.top'),middle:tr('metrics.middle'),bottom:tr('metrics.bottom')}[core[2]]
+    return [`${tr('metrics.cpuCore')} `+core[1]+(part?' · '+part:''),`${tr('metrics.temperatureMeasuredOnCore')} `+core[1]+(part?' ('+part+').':'.')]
+  }
+  if(/^cpuss\d*$/.test(zone)) return [tr('metrics.cpuCluster')+pos,tr('metrics.cpuSubsystemTemperatureTheNumberIndicates')]
+  if(/^(gpuss|gpu|gfx|adreno)\d*$/.test(zone)) return [tr('app.graphicsProcessor')+pos,tr('metrics.temperatureOfTheGraphicsProcessingArea')]
+  if(/^(ddr|ddrss|dram|memory)\d*$/.test(zone)) return [tr('metrics.ddrMemory')+pos,tr('metrics.temperatureNearSystemMemory')]
+  if(/^nsphvx\d*$/.test(zone)) return [`${tr('metrics.npuVectorUnit')} `+n,tr('metrics.temperatureOfTheHvxVectorProcessor')]
+  if(/^nsphmx\d*$/.test(zone)) return [`${tr('metrics.npuMatrixUnit')} `+n,tr('metrics.temperatureOfTheHmxMatrixProcessor')]
+  if(/^(nsp|npu)\d*$/.test(zone)) return [tr('metrics.neuralProcessor')+pos,tr('metrics.neuralNetworkAcceleratorTemperature')]
+  if(/^aoss\d*$/.test(zone)) return [tr('metrics.alwaysOnSubsystem')+pos,tr('metrics.temperatureOfTheAossSubsystemThat')]
+  if(/^(camera|camss|isp)\d*$/.test(zone)) return [tr('metrics.cameraProcessing')+pos,tr('metrics.temperatureOfTheChipAreaProcessing')]
+  if(/^(video|vcodec|venus)\d*$/.test(zone)) return [tr('metrics.videoCodec')+pos,tr('metrics.hardwareVideoProcessorTemperature')]
+  if(/^modem\d*$/.test(zone)) return [tr('metrics.modem')+pos,tr('metrics.temperatureOfTheModemBlockThis')]
+  if(wifiThermal(raw)) return [tr('metrics.headsetWiFiTemperature')+pos,tr('metrics.temperatureOfTheBuiltInSteam')]
+  if(/^(max1720|battery|batt)/.test(zone)) return batteryMetrics.temp
+  if(/^pm[a-z]*\d{4}/.test(zone)) return [`${tr('metrics.powerGroup')} `+clean.toUpperCase(),tr('metrics.powerManagementChipPmicTemperature')]
+  if(/^(soc|cpu)\d*$/.test(zone)) return [tr('metrics.processorModule')+pos,tr('metrics.chipTemperatureReportedByTheDriver')]
+}
+
+function metricName(id,raw,unit,kind,source){
+  if(Object.hasOwn(generalMetrics,id)) return generalMetrics[id]
+  if(kind==='wifi'){
+    const key=id.split('.').at(-1)
+    if(Object.hasOwn(wifiMetrics,key)){
+      const [name,detail]=wifiMetrics[key]
+      const pc=id.startsWith('wifi.valve.')
+      return [name+' · '+(pc?'Valve':raw),pc&&key==='retry'
+        ?tr('metrics.framesPerSecondSuccessfullySentBy'):detail]
+    }
+  }
+  if(/^cpu\d+$/.test(id)) return [`${tr('metrics.coreLoad')} `+id.slice(3),tr('metrics.percentageOfTimeACpuCore')]
+  if(source.includes('/power_supply/')){
+    const prop=source.split('/').at(-1).replace(/^(time_to_\w+)_avg$/, '$1_now')
+    if(Object.hasOwn(batteryMetrics,prop)){
+      const [label,detail]=batteryMetrics[prop]
+      const battery=source.split('/').at(-2)
+      if(prop==='current_now' && battery.startsWith('max1720')) return [label,tr('metrics.positiveCurrentMeansChargingNegativeMeans')]
+      return [label+(/^(max1720|BAT0|battery)/i.test(battery)?'':' · '+battery),detail]
+    }
+  }
+  if(source.endsWith('/scaling_cur_freq')){
+    const cores=raw.replace(/^CPU /,'')
+    return [`${tr('metrics.cpuClock')} `+cores,tr('metrics.cpuClusterFrequencyFromCpufreqThe')]
+  }
+  if(source.includes('/devfreq/')){
+    const gpu=/gpu|adreno|kgsl/i.test(raw)
+    const name=gpu?'GPU':/ddr|memlat/i.test(raw)?tr('metrics.memory'):raw
+    return kind==='clock'?[`${tr('metrics.frequency')} `+name,tr('metrics.currentDeviceFrequencyReportedByDevfreq')]:
+      [`${tr('metrics.load')} `+name,tr('metrics.deviceUtilizationReportedByDevfreq')]
+  }
+  if(id.startsWith('gpu.') || source.endsWith('/gpu_busy_percent')) return [tr('metrics.gpuLoad'),tr('metrics.percentageOfTimeTheGpuWas')]
+  if(source.endsWith('/mem_busy_percent')) return [tr('metrics.gpuMemoryLoad'),tr('metrics.graphicsMemoryControllerUtilization')]
+  if(source.endsWith('/mem_info_vram_used')) return [tr('metrics.videoMemory'),tr('metrics.videoMemoryOccupiedByGraphicsData')]
+  if(id.startsWith('net.')){
+    const nic=id.slice(4,id.lastIndexOf('.'))
+    const name=/^wl/.test(nic)?'Wi-Fi · '+nic:/^en|^eth/.test(nic)?'Ethernet':nic
+    return [(id.endsWith('.0')?tr('metrics.receive'):tr('metrics.send'))+' · '+name,`${tr('metrics.transferRateOn')} `+nic+`, ${tr('metrics.includingSshTraffic')}`]
+  }
+  if(id.startsWith('disk./')) return [source.startsWith('/home/')?tr('metrics.mainPartition'):`${tr('metrics.partition')} `+source.split('/').at(-1),`${tr('metrics.percentageOfSpaceInUseOn')} `+source+'.']
+  if(id.startsWith('disk.')) return [raw,id.endsWith('.12')?tr('metrics.percentageOfTimeTheDriveSpent'):tr('metrics.driveTransferRateBetweenSamples')]
+  const [chip,tag]=raw.split(' · ')
+  if(kind==='temp'){
+    const known=(tag && temperatureName(tag)) || temperatureName(chip)
+    if(known) return known
+    const index=source.match(/thermal_zone(\d+)/)?.[1]
+    return [index?`${tr('metrics.thermalZone')} `+index:`${tr('metrics.temperature')} `+(tag||chip),raw+` ${tr('metrics.theDriverDoesNotSpecifyThe')}`]
+  }
+  const measurement=source.split('/').at(-1)
+  if(unit===tr('metrics.rpm')) return [`${tr('metrics.fan')} `+(measurement.match(/\d+/)?.[0]||''),tr('metrics.coolingFanSpeed')]
+  if(unit===tr('metrics.w') && tag){
+    const line=tag.toLowerCase().replace(/[-_ ]/g,'')
+    if(line==='vph') return [tr('metrics.systemPower'),tr('metrics.powerOnTheHeadsetSMain')]
+    if(line==='gfx') return [tr('metrics.gpuPower'),tr('metrics.graphicsProcessorPowerOnTheGfx')]
+    if(/^apc\d+$/.test(line)) return [`${tr('metrics.cpuPowerCluster')} `+line.slice(3),`${tr('metrics.powerSupplyToCpuCluster')} `+tag.toUpperCase()+'.']
+    if(/^nsp\d+$/.test(line)) return [`${tr('metrics.npuPowerRail')} `+line.slice(3),`${tr('metrics.neuralProcessorPowerOnRail')} `+tag.toUpperCase()+'.']
+  }
+  const name=measurement.startsWith('humidity')?tr('metrics.humidity'):sensorUnits[unit]||tr('metrics.reading')
+  return [name+' · '+(tag||chip),raw+` ${tr('metrics.linuxDriverChannelExactComponentUnknown')}`]
+}

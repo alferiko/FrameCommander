@@ -1,0 +1,239 @@
+'use strict'
+
+// The tools directory, tabs and shortcut picker share these destinations and labels.
+const toolsByGroup=[
+  [tr('controls.displayAndInput'),[
+    ['share','vr',tr('controls.obsAndDiscord'),tr('controls.headsetMirrorWithAudioBroadcastWindow')],
+    ['desktopVR','pc',tr('controls.pcScreenAndMiracast'),tr('controls.viewYourMonitorOrPhoneScreen')],
+    ['movies','file',tr('controls.vr180360Video'),tr('controls.panoramicVideoFromYourPcOr')],
+    ['pad','linux',tr('controls.keyboardAndTouchpad'),tr('controls.typingClipboardKeyboardShortcutsT')],
+    ['shots','file',tr('controls.screenshotsAndRecordings'),tr('controls.previewRecordWithAudioAndExport')],
+    ['autoSync','download',tr('controls.autoCopy'),tr('controls.saveScreenshotsAndVideosNextTo')]]],
+  [tr('controls.appsAndFiles'),[
+    ['linuxApps','linux','Flatpak',tr('controls.installAndManageLinuxApps')],
+    ['transfer','folder',tr('controls.fileTransfer'),tr('controls.dragAndDropFilesOntoThe')]]],
+  [tr('controls.diagnosticsAndRecovery'),[
+    ['backup','history',tr('controls.backups'),tr('controls.gameSavesSettingsVerificationAndRestore')],
+    ['powerReport','battery',tr('controls.powerMeasurements'),tr('controls.repeatableBatteryTemperatureAndFanMeasurements')],
+    ['wireless','wifi',tr('controls.wirelessAdapter'),tr('controls.directValveLinkFrequencyAndDriver')],
+    ['storage','stats',tr('index.storage'),tr('controls.headsetMemoryAndDiskUsage')]]]
+]
+const steamTools={getgames:tr('tools.steamLibrary'),steamStore:tr('tools.steamStore'),sideloaded:tr('catalog.addedGames')}
+const androidTools={appStore:tr('tools.catalog'),androidLibrary:tr('app.installedTab'),androidSettings:tr('tools.androidDisplay')}
+const toolPages = new Map([
+  ['community',tr('app.communityModules')],
+  ...toolsByGroup.flatMap(([,items])=>items.map(([id,,name])=>[id,name])),
+  ...Object.entries(steamTools), ...Object.entries(androidTools), ['metaLibrary',tr('app.metaStore')], ['view',tr('app.streaming')]
+])
+const categories = {all:tr('app.all'),load:tr('app.load'),temp:tr('app.temperatures'),wifi:'Wi-Fi',clock:tr('app.clockSpeeds'),power:tr('app.powerAndFans'),memory:tr('app.memory'),io:tr('app.iO')}
+
+// Settings store only stable identifiers. Neither custom captions nor user-provided
+// commands are interpreted as navigation targets.
+const shortcutGroups=[
+  [tr('index.headset'),[
+    ['page:stats','stats',tr('app.metrics')],
+    ['page:control:settings','settings',tr('controls.headsetSettings')],
+    ['page:control:tools','grid',tr('app.tools')],
+    ['page:control:system','power',tr('index.system')],
+    ['tool:view','eye',toolPages.get('view')],
+    ['act:links','plug',tr('index.switchConnection')],
+    ['act:phone','wifi',tr('controls.phoneControl')],
+    ['page:terminal','linux',tr('index.console')]]],
+  [tr('index.files'),[
+    ['page:files','folder',tr('index.files')],
+    ['place:pc','pc',tr('app.thisPc')],
+    ['place:home','home',tr('app.documents')],
+    ['place:downloads','download',tr('app.downloads')],
+    ['place:logs','folder',tr('app.steamLogs')],
+    ['place:games','game',tr('app.devkitFolder')]]],
+  [tr('index.games'),[
+    ['page:games','game',tr('index.gamesOnHeadset')],
+    ['page:games:running','play',tr('settings.runningGames')],
+    ['page:installer','addfolder',tr('index.installGames')],
+    ['tool:getgames','grid',steamTools.getgames],
+    ['tool:steamStore','search',steamTools.steamStore],
+    ['tool:sideloaded','game',steamTools.sideloaded],
+    ['tool:metaLibrary','vr',toolPages.get('metaLibrary')],
+    ['act:framePort','refresh',tr('app.frameportDatabaseUpdates')]]],
+  ['Android',[
+    ['tool:appStore','android',tr('settings.androidCatalog')],
+    ['tool:androidLibrary','grid',tr('settings.androidLibrary')],
+    ['tool:androidSettings','settings',androidTools.androidSettings]]],
+  ...toolsByGroup.map(([title,items])=>[title,items.map(([id,img,label])=>['tool:'+id,img,label])]),
+  [tr('index.headsetMetrics'),Object.entries(categories).filter(([id])=>id!=='all')
+    .map(([id,name])=>['page:stats:'+id,id==='wifi'?'wifi':'stats',id==='wifi'?tr('settings.wifi'):name])],
+  [tr('index.modules'),[
+    ['tool:community','grid',toolPages.get('community')],
+    ['tool:community:installed','vr',tr('settings.installedModules')],
+    ['tool:community:auto','download',tr('settings.autoModules')],
+    ['tool:community:wizard','settings',tr('settings.guidedModules')],
+    ['tool:community:manual','file',tr('settings.manualModules')]]],
+  ['Frame Commander',[
+    ['act:speedTest','stats',tr('speed.title')],
+    ['act:log','history',tr('index.eventLog')],
+    ['act:guide','info',tr('app.sshSetup')],
+    ['act:fingerprint','lock',tr('app.sshHostKey')],
+    ['act:commanderSettings','settings',tr('settings.commander')],
+    ['act:about','info',tr('app.about')]]]
+]
+const quickLinks=new Map(shortcutGroups.flatMap(([,items])=>items.map(([id,img,label])=>{
+  const split=id.indexOf(':')
+  return [id,[img,label,'data-'+id.slice(0,split)+'="'+id.slice(split+1)+'"']]
+})))
+const defaultShortcuts=['page:stats','page:control:tools','place:pc','place:home','place:downloads','place:logs','tool:view']
+let shortcutIds=defaultShortcuts,languageSelected=false,lightMonitoring=false
+function readShortcuts(ids){
+  if(!Array.isArray(ids))return defaultShortcuts
+  const valid=[...new Set(ids.filter(id=>quickLinks.has(id)))]
+  return ids.length&&!valid.length?defaultShortcuts:valid
+}
+
+async function commanderSettings(){
+  const lang=document.documentElement.lang
+  const done=dialog(tr('settings.title'),
+    '<div class="commanderSettings"><label for="commanderLanguage">'+esc(tr('settings.language'))+'</label>'+
+    '<select id="commanderLanguage"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select>'+
+    '<p>'+esc(tr('settings.hint'))+'</p>'+
+    '<label class="check monitorOption"><input type="checkbox" id="lightMonitoring" aria-describedby="monitorHint">'+
+    esc(tr('settings.lightMonitoring'))+'</label><p id="monitorHint">'+esc(tr('settings.lightMonitoringHint'))+'</p></div>'+
+    '<div id="sidebarEditor"><div class="shortcutTitle"><h2>'+esc(tr('settings.sidebar'))+'</h2>'+
+    '<button id="resetMenu" class="text-btn">'+icon('refresh')+esc(tr('settings.defaultMenu'))+'</button></div>'+
+    '<p>'+esc(tr('settings.sidebarHint'))+'</p><div class="shortcutColumns">'+
+    '<div><div class="shortcutHeading">'+esc(tr('app.quickAccess'))+'<span id="linkCount"></span></div>'+
+    '<div class="shortcutList" id="activeLinks"></div></div>'+
+    '<div><div class="shortcutHeading"><label for="findLink">'+esc(tr('settings.available'))+'</label>'+
+    '<div class="search">'+icon('search')+'<input id="findLink" type="search" autocomplete="off" placeholder="'+esc(tr('settings.searchSections'))+'"></div></div>'+
+    '<div class="shortcutList" id="availableLinks"></div></div>'+
+    '</div></div>',tr('controls.apply'))
+
+  const select=$('commanderLanguage'),apply=$('dialog').querySelector('[value=yes]')
+  select.value=lang
+  const light=$('lightMonitoring')
+  light.checked=lightMonitoring
+  const editor=$('sidebarEditor'),left=$('activeLinks'),right=$('availableLinks'),search=$('findLink')
+  let draft=[...shortcutIds],languageTouched=false
+  const sameAs=ids=>draft.length===ids.length&&draft.every((id,i)=>id===ids[i])
+  function markChanges(){
+    apply.disabled=languageSelected&&select.value===lang&&light.checked===lightMonitoring&&sameAs(shortcutIds)
+    $('resetMenu').disabled=sameAs(defaultShortcuts)
+  }
+  select.onchange=()=>{languageTouched=true;markChanges()}
+  light.onchange=markChanges
+  function row(id,i){
+    const [img,name]=quickLinks.get(id),active=i!=null
+    const action=(key,symbol,disabled=false)=>{
+      const hint=esc(tr('settings.'+key))
+      return '<button data-edit="'+key+'" title="'+hint+'" aria-label="'+hint+' · '+esc(name)+'"'+(disabled?' disabled':'')+'>'+icon(symbol)+'</button>'
+    }
+    return '<div class="shortcutRow" draggable="true" data-link="'+id+'">'+
+      '<i class="grip" aria-hidden="true"></i>'+icon(img)+'<span title="'+esc(name)+'">'+esc(name)+'</span>'+
+      (active?action('up','up',i===0)+action('down','up',i===draft.length-1)+action('removeLink','close'):action('addLink','plus'))+'</div>'
+  }
+  const emptyList=key=>'<div class="noLinks">'+esc(tr('settings.'+key))+'</div>'
+  function available(){
+    const filter=search.value.trim().toLowerCase()
+    right.innerHTML=shortcutGroups.map(([title,items])=>{
+      const rows=items.filter(([id,,name])=>!draft.includes(id)&&(title+' '+name).toLowerCase().includes(filter))
+      return rows.length?'<div class="shortcutGroup">'+esc(title)+'</div>'+rows.map(([id])=>row(id)).join(''):''
+    }).join('')||emptyList(draft.length===quickLinks.size?'allAdded':'noMatches')
+  }
+  function render(){
+    $('linkCount').textContent=draft.length
+    left.innerHTML=draft.map(row).join('')||emptyList('emptyMenu')
+    available()
+    markChanges()
+  }
+  // All changes stay in this dialog until Apply. Null removes an item.
+  function move(id,index,focus){
+    draft=draft.filter(item=>item!==id)
+    if(index!=null)draft.splice(index,0,id)
+    render()
+    const item=left.querySelector('[data-link="'+id+'"]')
+    item?.scrollIntoView({block:'nearest'})
+    if(focus){
+      const target=item||left.children[Math.min(focus.old,left.children.length-1)]
+      const action=target?.querySelector('[data-edit="'+focus.key+'"]:enabled')||target?.querySelector('button:enabled')
+      const next=action||search
+      next.focus({preventScroll:true})
+    }
+  }
+  $('resetMenu').onclick=()=>{
+    draft=[...defaultShortcuts]
+    search.value=''
+    render()
+    left.scrollTop=right.scrollTop=0
+  }
+  search.oninput=()=>{available();right.scrollTop=0}
+  editor.onclick=e=>{
+    const button=e.target.closest('[data-edit]')
+    if(!button||button.disabled)return
+    const id=button.closest('[data-link]').dataset.link,old=draft.indexOf(id),key=button.dataset.edit
+    const index={addLink:draft.length,removeLink:null,up:old-1,down:old+1}[key]
+    move(id,index,e.detail===0?{old,key}:null)
+  }
+  bindShortcutDrag(editor,left,right,move)
+  render()
+  select.focus()
+  if(!await done)return
+  if(busy||running||connecting||inspecting||powerRun?.running||opening)throw new Error(tr('settings.busy'))
+  const changes={}
+  if(!sameAs(shortcutIds))changes.shortcuts=draft
+  if(light.checked!==lightMonitoring)changes.lightMonitoring=light.checked
+  if(select.value!==lang||languageTouched||!Object.keys(changes).length)changes.language=select.value
+  if(select.value!==lang && !await sshTerminal.confirmClose())return
+  await call('commanderSettings',changes)
+  lightMonitoring=light.checked
+  if(changes.language)languageSelected=true
+  if(changes.shortcuts){shortcutIds=draft;sidebar()}
+  if(select.value===lang)return
+  // Store only the section identifier. Credentials and form values never enter session storage.
+  sessionStorage.setItem('commanderSection',history[position]||'home')
+  location.reload()
+}
+
+function bindShortcutDrag(editor,left,right,move){
+  let source=null
+  function clearMarker(){
+    editor.querySelector('.insertBefore,.insertAfter')?.classList.remove('insertBefore','insertAfter')
+    left.classList.remove('dropHere')
+    right.classList.remove('dropHere')
+  }
+  function finish(){
+    clearMarker()
+    source?.classList.remove('dragging')
+    source=null
+  }
+  editor.ondragstart=e=>{
+    source=e.target.closest('[data-link]')
+    if(!source)return
+    e.dataTransfer.effectAllowed='move'
+    e.dataTransfer.setData('application/x-commander-shortcut','move')
+    source.classList.add('dragging')
+  }
+  function position(e){
+    clearMarker()
+    if(!source)return
+    const list=e.target.closest('.shortcutList')
+    if(!list||list===right&&right.contains(source))return
+    e.preventDefault()
+    e.dataTransfer.dropEffect='move'
+    list.classList.add('dropHere')
+    if(list===right)return null
+    const rows=[...left.querySelectorAll('[data-link]')].filter(row=>row!==source)
+    const index=rows.findIndex(row=>{
+      const rect=row.getBoundingClientRect()
+      return e.clientY<rect.top+rect.height/2
+    })
+    if(index<0)rows.at(-1)?.classList.add('insertAfter')
+    else rows[index].classList.add('insertBefore')
+    return index<0?rows.length:index
+  }
+  editor.ondragover=position
+  editor.ondragleave=e=>{if(!e.relatedTarget||!editor.contains(e.relatedTarget))clearMarker()}
+  editor.ondragend=finish
+  editor.ondrop=e=>{
+    const index=position(e),id=source?.dataset.link
+    finish()
+    if(index!==undefined)move(id,index)
+  }
+}

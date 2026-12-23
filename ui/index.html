@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Commander</title>
+  <link rel="stylesheet" href="shell.css">
+  <script defer src="language.js"></script>
+  <script defer src="shell.js"></script>
+</head>
+<body>
+  <header>
+    <div class="titlebar">
+      <button class="brand" data-menu="app"><span class="brand-mark" aria-hidden="true"><i data-icon="vr"></i></span>Frame Commander</button>
+      <button data-menu="view">{{index.view}}</button>
+      <button data-menu="games">{{index.games}}</button>
+      <button data-menu="help">{{index.help}}</button>
+      <div class="spacer"></div>
+      <button class="headbtn" data-act="log" title="{{index.eventLog}}"><i data-icon="bell"></i></button>
+      <button class="profile" data-menu="profile"><i data-icon="vr"></i><span id="profile">steamos</span><i data-icon="down"></i></button>
+      <button class="wc" data-win="min" title="{{index.minimize}}"><i data-icon="min"></i></button>
+      <button class="wc" data-win="max" title="{{index.maximize}}"><i data-icon="max"></i></button>
+      <button class="wc close" data-win="close" title="{{index.close}}"><i data-icon="close"></i></button>
+    </div>
+    <nav>
+      <button id="prev" data-act="prev" title="{{index.back}}"><i data-icon="prev"></i></button>
+      <button id="next" data-act="next" title="{{index.forward}}"><i data-icon="next"></i></button>
+      <button data-page="home">{{index.headset}}</button>
+      <button data-page="files">{{index.files}}</button>
+      <button data-page="games">{{index.games}}</button>
+      <button data-tool="metaLibrary">Meta</button>
+      <button data-tool="appStore">F-Droid</button>
+      <button data-tool="community">{{index.modules}}</button>
+      <button data-page="control">{{index.controls}}</button>
+      <button data-page="terminal">{{index.console}}</button>
+      <div class="spacer"></div>
+      <button id="network" data-page="home"></button>
+    </nav>
+  </header>
+  <div id="workspace">
+    <aside>
+      <div class="side-head">
+        <button class="home" data-page="home"><i data-icon="home"></i>{{index.home}}</button>
+        <button class="squared" data-act="new" title="{{index.addHeadset}}"><i data-icon="plus"></i></button>
+      </div>
+      <div class="search"><i data-icon="search"></i><input id="sideFilter" type="search" placeholder="{{index.search}}" aria-label="{{index.searchMenu}}"></div>
+      <div id="items"></div>
+    </aside>
+    <main>
+      <section id="home">
+        <div class="hero">
+          <div class="hardware"></div>
+          <div class="wordmark"><span>STEAM</span> FRAME</div>
+        </div>
+        <div class="actions">
+          <button id="connect" class="green" data-act="connect"></button>
+          <button class="fact" id="switchLink" data-act="links" title="{{index.switchConnection}}" aria-haspopup="dialog">
+            <i data-icon="wifi"></i><div><small id="linkLabel">{{index.connection}}</small><span id="link">SSH</span></div><b id="usbBadge" hidden>USB-C</b><i data-icon="down"></i>
+          </button>
+          <div class="fact" id="batteryFact">
+            <div id="batteryGlyph"><i data-icon="battery"></i></div>
+            <div><small id="batteryCaption">{{index.battery}}</small><span id="battery">—</span></div>
+          </div>
+          <div class="spacer"></div>
+          <button class="sq" data-menu="settings" title="{{index.headsetControls}}"><i data-icon="settings"></i></button>
+          <button class="sq" data-act="guide" title="{{index.help}}"><i data-icon="info"></i></button>
+        </div>
+        <div id="setup" class="columns">
+          <form id="login" autocomplete="off">
+            <h2>{{index.sshConnection}}</h2>
+            <div class="form panel">
+              <div class="row"><label>{{index.hostnameOrIpAddress}}<input id="host" required value="frame" maxlength="255" spellcheck="false"></label>
+                <label class="port">{{index.port}}<input id="port" type="number" min="1" max="65535" required value="22"></label>
+              </div>
+              <div class="row">
+                <label>{{index.username}}<input id="user" required value="steamos" maxlength="128" spellcheck="false"></label>
+                <label>{{index.signInMethod}}<select id="auth"><option value="password">{{index.password}}</option><option value="key">{{index.sshKey}}</option></select></label>
+              </div>
+              <div id="keyrow" hidden><label>{{index.privateKey}}</label><div class="row"><input id="keyPath" readonly placeholder="{{index.opensshKey}}"><button type="button" class="gray" data-act="key">{{index.browse}}</button></div></div>
+              <label><span id="secretTitle">{{index.password}}</span><span class="reveal"><input id="secret" type="password" placeholder="{{index.enterHeadsetPassword}}" autocomplete="new-password" required><button type="button" id="eye" data-act="eye" title="{{index.showOrHidePassword}}"><i data-icon="eye"></i></button></span></label>
+              <div class="password-options">
+                <label id="rememberLabel" class="check" title="{{index.yourPasswordWillBeEncryptedFor}}"><input type="checkbox" id="remember">{{index.rememberPasswordOnThisPc}}</label>
+                <span class="muted note" id="savedNote" hidden><i data-icon="lock"></i><span id="savedText"></span></span>
+                <button type="button" class="text-btn" id="forgetPassword" data-act="forgetPassword" hidden>{{index.forgetPassword}}</button>
+                <label id="autoLabel" class="check" hidden><input type="checkbox" id="autoConnect">{{index.connectOnStartup}}</label>
+              </div>
+              <button type="submit" hidden>{{index.connect}}</button>
+            </div>
+          </form>
+          <div id="firstLogin">
+            <h2>{{index.firstConnection}}</h2>
+            <div class="panel guide">
+              <ol>
+                <li>{{index.connectYourPcAndSteamFrame}}</li>
+                <li>{{index.onTheHeadsetOpen}} <b>{{index.settingsSystem}}</b> {{index.andEnableDeveloperMode}}</li>
+                <li>{{index.under}} <b>{{index.developer}}</b> {{index.setAUserPasswordEnterIt}}</li>
+              </ol>
+              <button class="external" data-help="setup">{{index.steamworksGuide}} <i data-icon="external"></i></button>
+            </div>
+          </div>
+          <div id="route" hidden>
+            <h2>{{index.headsetAddress}}</h2>
+            <div class="panel guide form">
+              <p id="routeStatus" role="status"></p>
+              <label>{{index.headsetIp}}<input id="directIp" form="login" spellcheck="false" maxlength="64" autocomplete="off" placeholder="{{index.automatic}}"></label>
+              <p class="muted">{{index.ifTheAddressHasChangedEnter}}</p>
+              <button type="button" class="gray" id="byName" data-act="byName" title="{{index.ignoreTheSavedIpAndConnect}}"><i data-icon="search"></i>{{index.connectByName}}</button>
+            </div>
+          </div>
+        </div>
+        <div id="controllers" hidden></div>
+        <div id="homeActions" hidden>
+          <div class="gameShortcuts">
+            <button type="button" class="green" id="playLast" disabled>
+              <i data-icon="play"></i><span><small id="lastCaption">{{home.lastGame}}</small><b id="lastTitle">{{app.loading}}</b></span>
+            </button>
+            <button type="button" class="gray" id="chooseGame" aria-haspopup="dialog"><i data-icon="game"></i>{{home.chooseGame}}</button>
+          </div>
+          <div class="powerShortcuts" role="group" aria-label="{{home.power}}">
+            <button type="button" data-power="steamvr" title="{{controls.restartVrHint}}"><i data-icon="refresh"></i>{{controls.restartVr}}</button>
+            <button type="button" data-power="reboot" title="{{controls.restartSteamFrame}}" aria-label="{{controls.restartSteamFrame}}"><i data-icon="refresh"></i>{{home.reboot}}</button>
+            <button type="button" data-power="poweroff" title="{{controls.powerOffSteamFrame}}" aria-label="{{controls.powerOffSteamFrame}}"><i data-icon="power"></i>{{home.poweroff}}</button>
+          </div>
+        </div>
+        <div id="overview" class="columns" hidden>
+          <div><h2>{{index.performance}} <button class="text-btn" data-page="stats">{{index.allSensors}} <i data-icon="right"></i></button></h2>
+            <div id="quickCharts" class="charts"></div></div>
+          <div><h2>{{index.aboutDevice}}</h2>
+            <button type="button" class="panel" id="homeStorage" data-tool="storage" hidden>
+              <span class="storageTitle">{{index.storage}} <i data-icon="right"></i></span>
+              <span id="storageVolumes"></span>
+            </button>
+            <div class="panel" id="details">
+              <div id="arcturus" role="status">
+                <span><i data-icon="camera"></i>{{app.arcturusCamera}}</span>
+                <b><i class="dot"></i><span id="arcturusStatus"></span></b>
+              </div>
+              <div class="details" id="deviceRows"></div>
+            </div></div>
+        </div>
+      </section>
+      <section id="control" class="pad" hidden>
+        <div class="headline"><h1>{{index.headsetControls}}</h1>
+          <button class="gray" id="phoneButton"><i data-icon="wifi"></i><span>{{index.phoneAccess}}</span></button>
+          <button class="gray" id="settingsRefresh"><i data-icon="refresh"></i>{{index.refresh}}</button>
+        </div>
+        <div id="controlTabs" class="sectionTabs"><button class="selected" data-mode="settings">{{index.settings}}</button><button data-mode="tools">{{index.appsAndTools}}</button><button data-mode="system">{{index.system}}</button></div>
+        <div id="phonePanel" hidden></div>
+        <div id="controlSettings">
+          <div class="filters">
+            <div class="search"><i data-icon="search"></i><input id="settingsSearch" type="search" placeholder="{{index.findASetting}}" aria-label="{{index.findASetting}}"></div>
+            <select id="settingsGroup" aria-label="{{index.settingsCategory}}"><option value="">{{index.allCategories}}</option></select>
+            <span class="muted" id="settingsCount"></span>
+          </div>
+          <div id="controlInfo"></div><div id="controlList"></div>
+        </div>
+        <div id="controlTools" hidden></div>
+        <div id="controlSystem" hidden></div>
+      </section>
+      <section id="tool" class="pad" aria-labelledby="toolName" hidden>
+        <div class="headline">
+          <h1 id="toolName"></h1>
+          <button class="gray" id="toolDirectory" data-mode="tools"><i data-icon="grid"></i>{{index.allTools}}</button>
+          <button class="blue" id="toolInstall" hidden><i data-icon="plus"></i>{{index.add}}</button>
+        </div>
+        <div id="toolTabs" class="sectionTabs"></div>
+        <div id="toolStage">
+          <div id="toolStatus" role="status"></div>
+          <div id="work"></div>
+        </div>
+      </section>
+      <section id="files" class="pad" hidden>
+        <div class="headline"><h1>{{index.files}}</h1><label class="check"><input type="checkbox" id="hidden">{{index.hiddenFiles}}</label></div>
+        <div id="panes"></div>
+        <div class="copybar"><div class="muted">{{index.foldersWithTheSameNameMerge}}</div>
+          <button class="blue" data-copy="up">{{index.toHeadset}} <i data-icon="next"></i></button>
+          <button class="blue" data-copy="down"><i data-icon="prev"></i> {{index.toPc}}</button></div>
+      </section>
+      <section id="stats" class="pad" hidden>
+        <div class="headline"><h1>{{index.headsetMetrics}}</h1>
+          <div class="search"><i data-icon="search"></i><input type="search" id="sensorFilter" placeholder="{{index.findASensor}}" aria-label="{{index.findASensor}}"></div>
+          <select id="duration" aria-label="{{index.chartRange}}"><option value="60">{{index.lastMinute}}</option><option value="300">{{index.last5Minutes}}</option><option value="900">{{index.last15Minutes}}</option></select>
+          <button class="gray" data-act="pause" id="pause">{{index.pause}}</button>
+        </div>
+        <div class="filters">
+          <div id="groups"></div>
+        </div>
+        <div id="wifiPanel" hidden>
+          <div id="wifiSources" role="group" aria-label="{{index.wiFiDataSource}}"></div>
+          <div id="wifiNote" class="muted" hidden></div>
+        </div>
+        <div id="meta" class="muted"></div>
+        <div id="graphs" class="charts"></div>
+      </section>
+      <section id="games" class="pad" hidden>
+        <div class="headline"><h1>{{index.gamesOnHeadset}}</h1>
+          <button class="gray" id="refreshLibrary" data-act="library"><i data-icon="refresh"></i>{{index.refresh}}</button>
+          <button class="blue" data-page="installer"><i data-icon="plus"></i>{{index.installGame}}</button>
+        </div>
+        <div id="gameTabs" class="sectionTabs"></div>
+        <div class="filters">
+          <div class="search"><i data-icon="search"></i><input id="gameFilter" type="search" placeholder="{{index.titleOrAppid}}" aria-label="{{index.findAGame}}"></div>
+          <select id="gameSource" aria-label="{{index.gameSource}}"><option value="">{{index.allSources}}</option></select>
+          <label class="check" title="{{index.sendNonSteamGameTitlesTo}}"><input id="matchGames" type="checkbox">{{index.lookUpNonSteamGamesOn}}</label>
+          <span class="muted" id="gameCount"></span>
+        </div>
+        <div id="library"></div>
+      </section>
+      <section id="installer" class="pad" hidden>
+        <div class="headline"><button class="sq" data-page="games" title="{{index.backToGames}}"><i data-icon="prev"></i></button><h1>{{index.installGames}}</h1><button class="external" data-help="install">SteamOS Devkit <i data-icon="external"></i></button></div>
+        <div class="columns">
+          <div>
+            <h2>{{index.gameFilesOnPc}}</h2>
+            <div class="panel form">
+              <div class="row"><button class="gray" data-act="pickfile"><i data-icon="file"></i>{{index.chooseFile}}</button><button class="gray" data-act="pickdir"><i data-icon="folder"></i>{{index.gameFolder}}</button></div>
+              <div id="package" class="muted">{{index.chooseOrDropAnApkExe}}</div>
+              <div id="gameFields" hidden>
+                <label>{{index.steamTitle}}<input id="gameName" placeholder="My_Game" maxlength="63"></label>
+                <label>{{index.executable}}<select id="entry"></select></label>
+                <label>{{index.runtime}}<select id="runtime"></select></label>
+                <label class="check" id="flatRow"><input type="checkbox" id="flat">{{index.openAsA2DLeptonApp}}</label>
+              </div>
+              <button id="install" data-act="install" class="green"><i data-icon="download"></i>{{index.install}}</button>
+              <div class="muted" id="gameHint"></div>
+            </div>
+          </div>
+          <div><h2>{{index.supportedFormats}}</h2>
+            <div class="panel formats">
+              <div><i data-icon="linux"></i><div><b>Linux ARM64</b>{{index.nativeElfBuildSteamLinuxRuntime}}</div></div>
+              <div><i data-icon="android"></i><div><b>Android</b>{{index.singleApkLepton}}</div></div>
+              <div><i data-icon="windows"></i><div><b>Windows</b>{{index.x64X86ExeProtonAndFex}}</div></div>
+            </div>
+            <p class="muted">{{index.launchSupportDependsOnGameCompatibility}}</p>
+          </div>
+        </div>
+        <h2>{{index.steamLibraryGame}}</h2>
+        <div class="panel steam-install">
+          <label>{{index.appidOrSteamStoreLink}}<input id="steamId" placeholder="{{index.forExample123456}}" maxlength="512"></label>
+          <button id="steamInstall" data-act="steamInstall" class="blue">{{index.openInstallerInSteam}}</button>
+        </div>
+      </section>
+      <section id="terminal" class="pad" hidden>
+        <div class="headline">
+          <h1>{{index.sshConsole}}</h1>
+          <div id="consoleModes" hidden>
+            <button id="interactiveMode" aria-pressed="true">{{terminal.mode}}</button>
+            <button id="singleMode" aria-pressed="false">{{terminal.single}}</button>
+          </div>
+          <button class="gray" id="clearConsole" hidden>{{index.clear}}</button>
+        </div>
+        <div id="terminalOffline"></div>
+        <div id="shell" hidden>
+          <div class="pane-header">
+            <i data-icon="linux"></i><span id="shellConnection"></span><span class="spacer"></span>
+            <span id="commandStatus" hidden></span>
+            <div id="ptyActions">
+              <span id="ptyStatus" role="status"></span>
+              <button id="ptyInterrupt" class="gray" disabled>{{index.stop}} · Ctrl+C</button>
+              <button id="ptyEnd" class="gray" disabled>{{terminal.end}}</button>
+              <button id="ptyNew" class="blue" hidden>{{terminal.new}}</button>
+            </div>
+          </div>
+          <div id="ptyPanel">
+            <div id="ptyBar">
+              <div id="ptyTabs" role="group" aria-label="{{terminal.tabs}}"></div>
+              <button id="ptyAdd" title="{{terminal.add}}" aria-label="{{terminal.add}}"><i data-icon="plus"></i></button>
+            </div>
+            <div id="ptyScreen"></div>
+          </div>
+          <div id="singlePanel" hidden>
+            <pre id="output" tabindex="0" aria-label="{{index.commandOutput}}"></pre>
+            <form id="commandForm" autocomplete="off">
+              <label for="command">$</label><input id="command" aria-label="{{index.sshCommand}}" maxlength="8192" autocomplete="off" spellcheck="false" placeholder="{{index.enterACommandEGUname}}">
+              <button type="submit" class="blue" id="runCommand">{{index.run}} <i data-icon="next"></i></button>
+              <button type="button" class="gray" data-act="stopCommand" id="stopCommand" hidden>{{index.stop}}</button>
+            </form>
+          </div>
+        </div>
+        <p class="muted" id="consoleHint" hidden>{{terminal.hint}}</p>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <button data-act="new"><i data-icon="plusbox"></i>{{index.addDevice}}</button>
+    <button data-act="log" id="downloads"><i data-icon="download"></i><span>{{index.transfers}}</span></button>
+    <button id="cancel" class="gray" data-act="cancel" hidden>{{index.cancel}}</button>
+    <button id="toolJobs" hidden></button>
+    <button data-act="log"><i data-icon="history"></i>{{index.log}}</button>
+    <div id="progress" role="progressbar" aria-label="{{index.transfers}}" hidden></div>
+  </footer>
+  <div id="menu" hidden></div>
+  <div id="dropTarget" hidden><i data-icon="download"></i>{{index.dropToTransferOrInstall}}</div>
+  <div id="toast" role="status" hidden></div>
+  <div id="filePeek" role="tooltip" hidden><img alt=""><span></span></div>
+  <div id="gameDescription" role="tooltip" hidden><small></small><b></b><p></p></div>
+  <dialog id="speedTest" aria-labelledby="speedTitle" aria-describedby="speedHint">
+    <div class="speedHeader">
+      <h1 id="speedTitle" tabindex="-1" autofocus>{{speed.title}}</h1>
+      <div class="speedModes" role="group" aria-label="{{speed.kind}}">
+        <button id="speedFiles" aria-pressed="true">{{speed.files}}</button>
+        <button id="speedNetwork" aria-pressed="false">{{speed.network}}</button>
+      </div>
+      <button class="text-btn" id="speedRefresh"><i data-icon="refresh"></i>{{index.refresh}}</button>
+    </div>
+    <p id="speedHint">{{speed.hint}}</p>
+    <div class="speedOptions">
+      <label id="speedFileOption">{{speed.size}}<select id="speedSize">
+        <option value="16">16 {{format.mib}}</option><option value="64" selected>64 {{format.mib}}</option>
+        <option value="128">128 {{format.mib}}</option><option value="256">256 {{format.mib}}</option>
+      </select></label>
+      <label id="speedTimeOption" hidden>{{speed.seconds}}<select id="speedSeconds">
+        <option>3</option><option selected>5</option><option>10</option><option>15</option><option>30</option>
+      </select></label>
+      <label id="speedStreamsOption" hidden>{{speed.streams}}<select id="speedStreams">
+        <option selected>1</option><option>2</option><option>4</option>
+      </select></label>
+      <label>{{speed.rounds}}<select id="speedRounds">
+        <option>1</option><option selected>3</option><option>5</option>
+      </select></label>
+      <label>{{speed.units}}<select id="speedUnits">
+        <option value="bytes">{{metrics.mibPerSecond}}</option><option value="bits">{{surface.mbps}}</option>
+      </select></label>
+    </div>
+    <div class="speedGrid speedHead">
+      <span>{{speed.paths}}</span>
+      <span>{{speed.idle}}</span>
+      <span><i data-icon="up"></i>{{speed.toFrame}}</span><span><i data-icon="up"></i>{{speed.toPc}}</span>
+    </div>
+    <div id="speedRows"></div>
+    <label id="speedAuth" hidden><span></span><input type="password" id="speedSecret" autocomplete="off"></label>
+    <div class="speedStatus"><span id="speedState" role="status"></span><strong id="speedNow"></strong></div>
+    <progress id="speedBar" max="1" value="0" aria-labelledby="speedTitle" hidden></progress>
+    <p id="speedNote"></p>
+    <div class="dialogbar">
+      <button class="blue" id="speedStart" disabled>{{speed.start}}</button>
+      <button class="danger" id="speedStop" hidden>{{files.stop}}</button>
+      <button class="gray" id="speedClose">{{index.close}}</button>
+    </div>
+  </dialog>
+  <dialog id="copyProgress" aria-labelledby="copyHeading" aria-describedby="copyDestination copyHint">
+    <h1 id="copyHeading" tabindex="-1" autofocus></h1>
+    <div class="copyTargetLine"><i data-icon="folder"></i><span id="copyDestination"></span></div>
+    <div class="copyStatus"><span id="copyCurrent"></span><strong id="copyPercent"></strong></div>
+    <progress id="copyBar" max="100" aria-labelledby="copyHeading"></progress>
+    <div id="copyAmount" role="status"></div>
+    <dl class="copyEstimates">
+      <div><dt>{{files.speed}}</dt><dd id="copySpeed"></dd></div>
+      <div><dt>{{files.remaining}}</dt><dd id="copyRemaining"></dd></div>
+    </dl>
+    <div class="dialogbar">
+      <small id="copyHint">{{files.stopHint}}</small>
+      <button type="button" class="danger" id="abortCopy">{{files.stop}}</button>
+    </div>
+  </dialog>
+  <dialog id="copyConflict" aria-labelledby="conflictHeading">
+    <h1 id="conflictHeading">{{index.fileAlreadyExists}}</h1>
+    <div id="conflictName"></div>
+    <div id="conflictRows"></div>
+    <p id="conflictHint"></p>
+    <label class="check"><input type="checkbox" id="conflictAll">{{index.applyToAll}}</label>
+    <div class="dialogbar">
+      <button value="cancel" title="{{index.stopTransferEsc}}">{{files.stop}}</button>
+      <button value="replace" class="gray">{{index.replace}}</button>
+      <button value="skip" class="gray" autofocus>{{index.skip}}</button>
+      <button value="both" class="blue">{{index.keepBoth}}</button>
+    </div>
+  </dialog>
+  <dialog id="dialog">
+    <img id="aboutBanner" alt="{{index.headcrabWearingASteamFrameFrame}}" draggable="false" hidden>
+    <h1></h1><div id="body"></div><div class="dialogbar"></div>
+  </dialog>
+  <audio id="themeSong" preload="none" src="triage.mp3"></audio>
+  <canvas id="orbit" hidden aria-hidden="true"></canvas>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);build/**;out/**;publish/**;dist/**</DefaultItemExcludes>
+    <CommanderRepository Condition="'$(CommanderRepository)' == ''">alferiko/FrameCommander</CommanderRepository>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="CommanderRepository" Value="$(CommanderRepository)" />
+  </ItemGroup>
+</Project>

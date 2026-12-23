@@ -1,0 +1,3468 @@
+{
+  "chaosfox26/framey": {
+    "ru": {
+      "name": "Framey",
+      "category": "Плагины",
+      "summary": "Загрузчик плагинов для быстрых настроек SteamVR. Для установки с ПК автор предлагает Framey App.",
+      "guide": {
+        "steps": [
+          "В гарнитуре откройте «Настройки» → «Система» и убедитесь, что включён режим разработчика Steam.",
+          "На нижней панели Steam нажмите значок Framey. Откройте настройки загрузчика («Settings»).",
+          "После установки плагина нажмите «Reload modules» и включите его в списке."
+        ],
+        "note": "Служба Framey запускается автоматически. У каждого активного плагина в панели появится своя вкладка."
+      },
+      "notice": "Зарегистрирует и запустит службу Framey текущего пользователя. Нужен режим разработчика Steam. Авторы рекомендуют также свой Framey App."
+    },
+    "en": {
+      "name": "Framey",
+      "category": "Plugins",
+      "summary": "SteamVR Quick Settings plugin loader. The author offers Framey App for installation from a PC.",
+      "guide": {
+        "steps": [
+          "On the headset, open Settings → System and check that Steam Developer Mode is on.",
+          "Select the Framey icon in the bottom Steam bar. Open the loader’s Settings.",
+          "After installing a plugin, select Reload modules and enable it in the list."
+        ],
+        "note": "Framey starts automatically. Each enabled plugin gets its own tab."
+      },
+      "notice": "Registers and starts the current user’s Framey service. Requires Steam Developer Mode. The authors also recommend Framey App."
+    }
+  },
+  "chaosfox26/frame-fan": {
+    "ru": {
+      "name": "Framey · Fan Control",
+      "category": "Плагины",
+      "summary": "Графики температуры, профили вентилятора и собственная кривая оборотов. Нужны привилегированные компоненты.",
+      "manual": "Нужны Framey и отдельная системная служба управления вентилятором. Её настраивает Framey App с правами администратора."
+    },
+    "en": {
+      "name": "Framey · Fan Control",
+      "category": "Plugins",
+      "summary": "Temperature charts, fan profiles and custom fan curves. Requires privileged components.",
+      "manual": "Requires Framey and a separate fan control service. Framey App sets it up with administrator privileges."
+    }
+  },
+  "SgZincanya/SteamFrame-ChargeProtocol": {
+    "ru": {
+      "name": "Framey · Charge Protocol",
+      "category": "Плагины",
+      "summary": "Показывает параметры USB PD, заряд устройств Bluetooth и предупреждения о питании.",
+      "guide": {
+        "steps": [
+          "Нажмите значок Framey на нижней панели Steam. В «Settings» нажмите «Reload modules» и включите Charge Protocol.",
+          "Откройте вкладку плагина и подключите зарядное устройство. Проверьте мощность питания и параметры USB PD."
+        ],
+        "note": "Для истории включите «Log battery use» и откройте «View history». Заряд наушников доступен, если Bluetooth передаёт эти данные."
+      },
+      "notice": "Требуется установленный Framey. Устанавливается основной модуль со штатным Bluetooth, без дополнительного провайдера Air 4 SE."
+    },
+    "en": {
+      "name": "Framey · Charge Protocol",
+      "category": "Plugins",
+      "summary": "Shows USB PD details, Bluetooth battery levels and power warnings.",
+      "guide": {
+        "steps": [
+          "Select Framey in the bottom Steam bar. In Settings, select Reload modules and enable Charge Protocol.",
+          "Open the plugin tab and connect your charger. Check power and USB PD details."
+        ],
+        "note": "For history, enable Log battery use and open View history. Headphone battery levels require Bluetooth reporting."
+      },
+      "notice": "Requires Framey. Installs the core module with standard Bluetooth, without the optional Air 4 SE provider."
+    }
+  },
+  "adepssimius/frame-lights-out": {
+    "ru": {
+      "name": "Framey · Lights Out",
+      "category": "Плагины",
+      "summary": "Добавляет переключатель индикатора гарнитуры в быстрые настройки.",
+      "guide": {
+        "steps": [
+          "В панели Framey откройте «Settings», нажмите «Reload modules» и включите Frame Lights Out.",
+          "На вкладке плагина отключите «Status light». Проверьте боковой индикатор гарнитуры."
+        ],
+        "note": "Чтобы снова зажечь индикатор, включите «Status light»."
+      },
+      "notice": "Требуется установленный Framey. После включения плагин сможет выключать боковой индикатор гарнитуры."
+    },
+    "en": {
+      "name": "Framey · Lights Out",
+      "category": "Plugins",
+      "summary": "Adds a headset indicator toggle to Quick Settings.",
+      "guide": {
+        "steps": [
+          "In Framey Settings, select Reload modules and enable Frame Lights Out.",
+          "Turn off Status light in the plugin tab. Check the headset side light."
+        ],
+        "note": "Turn Status light on to restore it."
+      },
+      "notice": "Requires Framey. The enabled plugin can turn off the headset side light."
+    }
+  },
+  "Inazumanotenshi/Framey-Plugins": {
+    "ru": {
+      "name": "Framey Plugins",
+      "category": "Плагины",
+      "summary": "Подборка расширений для панели Framey. Устанавливаются по отдельности.",
+      "guide": {
+        "document": "Readme.md",
+        "steps": [
+          "В панели Framey откройте «Settings» и нажмите «Reload modules».",
+          "Включите нужные плагины. Battery Detective показывает расход заряда, Launch Arguments настраивает запуск игр, SteamGridDB меняет обложки."
+        ],
+        "note": "Убедитесь, что появились вкладки выбранных плагинов. Каждый из трёх можно включать отдельно."
+      },
+      "notice": "Требуется Framey. Добавятся все три плагина — Battery Detective, Launch Arguments и SteamGridDB. При совпадении имён установка отменится."
+    },
+    "en": {
+      "name": "Framey Plugins",
+      "category": "Plugins",
+      "summary": "A collection of Framey dashboard extensions. Install each separately.",
+      "guide": {
+        "document": "Readme.md",
+        "steps": [
+          "In Framey, open Settings and select Reload modules.",
+          "Enable your plugins. Battery Detective shows power use, Launch Arguments sets launch options and SteamGridDB changes covers."
+        ],
+        "note": "Check the new tabs. Each of the three plugins can be enabled separately."
+      },
+      "notice": "Requires Framey. Adds Battery Detective, Launch Arguments and SteamGridDB. Name conflicts cancel installation."
+    }
+  },
+  "EpicGazel/frame-battery": {
+    "ru": {
+      "name": "Frame Battery",
+      "category": "Плагины",
+      "summary": "Задаёт предел заряда аккумулятора. Управление доступно через Framey.",
+      "notice": "Установщик попросит права администратора. Изменяет лимиты заряда и добавляет службу управления батареей."
+    },
+    "en": {
+      "name": "Frame Battery",
+      "category": "Plugins",
+      "summary": "Limits battery charge from Framey.",
+      "notice": "Requires administrator rights. Changes charge limits and adds a battery management service."
+    }
+  },
+  "SteamFramelyHomebrew/framely": {
+    "ru": {
+      "name": "Framely",
+      "category": "Плагины",
+      "summary": "Пространственная панель запуска приложений и расширений.",
+      "notice": "После вашего подтверждения мастер запрашивает права администратора и устанавливает системные службы. Проверьте требования к CEF и совместимость с другими меню."
+    },
+    "en": {
+      "name": "Framely",
+      "category": "Plugins",
+      "summary": "Spatial launcher for apps and extensions.",
+      "notice": "Once confirmed, the wizard requests administrator privileges and installs system services. Check CEF requirements and compatibility with other menus."
+    }
+  },
+  "dhies23/framely-plugin-frame-fan-panel": {
+    "ru": {
+      "name": "Framely · Fan Panel",
+      "category": "Плагины",
+      "summary": "Управляет установкой и включением панели вентилятора через Framely.",
+      "manual": "Пакет подключается из Framely с разрешениями администратора и доступом к управлению охлаждением."
+    },
+    "en": {
+      "name": "Framely · Fan Panel",
+      "category": "Plugins",
+      "summary": "Manages fan panel setup and activation through Framely.",
+      "manual": "Installed via Framely with administrator rights and cooling control access."
+    }
+  },
+  "ZoliSoft/FrameWork": {
+    "ru": {
+      "name": "FrameWork",
+      "category": "Плагины",
+      "summary": "Панель запуска, командная строка и виджеты на запястьях для Steam Frame.",
+      "guide": {
+        "document": "docs/User_Guide.md",
+        "steps": [
+          "Проверьте, что в системных настройках Steam включён режим разработчика. В SteamVR нажмите восьмиугольный значок FrameWork на панели Steam.",
+          "Выберите «Apps» и нажмите «+», чтобы добавить приложение или папку.",
+          "Для панели на запястье откройте «Settings» → «Systems» → «Bracers» и включите нужную руку."
+        ],
+        "note": "Поверните запястье к себе. Должны появиться кнопки. Компонент управления охлаждением в эту установку не входит."
+      },
+      "notice": "Установит панель и фоновые службы пользователя. Дополнительный системный модуль управления охлаждением будет пропущен."
+    },
+    "en": {
+      "name": "FrameWork",
+      "category": "Plugins",
+      "summary": "Launcher, terminal and wrist widgets for Steam Frame.",
+      "guide": {
+        "document": "docs/User_Guide.md",
+        "steps": [
+          "Enable Developer Mode in Steam system settings. In SteamVR, select the octagonal FrameWork icon on the Steam bar.",
+          "Select Apps and press + to add an app or folder.",
+          "For a wrist panel, open Settings → Systems → Bracers and enable the desired hand."
+        ],
+        "note": "Turn your wrist toward you to see the buttons. This installation excludes cooling controls."
+      },
+      "notice": "Installs the dashboard and user services. Skips the optional system cooling component."
+    }
+  },
+  "Frametop/frametop": {
+    "ru": {
+      "name": "Frametop",
+      "category": "Рабочий стол",
+      "summary": "Несколько виртуальных экранов KDE Plasma, управление мышью и взглядом в SteamVR.",
+      "notice": "Установится официальный мастер Frametop. Откройте его в меню гарнитуры, чтобы выбрать компоненты и загрузить основной пакет. Может потребоваться доступ администратора."
+    },
+    "en": {
+      "name": "Frametop",
+      "category": "Desktop",
+      "summary": "Multiple virtual KDE Plasma screens with mouse and gaze controls in SteamVR.",
+      "notice": "Installs the official Frametop wizard. Open it on the headset to choose components and download the main package. May require administrator access."
+    }
+  },
+  "AlistairBishop06/frametop-hands-only": {
+    "ru": {
+      "name": "FrameHands",
+      "category": "Рабочий стол",
+      "summary": "Управление рабочим столом Frametop жестами рук без контроллеров.",
+      "guide": {
+        "steps": [
+          "Сохраните игру, закройте VR-приложения и перезапустите SteamVR в удобный момент, чтобы загрузить драйвер рук.",
+          "На панели Steam нажмите «+» и выберите FrameHands в списке приложений.",
+          "Выберите «Aim & Pinch». Наведите руку на окно и сведите большой и указательный пальцы для щелчка."
+        ],
+        "note": "Для касаний пальцем выберите «Direct Touch». На поддерживаемых панелях точка покажет место касания."
+      },
+      "notice": "Регистрирует драйвер рук и обработчик камер в SteamVR, устанавливает пользовательские службы. Перед установкой закройте VR-приложения. Для применения перезапустите SteamVR самостоятельно."
+    },
+    "en": {
+      "name": "FrameHands",
+      "category": "Desktop",
+      "summary": "Control the Frametop desktop with hand gestures without controllers.",
+      "guide": {
+        "steps": [
+          "Save your game, close VR apps and restart SteamVR when convenient to load the hand driver.",
+          "Select + on the Steam bar and choose FrameHands from the app list.",
+          "Select Aim & Pinch. Point at a window and pinch your thumb and index finger to click."
+        ],
+        "note": "Select Direct Touch for fingertip input. A dot marks the touch point on supported panels."
+      },
+      "notice": "Registers a SteamVR hand driver and camera handler and installs user services. Close VR apps first. Restart SteamVR manually to apply."
+    }
+  },
+  "tovakai/frametop": {
+    "ru": {
+      "name": "Frametop · плагины",
+      "category": "Рабочий стол",
+      "summary": "Ветка Frametop с поддержкой подключаемых расширений.",
+      "manual": "Экспериментальная ветка API. Автор требует собственную сборку Frametop из этого форка и отдельный набор параметров."
+    },
+    "en": {
+      "name": "Frametop · plugins",
+      "category": "Desktop",
+      "summary": "Frametop fork with plugin support.",
+      "manual": "Experimental API branch. Build Frametop from this fork and configure its custom settings."
+    }
+  },
+  "wayvr-org/wayvr": {
+    "ru": {
+      "name": "WayVR",
+      "category": "Рабочий стол",
+      "summary": "Окна Wayland и X11 в VR. Для рабочего стола Frame автор рекомендует версию frame-desktop и Gear Lever.",
+      "guide": {
+        "steps": [
+          "Сохраните работу и закройте обычный рабочий стол KDE. В меню приложений гарнитуры запустите «WayVR».",
+          "Откройте приложение в сеансе WayVR. Если появится запрос на показ экрана, выберите нужный экран по подсказке."
+        ],
+        "note": "Эта сборка запускает собственную среду рабочего стола в VR. Одновременный запуск WayVR и рабочего стола KDE может нарушить работу диалогов открытия файлов и уведомлений."
+      },
+      "notice": "Версия frame-desktop. Пункт запуска появится в меню приложений гарнитуры."
+    },
+    "en": {
+      "name": "WayVR",
+      "category": "Desktop",
+      "summary": "Wayland and X11 windows in VR. For the Frame desktop, the author recommends frame-desktop and Gear Lever.",
+      "guide": {
+        "steps": [
+          "Save your work and close the regular KDE desktop. Launch WayVR from the headset apps menu.",
+          "Open an app in WayVR. If prompted to share a screen, select the one you need."
+        ],
+        "note": "This build runs its own VR desktop. Running KDE desktop alongside WayVR may disrupt file dialogs and notifications."
+      },
+      "notice": "The frame-desktop build appears in the headset app menu."
+    }
+  },
+  "nomadsgalaxy/Command-Center": {
+    "ru": {
+      "name": "Command Center",
+      "category": "Рабочий стол",
+      "summary": "Переносит окна гарнитуры и экраны других компьютеров в общее VR-пространство.",
+      "manual": "Нужно подготовить контейнер сборки и отдельно выбрать компоненты рабочего стола и драйвера."
+    },
+    "en": {
+      "name": "Command Center",
+      "category": "Desktop",
+      "summary": "Combines headset windows and remote PC screens in one VR space.",
+      "manual": "Prepare a build container and select desktop and driver components separately."
+    }
+  },
+  "guix8/framedock": {
+    "ru": {
+      "name": "FrameDock",
+      "category": "Рабочий стол",
+      "summary": "Панель на запястье с браузером, регулировкой цвета и показателями производительности.",
+      "guide": {
+        "steps": [
+          "Запустите Frame Dock из списка приложений гарнитуры. Автозапуск при установке отключён.",
+          "Поверните левое запястье к себе. Наведите второй контроллер на панель и нажмите курок.",
+          "Откройте «All» или вкладку Frame Dock в SteamVR, чтобы настроить панель."
+        ],
+        "note": "Для встроенного браузера нужен Google Chrome. Для проверки панели браузер и цветокоррекция не требуются."
+      },
+      "notice": "Установится приложение без автозапуска и перезапуска SteamVR. Для браузера нужен Google Chrome."
+    },
+    "en": {
+      "name": "FrameDock",
+      "category": "Desktop",
+      "summary": "Wrist panel with browser, color controls and performance metrics.",
+      "guide": {
+        "steps": [
+          "Launch Frame Dock from the headset app list. Autostart is disabled at install.",
+          "Turn your left wrist toward you. Point the other controller at the panel and pull the trigger.",
+          "Open All or the Frame Dock tab in SteamVR to customize the panel."
+        ],
+        "note": "The built-in browser needs Google Chrome. You can test the panel without the browser or color correction."
+      },
+      "notice": "Installs without enabling autostart or restarting SteamVR. Browser features require Google Chrome."
+    }
+  },
+  "EncidXVII/WristXR": {
+    "ru": {
+      "name": "WristXR",
+      "category": "Рабочий стол",
+      "summary": "Закрепляет окна и уведомления на запястье. Поддержка Frame экспериментальная.",
+      "guide": {
+        "steps": [
+          "Запустите WristXR из меню приложений гарнитуры. При первом запуске выберите руку для часов и основной экран.",
+          "В запросе на захват выберите рабочий стол или окно, которое хотите видеть в VR. Завершите проверку клавиатуры.",
+          "Наведите контроллер на часы и нажмите кнопку меню. Выберите панель для отображения."
+        ],
+        "note": "Если ярлыка нет, исполняемый файл находится в `~/.local/share/wristxr/wristxr`. Поддержка Frame экспериментальная."
+      },
+      "notice": "Запуск после установки — ~/.local/share/wristxr/wristxr. В первый раз разрешите доступ к экрану в гарнитуре."
+    },
+    "en": {
+      "name": "WristXR",
+      "category": "Desktop",
+      "summary": "Pins windows and notifications to your wrist. Experimental Frame support.",
+      "guide": {
+        "steps": [
+          "Launch WristXR from the apps menu. Choose your watch hand and main screen on first use.",
+          "In the capture prompt choose the desktop or window to view in VR. Complete the keyboard check.",
+          "Point at your watch and press the menu button. Select the panel to display."
+        ],
+        "note": "If there is no shortcut, run `~/.local/share/wristxr/wristxr`. Frame support is experimental."
+      },
+      "notice": "Launch ~/.local/share/wristxr/wristxr and allow screen access on the headset when prompted."
+    }
+  },
+  "Brobert-in-aus/cuff": {
+    "ru": {
+      "name": "Cuff",
+      "category": "Рабочий стол",
+      "summary": "Часы, заряд устройств и быстрые действия на запястье. Есть связка с ПК.",
+      "manual": "Опубликован установщик для Windows. Клиент на гарнитуру передаёт Cuff for PC после сопряжения."
+    },
+    "en": {
+      "name": "Cuff",
+      "category": "Desktop",
+      "summary": "Wrist clock, device batteries and quick actions. Includes PC integration.",
+      "manual": "Windows installer available. Cuff for PC transfers the client to the headset after pairing."
+    }
+  },
+  "Toastconcern/FrameStudio": {
+    "ru": {
+      "name": "FrameStudio",
+      "category": "Рабочий стол",
+      "summary": "Настройка домашнего окружения Frame. Выбирайте сборку для Linux ARM64.",
+      "notice": "Мастер изменяет окружение и регистрацию в SteamVR. Для полного удаления используйте пункт удаления в Frame Home."
+    },
+    "en": {
+      "name": "FrameStudio",
+      "category": "Desktop",
+      "summary": "Customize your Frame home environment. Choose the Linux ARM64 build.",
+      "notice": "The wizard changes your environment and SteamVR registration. Use the uninstall option in Frame Home for full removal."
+    }
+  },
+  "Puffy288/steamvr-home-frame": {
+    "ru": {
+      "name": "SteamVR Home для Frame",
+      "category": "Рабочий стол",
+      "summary": "Экспериментальная установка окружения SteamVR Home на гарнитуру.",
+      "notice": "Мастер SteamVR Home установит экспериментальное окружение и запросит параметры в гарнитуре."
+    },
+    "en": {
+      "name": "SteamVR Home for Frame",
+      "category": "Desktop",
+      "summary": "Experimental SteamVR Home installation for the headset.",
+      "notice": "The SteamVR Home wizard installs an experimental environment and asks you to configure it on the headset."
+    }
+  },
+  "kblood/FrameHome": {
+    "ru": {
+      "name": "Frame Home",
+      "category": "Рабочий стол",
+      "summary": "Домашнее окружение Steam Frame на Godot и OpenXR.",
+      "manual": "Сначала требуется экспорт проекта Godot и подготовка 3D-ресурсов. Готового пакета для Frame нет."
+    },
+    "en": {
+      "name": "Frame Home",
+      "category": "Desktop",
+      "summary": "Steam Frame home environment built with Godot and OpenXR.",
+      "manual": "Export the Godot project and prepare 3D assets first. No prebuilt Frame package."
+    }
+  },
+  "Toastconcern/FrameEnvironments": {
+    "ru": {
+      "name": "Frame Environments",
+      "category": "Рабочий стол",
+      "summary": "Дополнительные пространства для Frame Home.",
+      "manual": "Это набор окружений. Выберите нужное в разделе Get from GitHub приложения Frame Home."
+    },
+    "en": {
+      "name": "Frame Environments",
+      "category": "Desktop",
+      "summary": "Additional spaces for Frame Home.",
+      "manual": "A set of environments. Choose one under Get from GitHub in Frame Home."
+    }
+  },
+  "breferrari/frame-webapps": {
+    "ru": {
+      "name": "Frame Web Apps",
+      "category": "Рабочий стол",
+      "summary": "Добавляет сайты в библиотеку Steam как отдельные приложения на базе Chromium.",
+      "guide": {
+        "steps": [
+          "Убедитесь, что на гарнитуре установлен Chromium из Flathub. Откройте «Web Apps» в библиотеке Steam или меню рабочего стола.",
+          "Выберите сайт из списка или введите адрес в «Another site»."
+        ],
+        "note": "Откройте добавленный сайт из библиотеки Steam. Так будут доступны настроенные для него кнопки контроллера."
+      },
+      "notice": "Настроит команду frame-webapp, ярлыки и пользовательскую службу. Для сайтов нужен Chromium из Flathub."
+    },
+    "en": {
+      "name": "Frame Web Apps",
+      "category": "Desktop",
+      "summary": "Adds websites to Steam as individual Chromium apps.",
+      "guide": {
+        "steps": [
+          "Install Chromium from Flathub on the headset. Open Web Apps in your Steam library or desktop menu.",
+          "Choose a site or enter its address in Another site."
+        ],
+        "note": "Launch the site from Steam to use its custom controller bindings."
+      },
+      "notice": "Sets up frame-webapp, shortcuts and a user service. Sites require Chromium from Flathub."
+    }
+  },
+  "sasaken1102r/frame-perf-overlay": {
+    "ru": {
+      "name": "Frame Perf Overlay",
+      "category": "Мониторинг",
+      "summary": "Частота кадров, нагрузка CPU и GPU, температуры, питание и качество соединения поверх игры.",
+      "guide": {
+        "steps": [
+          "На панели Steam нажмите «+» и запустите «Frame Perf Overlay» из списка приложений.",
+          "Откройте вкладку «Perf» в SteamVR. Выберите показатели и место панели на экране или контроллере."
+        ],
+        "note": "По умолчанию показатели видны слева внизу. Повторный запуск через «+» переключает видимость. Автозапуск выключен."
+      },
+      "notice": "Панель производительности будет доступна в меню приложений. Автозапуск отключён."
+    },
+    "en": {
+      "name": "Frame Perf Overlay",
+      "category": "Monitoring",
+      "summary": "In-game overlay for frame rate, CPU and GPU load, temperature, power and connection quality.",
+      "guide": {
+        "steps": [
+          "Select + on the Steam bar and launch Frame Perf Overlay from the app list.",
+          "Open Perf in SteamVR. Choose metrics and placement on your screen or controller."
+        ],
+        "note": "Metrics appear at the bottom left by default. Launch again via + to toggle visibility. Autostart is off."
+      },
+      "notice": "The performance panel will appear in the apps menu. Autostart is off."
+    }
+  },
+  "EncidXVII/SweatXR": {
+    "ru": {
+      "name": "SweatXR",
+      "category": "Мониторинг",
+      "summary": "Учёт активности, пульса и тренировок на запястье. Экспериментальная версия для Frame.",
+      "guide": {
+        "steps": [
+          "При активном SteamVR откройте «SweatXR» из раздела сторонних игр Steam. Первый запуск зарегистрирует модуль и включит автозапуск.",
+          "Посмотрите на левое запястье. Наведите на часы второй контроллер и нажмите курок для открытия панели.",
+          "В «Settings» выберите руку для часов и настройте цель активности."
+        ],
+        "note": "Метка «LIVE» на часах означает, что идёт учёт тренировки. Поддержка Steam Frame экспериментальная."
+      },
+      "notice": "Экспериментальная сборка. При первом запуске приложение регистрируется в SteamVR и включает автозапуск."
+    },
+    "en": {
+      "name": "SweatXR",
+      "category": "Monitoring",
+      "summary": "Wrist activity, heart rate and workout tracking. Experimental on Frame.",
+      "guide": {
+        "steps": [
+          "With SteamVR running, launch SweatXR from your non-Steam games. First launch registers it and enables autostart.",
+          "Look at your left wrist. Point the other controller at the watch and pull the trigger.",
+          "In Settings, choose the watch hand and activity goal."
+        ],
+        "note": "LIVE on the watch indicates workout tracking. Steam Frame support is experimental."
+      },
+      "notice": "Experimental build. Registers with SteamVR and enables autostart on first run."
+    }
+  },
+  "kazu0617/frame-dfr-overlay": {
+    "ru": {
+      "name": "Frame DFR Overlay",
+      "category": "Мониторинг",
+      "summary": "Проверка динамического фовеального рендеринга в панели производительности.",
+      "guide": {
+        "steps": [
+          "Нажмите «+» на панели Steam и запустите «Frame DFR Overlay». Автозапуск отключён.",
+          "Во вкладке «DFR» на панели SteamVR выберите положение и прозрачность индикатора."
+        ],
+        "note": "Откройте игру и проверьте показания. Значение «Requested» показывает запрошенный игрой режим и само по себе не подтверждает, что DFR работает."
+      },
+      "notice": "Выполнится локальная сборка CMake и Ninja. Установится панель без автозапуска. Нужны компилятор и заголовки разработчика SteamOS."
+    },
+    "en": {
+      "name": "Frame DFR Overlay",
+      "category": "Monitoring",
+      "summary": "Checks dynamic foveated rendering in the performance panel.",
+      "guide": {
+        "steps": [
+          "Select + on the Steam bar and launch Frame DFR Overlay. Autostart is off.",
+          "In the SteamVR DFR tab set the position and opacity."
+        ],
+        "note": "Start a game and check the readings. Requested shows the mode requested by the game. It does not confirm DFR is active."
+      },
+      "notice": "Builds locally with CMake and Ninja. Installs without autostart. Requires a compiler and SteamOS development headers."
+    }
+  },
+  "MWGIH/SFrameOverlay": {
+    "ru": {
+      "name": "SFrameOverlay",
+      "category": "Мониторинг",
+      "summary": "Панель производительности гарнитуры поверх изображения SteamVR.",
+      "guide": {
+        "steps": [
+          "В гарнитуре откройте панель SteamVR и выберите вкладку «VR FPS Overlay».",
+          "Установите «ON». Кнопкой «Position» выберите угол экрана, а кнопками «Size» отрегулируйте размер."
+        ],
+        "note": "Запустите VR-игру и проверьте счётчик кадров. В обычной игре на виртуальном экране он показывает частоту самого экрана."
+      },
+      "notice": "Установщик создаёт среду Python, загружает зависимости из PyPI и OpenVR с GitHub и подключает пользовательскую службу. Нужен интернет в гарнитуре."
+    },
+    "en": {
+      "name": "SFrameOverlay",
+      "category": "Monitoring",
+      "summary": "SteamVR performance overlay for the headset.",
+      "guide": {
+        "steps": [
+          "On the headset, open the SteamVR dashboard and select VR FPS Overlay.",
+          "Select ON. Use Position to choose a corner and Size to adjust the overlay."
+        ],
+        "note": "Launch a VR game and check the counter. For flat games it shows the virtual screen’s refresh rate."
+      },
+      "notice": "Creates a Python environment, downloads dependencies from PyPI and OpenVR from GitHub and enables a user service. Requires headset internet access."
+    }
+  },
+  "Poyotoron/Frame-Utils": {
+    "ru": {
+      "name": "Frame Utils",
+      "category": "Мониторинг",
+      "summary": "Автономная панель с показателями и настройками устройства в VR.",
+      "guide": {
+        "steps": [
+          "Откройте «Frame Utils» в списке приложений гарнитуры. При активном SteamVR найдите панель утилиты в VR.",
+          "На вкладке «Home» проверьте показатели и выберите нужную настройку."
+        ],
+        "note": "Если панель VR недоступна, утилита откроется в обычном окне. При запросе подтверждения изображения сохраните изменение в течение 15 секунд или дождитесь возврата прежних значений."
+      },
+      "notice": "Бандл для текущего пользователя. При необходимости Flatpak загрузит среду выполнения."
+    },
+    "en": {
+      "name": "Frame Utils",
+      "category": "Monitoring",
+      "summary": "Standalone VR panel with device metrics and settings.",
+      "guide": {
+        "steps": [
+          "Open Frame Utils from the headset apps list. With SteamVR running, find its VR panel.",
+          "Check the metrics and choose a setting on the Home tab."
+        ],
+        "note": "If VR is unavailable, the utility opens in a regular window. When asked to confirm display changes, save within 15 seconds or wait to revert."
+      },
+      "notice": "Per-user bundle. Flatpak downloads the runtime if needed."
+    }
+  },
+  "cympfh/frame-care": {
+    "ru": {
+      "name": "Frame Care",
+      "category": "Мониторинг",
+      "summary": "Уведомления в VR о времени отдыха, температуре и заряде гарнитуры.",
+      "guide": {
+        "steps": [
+          "В «Консоли» Frame Commander включите службу напоминаний.\n`systemctl --user enable --now frame-care`",
+          "При работающем SteamVR проверьте уведомление.\n`python3 ~/.local/opt/frame-care/frame-care.py --test-toast`"
+        ],
+        "note": "Перед глазами должна появиться пробная карточка. Интервалы и тихие часы задаются в `~/.config/frame-care/config.json`."
+      },
+      "notice": "Установщик соберёт компонент уведомлений на гарнитуре (нужен g++) и настроит службу пользователя."
+    },
+    "en": {
+      "name": "Frame Care",
+      "category": "Monitoring",
+      "summary": "VR reminders about breaks, temperature and headset battery level.",
+      "guide": {
+        "steps": [
+          "Enable reminders in the Frame Commander console.\n`systemctl --user enable --now frame-care`",
+          "With SteamVR running, test the notification.\n`python3 ~/.local/opt/frame-care/frame-care.py --test-toast`"
+        ],
+        "note": "A test card should appear. Set intervals and quiet hours in `~/.config/frame-care/config.json`."
+      },
+      "notice": "Builds the notification component on the headset using g++ and configures a user service."
+    }
+  },
+  "cympfh/frame-vitals-osc": {
+    "ru": {
+      "name": "Frame Vitals OSC",
+      "category": "Мониторинг",
+      "summary": "Передаёт температуру, заряд и состояние питания гарнитуры в VRChat через OSC.",
+      "guide": {
+        "steps": [
+          "В меню действий VRChat откройте «Options» → «OSC» и включите приём OSC.",
+          "Укажите адрес компьютера с VRChat в `~/.config/frame-vitals-osc/config.json` или используйте заданный адрес FrameEyeOSC.",
+          "В «Консоли» Frame Commander включите службу и её автозапуск.\n`systemctl --user enable --now frame-vitals-osc`"
+        ],
+        "note": "Для отображения на аватаре нужны параметры FrameBattery, FrameTemp и FrameCharging. Без них аватар не покажет данные."
+      },
+      "notice": "Добавляет службу отправки данных через OSC. Включение и адрес приёмника настраиваются отдельно."
+    },
+    "en": {
+      "name": "Frame Vitals OSC",
+      "category": "Monitoring",
+      "summary": "Sends headset temperature, battery and power status to VRChat via OSC.",
+      "guide": {
+        "steps": [
+          "Open Options → OSC in the VRChat action menu and enable OSC.",
+          "Enter the VRChat PC address in `~/.config/frame-vitals-osc/config.json` or use the existing FrameEyeOSC address.",
+          "Enable and start the service from the Frame Commander console.\n`systemctl --user enable --now frame-vitals-osc`"
+        ],
+        "note": "Your avatar requires FrameBattery, FrameTemp and FrameCharging parameters to display the data."
+      },
+      "notice": "Adds an OSC sender service. Enable it and set the receiver address separately."
+    }
+  },
+  "cympfh/frame-doctor": {
+    "ru": {
+      "name": "Frame Doctor",
+      "category": "Мониторинг",
+      "summary": "Проверка температуры, батареи, места на диске и состояния SteamVR.",
+      "guide": {
+        "steps": [
+          "Подключите гарнитуру и откройте «Консоль» в Frame Commander.",
+          "Выполните `~/.local/bin/frame-doctor` и дождитесь отчёта."
+        ],
+        "note": "Сверьте заряд, температуры, свободное место и состояние SteamVR. Утилита выполняет разовую проверку, включать фоновую службу не нужно."
+      },
+      "notice": "Добавит инструмент диагностики в ~/.local/bin. Запуск из консоли командой ~/.local/bin/frame-doctor."
+    },
+    "en": {
+      "name": "Frame Doctor",
+      "category": "Monitoring",
+      "summary": "Checks temperature, battery, disk space and SteamVR status.",
+      "guide": {
+        "steps": [
+          "Connect your headset and open Console in Frame Commander.",
+          "Run `~/.local/bin/frame-doctor` and wait for the report."
+        ],
+        "note": "Check battery, temperatures, free space and SteamVR status. This runs once and needs no background service."
+      },
+      "notice": "Adds diagnostics to ~/.local/bin. Run ~/.local/bin/frame-doctor in a terminal."
+    }
+  },
+  "geri43/steam-frame-sensor-logger": {
+    "ru": {
+      "name": "Frame Sensor Logger",
+      "category": "Мониторинг",
+      "summary": "Запись показаний датчиков гарнитуры для последующего анализа.",
+      "guide": {
+        "steps": [
+          "В меню приложений гарнитуры запустите «Frame Sensor Logger». Откроется терминал.",
+          "Задайте интервал записи от 1 до 5 секунд и запомните показанную папку результатов.",
+          "Для остановки нажмите Ctrl+C в терминале."
+        ],
+        "note": "Скопируйте файл `sensors.csv` через раздел «Файлы». Его можно открыть в анализаторе из комплекта модуля."
+      },
+      "notice": "Запуск из меню приложений в терминале. Журнал записывается в папку модуля."
+    },
+    "en": {
+      "name": "Frame Sensor Logger",
+      "category": "Monitoring",
+      "summary": "Logs headset sensor readings for later analysis.",
+      "guide": {
+        "steps": [
+          "Launch Frame Sensor Logger from the headset apps menu. A terminal opens.",
+          "Set the interval to 1–5 seconds and note the output folder.",
+          "Press Ctrl+C in the terminal to stop."
+        ],
+        "note": "Copy `sensors.csv` via Files. Open it in the analyzer included with the module."
+      },
+      "notice": "Launch from the apps menu in a terminal. Logs go to the module folder."
+    }
+  },
+  "frame-commons/charge-watch": {
+    "ru": {
+      "name": "Charge Watch",
+      "category": "Питание",
+      "summary": "Предупреждает голосом, если кабель подключён, но гарнитура не заряжается.",
+      "guide": {
+        "steps": [
+          "Служба уже включена. Подключите зарядное устройство к гарнитуре.",
+          "В «Консоли» Frame Commander проверьте питание командой `~/.local/bin/charge-watch status`."
+        ],
+        "note": "Предупреждение прозвучит, если кабель подключён, а батарея не заряжается. Настройки находятся в `~/.config/charge-watch/config.json`."
+      },
+      "notice": "Устанавливает и включает службу оповещений о заряде в профиле пользователя."
+    },
+    "en": {
+      "name": "Charge Watch",
+      "category": "Power",
+      "summary": "Voice alert when a cable is connected but the headset is not charging.",
+      "guide": {
+        "steps": [
+          "The service is already enabled. Connect your charger to the headset.",
+          "Check power in the Frame Commander console using `~/.local/bin/charge-watch status`."
+        ],
+        "note": "An alert sounds if the cable is connected but the battery is not charging. Settings are in `~/.config/charge-watch/config.json`."
+      },
+      "notice": "Installs and enables a per-user battery alert service."
+    }
+  },
+  "kekkodance/frame-rechargeables": {
+    "ru": {
+      "name": "Frame Rechargeables",
+      "category": "Питание",
+      "summary": "Корректирует оценку заряда контроллеров с аккумуляторами Ni-MH типа AA.",
+      "manual": "Установщик загружает отдельные файлы и подключает библиотеку к процессу SteamVR. Нужна проверка установленной версии SteamVR и предыдущих изменений."
+    },
+    "en": {
+      "name": "Frame Rechargeables",
+      "category": "Power",
+      "summary": "Adjusts controller charge estimates for rechargeable Ni-MH AA batteries.",
+      "manual": "The installer downloads separate files and loads a library into SteamVR. Check your SteamVR version and previous changes."
+    }
+  },
+  "royal32/Frame-HEV-Power-Level-SFX": {
+    "ru": {
+      "name": "HEV Power Level",
+      "category": "Питание",
+      "summary": "Озвучивает заряд батареи по двойному нажатию кнопки питания.",
+      "notice": "Откройте мастер HEV в гарнитуре. Он настроит обработчик двойного нажатия кнопки питания."
+    },
+    "en": {
+      "name": "HEV Power Level",
+      "category": "Power",
+      "summary": "Double-press the power button to hear the battery level.",
+      "notice": "Open the HEV wizard on the headset to configure double-pressing the power button."
+    }
+  },
+  "dhies23/steam-frame-fan-panel": {
+    "ru": {
+      "name": "Frame Fan Panel",
+      "category": "Питание",
+      "summary": "Температура и обороты вентилятора в быстрых настройках SteamOS. Меняет режим охлаждения.",
+      "manual": "Автор требует sudo, доступ к системным датчикам и замену штатного управления вентилятором. Проверьте совместимость в инструкции."
+    },
+    "en": {
+      "name": "Frame Fan Panel",
+      "category": "Power",
+      "summary": "Temperature and fan speed in SteamOS Quick Settings. Changes cooling mode.",
+      "manual": "Requires sudo, system sensor access and replacing stock fan control. Check compatibility in the guide."
+    }
+  },
+  "KrazenLabs/power-bank-meter": {
+    "ru": {
+      "name": "Power Bank Meter",
+      "category": "Питание",
+      "summary": "Индикатор уровня заряда внешнего аккумулятора в интерфейсе гарнитуры.",
+      "guide": {
+        "steps": [
+          "Полностью зарядите внешний аккумулятор и подключите его к гарнитуре.",
+          "Нажмите серый знак вопроса рядом с батареей в SteamVR и выберите «Calibrate power bank».",
+          "Пользуйтесь гарнитурой до разрядки внешнего аккумулятора. Нажмите индикатор и выберите «Finish calibration»."
+        ],
+        "note": "Во время калибровки индикатор синий. После неё модуль оценивает остаток заряда по измеренной ёмкости."
+      },
+      "notice": "Установщик FrameKit добавит панель и службу для внешнего аккумулятора. Автообновление отключено."
+    },
+    "en": {
+      "name": "Power Bank Meter",
+      "category": "Power",
+      "summary": "Power bank charge indicator in the headset interface.",
+      "guide": {
+        "steps": [
+          "Fully charge the power bank and connect it to the headset.",
+          "Select the gray question mark next to the SteamVR battery and choose Calibrate power bank.",
+          "Use the headset until the power bank runs out. Select the indicator and choose Finish calibration."
+        ],
+        "note": "The indicator is blue during calibration. Remaining charge is then estimated from the measured capacity."
+      },
+      "notice": "FrameKit installs a power bank panel and service. Automatic updates are off."
+    }
+  },
+  "Duinrahaic/frame-power-alert": {
+    "ru": {
+      "name": "Frame Power Alert",
+      "category": "Питание",
+      "summary": "Уведомление в SteamVR, когда гарнитура перестаёт заряжаться.",
+      "notice": "Скрипт собирает приложение с помощью g++ и добавляет службу, изменяющую интерфейс Steam. Сверьте версию клиента и резервную копию."
+    },
+    "en": {
+      "name": "Frame Power Alert",
+      "category": "Power",
+      "summary": "SteamVR alert when the headset stops charging.",
+      "notice": "Builds with g++ and adds a service that changes the Steam UI. Check your Steam version and backup first."
+    }
+  },
+  "y0usaf/frame-charge": {
+    "ru": {
+      "name": "Frame Charge",
+      "category": "Питание",
+      "summary": "Ограничение максимального уровня заряда аккумулятора гарнитуры.",
+      "manual": "Нужны права администратора для службы в /etc и выбора лимита заряда батареи."
+    },
+    "en": {
+      "name": "Frame Charge",
+      "category": "Power",
+      "summary": "Limits maximum headset battery charge.",
+      "manual": "Administrator rights required for the service in /etc and for setting a battery charge limit."
+    }
+  },
+  "HresTonoseZ/software-vr-frame-awake": {
+    "ru": {
+      "name": "Frame Awake",
+      "category": "Питание",
+      "summary": "Управление переходом гарнитуры в спящий режим.",
+      "guide": {
+        "steps": [
+          "В гарнитуре нажмите «+» и откройте FrameAwake.",
+          "Выберите, сколько времени экран должен оставаться включённым после снятия гарнитуры. Включите выбранный режим.",
+          "При первом включении сохраните игру и подтвердите перезапуск SteamVR в окне приложения, когда будете готовы."
+        ],
+        "note": "Проверьте выбранный таймер. Если оставляете экран включённым надолго, следите за температурой и расходом заряда."
+      },
+      "notice": "Установит ярлык контроля сна. Проверяйте нагрев и расход аккумулятора при отключении сна."
+    },
+    "en": {
+      "name": "Frame Awake",
+      "category": "Power",
+      "summary": "Controls when the headset sleeps.",
+      "guide": {
+        "steps": [
+          "Select + on the headset and open FrameAwake.",
+          "Choose how long the screen stays on after removing the headset and enable that mode.",
+          "On first use, save your game and confirm the SteamVR restart in the app when ready."
+        ],
+        "note": "Check the timer. Monitor temperature and battery use if leaving the screen on for long periods."
+      },
+      "notice": "Creates a sleep control shortcut. Monitor temperature and battery drain if you disable sleep."
+    }
+  },
+  "TaiKeid/steam-frame-full-keyboard": {
+    "ru": {
+      "name": "Full Keyboard",
+      "category": "Ввод и управление",
+      "summary": "Полноразмерная VR-клавиатура вместо штатной с дополнительными клавишами.",
+      "guide": {
+        "steps": [
+          "В гарнитуре запустите Full Keyboard из списка приложений.",
+          "На клавиатуре откройте «Настройки» → «Интеграция» и включите «Заменить встроенную клавиатуру».",
+          "Для автозапуска после перезагрузки включите «Запуск вместе с SteamOS».",
+          "Нажмите «Применить и сохранить» и сверните клавиатуру крестиком."
+        ],
+        "note": "Откройте поиск Steam. Должна появиться Full Keyboard. В полях пароля Steam по-прежнему открывает штатную клавиатуру."
+      },
+      "notice": "Закройте Full Keyboard перед установкой. Штатный install.sh добавит Full Keyboard в меню приложений SteamOS. Замена клавиатуры Steam и автозапуск включаются отдельно в настройках Full Keyboard."
+    },
+    "en": {
+      "name": "Full Keyboard",
+      "category": "Input and controls",
+      "summary": "Full-size VR keyboard with extra keys to replace the stock keyboard.",
+      "guide": {
+        "steps": [
+          "Launch Full Keyboard from the headset app list.",
+          "Open Settings → Integration in the keyboard and enable Replace built-in keyboard.",
+          "Enable Start with SteamOS to launch automatically after a reboot.",
+          "Select Apply and save, then minimize the keyboard with the X."
+        ],
+        "note": "Open Steam search. Full Keyboard should appear. Steam still uses its stock keyboard for password fields."
+      },
+      "notice": "Close Full Keyboard before installing. The supplied install.sh adds it to the SteamOS apps menu. Enable Steam keyboard replacement and autostart separately in Full Keyboard settings."
+    }
+  },
+  "hardwaresteam/BetterFrameKeyboard": {
+    "ru": {
+      "name": "BetterFrame Keyboard",
+      "category": "Ввод и управление",
+      "summary": "Настраиваемая раскладка и расширенные возможности клавиатуры Steam Frame.",
+      "guide": {
+        "steps": [
+          "Отключите другие замены клавиатуры Steam. В самой гарнитуре откройте «Настройки» → «Клавиатура» в Steam.",
+          "В верхней части страницы включите BetterFrame Keyboard и выберите язык и раскладку."
+        ],
+        "note": "Нажмите на поле поиска Steam. Если клавиатура расположена неудобно, в том же разделе можно сбросить её размер и положение."
+      },
+      "notice": "Создаст среду Python и включит пользовательскую службу клавиатуры. Установщик может дополнительно загружать компоненты диктовки. Отключите другие замены клавиатуры."
+    },
+    "en": {
+      "name": "BetterFrame Keyboard",
+      "category": "Input and controls",
+      "summary": "Custom layouts and extra Steam Frame keyboard features.",
+      "guide": {
+        "steps": [
+          "Disable other Steam keyboard replacements. Open Steam Settings → Keyboard on the headset.",
+          "Enable BetterFrame Keyboard at the top and select a language and layout."
+        ],
+        "note": "Select the Steam search field. You can reset keyboard size and position in the same settings."
+      },
+      "notice": "Sets up Python and enables a keyboard service. May download extra dictation components. Disable other keyboard replacements."
+    }
+  },
+  "sasaken1102r/frame-jp-keyboard": {
+    "ru": {
+      "name": "Frame JP Keyboard",
+      "category": "Ввод и управление",
+      "summary": "Японская клавиатура и ввод текста в SteamVR.",
+      "guide": {
+        "steps": [
+          "Выключите другие замены клавиатуры и проверьте, что в системных настройках Steam включён режим разработчика.",
+          "Откройте поле поиска Steam. Кнопкой «あA» переключитесь на японский ввод."
+        ],
+        "note": "Удерживайте курок над клавишей и сдвиньте луч, чтобы выбрать слог. Варианты преобразования появятся слева. Служба запускается вместе со Steam."
+      },
+      "notice": "Добавит службу японской клавиатуры для Steam. Отключите другие расширения штатной клавиатуры."
+    },
+    "en": {
+      "name": "Frame JP Keyboard",
+      "category": "Input and controls",
+      "summary": "Japanese keyboard and text input for SteamVR.",
+      "guide": {
+        "steps": [
+          "Disable other keyboard replacements and enable Developer Mode in Steam system settings.",
+          "Open Steam search. Select あA to switch to Japanese input."
+        ],
+        "note": "Hold the trigger over a key and move the pointer to choose a syllable. Conversion choices appear on the left. The service starts with Steam."
+      },
+      "notice": "Adds a Japanese keyboard service for Steam. Disable other stock keyboard extensions."
+    }
+  },
+  "CarbonSheild/ft-duokeys": {
+    "ru": {
+      "name": "DuoKeys",
+      "category": "Ввод и управление",
+      "summary": "VR-клавиатура для одновременного набора двумя контроллерами.",
+      "guide": {
+        "steps": [
+          "Завершите VR-игру и поставьте курсор в текстовое поле.",
+          "Одновременно сожмите обе кнопки захвата на контроллерах. Наведите лучи на клавиши и нажимайте курки для ввода."
+        ],
+        "note": "Повторное сжатие обеих кнопок скрывает DuoKeys. Во время VR-игры это сочетание отключено."
+      },
+      "notice": "Нужны Python, интернет для зависимостей PyPI и SteamVR. Добавится служба пользователя для ввода с двух контроллеров."
+    },
+    "en": {
+      "name": "DuoKeys",
+      "category": "Input and controls",
+      "summary": "VR keyboard for simultaneous typing with both controllers.",
+      "guide": {
+        "steps": [
+          "Exit the VR game and focus a text field.",
+          "Squeeze both controller grips at once. Aim the pointers at keys and pull the triggers to type."
+        ],
+        "note": "Squeeze both grips again to hide DuoKeys. This shortcut is disabled in VR games."
+      },
+      "notice": "Requires Python, internet access for PyPI and SteamVR. Adds a user service for two-controller typing."
+    }
+  },
+  "Malorn44/steam-frame-polykey": {
+    "ru": {
+      "name": "PolyKey",
+      "category": "Ввод и управление",
+      "summary": "Многоязычная клавиатура с подсказками и вводом скольжением.",
+      "guide": {
+        "steps": [
+          "В настройках Steam откройте раздел разработчика. Для PolyKey нужна локальная отладка CEF («Enable CEF remote debugging»).",
+          "Перед включением изучите раздел «Install» в инструкции автора и ограничьте доступ к порту 8081 из сети.",
+          "Отключите другие замены клавиатуры. После настройки откройте поиск Steam и выберите раскладку PolyKey."
+        ],
+        "note": "Служба запускается автоматически. Отладка CEF может открыть доступ к Steam из локальной сети. Frame Commander не меняет сетевые настройки."
+      },
+      "notice": "Установит службу клавиатуры из локального архива. Проверьте рекомендации автора по порту отладки Steam. Конфигурация сети автоматически не меняется."
+    },
+    "en": {
+      "name": "PolyKey",
+      "category": "Input and controls",
+      "summary": "Multilingual keyboard with suggestions and swipe typing.",
+      "guide": {
+        "steps": [
+          "Open Developer in Steam settings. PolyKey needs local CEF debugging (Enable CEF remote debugging).",
+          "Read Install in the author’s guide and restrict network access to port 8081 before enabling.",
+          "Disable other keyboard replacements. Open Steam search and choose the PolyKey layout."
+        ],
+        "note": "The service starts automatically. CEF debugging may expose Steam to your local network. Frame Commander does not change network settings."
+      },
+      "notice": "Installs a keyboard service from a local archive. Review the author’s Steam debug port recommendations. Network settings stay unchanged."
+    }
+  },
+  "sasaken1102r/frame-aux-shortcuts": {
+    "ru": {
+      "name": "Frame AUX Shortcuts",
+      "category": "Ввод и управление",
+      "summary": "Назначение быстрых действий и сочетаний на вспомогательные кнопки.",
+      "guide": {
+        "steps": [
+          "Подключите контроллеры. На панели SteamVR нажмите «+» и запустите «Frame Aux Shortcuts». Автозапуск выключен.",
+          "Назначьте действия на короткие и длинные нажатия маленькой кнопки над кнопкой питания."
+        ],
+        "note": "Для проверки удерживайте кнопку около секунды. По умолчанию откроется панель SteamVR. Опция «Keep aux on when closed» сохраняет сочетания при закрытии окна."
+      },
+      "notice": "Настроит вспомогательные кнопки без автозапуска. Дополнительные приложения устанавливаются по отдельности."
+    },
+    "en": {
+      "name": "Frame AUX Shortcuts",
+      "category": "Input and controls",
+      "summary": "Maps quick actions and shortcuts to auxiliary buttons.",
+      "guide": {
+        "steps": [
+          "Connect controllers. Select + in SteamVR and launch Frame Aux Shortcuts. Autostart is off.",
+          "Map short and long presses of the small button above the power button."
+        ],
+        "note": "Hold it for about a second to test. By default the SteamVR dashboard opens. Keep aux on when closed retains shortcuts after closing."
+      },
+      "notice": "Configures auxiliary buttons without autostart. Install optional apps separately."
+    }
+  },
+  "RxVreality/UTMTFTM": {
+    "ru": {
+      "name": "UTMTFTM",
+      "category": "Ввод и управление",
+      "summary": "Коррекция положения виртуальных рук прямо в игре с помощью второго контроллера.",
+      "guide": {
+        "steps": [
+          "Закройте игру и при следующем запуске SteamVR откройте панель «UTMTFTM». Если её нет, запустите модуль через «+».",
+          "Нажмите «Move». Второй рукой захватите виртуальную кисть и переместите её в нужное положение."
+        ],
+        "note": "Выберите, применять смещение в текущей игре или во всех играх. Проверьте положение обеих рук после закрытия панели."
+      },
+      "notice": "Добавит драйвер SteamVR. Примените изменения при следующем запуске SteamVR."
+    },
+    "en": {
+      "name": "UTMTFTM",
+      "category": "Input and controls",
+      "summary": "Adjust virtual hand positions in-game using the other controller.",
+      "guide": {
+        "steps": [
+          "Close the game. Next time SteamVR starts, open UTMTFTM. If missing, launch it with +.",
+          "Select Move. Grab a virtual hand with your other hand and move it into position."
+        ],
+        "note": "Apply the offset to this game or all games. Check both hands after closing the panel."
+      },
+      "notice": "Adds a SteamVR driver. Changes apply next time SteamVR starts."
+    }
+  },
+  "NotZoeyDev/FrameMover": {
+    "ru": {
+      "name": "FrameMover",
+      "category": "Ввод и управление",
+      "summary": "Перемещение игровой зоны без подключения к компьютеру.",
+      "notice": "Официальный установщик AppImage настраивает автозапуск и кнопки в SteamVR. Подтвердите изменения в гарнитуре."
+    },
+    "en": {
+      "name": "FrameMover",
+      "category": "Input and controls",
+      "summary": "Move the play area without a PC.",
+      "notice": "Official AppImage installer configures autostart and SteamVR buttons. Confirm changes on the headset."
+    }
+  },
+  "new-waifu/Recline-VR": {
+    "ru": {
+      "name": "Recline VR",
+      "category": "Ввод и управление",
+      "summary": "Смена наклона и ориентации игровой зоны для игры полулёжа.",
+      "guide": {
+        "steps": [
+          "Завершите VR-приложения и перезапустите SteamVR. Откройте вкладку «Recline» на панели SteamVR.",
+          "Примите удобное положение и выберите «Recline recenter». Текущее направление взгляда станет горизонтальным."
+        ],
+        "note": "Для возврата нажмите «Reset to normal». При включённой привязке к центрированию SteamVR можно также выпрямиться и заново отцентрировать вид."
+      },
+      "notice": "Добавляет драйвер SteamVR. Перезапустите SteamVR самостоятельно после установки."
+    },
+    "en": {
+      "name": "Recline VR",
+      "category": "Input and controls",
+      "summary": "Tilt and rotate the play area for reclined play.",
+      "guide": {
+        "steps": [
+          "Close VR apps, restart SteamVR and open the Recline tab.",
+          "Settle into position and select Recline recenter. Your current gaze direction becomes horizontal."
+        ],
+        "note": "Select Reset to normal to revert. With SteamVR recenter binding enabled, you can also sit upright and recenter."
+      },
+      "notice": "Adds a SteamVR driver. Restart SteamVR manually after installation."
+    }
+  },
+  "Andalu30/frame-unboundedMouse-vibed": {
+    "ru": {
+      "name": "Unbounded Mouse",
+      "category": "Ввод и управление",
+      "summary": "Управление лазерным указателем в VR с помощью обычной мыши.",
+      "guide": {
+        "steps": [
+          "Подключите к гарнитуре мышь по USB или Bluetooth. После завершения игры перезапустите SteamVR.",
+          "Нажмите на мыши боковую кнопку «Вперёд». Подвигайте мышью, чтобы навести луч на панель Steam, и щёлкните левой кнопкой."
+        ],
+        "note": "Повторное нажатие «Вперёд» возвращает обычный курсор. Используйте только один драйвер mouselaser."
+      },
+      "notice": "Будет собран и зарегистрирован драйвер mouselaser. Нужны CMake, Ninja, заголовки OpenVR и компилятор. Устанавливайте только один вариант драйвера. Вступит в силу после перезапуска SteamVR."
+    },
+    "en": {
+      "name": "Unbounded Mouse",
+      "category": "Input and controls",
+      "summary": "Control the VR laser pointer with a standard mouse.",
+      "guide": {
+        "steps": [
+          "Connect a USB or Bluetooth mouse to the headset. Restart SteamVR after exiting the game.",
+          "Press the mouse Forward side button. Aim the beam at the Steam panel and left-click."
+        ],
+        "note": "Press Forward again to restore the cursor. Use only one mouselaser driver."
+      },
+      "notice": "Builds and registers mouselaser. Requires CMake, Ninja, OpenVR headers and a compiler. Install only one driver variant. Takes effect after a SteamVR restart."
+    }
+  },
+  "heyjva/frame-mouselaser": {
+    "ru": {
+      "name": "Frame Mouse Laser",
+      "category": "Ввод и управление",
+      "summary": "Альтернативная реализация лазерного указателя для мыши.",
+      "guide": {
+        "steps": [
+          "Подключите мышь с боковыми кнопками к Frame. Перезапустите SteamVR после выхода из игры.",
+          "Откройте панель SteamVR и нажмите на мыши боковую кнопку «Вперёд». Направьте луч движением мыши и нажмите левую кнопку."
+        ],
+        "note": "Изначально лазер выключен. Чтобы вернуться к курсору рабочего стола, снова нажмите «Вперёд». Не используйте одновременно с Unbounded Mouse."
+      },
+      "notice": "Будет собран и зарегистрирован драйвер mouselaser. Нужны CMake, Ninja, заголовки OpenVR и компилятор. Устанавливайте только один вариант драйвера. Вступит в силу после перезапуска SteamVR."
+    },
+    "en": {
+      "name": "Frame Mouse Laser",
+      "category": "Input and controls",
+      "summary": "Alternative mouse laser pointer implementation.",
+      "guide": {
+        "steps": [
+          "Connect a mouse with side buttons to Frame. Exit your game and restart SteamVR.",
+          "Open the SteamVR dashboard and press the mouse Forward side button. Move the mouse to aim and left-click."
+        ],
+        "note": "The laser starts off. Press Forward again to restore the desktop cursor. Do not combine with Unbounded Mouse."
+      },
+      "notice": "Builds and registers mouselaser. Requires CMake, Ninja, OpenVR headers and a compiler. Install only one driver variant. Takes effect after a SteamVR restart."
+    }
+  },
+  "FarhanTheTinkerer/FrameEyePointer": {
+    "ru": {
+      "name": "Frame Eye Pointer",
+      "category": "Ввод и управление",
+      "summary": "Управление указателем и выбором элементов с помощью взгляда.",
+      "guide": {
+        "steps": [
+          "Сохраните игру, перезапустите SteamVR и откройте окно рабочего стола.",
+          "Удерживайте кнопку «View» на левом контроллере для переключения указателя. Посмотрите на нужный элемент.",
+          "Правый бампер выполняет обычный щелчок, левый открывает контекстное меню."
+        ],
+        "note": "Метка должна следовать за взглядом. Кнопки можно переназначить в привязках SteamVR для Frame Eye Pointer."
+      },
+      "notice": "Добавляет драйвер и службу управления указателем с помощью глаз. Перезапустите SteamVR самостоятельно."
+    },
+    "en": {
+      "name": "Frame Eye Pointer",
+      "category": "Input and controls",
+      "summary": "Move the pointer and select items with your eyes.",
+      "guide": {
+        "steps": [
+          "Save your game, restart SteamVR and open the desktop window.",
+          "Hold View on the left controller to toggle the pointer. Look at an item.",
+          "The right bumper clicks and the left bumper opens the context menu."
+        ],
+        "note": "The marker should follow your gaze. Remap the buttons in SteamVR bindings for Frame Eye Pointer."
+      },
+      "notice": "Adds an eye pointer driver and service. Restart SteamVR manually."
+    }
+  },
+  "turboncelucionce/steam-frame-drawing-tablet": {
+    "ru": {
+      "name": "Drawing Tablet",
+      "category": "Ввод и управление",
+      "summary": "Подключение графического планшета к рабочему столу Steam Frame.",
+      "notice": "В гарнитуре потребуются права администратора для установки OpenTabletDriver и настройки KWin. Подготовьте совместимый планшет."
+    },
+    "en": {
+      "name": "Drawing Tablet",
+      "category": "Input and controls",
+      "summary": "Connect a graphics tablet to the Steam Frame desktop.",
+      "notice": "Installing OpenTabletDriver and configuring KWin require headset administrator rights. Have a compatible tablet ready."
+    }
+  },
+  "boholder/steam-frame-ui-haptic-switch": {
+    "ru": {
+      "name": "UI Haptic Switch",
+      "category": "Ввод и управление",
+      "summary": "Переключатель вибрации контроллеров в быстрых настройках.",
+      "notice": "Изменяет конфигурацию SteamVR и включает порт отладки панели. Сначала изучите риски в инструкции. Понадобится перезапуск SteamVR."
+    },
+    "en": {
+      "name": "UI Haptic Switch",
+      "category": "Input and controls",
+      "summary": "Controller vibration toggle in Quick Settings.",
+      "notice": "Changes SteamVR settings and enables the dashboard debugging port. Read the author’s risk notes first. Requires a SteamVR restart."
+    }
+  },
+  "KrazenLabs/base-station-control": {
+    "ru": {
+      "name": "Base Station Control",
+      "category": "Ввод и управление",
+      "summary": "Управление базовыми станциями SteamVR с гарнитуры.",
+      "guide": {
+        "steps": [
+          "Включите базовые станции и найдите новый значок станций на панели SteamVR.",
+          "Нажмите значок и проверьте, какие станции доступны. Выберите нужную станцию для управления питанием."
+        ],
+        "note": "Состояние каждой станции видно в этой же панели. Перед отключением убедитесь, что станция сейчас не используется для отслеживания."
+      },
+      "notice": "Установщик FrameKit добавляет управление базовыми станциями и службу пользователя. Автообновление отключено."
+    },
+    "en": {
+      "name": "Base Station Control",
+      "category": "Input and controls",
+      "summary": "Control SteamVR base stations from the headset.",
+      "guide": {
+        "steps": [
+          "Power on the base stations and find the new station icon in SteamVR.",
+          "Select the icon, check available stations and choose one to control its power."
+        ],
+        "note": "The panel shows each station’s status. Check that tracking is not using it before switching it off."
+      },
+      "notice": "FrameKit adds base station controls and a user service. Automatic updates are off."
+    }
+  },
+  "PhoenixSheppy/lhctl": {
+    "ru": {
+      "name": "lhctl",
+      "category": "Ввод и управление",
+      "summary": "Включение и отключение базовых станций SteamVR 2.0 с гарнитуры.",
+      "guide": {
+        "steps": [
+          "Включите Bluetooth на гарнитуре. Запустите «Lighthouse Control» из меню приложений.",
+          "На панели SteamVR выберите «Base Stations» и нажмите «Scan». Дождитесь обнаружения станций."
+        ],
+        "note": "Приложение работает в фоне без отдельного окна. Если список пуст, проверьте доступ Flatpak к Bluetooth командой `flatpak run com.phoenixnet_labs.LighthouseCtl probe` в консоли."
+      },
+      "notice": "Для обнаружения базовых станций нужен Bluetooth и доступ к нему в Flatpak."
+    },
+    "en": {
+      "name": "lhctl",
+      "category": "Input and controls",
+      "summary": "Turn SteamVR 2.0 base stations on and off from the headset.",
+      "guide": {
+        "steps": [
+          "Enable Bluetooth on the headset. Launch Lighthouse Control from the apps menu.",
+          "Select Base Stations in SteamVR, click Scan and wait for discovery."
+        ],
+        "note": "This runs in the background without a window. If the list is empty, check Flatpak Bluetooth access with `flatpak run com.phoenixnet_labs.LighthouseCtl probe` in the console."
+      },
+      "notice": "Base station discovery requires Bluetooth and Flatpak permission to access it."
+    }
+  },
+  "TakeyaSaito/frame-remote": {
+    "ru": {
+      "name": "Frame Remote",
+      "category": "Ввод и управление",
+      "summary": "Кнопки удалённого управления компьютером на панели SteamVR.",
+      "manual": "Сначала запустите службу Frame Remote на ПК. Её адрес и токен сопряжения необходимы уже для первой установки на Frame."
+    },
+    "en": {
+      "name": "Frame Remote",
+      "category": "Input and controls",
+      "summary": "Remote PC controls in the SteamVR dashboard.",
+      "manual": "Start Frame Remote on the PC first. Its address and pairing token are required during initial installation on Frame."
+    }
+  },
+  "sasaken1102r/frameeyeosc": {
+    "ru": {
+      "name": "FrameEyeOSC",
+      "category": "Трекинг",
+      "summary": "Передаёт в VRChat направление взгляда, движение век и параметры зрачков.",
+      "guide": {
+        "steps": [
+          "Запустите VRChat на ПК через Steam Link и в меню действий игры включите «Options» → «OSC» → «Enabled».",
+          "На панели гарнитуры нажмите «+» и запустите «frameeyeosc panel». На вкладке «Basic» выберите VRChat или свой вариант VRCFaceTracking.",
+          "Для настройки взгляда откройте «Eye fit» → «Fit my eyes» и следите за точками."
+        ],
+        "note": "Проверьте глаза совместимого аватара в зеркале VRChat. Для расширенных данных с камер потребуется отдельная настройка «Eye cameras»."
+      },
+      "notice": "Запустит пользовательский сервис отправки данных трекинга по OSC и добавит панель. Системный помощник для камеры не устанавливается."
+    },
+    "en": {
+      "name": "FrameEyeOSC",
+      "category": "Tracking",
+      "summary": "Sends gaze direction, eyelid motion and pupil data to VRChat.",
+      "guide": {
+        "steps": [
+          "Run PC VRChat via Steam Link. In the action menu enable Options → OSC → Enabled.",
+          "Select + in the headset dashboard and launch frameeyeosc panel. Under Basic choose VRChat or your VRCFaceTracking setup.",
+          "Open Eye fit → Fit my eyes and follow the dots."
+        ],
+        "note": "Check a compatible avatar’s eyes in a VRChat mirror. Configure Eye cameras separately for advanced data."
+      },
+      "notice": "Starts a per-user OSC tracking service and adds a dashboard. Skips the system camera helper."
+    }
+  },
+  "Project-Babble/Babble-Frame-Runtime": {
+    "ru": {
+      "name": "Babble Frame Runtime",
+      "category": "Трекинг",
+      "summary": "Отслеживание мимики на гарнитуре и передача данных в VRCFaceTracking.",
+      "guide": {
+        "steps": [
+          "После выхода из игры перезапустите SteamVR. Откройте «Настройки SteamVR» → «Expression Tracking».",
+          "Включите отслеживание глаз. Для отслеживания рта подключите проводной трекер Babble и включите соответствующую опцию.",
+          "На ПК настройте VRCFaceTracking с модулем Baballonia из раздела «VRCFT Module» в инструкции автора."
+        ],
+        "note": "Проверьте реакцию аватара на моргание и движение губ. Три варианта Babble используют одну папку, устанавливайте только один."
+      },
+      "notice": "Установит драйвер трекинга лица. Все три варианта Babble используют одну папку — выберите только один. Перезапустите SteamVR самостоятельно."
+    },
+    "en": {
+      "name": "Babble Frame Runtime",
+      "category": "Tracking",
+      "summary": "On-headset facial tracking for VRCFaceTracking.",
+      "guide": {
+        "steps": [
+          "Exit the game, restart SteamVR and open SteamVR Settings → Expression Tracking.",
+          "Enable eye tracking. For mouth tracking connect a wired Babble tracker and enable the corresponding option.",
+          "Configure VRCFaceTracking on the PC with Baballonia as described in VRCFT Module in the guide."
+        ],
+        "note": "Check blinking and lip movement. All three Babble versions share one folder. Install only one."
+      },
+      "notice": "Installs a face tracking driver. The three Babble variants share a folder. Choose only one. Restart SteamVR manually."
+    }
+  },
+  "finaea/Babble-Frame-Runtime": {
+    "ru": {
+      "name": "Babble · сглаживание",
+      "category": "Трекинг",
+      "summary": "Ветка с настройками прищура и сглаживанием движений глаз.",
+      "guide": {
+        "steps": [
+          "При следующем запуске SteamVR откройте «Настройки SteamVR» → «Expression Tracking» и включите отслеживание глаз.",
+          "В настройках «Gaze smoothing» выберите «Low» для начала. Сравните движение взгляда с режимом «Off».",
+          "При необходимости включите «Blink hold», чтобы короткие моргания были видны другим пользователям."
+        ],
+        "note": "Для проверки используйте VRCFaceTracking с модулем Baballonia на ПК. Одновременно можно установить только один вариант Babble."
+      },
+      "notice": "Установит драйвер трекинга лица. Все три варианта Babble используют одну папку — выберите только один. Перезапустите SteamVR самостоятельно."
+    },
+    "en": {
+      "name": "Babble · smoothing",
+      "category": "Tracking",
+      "summary": "Fork with squint adjustment and eye movement smoothing.",
+      "guide": {
+        "steps": [
+          "Next time SteamVR starts, open SteamVR Settings → Expression Tracking and enable eye tracking.",
+          "Try Low in Gaze smoothing. Compare gaze movement with Off.",
+          "Enable Blink hold if other users cannot see short blinks."
+        ],
+        "note": "Test with VRCFaceTracking and Baballonia on the PC. Only one Babble variant can be installed."
+      },
+      "notice": "Installs a face tracking driver. The three Babble variants share a folder. Choose only one. Restart SteamVR manually."
+    }
+  },
+  "Vamprigamer005/Babble-Frame-Runtime": {
+    "ru": {
+      "name": "Babble · VIVE",
+      "category": "Трекинг",
+      "summary": "Вариант среды Babble для работы с VIVE Facial Tracker.",
+      "guide": {
+        "steps": [
+          "Подключите VIVE Facial Tracker к USB-C гарнитуры. После завершения игры перезапустите SteamVR.",
+          "Откройте «Настройки SteamVR» → «Expression Tracking» и включите отслеживание рта. Без подключённого трекера Babble модуль выберет VIVE автоматически.",
+          "Для передачи мимики на ПК подключите модуль Baballonia к VRCFaceTracking."
+        ],
+        "note": "Проверьте движение губ на совместимом аватаре. Эта версия занимает ту же папку, что и другие варианты Babble."
+      },
+      "notice": "Установит драйвер трекинга лица. Все три варианта Babble используют одну папку — выберите только один. Перезапустите SteamVR самостоятельно."
+    },
+    "en": {
+      "name": "Babble · VIVE",
+      "category": "Tracking",
+      "summary": "Babble runtime variant for VIVE Facial Tracker.",
+      "guide": {
+        "steps": [
+          "Connect VIVE Facial Tracker to headset USB-C. Exit the game and restart SteamVR.",
+          "Enable mouth tracking in SteamVR Settings → Expression Tracking. VIVE is selected automatically if no Babble tracker is connected.",
+          "Connect Baballonia to VRCFaceTracking for PC facial tracking."
+        ],
+        "note": "Check lip motion on a compatible avatar. This build shares the folder used by other Babble variants."
+      },
+      "notice": "Installs a face tracking driver. The three Babble variants share a folder. Choose only one. Restart SteamVR manually."
+    }
+  },
+  "Shark1nat0r/frame-eyecal": {
+    "ru": {
+      "name": "Frame EyeCal",
+      "category": "Трекинг",
+      "summary": "Ручная калибровка и проверка точности отслеживания взгляда.",
+      "guide": {
+        "steps": [
+          "На панели SteamVR нажмите «+» и откройте «Frame EyeCal». Удобно закрепите гарнитуру.",
+          "Нажмите «Test accuracy» и следите за точками. Если погрешность велика, выберите «Calibrate» и пройдите показанные этапы."
+        ],
+        "note": "Повторите тест для сравнения. Калибровка стандартного трекера действует до перезапуска SteamVR. Установка сама по себе калибровку не меняет."
+      },
+      "notice": "Добавит приложение калибровки в меню приложений. Не включает автоматическую коррекцию трекинга."
+    },
+    "en": {
+      "name": "Frame EyeCal",
+      "category": "Tracking",
+      "summary": "Manual eye tracking calibration and accuracy check.",
+      "guide": {
+        "steps": [
+          "Select + in SteamVR and open Frame EyeCal. Adjust the headset for a comfortable fit.",
+          "Select Test accuracy and follow the dots. If error is high, select Calibrate and follow the steps."
+        ],
+        "note": "Test again to compare. Stock tracker calibration lasts until SteamVR restarts. Installation alone does not affect calibration."
+      },
+      "notice": "Adds a calibration app to the menu. Automatic tracking correction stays off."
+    }
+  },
+  "Curtis-VL/FrameEyeCameraFeed": {
+    "ru": {
+      "name": "Frame Eye Camera Feed",
+      "category": "Трекинг",
+      "summary": "Передача изображения с внутренних камер в EyeTrackVR. Требуется доступ к камерам.",
+      "manual": "Доступ к камерам требует системных прав. Нужны отдельная настройка передачи видеопотока и приёмник на ПК."
+    },
+    "en": {
+      "name": "Frame Eye Camera Feed",
+      "category": "Tracking",
+      "summary": "Sends internal camera video to EyeTrackVR. Requires camera access.",
+      "manual": "Camera access requires system privileges. Configure video streaming separately and set up a PC receiver."
+    }
+  },
+  "spyjacob/steam-frame-hand-tracking": {
+    "ru": {
+      "name": "Steam Frame Hand Tracking",
+      "category": "Трекинг",
+      "summary": "Экспериментальное отслеживание рук без контроллеров.",
+      "manual": "Нужны модели трекинга, сборка слоя Vulkan и настройка службы камеры под версию SteamVR."
+    },
+    "en": {
+      "name": "Steam Frame Hand Tracking",
+      "category": "Tracking",
+      "summary": "Experimental controller-free hand tracking.",
+      "manual": "Requires tracking models, a Vulkan layer build and camera service configuration for your SteamVR version."
+    }
+  },
+  "ZzzDevXR/Steam-Frame-Hand-Tracking": {
+    "ru": {
+      "name": "Hand Tracking · ZzzDevXR",
+      "category": "Трекинг",
+      "summary": "Альтернативное отслеживание рук, включая вариант UmeTrack.",
+      "manual": "Устанавливает системную службу доступа к камерам и драйвер. Автор требует sudo, выбор модели и проверку версии SteamOS."
+    },
+    "en": {
+      "name": "Hand Tracking · ZzzDevXR",
+      "category": "Tracking",
+      "summary": "Alternative hand tracking with a UmeTrack option.",
+      "manual": "Installs a system camera service and driver. Requires sudo, model selection and SteamOS version verification."
+    }
+  },
+  "sframelab/frame-hands": {
+    "ru": {
+      "name": "Frame Hands",
+      "category": "Трекинг",
+      "summary": "Экспериментальная поддержка жестов рук на Steam Frame.",
+      "manual": "Доступна экспериментальная сборка драйвера из исходников. Автор не предлагает готовую установку для обычного использования."
+    },
+    "en": {
+      "name": "Frame Hands",
+      "category": "Tracking",
+      "summary": "Experimental hand gesture support on Steam Frame.",
+      "manual": "Experimental driver build from source. No ready-to-use installation for everyday use."
+    }
+  },
+  "wassan0330/frame-finger-correction": {
+    "ru": {
+      "name": "Finger Correction",
+      "category": "Трекинг",
+      "summary": "Индивидуальные мёртвые зоны сгибания пальцев на контроллерах.",
+      "guide": {
+        "steps": [
+          "Перезапустите SteamVR после завершения игры. Нажмите «+» и выберите «Frame Finger Correction».",
+          "Выберите палец, который остаётся согнутым в VR. Включите коррекцию и понемногу меняйте мёртвую зону кнопками «+» и «−».",
+          "Для обучения выпрямите палец, нажмите кнопку обучения и удерживайте положение около полутора секунд."
+        ],
+        "note": "Несколько раз согните и разогните палец. Сравните результат при включённой и выключенной коррекции."
+      },
+      "notice": "Подготовит драйвер и добавит приложение настроек. Выбор режима и включение выполняются в гарнитуре."
+    },
+    "en": {
+      "name": "Finger Correction",
+      "category": "Tracking",
+      "summary": "Custom controller finger curl dead zones.",
+      "guide": {
+        "steps": [
+          "Exit the game and restart SteamVR. Select + and choose Frame Finger Correction.",
+          "Select the finger that stays curled in VR. Enable correction and adjust the dead zone gradually with + and −.",
+          "To train, straighten your finger, press the training button and hold for about 1.5 seconds."
+        ],
+        "note": "Bend and straighten the finger several times. Compare with correction on and off."
+      },
+      "notice": "Prepares a driver and adds a settings app. Choose the mode and enable it on the headset."
+    }
+  },
+  "ShigemoriYuuya/roy-controller-finger-smoother": {
+    "ru": {
+      "name": "ROY Finger Smoother",
+      "category": "Трекинг",
+      "summary": "Сглаживание дрожания пальцев при отслеживании контроллерами ROY.",
+      "manual": "Релизы содержат контроллер для Windows. Он подключает и настраивает гарнитуру из собственной программы."
+    },
+    "en": {
+      "name": "ROY Finger Smoother",
+      "category": "Tracking",
+      "summary": "Reduces finger jitter on ROY controllers.",
+      "manual": "Releases contain a Windows controller app that connects to and configures the headset."
+    }
+  },
+  "SteffanDonal/SRanipatch": {
+    "ru": {
+      "name": "SRanipatch",
+      "category": "Трекинг",
+      "summary": "Подключение VIVE Facial Tracker на гарнитуре для работы с VRCFaceTracking.",
+      "notice": "Сначала настройте модуль VRCFaceTracking на ПК. В гарнитуре мастер может запросить установку системного драйвера USB Video."
+    },
+    "en": {
+      "name": "SRanipatch",
+      "category": "Tracking",
+      "summary": "Use VIVE Facial Tracker on the headset with VRCFaceTracking.",
+      "notice": "Set up VRCFaceTracking on your PC first. The headset wizard may request a system USB Video driver."
+    }
+  },
+  "Futuremappermydud/nice-touch": {
+    "ru": {
+      "name": "Nice Touch",
+      "category": "Трекинг",
+      "summary": "Поддержка контроллеров Quest Touch Plus в Steam Frame.",
+      "guide": {
+        "steps": [
+          "Закройте VR-приложения, перезапустите SteamVR и откройте Nice Touch в меню приложений Steam.",
+          "Нажмите «Pair». Для левого Touch Plus удерживайте Menu и Y, для правого — Meta и B до мигания индикатора.",
+          "Держите контроллер рядом с гарнитурой до появления «Paired». Повторите для второй руки."
+        ],
+        "note": "Во время сопряжения штатные контроллеры временно отключатся. В автоматическом режиме кнопка Menu на контроллере Frame вернёт управление."
+      },
+      "notice": "Подключает пользовательскую службу и драйвер контроллеров. Сопряжение устройств и перезапуск SteamVR выполните самостоятельно."
+    },
+    "en": {
+      "name": "Nice Touch",
+      "category": "Tracking",
+      "summary": "Quest Touch Plus controller support on Steam Frame.",
+      "guide": {
+        "steps": [
+          "Close VR apps, restart SteamVR and open Nice Touch from the Steam app menu.",
+          "Select Pair. Hold Menu and Y on the left Touch Plus or Meta and B on the right until the indicator flashes.",
+          "Keep the controller near the headset until Paired appears. Repeat for the other hand."
+        ],
+        "note": "Stock controllers disconnect temporarily during pairing. In automatic mode, press Menu on a Frame controller to regain control."
+      },
+      "notice": "Adds a user service and controller driver. Pair devices and restart SteamVR manually."
+    }
+  },
+  "nautymac/JoyConFrame": {
+    "ru": {
+      "name": "JoyConFrame",
+      "category": "Трекинг",
+      "summary": "Объединяет трекинг рук с кнопками Nintendo Joy-Con.",
+      "manual": "Архив содержит программу и драйвер для Windows. Установку и сопряжение выполняет приложение на ПК."
+    },
+    "en": {
+      "name": "JoyConFrame",
+      "category": "Tracking",
+      "summary": "Combines hand tracking with Nintendo Joy-Con buttons.",
+      "manual": "The archive contains a Windows app and driver. Use the PC app to install and pair."
+    }
+  },
+  "cympfh/frame-gaze-gestures": {
+    "ru": {
+      "name": "Frame Gaze Gestures",
+      "category": "Трекинг",
+      "summary": "Жесты глазами для управления VRChat и действиями через OSC.",
+      "guide": {
+        "steps": [
+          "Включите OSC в меню действий VRChat. Задайте действия и адрес приёмника в `~/.config/frame-gaze-gestures/config.json`.",
+          "В «Консоли» Frame Commander включите службу и её автозапуск.\n`systemctl --user enable --now frame-gaze-gestures`",
+          "Для проверки посмотрите вверх на секунду. При исходных настройках аватар должен получить параметр GazeLookUp."
+        ],
+        "note": "Аватару нужны соответствующие параметры OSC. Жесты одним глазом недоступны, если гарнитура отслеживает только ведущий глаз."
+      },
+      "notice": "Добавит службу распознавания жестов по направлению взгляда. Настройте действия и включите её согласно инструкции."
+    },
+    "en": {
+      "name": "Frame Gaze Gestures",
+      "category": "Tracking",
+      "summary": "Eye gestures for VRChat and OSC actions.",
+      "guide": {
+        "steps": [
+          "Enable OSC in the VRChat action menu. Configure actions and the receiver address in `~/.config/frame-gaze-gestures/config.json`.",
+          "Start the service and enable autostart in the Frame Commander console.\n`systemctl --user enable --now frame-gaze-gestures`",
+          "Look up for one second. With default settings your avatar should receive GazeLookUp."
+        ],
+        "note": "Your avatar needs corresponding OSC parameters. Single-eye gestures are unavailable if only the dominant eye is tracked."
+      },
+      "notice": "Adds an eye gesture service. Configure actions and enable it as described in the guide."
+    }
+  },
+  "VioletTides/KnockThru": {
+    "ru": {
+      "name": "KnockThru",
+      "category": "Смешанная реальность",
+      "summary": "Включает обзор комнаты по постукиванию контроллером. Настройка при первом запуске.",
+      "guide": {
+        "steps": [
+          "Для управления обзором нужен режим разработчика Steam и «CEF Remote Debugging». Перед включением проверьте, что отладчик недоступен другим устройствам в сети.",
+          "Сохраните игру и откройте «KnockThru» в разделе сторонних игр Steam. Если приложение предложит перезапустить SteamVR, завершите VR-приложения перед подтверждением.",
+          "На вкладке KnockThru в SteamVR пройдите обучение, откалибруйте постукивания и проверьте переключатель «KnockThru On»."
+        ],
+        "note": "Два постукивания переключают обзор комнаты, три меняют его прозрачность. Остановить распознавание можно тем же переключателем."
+      },
+      "notice": "После первого запуска модуль может включить автозапуск и запросить перезапуск SteamVR."
+    },
+    "en": {
+      "name": "KnockThru",
+      "category": "Mixed reality",
+      "summary": "Tap a controller to enable room view. Configure on first launch.",
+      "guide": {
+        "steps": [
+          "Passthrough controls require Steam Developer Mode and CEF Remote Debugging. Make sure other devices on the network cannot reach the debugger before enabling it.",
+          "Save your game and open KnockThru under non-Steam games. If asked to restart SteamVR, close VR apps before confirming.",
+          "In the KnockThru tab in SteamVR, finish the tutorial, calibrate taps and check KnockThru On."
+        ],
+        "note": "Two taps toggle room view and three change opacity. Turn off the same switch to stop recognition."
+      },
+      "notice": "On first launch the module may enable autostart and request a SteamVR restart."
+    }
+  },
+  "KominoVR/frame-passthrough-shortcuts": {
+    "ru": {
+      "name": "Frame Passthrough Shortcuts",
+      "category": "Смешанная реальность",
+      "summary": "Переключает прозрачность обзора комнаты двойным нажатием стика.",
+      "guide": {
+        "steps": [
+          "Запустите «Frame Passthrough Shortcuts» один раз из раздела сторонних игр Steam. Модуль включит автозапуск вместе со SteamVR.",
+          "Закройте панель SteamVR. Включите обзор комнаты двойным нажатием боковой кнопки гарнитуры или кнопки Steam на контроллере.",
+          "Дважды нажмите любой стик для переключения между полупрозрачным и непрозрачным обзором."
+        ],
+        "note": "При открытой панели SteamVR сочетание не работает. Изменить его можно в привязках контроллеров SteamVR для Frame Passthrough Shortcuts."
+      },
+      "notice": "При первом запуске приложение включает автозапуск со SteamVR."
+    },
+    "en": {
+      "name": "Frame Passthrough Shortcuts",
+      "category": "Mixed reality",
+      "summary": "Double-click the thumbstick to change room view opacity.",
+      "guide": {
+        "steps": [
+          "Launch Frame Passthrough Shortcuts once from non-Steam games. This enables SteamVR autostart.",
+          "Close the dashboard. Double-press the headset side button or controller Steam button to enable room view.",
+          "Double-click either stick to toggle between translucent and opaque views."
+        ],
+        "note": "The shortcut is inactive while the dashboard is open. Remap it in SteamVR bindings for Frame Passthrough Shortcuts."
+      },
+      "notice": "Enables autostart with SteamVR on first launch."
+    }
+  },
+  "Sippbox/frame-passthrough-pip": {
+    "ru": {
+      "name": "Passthrough PiP",
+      "category": "Смешанная реальность",
+      "summary": "Окно камеры поверх VR. Установка драйвера требует перезапуска SteamVR.",
+      "notice": "В мастере устанавливается драйвер камеры. При подтверждении в гарнитуре SteamVR перезапустится."
+    },
+    "en": {
+      "name": "Passthrough PiP",
+      "category": "Mixed reality",
+      "summary": "Camera overlay in VR. Driver installation requires restarting SteamVR.",
+      "notice": "The wizard installs a camera driver. Confirming on the headset restarts SteamVR."
+    }
+  },
+  "spyjacob/steam-frame-chroma-key": {
+    "ru": {
+      "name": "Frame Chroma Key",
+      "category": "Смешанная реальность",
+      "summary": "Замена заданного цвета в изображении видом реальной комнаты.",
+      "manual": "Требуются сборка на гарнитуре и замена шейдера SteamVR. Сначала проверьте версию и порядок восстановления."
+    },
+    "en": {
+      "name": "Frame Chroma Key",
+      "category": "Mixed reality",
+      "summary": "Replaces a selected color with a view of the real room.",
+      "manual": "Requires an on-headset build and SteamVR shader replacement. Check the version and recovery procedure first."
+    }
+  },
+  "ZzzDevXR/Steam-Frame-Camera-Access": {
+    "ru": {
+      "name": "Steam Frame Camera Access",
+      "category": "Смешанная реальность",
+      "summary": "Служба доступа приложений к камерам. Требует прав администратора и настройки автозапуска.",
+      "manual": "Системная служба доступа к камерам требует sudo и разрешения в шлеме. Проверьте перечень полномочий до установки."
+    },
+    "en": {
+      "name": "Steam Frame Camera Access",
+      "category": "Mixed reality",
+      "summary": "Camera access service for apps. Requires administrator privileges and startup configuration.",
+      "manual": "The camera service requires sudo and headset permission. Review permissions before installing."
+    }
+  },
+  "ppeau/handpeek": {
+    "ru": {
+      "name": "HandPeek",
+      "category": "Смешанная реальность",
+      "summary": "Области обзора вокруг рук, чтобы видеть мышь и клавиатуру.",
+      "manual": "Для работы нужны обработчик камеры и изменение настроек смешивания SteamVR. Установщик согласовывает изменения с уже подключёнными драйверами."
+    },
+    "en": {
+      "name": "HandPeek",
+      "category": "Mixed reality",
+      "summary": "Passthrough zones around your hands to see the mouse and keyboard.",
+      "manual": "Requires a camera handler and SteamVR blending changes. Setup checks compatibility with existing drivers."
+    }
+  },
+  "ugurcansakizli/frame-tint": {
+    "ru": {
+      "name": "Frame Tint",
+      "category": "Смешанная реальность",
+      "summary": "Добавляет цветовой оттенок изображению сквозного обзора.",
+      "manual": "Установка меняет обработку изображения в SteamVR, требует моделей, сборки и проверки версии графической подсистемы."
+    },
+    "en": {
+      "name": "Frame Tint",
+      "category": "Mixed reality",
+      "summary": "Adds a tint to passthrough video.",
+      "manual": "Changes SteamVR image processing. Requires models, compilation and a graphics stack version check."
+    }
+  },
+  "wazooda/cockpit-portal": {
+    "ru": {
+      "name": "Cockpit Portal",
+      "category": "Смешанная реальность",
+      "summary": "Показывает реальные руки и органы управления в симуляторах с ПК.",
+      "manual": "Мастер CockpitPortal запускается на Windows и настраивает захват и патч шейдера в гарнитуре."
+    },
+    "en": {
+      "name": "Cockpit Portal",
+      "category": "Mixed reality",
+      "summary": "Shows real hands and controls in PC simulators.",
+      "manual": "The CockpitPortal wizard runs on Windows and configures capture and the headset shader patch."
+    }
+  },
+  "philippeschots-cloud/keysight": {
+    "ru": {
+      "name": "KeySight",
+      "category": "Смешанная реальность",
+      "summary": "Подсказки для игры на настоящем фортепиано в смешанной реальности.",
+      "manual": "Требуется экспорт проекта в KeySight.arm64 и перенос подготовленных ресурсов. Готовой ARM64-сборки в релизах нет."
+    },
+    "en": {
+      "name": "KeySight",
+      "category": "Mixed reality",
+      "summary": "Mixed reality guidance for playing a real piano.",
+      "manual": "Export the project as KeySight.arm64 and transfer the prepared assets. No ARM64 binaries in releases."
+    }
+  },
+  "sasaken1102r/frame-mic-tuner": {
+    "ru": {
+      "name": "Frame Mic Tuner",
+      "category": "Звук и речь",
+      "summary": "Управление эхоподавлением и фильтром шума микрофона с панели SteamVR.",
+      "guide": {
+        "steps": [
+          "Сохраните работу и один раз перезагрузите гарнитуру, чтобы звуковая система подхватила новый модуль.",
+          "Нажмите «+» на панели SteamVR, запустите «Frame Mic Tuner» и откройте появившийся значок «Mic».",
+          "Выберите используемый выход в «Output». Для микрофона настройте эхоподавление и силу шумового фильтра."
+        ],
+        "note": "Проверьте голос с выбранными наушниками или динамиками. Для разных аудиовыходов модуль хранит отдельные настройки."
+      },
+      "notice": "Установит панель обработки микрофона и компоненты звука для текущего пользователя."
+    },
+    "en": {
+      "name": "Frame Mic Tuner",
+      "category": "Audio and voice",
+      "summary": "Microphone echo cancellation and noise filtering from the SteamVR dashboard.",
+      "guide": {
+        "steps": [
+          "Save your work and reboot the headset once to load the audio module.",
+          "Select + in SteamVR, launch Frame Mic Tuner and select the new Mic icon.",
+          "Choose your audio output under Output. Adjust microphone echo cancellation and noise filtering."
+        ],
+        "note": "Check your voice with the selected headphones or speakers. Each output has separate settings."
+      },
+      "notice": "Installs a microphone panel and audio components for the current user."
+    }
+  },
+  "baketnk/frame-yap": {
+    "ru": {
+      "name": "Frame Yap",
+      "category": "Звук и речь",
+      "summary": "Голосовой ввод текста прямо на устройстве.",
+      "guide": {
+        "steps": [
+          "Откройте Konsole на гарнитуре и загрузите модель.\n`sh ~/.local/share/frameyap/current/bin/install.sh --install-model --backend redux --yes`",
+          "Установите среду распознавания (около 1,5 ГБ).\n`sh ~/.local/share/frameyap/current/bin/install.sh --install-runtime --yes`",
+          "Запустите FrameYap, выберите поле ввода и удерживайте X. Произнесите фразу и отпустите кнопку."
+        ],
+        "note": "Проверьте текст. Нажмите A для вставки или B для отмены."
+      },
+      "notice": "Установится базовая программа без автозапуска. Модель и среду распознавания нужно загрузить отдельно по инструкции «Как включить»."
+    },
+    "en": {
+      "name": "Frame Yap",
+      "category": "Audio and voice",
+      "summary": "On-device voice typing.",
+      "guide": {
+        "steps": [
+          "Open Konsole on the headset and download the model.\n`sh ~/.local/share/frameyap/current/bin/install.sh --install-model --backend redux --yes`",
+          "Install the recognition runtime (about 1.5 GB).\n`sh ~/.local/share/frameyap/current/bin/install.sh --install-runtime --yes`",
+          "Launch FrameYap, select a text field and hold X. Speak and release the button."
+        ],
+        "note": "Review the text. Press A to insert or B to cancel."
+      },
+      "notice": "Installs the base app without autostart. Download the speech model and runtime separately as described under How to enable."
+    }
+  },
+  "khvn26/steam-frame-dictation": {
+    "ru": {
+      "name": "Steam Frame Dictation",
+      "category": "Звук и речь",
+      "summary": "Диктовка текста с микрофона в приложения гарнитуры.",
+      "guide": {
+        "steps": [
+          "Служба диктовки уже активна. Поставьте курсор в пустое поле для заметок.",
+          "Нажмите боковую кнопку AUX на гарнитуре. После звукового сигнала произнесите фразу на английском."
+        ],
+        "note": "Сделайте длинную паузу для остановки. Повторное нажатие AUX отправит ещё и Enter, поэтому первую проверку лучше провести в заметках."
+      },
+      "notice": "Установит пользовательскую службу диктовки и готовую модель английского языка."
+    },
+    "en": {
+      "name": "Steam Frame Dictation",
+      "category": "Audio and voice",
+      "summary": "Dictate text into headset apps via microphone.",
+      "guide": {
+        "steps": [
+          "Dictation is already active. Focus an empty note field.",
+          "Press the headset AUX button. Speak in English after the tone."
+        ],
+        "note": "Pause for a while to stop. Pressing AUX again also sends Enter, so test in a notes app first."
+      },
+      "notice": "Installs a per-user dictation service and a prebuilt English model."
+    }
+  },
+  "Oliver-S3/frameassist": {
+    "ru": {
+      "name": "FrameAssist",
+      "category": "Звук и речь",
+      "summary": "Голосовой ввод в SteamOS и на подключённом компьютере Windows.",
+      "manual": "Сначала требуется настроить FrameAssistHost для Windows и выбрать модель распознавания. Клиент на устройство ставит хост."
+    },
+    "en": {
+      "name": "FrameAssist",
+      "category": "Audio and voice",
+      "summary": "Voice typing on SteamOS and a connected Windows PC.",
+      "manual": "Set up FrameAssistHost on Windows and select a recognition model first. The host installs the client."
+    }
+  },
+  "techieyann/frame-voice": {
+    "ru": {
+      "name": "Frame Voice",
+      "category": "Звук и речь",
+      "summary": "Голосовой ввод по кнопке контроллера.",
+      "guide": {
+        "steps": [
+          "На рабочем столе гарнитуры откройте настройки Frame Voice через значок микрофона в системном трее или меню приложений.",
+          "На вкладке «Transcription» выберите язык и способ распознавания. Для локальной работы загрузите модель Whisper и включите диктовку.",
+          "Установите курсор в поле ввода. Коснитесь стика, отпустите и коснитесь снова с удержанием."
+        ],
+        "note": "После сигнала произнесите фразу и уберите палец со стика. Появится текст. Облачный режим Groq требует отдельного ключа."
+      },
+      "notice": "Скопирует компоненты диктовки и панель настроек. Перед включением укажите источник распознавания в самой программе."
+    },
+    "en": {
+      "name": "Frame Voice",
+      "category": "Audio and voice",
+      "summary": "Push-to-talk typing using a controller button.",
+      "guide": {
+        "steps": [
+          "On the headset desktop, open Frame Voice settings from the microphone tray icon or apps menu.",
+          "Under Transcription choose a language and recognition method. For local use download a Whisper model and enable dictation.",
+          "Focus a text field. Touch the stick, release, then touch and hold."
+        ],
+        "note": "Speak after the tone, then lift your finger to insert text. Groq cloud mode needs a separate key."
+      },
+      "notice": "Copies dictation components and a settings panel. Select the recognition source in the app before enabling."
+    }
+  },
+  "groffta/whisper-frame": {
+    "ru": {
+      "name": "Whisper Frame",
+      "category": "Звук и речь",
+      "summary": "Распознавание речи на гарнитуре с помощью Whisper.",
+      "guide": {
+        "steps": [
+          "Откройте поле ввода в гарнитуре и дождитесь готовности службы Whisper.",
+          "Удерживайте кнопку Select на гарнитуре до сигнала, произнесите фразу и отпустите кнопку."
+        ],
+        "note": "Текст появится в активном поле. Для ввода в конкретное плавающее окно можно удерживать значок микрофона справа внизу этого окна."
+      },
+      "notice": "Установщик дополнительно загружает модель Whisper с Hugging Face (около 265 МБ) и добавляет службы текущего пользователя."
+    },
+    "en": {
+      "name": "Whisper Frame",
+      "category": "Audio and voice",
+      "summary": "On-headset speech recognition with Whisper.",
+      "guide": {
+        "steps": [
+          "Open a headset text field and wait until Whisper is ready.",
+          "Hold Select on the headset until the tone, speak and release."
+        ],
+        "note": "Text appears in the active field. To target a floating window, hold its bottom-right microphone icon."
+      },
+      "notice": "Downloads a Whisper model from Hugging Face (about 265 MB) and adds user services."
+    }
+  },
+  "marcus-universe/frame-audio-mixer": {
+    "ru": {
+      "name": "Frame Audio Mixer",
+      "category": "Звук и речь",
+      "summary": "Управление громкостью отдельных источников звука в VR.",
+      "guide": {
+        "steps": [
+          "Откройте «Frame Audio Mixer» на панели SteamVR и включите микширование.",
+          "Нажмите «+», выберите работающее приложение или задайте имя канала. В самом приложении выберите выход с таким же именем.",
+          "Слева настройте источники, справа выберите, куда направить звук. Начните с динамиков гарнитуры."
+        ],
+        "note": "Включите звук в приложении и проверьте уровень канала. Для дополнительных функций связи с ПК понадобится клиент автора."
+      },
+      "notice": "Будут установлены панель и фоновый аудиокомпонент. Для подключения звука с ПК требуется отдельный клиент."
+    },
+    "en": {
+      "name": "Frame Audio Mixer",
+      "category": "Audio and voice",
+      "summary": "Adjust individual audio source volumes in VR.",
+      "guide": {
+        "steps": [
+          "Open Frame Audio Mixer in SteamVR and enable mixing.",
+          "Select + and choose a running app or name a channel. Choose the output with that name in the app.",
+          "Set sources on the left and audio destinations on the right. Try headset speakers first."
+        ],
+        "note": "Play audio and check the channel level. Extra PC features require the author’s client."
+      },
+      "notice": "Installs the dashboard and audio background service. PC audio needs a separate client."
+    }
+  },
+  "DeeJanuz/frame-voice": {
+    "ru": {
+      "name": "Frame Voice · локальная диктовка",
+      "category": "Звук и речь",
+      "summary": "Распознавание речи на устройстве с активацией голосом.",
+      "manual": "Нужны отдельно собранный whisper.cpp, выбор модели, адреса служб и ручная настройка config.toml."
+    },
+    "en": {
+      "name": "Frame Voice · local dictation",
+      "category": "Audio and voice",
+      "summary": "Voice-activated on-device speech recognition.",
+      "manual": "Build whisper.cpp separately, choose a model, enter service addresses and edit config.toml manually."
+    }
+  },
+  "codeyumx/frame-vocal-pitch": {
+    "ru": {
+      "name": "Frame Vocal Pitch",
+      "category": "Звук и речь",
+      "summary": "Тренировка высоты голоса с индикатором поверх VR.",
+      "manual": "Автор распространяет готовый пакет через Discord. В GitHub доступна только сборка из исходников."
+    },
+    "en": {
+      "name": "Frame Vocal Pitch",
+      "category": "Audio and voice",
+      "summary": "Voice pitch training with a VR overlay.",
+      "manual": "The author distributes binaries on Discord. GitHub only offers a source build."
+    }
+  },
+  "HappyPhoton26/FrameVoice": {
+    "ru": {
+      "name": "FrameVoice",
+      "category": "Звук и речь",
+      "summary": "Голосовые команды с локальной обработкой на Steam Frame.",
+      "notice": "Сборка голосового управления на гарнитуре. Нужны компиляторы и интернет для зависимостей и речевых моделей."
+    },
+    "en": {
+      "name": "FrameVoice",
+      "category": "Audio and voice",
+      "summary": "Locally processed voice commands for Steam Frame.",
+      "notice": "Builds voice control on the headset. Requires compilers and internet for dependencies and speech models."
+    }
+  },
+  "ctrl-shift-win-b/Steam-Frame-Dynamic-Equalizer-to-Improve-Audio-Quality": {
+    "ru": {
+      "name": "Dynamic Equalizer",
+      "category": "Звук и речь",
+      "summary": "Динамически меняет эквалайзер в зависимости от громкости.",
+      "guide": {
+        "steps": [
+          "Сохраните работу и заново войдите в сеанс SteamOS, чтобы загрузилась конфигурация звука.",
+          "В «Консоли» Frame Commander выполните `~/.local/bin/frame-eq status`. Если эквалайзер выключен, выполните `~/.local/bin/frame-eq on`."
+        ],
+        "note": "Включите знакомую запись и плавно измените громкость. Для сравнения без обработки используйте `~/.local/bin/frame-eq off`."
+      },
+      "notice": "Добавит конфигурацию PipeWire и две службы эквалайзера. Чтобы не прерывать звук, изменения применятся при следующем входе в систему."
+    },
+    "en": {
+      "name": "Dynamic Equalizer",
+      "category": "Audio and voice",
+      "summary": "Automatically adjusts the equalizer based on volume.",
+      "guide": {
+        "steps": [
+          "Save your work and sign back into SteamOS to load the audio configuration.",
+          "Run `~/.local/bin/frame-eq status` in the Frame Commander console. If the equalizer is off, run `~/.local/bin/frame-eq on`."
+        ],
+        "note": "Play a familiar recording and change the volume gradually. Use `~/.local/bin/frame-eq off` to compare without processing."
+      },
+      "notice": "Adds PipeWire configuration and two equalizer services. Changes take effect at next login to avoid interrupting audio."
+    }
+  },
+  "ji10me/frame_Noise_suppression_switch": {
+    "ru": {
+      "name": "Noise Suppression Switch",
+      "category": "Звук и речь",
+      "summary": "Быстрое переключение шумоподавления микрофона в SteamVR.",
+      "guide": {
+        "steps": [
+          "Откройте вкладку «Audio» на панели SteamVR. Выберите «ON» для штатного шумоподавления или «OFF» для отключения.",
+          "Завершите разговор или трансляцию перед подтверждением. Нажмите кнопку второй раз, чтобы применить выбор."
+        ],
+        "note": "Звуковая служба перезапустится. При работе через Steam Link подключитесь заново и проверьте микрофон. Выбор сохраняется после перезагрузки."
+      },
+      "notice": "Установщик соберёт панель шумоподавления. Требуются компилятор, CMake и pkg-config. Добавит службу пользователя."
+    },
+    "en": {
+      "name": "Noise Suppression Switch",
+      "category": "Audio and voice",
+      "summary": "Quick microphone noise suppression toggle in SteamVR.",
+      "guide": {
+        "steps": [
+          "Open Audio in SteamVR. Choose ON for stock noise suppression or OFF to disable it.",
+          "End calls or streams before confirming. Press the button again to apply."
+        ],
+        "note": "The audio service restarts. If using Steam Link, reconnect and check your microphone. The setting persists across reboots."
+      },
+      "notice": "Builds a noise suppression panel and adds a user service. Requires a compiler, CMake and pkg-config."
+    }
+  },
+  "remotesojourner/frameplayerx": {
+    "ru": {
+      "name": "FramePlayerX",
+      "category": "Мультимедиа",
+      "summary": "Нативный VR-плеер с аппаратным декодированием, локальными файлами и медиасерверами.",
+      "guide": {
+        "steps": [
+          "Откройте «FramePlayerX» в меню приложений гарнитуры.",
+          "В разделе «On this device» выберите папку на Frame, карте microSD или USB-накопителе и откройте видео."
+        ],
+        "note": "Для панорамной записи проверьте угол обзора и расположение стереопары. Для обычного фильма выберите плоский экран и режим 2D."
+      },
+      "notice": "Установится нативный проигрыватель с комплектными библиотеками и ярлыком в меню гарнитуры."
+    },
+    "en": {
+      "name": "FramePlayerX",
+      "category": "Media",
+      "summary": "Native VR player with hardware decoding, local files and media servers.",
+      "guide": {
+        "steps": [
+          "Open FramePlayerX in the headset apps menu.",
+          "Under On this device, choose a folder on Frame, microSD or USB and open a video."
+        ],
+        "note": "For panoramas check the field of view and stereo layout. For standard movies choose a flat screen and 2D."
+      },
+      "notice": "Installs the native player with bundled libraries and a headset menu shortcut."
+    }
+  },
+  "seaweeduk/VideoFrameVR": {
+    "ru": {
+      "name": "VideoFrameVR",
+      "category": "Мультимедиа",
+      "summary": "Плеер для видео высокого разрешения с отслеживанием взгляда и аппаратным декодированием.",
+      "guide": {
+        "steps": [
+          "Запустите «VideoFrameVR» из списка приложений SteamOS.",
+          "Выберите файл на гарнитуре, карте памяти или USB-накопителе. Для сетевой папки укажите доступ SMB или SFTP в проигрывателе.",
+          "Для фильма выберите зал и плоский экран, для панорамы — 180° или 360°."
+        ],
+        "note": "Если изображение двоится, проверьте режим 2D или 3D и расположение кадров для левого и правого глаза."
+      },
+      "notice": "Установится проигрыватель с комплектными библиотеками и ярлыком в меню гарнитуры."
+    },
+    "en": {
+      "name": "VideoFrameVR",
+      "category": "Media",
+      "summary": "High-resolution video player with eye tracking and hardware decoding.",
+      "guide": {
+        "steps": [
+          "Launch VideoFrameVR from the SteamOS app list.",
+          "Choose a headset, memory card or USB file. For a network folder configure SMB or SFTP in the player.",
+          "For films choose a theater and flat screen. For panoramas choose 180° or 360°."
+        ],
+        "note": "If you see double, check 2D or 3D mode and left/right frame layout."
+      },
+      "notice": "Installs the player with bundled libraries and a headset menu shortcut."
+    }
+  },
+  "Cuteminded/JellyXR": {
+    "ru": {
+      "name": "jellyXR",
+      "category": "Мультимедиа",
+      "summary": "Просмотр фильмов и сериалов из своей библиотеки Jellyfin на виртуальном экране.",
+      "guide": {
+        "steps": [
+          "В гарнитуре откройте «Библиотека» → «Сторонние игры» и запустите JellyXR.",
+          "Введите доступный с гарнитуры адрес сервера Jellyfin с портом. Войдите в свою учётную запись Jellyfin.",
+          "Выберите фильм в медиатеке и настройте положение виртуального экрана."
+        ],
+        "note": "Если медиатека не загружается, проверьте этот адрес в браузере гарнитуры. Сервер Jellyfin должен работать на отдельном устройстве в сети."
+      },
+      "notice": "При первом запуске укажите адрес своего сервера Jellyfin."
+    },
+    "en": {
+      "name": "jellyXR",
+      "category": "Media",
+      "summary": "Watch movies and shows from your Jellyfin library on a virtual screen.",
+      "guide": {
+        "steps": [
+          "Open Library → Non-Steam Games on the headset and launch JellyXR.",
+          "Enter a Jellyfin server address and port reachable from the headset. Sign in to Jellyfin.",
+          "Select a film in your library and position the virtual screen."
+        ],
+        "note": "If the library fails to load, test the address in the headset browser. Jellyfin must run on another network device."
+      },
+      "notice": "Enter your Jellyfin server address at first launch."
+    }
+  },
+  "Pixelplanet/Pixel-VR-Player": {
+    "ru": {
+      "name": "Pixel VR Player",
+      "category": "Мультимедиа",
+      "summary": "Воспроизведение VR-видео и просмотр фотографий с диска и из сетевых папок.",
+      "guide": {
+        "steps": [
+          "В меню приложений Frame откройте «Pixel VR Player».",
+          "Выберите файл на гарнитуре или добавьте сетевую папку SMB в проигрывателе.",
+          "После начала воспроизведения выберите плоский экран, 180° или 360° и укажите режим стерео, если ролик объёмный."
+        ],
+        "note": "Запускайте проигрыватель из меню приложений. При этой установке ярлык в библиотеку Steam не добавляется."
+      },
+      "notice": "Запуск из меню приложений гарнитуры. Библиотека и настройки Steam не меняются."
+    },
+    "en": {
+      "name": "Pixel VR Player",
+      "category": "Media",
+      "summary": "Play VR videos and browse photos from local and network folders.",
+      "guide": {
+        "steps": [
+          "Open Pixel VR Player in the Frame apps menu.",
+          "Choose a headset file or add an SMB share in the player.",
+          "After playback starts choose flat, 180° or 360° and set stereo mode for 3D video."
+        ],
+        "note": "Launch from the apps menu. This installation does not add a Steam library shortcut."
+      },
+      "notice": "Launch from the headset apps menu. Steam library and settings stay unchanged."
+    }
+  },
+  "guix8/framedepth": {
+    "ru": {
+      "name": "FrameDepth",
+      "category": "Мультимедиа",
+      "summary": "Преобразование фото и видео из 2D в 3D в Chrome на гарнитуре.",
+      "guide": {
+        "steps": [
+          "На гарнитуре откройте в Chrome страницу `chrome://extensions` и включите режим разработчика расширений.",
+          "Нажмите «Загрузить распакованное расширение» и выберите папку `~/Downloads/framedepth-extension`.",
+          "Закрепите значок FrameDepth. Откройте видео и нажмите на значок, чтобы включить преобразование в 3D."
+        ],
+        "note": "Сочетание Alt+Shift+D переключает эффект. Служба обработки уже установлена, но расширение нужно подключить в самом браузере."
+      },
+      "notice": "Будет установлена служба обработки видео. Расширение браузера из папки Downloads нужно включить самостоятельно."
+    },
+    "en": {
+      "name": "FrameDepth",
+      "category": "Media",
+      "summary": "Convert photos and videos from 2D to 3D in Chrome on the headset.",
+      "guide": {
+        "steps": [
+          "Open `chrome://extensions` in Chrome on the headset and enable extension developer mode.",
+          "Select Load unpacked and choose `~/Downloads/framedepth-extension`.",
+          "Pin FrameDepth. Open a video and click the icon to enable 3D conversion."
+        ],
+        "note": "Alt+Shift+D toggles the effect. The processing service is installed, but the browser extension requires manual activation."
+      },
+      "notice": "Installs a video processing service. Enable the browser extension from Downloads manually."
+    }
+  },
+  "yellkell/frameplayer": {
+    "ru": {
+      "name": "FramePlayer",
+      "category": "Мультимедиа",
+      "summary": "Нативный проигрыватель, на базе которого создан FramePlayerX.",
+      "guide": {
+        "steps": [
+          "Через раздел «Файлы» скопируйте ролик в папку Videos или Downloads гарнитуры.",
+          "Откройте «FramePlayer» из меню приложений и выберите найденный ролик в медиатеке."
+        ],
+        "note": "Если формат определён неверно, укажите проекцию и режим стерео для этого видео. Доступны также файлы с карты памяти и USB-накопителя."
+      },
+      "notice": "Предварительный релиз. Проигрыватель откроется из меню приложений SteamOS."
+    },
+    "en": {
+      "name": "FramePlayer",
+      "category": "Media",
+      "summary": "Native player that FramePlayerX is based on.",
+      "guide": {
+        "steps": [
+          "Use Files to copy a video to Videos or Downloads on the headset.",
+          "Open FramePlayer from the apps menu and select your video in the media library."
+        ],
+        "note": "If detection fails, set projection and stereo mode manually. Memory cards and USB drives are supported."
+      },
+      "notice": "Prerelease. Launch from the SteamOS apps menu."
+    }
+  },
+  "coah80/frametube": {
+    "ru": {
+      "name": "FrameTube",
+      "category": "Мультимедиа",
+      "summary": "Интерфейс YouTube для телевизоров в виде плоского приложения Steam Frame.",
+      "guide": {
+        "steps": [
+          "Запустите «FrameTube» из списка приложений гарнитуры. Вход в YouTube можно выполнить в самом приложении.",
+          "Перемещайтесь по каталогу левым стиком или крестовиной. Выберите ролик кнопкой A."
+        ],
+        "note": "Кнопка X ставит видео на паузу и возобновляет просмотр. B или View возвращает к предыдущему экрану."
+      },
+      "notice": "Добавит ярлык в меню приложений гарнитуры. Авторизация YouTube выполняется в самом приложении."
+    },
+    "en": {
+      "name": "FrameTube",
+      "category": "Media",
+      "summary": "YouTube TV interface as a flat Steam Frame app.",
+      "guide": {
+        "steps": [
+          "Launch FrameTube from the headset apps list. You can sign in to YouTube in the app.",
+          "Navigate with the left stick or D-pad. Press A to select a video."
+        ],
+        "note": "X toggles pause. B or View goes back."
+      },
+      "notice": "Adds a headset menu shortcut. Sign in to YouTube inside the app."
+    }
+  },
+  "sframelab/frame-cinema": {
+    "ru": {
+      "name": "Frame Cinema",
+      "category": "Мультимедиа",
+      "summary": "Виртуальный кинотеатр для просмотра собственных фильмов.",
+      "notice": "Сначала установите Google Chrome ARM64 из Discover. Откройте мастер приложения на гарнитуре. Пакет большой, требуется несколько гигабайт свободного места."
+    },
+    "en": {
+      "name": "Frame Cinema",
+      "category": "Media",
+      "summary": "Virtual cinema for your own movies.",
+      "notice": "Install ARM64 Google Chrome from Discover first. Open the wizard on the headset. The package requires several GB of free space."
+    }
+  },
+  "banasraf/steam-frame-theater-3d": {
+    "ru": {
+      "name": "Theater 3D",
+      "category": "Мультимедиа",
+      "summary": "Ярлыки для просмотра обычных и стереоскопических фильмов в режиме театра.",
+      "guide": {
+        "steps": [
+          "Откройте в локальном кинотеатре Frame видео или трансляцию с двумя сжатыми по горизонтали кадрами рядом (Half SBS).",
+          "Разверните видео на весь экран внутри проигрывателя. Через меню приложений запустите «Theater 3D»."
+        ],
+        "note": "Каждый глаз должен увидеть свою половину кадра. Для обычного изображения запустите «Theater 2D»."
+      },
+      "notice": "Добавит два ярлыка режимов Theater 2D и Theater 3D в меню приложений."
+    },
+    "en": {
+      "name": "Theater 3D",
+      "category": "Media",
+      "summary": "Shortcuts for flat and stereoscopic films in theater mode.",
+      "guide": {
+        "steps": [
+          "Open a video or stream with two horizontally compressed side-by-side frames (Half SBS) in the local Frame theater.",
+          "Make the video full screen in the player. Launch Theater 3D from the apps menu."
+        ],
+        "note": "Each eye should see its own half. Launch Theater 2D for a regular picture."
+      },
+      "notice": "Adds Theater 2D and Theater 3D shortcuts to the apps menu."
+    }
+  },
+  "kumorig/just-video": {
+    "ru": {
+      "name": "Just Video",
+      "category": "Мультимедиа",
+      "summary": "Автономный VR-плеер с воспроизведением видео по SMB.",
+      "manual": "Необходима кросс-компиляция Rust и мультимедийных библиотек для ARM64 на ПК."
+    },
+    "en": {
+      "name": "Just Video",
+      "category": "Media",
+      "summary": "Standalone VR player with SMB video playback.",
+      "manual": "Cross-compile Rust and media libraries for ARM64 on a PC."
+    }
+  },
+  "Minty245/Steam-Frame-Ambilight": {
+    "ru": {
+      "name": "Steam Frame Ambilight",
+      "category": "Мультимедиа",
+      "summary": "Динамическая фоновая подсветка вокруг виртуального экрана.",
+      "guide": {
+        "steps": [
+          "Подготовьте контроллер ESP32 с прошивкой автора в одной сети Wi-Fi с гарнитурой. Проверьте готовность в «Консоли» командой `~/.local/bin/oalctl doctor`.",
+          "Сохраните работу и закройте игры. Команда `~/.local/bin/oalctl enable` включит захват и перезапустит SteamVR.",
+          "Только если изображение в порядке, в течение трёх минут выполните `~/.local/bin/oalctl confirm`."
+        ],
+        "note": "Без подтверждения модуль отменит включение захвата. Настройте расположение светодиодов и яркость по руководству автора."
+      },
+      "notice": "Установится выключенный слой захвата. Нужен ESP32 с прошивкой автора. Включение выполняется отдельно через oalctl."
+    },
+    "en": {
+      "name": "Steam Frame Ambilight",
+      "category": "Media",
+      "summary": "Dynamic ambient lighting around the virtual screen.",
+      "guide": {
+        "steps": [
+          "Connect an ESP32 with the author’s firmware to the headset Wi-Fi network. Check readiness in Console with `~/.local/bin/oalctl doctor`.",
+          "Save work and close games. Running `~/.local/bin/oalctl enable` enables capture and restarts SteamVR.",
+          "Only if the image looks correct, run `~/.local/bin/oalctl confirm` within three minutes."
+        ],
+        "note": "Without confirmation, capture will revert. Follow the author’s LED placement and brightness guide."
+      },
+      "notice": "Installs a disabled capture layer. Requires an ESP32 with the author’s firmware. Enable separately with oalctl."
+    }
+  },
+  "MichaelScottsman/frame-sbs-toggle": {
+    "ru": {
+      "name": "Frame SBS Toggle",
+      "category": "Мультимедиа",
+      "summary": "Переключение между полноразмерным и сжатым стереоизображением в режиме театра.",
+      "guide": {
+        "steps": [
+          "Запустите игру или видеоролик со стереопарой, где левый и правый кадры расположены рядом.",
+          "В меню приложений выберите «Half SBS Toggle» для сжатых по горизонтали половин или «Full SBS Toggle» для полноразмерных."
+        ],
+        "note": "Повторный запуск того же переключателя восстановит обычный вид. Для смены формата сразу выберите другой переключатель."
+      },
+      "notice": "Установщик загрузит заголовок OpenVR, проверит его и соберёт переключатель. Нужен g++. В меню появятся два режима SBS."
+    },
+    "en": {
+      "name": "Frame SBS Toggle",
+      "category": "Media",
+      "summary": "Switch between full and compressed stereo layouts in theater mode.",
+      "guide": {
+        "steps": [
+          "Start a game or video with left and right frames side by side.",
+          "Select Half SBS Toggle in the apps menu for horizontally compressed halves or Full SBS Toggle for full-size frames."
+        ],
+        "note": "Run the same toggle again to restore normal view. For another format select the other toggle directly."
+      },
+      "notice": "Downloads and verifies the OpenVR header and builds the switch using g++. Adds two SBS modes to the menu."
+    }
+  },
+  "Erdnusschokolade/stereonaut": {
+    "ru": {
+      "name": "Stereonaut",
+      "category": "Мультимедиа",
+      "summary": "Нативный проигрыватель VR-видео на гарнитуре.",
+      "guide": {
+        "steps": [
+          "В библиотеке SteamVR откройте «Stereonaut».",
+          "Наведите контроллер на папку с видео и нажмите курок. Для удалённой медиатеки добавьте сервер Jellyfin через «Quick Connect».",
+          "Откройте ролик и нажмите кнопку с кубом для настройки проекции и стереопары."
+        ],
+        "note": "Если ярлык ещё не появился, файл запуска на гарнитуре находится в `~/.local/bin/stereonaut`."
+      },
+      "notice": "Добавляет ярлык SteamVR. Если версия SteamOS отличается от целевой, установщик попытается пересобрать проигрыватель. Для этого нужны средства разработки."
+    },
+    "en": {
+      "name": "Stereonaut",
+      "category": "Media",
+      "summary": "Native VR video playback on the headset.",
+      "guide": {
+        "steps": [
+          "Open Stereonaut from the SteamVR library.",
+          "Point at a video folder and pull the trigger. For remote libraries add a Jellyfin server via Quick Connect.",
+          "Open a video and use the cube button to set projection and stereo layout."
+        ],
+        "note": "If the shortcut is missing, find the headset executable at `~/.local/bin/stereonaut`."
+      },
+      "notice": "Adds a SteamVR shortcut. On other SteamOS versions setup tries to rebuild the player, which requires development tools."
+    }
+  },
+  "akalajzi/VRWatch": {
+    "ru": {
+      "name": "VRWatch",
+      "category": "Мультимедиа",
+      "summary": "Браузер с иммерсивным плеером для просмотра видео.",
+      "guide": {
+        "steps": [
+          "В меню приложений гарнитуры запустите «VRWatch».",
+          "Выберите видео во встроенном браузере или проигрывателе. Для открытия панели воспроизведения нажмите B на правом контроллере либо сожмите кнопку захвата."
+        ],
+        "note": "Наведите луч на шкалу и нажмите курок для перемотки. Тем же способом регулируется громкость."
+      },
+      "notice": "Добавляет проигрыватель и комплектный браузер. Настройки браузера и доступ к сайтам выбираются при запуске."
+    },
+    "en": {
+      "name": "VRWatch",
+      "category": "Media",
+      "summary": "Web browser with an immersive video player.",
+      "guide": {
+        "steps": [
+          "Launch VRWatch from the headset apps menu.",
+          "Select a video in the bundled browser or player. Press B on the right controller or squeeze the grip to open playback controls."
+        ],
+        "note": "Aim at the timeline and pull the trigger to seek. Adjust volume the same way."
+      },
+      "notice": "Adds a player and bundled browser. Select browser settings and site permissions at launch."
+    }
+  },
+  "WiVRn/WiVRn": {
+    "ru": {
+      "name": "WiVRn",
+      "category": "Передача и запись",
+      "summary": "Трансляция приложений OpenXR с Linux. Требуется сервер на компьютере.",
+      "manual": "Авторы предлагают Android-клиент для поддерживаемых XR-гарнитур и сервер для ПК. Работа этого APK в Lepton на Frame не подтверждена."
+    },
+    "en": {
+      "name": "WiVRn",
+      "category": "Streaming and recording",
+      "summary": "Stream OpenXR apps from Linux. Requires a PC server.",
+      "manual": "The authors offer an Android client for supported XR headsets and a PC server. This APK is unverified in Lepton on Frame."
+    }
+  },
+  "simplysanatori/moonlight-xr-steam-frame": {
+    "ru": {
+      "name": "Moonlight XR · ARM64",
+      "category": "Передача и запись",
+      "summary": "Нативная трансляция игр с компьютера через Moonlight. Для установки автор предлагает сборку для Frame.",
+      "guide": {
+        "steps": [
+          "Запустите Sunshine на компьютере. Подключите Frame к той же сети и откройте «Moonlight XR · ARM64» из меню приложений гарнитуры.",
+          "Выберите свой компьютер или нажмите «+» и введите его IP-адрес. На гарнитуре появится PIN.",
+          "На компьютере в панели Sunshine откройте раздел «PIN» и введите показанный код. Снова выберите компьютер в гарнитуре и запустите приложение."
+        ],
+        "note": "Должно появиться изображение с компьютера. Луч контроллера перемещает указатель, курок выполняет щелчок."
+      },
+      "notice": "Установится нативный клиент ARM64. Для трансляции настройте сервер на ПК и выполните сопряжение в клиенте."
+    },
+    "en": {
+      "name": "Moonlight XR · ARM64",
+      "category": "Streaming and recording",
+      "summary": "Native PC game streaming via Moonlight. The author provides a Frame build.",
+      "guide": {
+        "steps": [
+          "Start Sunshine on your PC. Connect Frame to the same network and launch Moonlight XR · ARM64 from the headset apps menu.",
+          "Select your PC or press + and enter its IP address. A PIN appears in the headset.",
+          "Enter the code under PIN in Sunshine on your PC. Choose the computer again in the headset and launch an app."
+        ],
+        "note": "The PC screen should appear. Aim with the controller and click with the trigger."
+      },
+      "notice": "Installs the native ARM64 client. Configure a PC server and pair from the client."
+    }
+  },
+  "simplysanatori/moonlight-xr-lepton": {
+    "ru": {
+      "name": "Moonlight XR · Lepton",
+      "category": "Передача и запись",
+      "summary": "Архивная версия Moonlight XR для трансляции игр с ПК через Lepton. Доступна и нативная версия.",
+      "guide": {
+        "document": "STEAM_FRAME.md",
+        "steps": [
+          "Запустите сервер Sunshine на компьютере. Откройте Moonlight XR для Lepton в разделе сторонних игр Steam на гарнитуре.",
+          "При первом запуске дождитесь установки APK в Lepton. В окне Moonlight выберите компьютер. Введите показанный PIN в панели Sunshine на ПК.",
+          "Снова выберите компьютер, затем рабочий стол или игру для трансляции."
+        ],
+        "note": "Это архивная версия для Lepton. Если ранее использовали нативный клиент, для этой версии может потребоваться отдельное сопряжение."
+      },
+      "notice": "Архивная версия для Lepton. Автор продолжает разработку нативной версии Moonlight XR для ARM64."
+    },
+    "en": {
+      "name": "Moonlight XR · Lepton",
+      "category": "Streaming and recording",
+      "summary": "Archived Moonlight XR for PC game streaming via Lepton. A native version is available.",
+      "guide": {
+        "document": "STEAM_FRAME.md",
+        "steps": [
+          "Start Sunshine on the PC. Open Moonlight XR for Lepton under non-Steam games on the headset.",
+          "On first launch wait for Lepton to install the APK. Select the PC in Moonlight and enter the PIN in Sunshine on your PC.",
+          "Choose your PC again and select a desktop or game to stream."
+        ],
+        "note": "This archived Lepton version may need separate pairing if you used the native client."
+      },
+      "notice": "Archived Lepton version. Development continues on native ARM64 Moonlight XR."
+    }
+  },
+  "bangfireball/Phonecast_VR": {
+    "ru": {
+      "name": "Phonecast VR",
+      "category": "Передача и запись",
+      "summary": "Просмотр экрана телефона в виртуальной реальности. Нужен компонент на телефоне.",
+      "guide": {
+        "steps": [
+          "Подключите телефон и гарнитуру к одной сети. В SteamVR нажмите «+» и запустите «PhoneCast VR».",
+          "На телефоне Android установите приложение PhoneCast из выпуска автора. Выберите «Find headset on LAN» и свою гарнитуру.",
+          "Введите шестизначный код с панели PhoneCast в гарнитуре. Выберите «Standard», нажмите «Start casting» и подтвердите показ экрана на телефоне."
+        ],
+        "note": "Если автоматический поиск не нашёл гарнитуру, укажите её локальный IP-адрес. На панели появится экран телефона."
+      },
+      "notice": "Установится приёмник и ярлык на Frame. Мобильное приложение нужно установить на телефон отдельно."
+    },
+    "en": {
+      "name": "Phonecast VR",
+      "category": "Streaming and recording",
+      "summary": "View your phone screen in VR. Requires a phone component.",
+      "guide": {
+        "steps": [
+          "Connect the phone and headset to the same network. Select + in SteamVR and launch PhoneCast VR.",
+          "On Android install PhoneCast from the author’s release. Select Find headset on LAN and choose your headset.",
+          "Enter the six-digit code from the headset’s PhoneCast panel. Choose Standard, press Start casting and approve screen sharing on your phone."
+        ],
+        "note": "If discovery fails, enter the headset’s local IP. The phone screen appears in the panel."
+      },
+      "notice": "Installs the receiver and a shortcut on Frame. Install the mobile app separately on your phone."
+    }
+  },
+  "xhuytox/scrcpy4Frame": {
+    "ru": {
+      "name": "scrcpy4Frame",
+      "category": "Передача и запись",
+      "summary": "Вывод экрана Android-смартфона в VR на Steam Frame.",
+      "guide": {
+        "steps": [
+          "На гарнитуре откройте «scrcpy4Frame» и выберите «Wireless» для Android 11 и новее. Подключите телефон и Frame к одной сети.",
+          "В параметрах разработчика телефона включите «Беспроводная отладка» и выберите сопряжение с помощью кода.",
+          "Введите шестизначный код на гарнитуре. Дождитесь появления экрана телефона."
+        ],
+        "note": "Для подключения по кабелю выберите «Wired» и подтвердите отладку по USB на телефоне. После использования отключите отладку, если она больше не нужна."
+      },
+      "notice": "Сопряжение и отладка Android на телефоне настраиваются отдельно."
+    },
+    "en": {
+      "name": "scrcpy4Frame",
+      "category": "Streaming and recording",
+      "summary": "Mirror your Android phone in VR on Steam Frame.",
+      "guide": {
+        "steps": [
+          "Open scrcpy4Frame on the headset and select Wireless for Android 11 or later. Connect both devices to the same network.",
+          "In phone developer options, enable Wireless debugging and choose pairing by code.",
+          "Enter the six-digit code on the headset and wait for the phone screen."
+        ],
+        "note": "For USB select Wired and approve USB debugging on your phone. Disable debugging afterwards if no longer needed."
+      },
+      "notice": "Configure pairing and Android debugging separately on the phone."
+    }
+  },
+  "nickgkg/FrameCast": {
+    "ru": {
+      "name": "FrameCast",
+      "category": "Передача и запись",
+      "summary": "Передаёт изображение гарнитуры и звук на Chromecast.",
+      "guide": {
+        "steps": [
+          "Подключите гарнитуру и приёмник Chromecast к одной локальной сети. Включите телевизор и выберите нужный вход.",
+          "На панели SteamVR откройте «Cast to TV». Найдите нужный приёмник и нажмите «Cast here»."
+        ],
+        "note": "После подключения индикатор станет зелёным. Переключатель «Keep the horizon level» выравнивает изображение на телевизоре при наклоне головы."
+      },
+      "notice": "Для установки нужен интернет. Скрипт дополнительно скачивает go-chromecast и передатчик FrameCast, собирает компонент захвата и ставит службу пользователя."
+    },
+    "en": {
+      "name": "FrameCast",
+      "category": "Streaming and recording",
+      "summary": "Cast headset video and audio to Chromecast.",
+      "guide": {
+        "steps": [
+          "Connect the headset and Chromecast to the same LAN. Turn on the TV and select the correct input.",
+          "In SteamVR open Cast to TV, find the receiver and select Cast here."
+        ],
+        "note": "The indicator turns green when connected. Keep the horizon level stabilizes the TV picture when you tilt your head."
+      },
+      "notice": "Requires internet. Downloads go-chromecast and the FrameCast sender, builds the capture component and adds a user service."
+    }
+  },
+  "arealjim/frame-stream": {
+    "ru": {
+      "name": "Frame Stream",
+      "category": "Передача и запись",
+      "summary": "Трансляция OpenXR-приложений с компьютера под macOS.",
+      "manual": "Подготовка выполняется на Mac через Xcode и Homebrew. Отдельная опубликованная сборка APK предназначена для Quest."
+    },
+    "en": {
+      "name": "Frame Stream",
+      "category": "Streaming and recording",
+      "summary": "Stream OpenXR apps from macOS.",
+      "manual": "Prepare on a Mac using Xcode and Homebrew. The standalone APK targets Quest."
+    }
+  },
+  "Wurby/sideframe": {
+    "ru": {
+      "name": "Sideframe",
+      "category": "Передача и запись",
+      "summary": "Рабочий стол Mac в виде панели SteamVR на гарнитуре.",
+      "guide": {
+        "steps": [
+          "Запустите Sideframe на Mac. Для передачи изображения разрешите запись экрана, для управления с гарнитуры — универсальный доступ.",
+          "На Mac откройте значок Sideframe в строке меню и выберите «Pair a Steam Frame…».",
+          "На гарнитуре запустите Sideframe. Во вкладке SteamVR нажмите «Add a Mac», выберите свой Mac и введите восьмизначный код."
+        ],
+        "note": "На вкладке Sideframe появится рабочий стол Mac. Frame Commander устанавливает только клиент гарнитуры."
+      },
+      "notice": "Установит только клиент на Frame. Потребуются Mac с SideFrame и сопряжение через приложение."
+    },
+    "en": {
+      "name": "Sideframe",
+      "category": "Streaming and recording",
+      "summary": "View a Mac desktop in a SteamVR panel on the headset.",
+      "guide": {
+        "steps": [
+          "Start Sideframe on your Mac. Allow Screen Recording to send video and Accessibility to control it from the headset.",
+          "Select the Sideframe menu bar icon on the Mac and choose Pair a Steam Frame…",
+          "Launch Sideframe on the headset. On the SteamVR tab choose Add a Mac, select your Mac and enter the eight-digit code."
+        ],
+        "note": "The Mac desktop appears in Sideframe. Frame Commander installs only the headset client."
+      },
+      "notice": "Installs only the Frame client. Requires a Mac with SideFrame and in-app pairing."
+    }
+  },
+  "RxVreality/FrameGrab": {
+    "ru": {
+      "name": "FrameGrab",
+      "category": "Передача и запись",
+      "summary": "Захват изображения с HDMI-источника через USB-адаптер.",
+      "guide": {
+        "steps": [
+          "Подайте сигнал HDMI на совместимую карту захвата и подключите её по USB к Frame.",
+          "В списке приложений гарнитуры запустите «FrameGrab». Наведите контроллер на окно и откройте настройки шестерёнкой справа вверху.",
+          "Если экран пуст, проверьте питание источника. В «Консоли» проверьте, видит ли гарнитура карту.\n`~/.local/share/FrameGrab/app/framegrab --probe`"
+        ],
+        "note": "FrameGrab показывает входящий видеосигнал с карты захвата. Запись экрана самой гарнитуры выполняется другими модулями."
+      },
+      "notice": "Установит приложение для вывода HDMI-сигнала в гарнитуре. Нужна совместимая USB-карта захвата."
+    },
+    "en": {
+      "name": "FrameGrab",
+      "category": "Streaming and recording",
+      "summary": "Capture HDMI video via a USB adapter.",
+      "guide": {
+        "steps": [
+          "Supply HDMI to a compatible capture card and connect it to Frame via USB.",
+          "Launch FrameGrab from the headset app list. Point at the window and select the gear at the top right.",
+          "If the screen is blank, check source power. Check card detection in Console.\n`~/.local/share/FrameGrab/app/framegrab --probe`"
+        ],
+        "note": "FrameGrab shows the capture card input. Use a separate module to record the headset screen."
+      },
+      "notice": "Installs an HDMI viewer. Requires a compatible USB capture card."
+    }
+  },
+  "coah80/framecorder": {
+    "ru": {
+      "name": "Framecorder",
+      "category": "Передача и запись",
+      "summary": "Запись видео на гарнитуре с синхронизацией готовых клипов на другие устройства.",
+      "notice": "Мастер запросит системные права для захвата. Настройки передачи записей и привязка устройства выбираются в гарнитуре."
+    },
+    "en": {
+      "name": "Framecorder",
+      "category": "Streaming and recording",
+      "summary": "Record on the headset and sync finished clips to other devices.",
+      "notice": "The wizard requests system capture privileges. Set up recording transfers and device pairing on the headset."
+    }
+  },
+  "ShadowBrian/FrameRecorder": {
+    "ru": {
+      "name": "FrameRecorder",
+      "category": "Передача и запись",
+      "summary": "Запись экрана и звука с управлением из VR.",
+      "guide": {
+        "steps": [
+          "На рабочем столе гарнитуры откройте «Frame Recorder» из меню приложений.",
+          "Проверьте источник звука и микрофон, выберите папку и начните короткую запись. Убедитесь, что в VR появился индикатор.",
+          "Остановите запись в приложении и дождитесь создания MP4. Проверьте звук и изображение в готовом ролике."
+        ],
+        "note": "Во время записи создаётся MKV. В этой сборке готовые модели для автоматических субтитров отсутствуют."
+      },
+      "notice": "Портативная версия без моделей субтитров. Ярлык добавится в меню приложений."
+    },
+    "en": {
+      "name": "FrameRecorder",
+      "category": "Streaming and recording",
+      "summary": "Screen and audio recording with VR controls.",
+      "guide": {
+        "steps": [
+          "On the headset desktop, open Frame Recorder from the apps menu.",
+          "Check the audio source and microphone. Select a folder and start a short recording. Look for the VR indicator.",
+          "Stop recording and wait for the MP4. Check audio and video in the finished clip."
+        ],
+        "note": "Recording uses MKV. This build does not include automatic subtitle models."
+      },
+      "notice": "Portable build without subtitle models. Adds an apps menu shortcut."
+    }
+  },
+  "420noscope-exe/OBS-Studio-for-Steam-Frame": {
+    "ru": {
+      "name": "OBS Studio для Frame",
+      "category": "Передача и запись",
+      "summary": "Установка ARM64-сборки OBS Studio для записи и трансляции с гарнитуры.",
+      "guide": {
+        "steps": [
+          "На рабочем столе гарнитуры запустите «OBS Studio (arm64)». Сохраните работу в других приложениях перед настройкой захвата.",
+          "Не выбирайте «Захват экрана (PipeWire)». Автор сообщает о сбое рабочего стола Frame с этим источником.",
+          "Для изображения SteamVR добавьте «Устройство захвата видео (V4L2)» и в свойствах выберите устройство «SteamVR»."
+        ],
+        "note": "При первом добавлении V4L2 OBS может закрыться. Откройте программу снова и проверьте устройство в свойствах сохранённого источника."
+      },
+      "notice": "Скрипт загружает пакеты ARM64 из Debian и распаковывает их в домашней папке. Нужен интернет в гарнитуре."
+    },
+    "en": {
+      "name": "OBS Studio for Frame",
+      "category": "Streaming and recording",
+      "summary": "Install ARM64 OBS Studio to record and stream from the headset.",
+      "guide": {
+        "steps": [
+          "On the headset desktop launch OBS Studio (arm64). Save your work in other apps before configuring capture.",
+          "Avoid Screen Capture (PipeWire). The author reports that it crashes the Frame desktop.",
+          "For SteamVR video, add Video Capture Device (V4L2) and select SteamVR in its properties."
+        ],
+        "note": "OBS may close the first time you add V4L2. Reopen OBS and check the device in the saved source’s properties."
+      },
+      "notice": "Downloads ARM64 packages from Debian and extracts them in your home folder. Requires headset internet access."
+    }
+  },
+  "MWGIH/SFRecorder": {
+    "ru": {
+      "name": "SFRecorder",
+      "category": "Передача и запись",
+      "summary": "Запись видео на Steam Frame с поддержкой оверлеев.",
+      "notice": "Мастер скачивает дополнительные зависимости и запрашивает системные права для компонента захвата экрана."
+    },
+    "en": {
+      "name": "SFRecorder",
+      "category": "Streaming and recording",
+      "summary": "Record Steam Frame video with overlays.",
+      "notice": "Downloads additional dependencies and requests system privileges for screen capture."
+    }
+  },
+  "DeeJanuz/vr-recorder": {
+    "ru": {
+      "name": "VR Recorder",
+      "category": "Передача и запись",
+      "summary": "Запись и трансляция изображения гарнитуры с аппаратным кодированием.",
+      "guide": {
+        "steps": [
+          "Откройте «VR Recorder» в списке приложений. Проверьте предпросмотр и выберите звук через «Mic» и «Game audio».",
+          "Нажмите «Record», затем «Stop». На рабочем столе KDE можно переключать запись сочетанием Meta+Alt+R."
+        ],
+        "note": "Закрытие окна не останавливает запись. Найти сохранённый ролик можно кнопкой «Folder» или в `~/Videos/Recordings`."
+      },
+      "notice": "Установятся ярлыки управления записью и сочетание клавиш Meta+Alt+R. Для записи нужны средства захвата из инструкции."
+    },
+    "en": {
+      "name": "VR Recorder",
+      "category": "Streaming and recording",
+      "summary": "Record and stream the headset view with hardware encoding.",
+      "guide": {
+        "steps": [
+          "Open VR Recorder from the app list. Check the preview and select Mic and Game audio.",
+          "Press Record, then Stop. On the KDE desktop use Meta+Alt+R to toggle recording."
+        ],
+        "note": "Closing the window does not stop recording. Find your video using Folder or in `~/Videos/Recordings`."
+      },
+      "notice": "Adds recording shortcuts and the Meta+Alt+R hotkey. Install capture tools as described in the guide."
+    }
+  },
+  "SaberMage/parsec-on-frame": {
+    "ru": {
+      "name": "Parsec на Frame",
+      "category": "Передача и запись",
+      "summary": "Клиент удалённого рабочего стола Parsec через FEX.",
+      "guide": {
+        "steps": [
+          "На компьютере запустите Parsec и разрешите подключение к нему в настройках хоста.",
+          "На гарнитуре нажмите «+» → «Запустить программу» → «Parsec». Войдите в свою учётную запись.",
+          "В списке компьютеров выберите нужный и нажмите «Connect»."
+        ],
+        "note": "Эта установка создаёт ярлык рабочего стола. Для запуска клиента через FEX на гарнитуре должна быть готова среда x86."
+      },
+      "notice": "Скрипт автора загружает Parsec и библиотеки совместимости. Нужны clang, ld.lld, patchelf и интернет. Клиент запускается через FEX."
+    },
+    "en": {
+      "name": "Parsec on Frame",
+      "category": "Streaming and recording",
+      "summary": "Parsec remote desktop client via FEX.",
+      "guide": {
+        "steps": [
+          "Start Parsec on the PC and enable connections in host settings.",
+          "On the headset select + → Run a program → Parsec. Sign in.",
+          "Choose your PC and select Connect."
+        ],
+        "note": "This installation creates a desktop shortcut. FEX needs a working x86 environment on the headset."
+      },
+      "notice": "The author’s script downloads Parsec and compatibility libraries. Requires clang, ld.lld, patchelf and internet access. Runs via FEX."
+    }
+  },
+  "Zhong-Xiangshi/localsend-steamframe": {
+    "ru": {
+      "name": "LocalSend для Frame",
+      "category": "Передача и запись",
+      "summary": "Передача файлов между устройствами в локальной сети.",
+      "guide": {
+        "steps": [
+          "Откройте «LocalSend для Frame» в списке приложений гарнитуры. Запустите LocalSend на втором устройстве в той же локальной сети.",
+          "На отправителе перейдите в раздел отправки, добавьте файл и выберите имя устройства-получателя.",
+          "Проверьте имя отправителя и подтвердите приём на втором устройстве."
+        ],
+        "note": "Если устройства не видят друг друга, проверьте доступ обоих приложений к локальной сети и убедитесь, что устройства не изолированы гостевой сетью."
+      },
+      "notice": "Установится AppImage с ярлыком. Для приёма файлов нужен доступ к локальной сети."
+    },
+    "en": {
+      "name": "LocalSend for Frame",
+      "category": "Streaming and recording",
+      "summary": "Transfer files between devices on the local network.",
+      "guide": {
+        "steps": [
+          "Open LocalSend for Frame from the headset apps list. Start LocalSend on a second device on the same LAN.",
+          "On the sender, open Send, add a file and select the receiving device.",
+          "Check the sender’s name and confirm receipt on the other device."
+        ],
+        "note": "If discovery fails, check local network access for both apps and make sure guest network isolation is off."
+      },
+      "notice": "Installs an AppImage and shortcut. Receiving files requires local network access."
+    }
+  },
+  "frame-commons/xr-tweak": {
+    "ru": {
+      "name": "XR Tweak",
+      "category": "Графика",
+      "summary": "Разрешение, резкость и фовеальный рендеринг для отдельных приложений OpenXR.",
+      "manual": "Сначала соберите слой OpenXR в Docker на ПК. Готовых библиотек ARM64 в релизах нет."
+    },
+    "en": {
+      "name": "XR Tweak",
+      "category": "Graphics",
+      "summary": "Per-app OpenXR resolution, sharpness and foveated rendering.",
+      "manual": "Build the OpenXR layer in Docker on your PC. Releases lack ARM64 libraries."
+    }
+  },
+  "beko-kerbecotton/framecolor": {
+    "ru": {
+      "name": "FrameColor",
+      "category": "Графика",
+      "summary": "Настройка цветов изображения внутри гарнитуры.",
+      "guide": {
+        "steps": [
+          "Сохраните работу и выйдите из игры. Включение коррекции перезапустит SteamVR.",
+          "В «Консоли» Frame Commander выполните `~/.local/bin/framecolorctl enable` и дождитесь запуска SteamVR.",
+          "Откройте «Display Color Adjustment» на панели SteamVR и выберите профиль или вручную настройте цвет."
+        ],
+        "note": "Проверить состояние можно командой `~/.local/bin/framecolorctl status`. Команда отключения `~/.local/bin/framecolorctl disable` также перезапускает SteamVR."
+      },
+      "notice": "Установит панель и выключенный слой коррекции цветов. Включение выполняется через framecolorctl."
+    },
+    "en": {
+      "name": "FrameColor",
+      "category": "Graphics",
+      "summary": "Adjust headset display colors.",
+      "guide": {
+        "steps": [
+          "Save your work and exit the game. Enabling correction restarts SteamVR.",
+          "Run `~/.local/bin/framecolorctl enable` in the Frame Commander console and wait for SteamVR to start.",
+          "Open Display Color Adjustment in SteamVR. Choose a profile or adjust colors manually."
+        ],
+        "note": "Check status with `~/.local/bin/framecolorctl status`. Disabling with `~/.local/bin/framecolorctl disable` also restarts SteamVR."
+      },
+      "notice": "Installs a panel and an inactive color correction layer. Enable it with framecolorctl."
+    }
+  },
+  "breferrari/vr-pixel-refresher": {
+    "ru": {
+      "name": "VR Pixel Refresher",
+      "category": "Графика",
+      "summary": "Проверка экрана и режимы смены цветов. Прочитайте предупреждения автора перед запуском.",
+      "guide": {
+        "steps": [
+          "Откройте «VR Pixel Refresher» в меню приложений. Для проверки экрана начните с однотонных полей «Test fields».",
+          "Выбирайте поле стиком и подтверждайте курком или A. Нажмите B для возврата в меню.",
+          "Для цикла без мерцающего шума выберите «Mixed, no noise» или «White only», затем длительность и яркость. Нажмите «Start»."
+        ],
+        "note": "Режим «Noise» сильно мерцает. Избегайте его при чувствительности к мерцанию. Утилита не устраняет физический износ дисплея."
+      },
+      "notice": "Набор тестов экрана. Некоторые режимы быстро меняют цвета и яркость. Прочитайте предупреждения автора перед запуском."
+    },
+    "en": {
+      "name": "VR Pixel Refresher",
+      "category": "Graphics",
+      "summary": "Display tests and color cycling. Read the author’s warnings before use.",
+      "guide": {
+        "steps": [
+          "Open VR Pixel Refresher from the apps menu. Start with solid colors under Test fields.",
+          "Choose a field with the stick. Confirm with the trigger or A. Press B to return.",
+          "For a cycle without flashing noise, choose Mixed, no noise or White only. Set duration and brightness, then press Start."
+        ],
+        "note": "Noise mode flickers intensely. Avoid it if sensitive to flashing. This tool cannot reverse physical display wear."
+      },
+      "notice": "Display tests. Some modes change colors and brightness rapidly. Read the author’s warnings before use."
+    }
+  },
+  "omuomu0909/betterframe-xp": {
+    "ru": {
+      "name": "BetterFrame XP",
+      "category": "Графика",
+      "summary": "Повышение резкости с помощью AMD CAS и панель управления в SteamVR.",
+      "guide": {
+        "steps": [
+          "Откройте вкладку «BetterFrame XP» на панели SteamVR. Если SteamVR был закрыт, панель появится при следующем запуске.",
+          "Запомните исходное значение резкости. Плавно измените ползунок и сравните читаемость мелкого текста."
+        ],
+        "note": "Эффект виден сразу. Коррекцию взгляда и положения глаз можно включить отдельно. При нежелательном результате верните прежние значения."
+      },
+      "notice": "Установщик собирает панель на гарнитуре (нужны CMake, GCC и заголовки SteamVR). Настройка резкости выполняется отдельно."
+    },
+    "en": {
+      "name": "BetterFrame XP",
+      "category": "Graphics",
+      "summary": "AMD CAS sharpening with a SteamVR control panel.",
+      "guide": {
+        "steps": [
+          "Open BetterFrame XP in SteamVR. If SteamVR was closed the panel appears on next launch.",
+          "Note the initial sharpness. Move the slider gradually and compare small text."
+        ],
+        "note": "Changes appear immediately. Gaze and eye position corrections are separate. Restore previous values if needed."
+      },
+      "notice": "Builds the panel on the headset using CMake, GCC and SteamVR headers. Configure sharpness separately."
+    }
+  },
+  "SylanaZero/steam-frame-lsfg": {
+    "ru": {
+      "name": "LSFG для Frame",
+      "category": "Графика",
+      "summary": "Настройка генерации промежуточных кадров на Steam Frame.",
+      "notice": "Установщик предложит собрать и настроить слой Vulkan. Подготовьте лицензионные файлы Lossless Scaling и сборочные инструменты."
+    },
+    "en": {
+      "name": "LSFG for Frame",
+      "category": "Graphics",
+      "summary": "Configure frame generation on Steam Frame.",
+      "notice": "The installer offers to build and configure a Vulkan layer. Prepare licensed Lossless Scaling files and build tools."
+    }
+  },
+  "wakira/vrsfov": {
+    "ru": {
+      "name": "VRS FOV",
+      "category": "Графика",
+      "summary": "Изменяемая частота затенения с учётом направления взгляда в Linux.",
+      "guide": {
+        "steps": [
+          "В библиотеке Steam откройте свойства нужной игры и найдите «Параметры запуска». Сохраните прежнее значение.",
+          "Если поле пустое, впишите `VRSFOV_ENABLE=1 %command%` и запустите игру. Для игр OpenXR через Proton проверьте дополнительные параметры в инструкции автора."
+        ],
+        "note": "Эффект включается отдельно для каждой игры. Чтобы отключить его, восстановите прежние параметры запуска."
+      },
+      "notice": "Потребуются CMake и компилятор. Установщик соберёт слой Vulkan и добавит службу трекинга. Включение для каждой игры выполняется отдельно."
+    },
+    "en": {
+      "name": "VRS FOV",
+      "category": "Graphics",
+      "summary": "Eye-tracked variable rate shading on Linux.",
+      "guide": {
+        "steps": [
+          "In Steam library game properties, find Launch Options. Save the original value.",
+          "If empty, enter `VRSFOV_ENABLE=1 %command%` and launch the game. For OpenXR via Proton, check additional options in the author’s guide."
+        ],
+        "note": "Enable per game. Restore the original launch options to disable."
+      },
+      "notice": "Requires CMake and a compiler. Builds a Vulkan layer and adds a tracking service. Enable separately for each game."
+    }
+  },
+  "Cogential/frametanium": {
+    "ru": {
+      "name": "Frametanium",
+      "category": "Приложения",
+      "summary": "Установка и обновление приложений на гарнитуре из релизов GitHub.",
+      "guide": {
+        "steps": [
+          "Откройте «Frametanium» в библиотеке Steam гарнитуры. Для поиска приложений нажмите X, для добавления по ссылке — Y.",
+          "Выберите приложение крестовиной и нажмите A. Проверьте источник и выберите версию."
+        ],
+        "note": "Кнопка Start проверяет обновления. Select запускает обновление всех приложений. Для возврата нажмите B."
+      },
+      "notice": "Добавит службу обновлений и приложение в библиотеку. Проверьте прежние версии Port Manager перед установкой."
+    },
+    "en": {
+      "name": "Frametanium",
+      "category": "Apps",
+      "summary": "Install and update headset apps from GitHub releases.",
+      "guide": {
+        "steps": [
+          "Open Frametanium from the headset Steam library. Press X to search or Y to add by link.",
+          "Choose an app with the D-pad and press A. Check its source and select a version."
+        ],
+        "note": "Start checks for updates. Select updates all apps. Press B to return."
+      },
+      "notice": "Adds an update service and a library app. Check previous Port Manager versions first."
+    }
+  },
+  "simplysanatori/FrametaniumPlus": {
+    "ru": {
+      "name": "Frametanium Plus",
+      "category": "Приложения",
+      "summary": "Поиск и обновление приложений из GitHub, GitLab и других источников.",
+      "guide": {
+        "steps": [
+          "В библиотеке Steam на гарнитуре откройте «Frametanium Plus».",
+          "Выберите приложение в «Discover» или вставьте ссылку через «Add App». Проверьте, что приложение появилось в списке.",
+          "Для фоновой проверки и установки обновлений откройте «Settings» → «In the background» → «Check and install»."
+        ],
+        "note": "Фоновое обновление необязательно. Кнопка Select проверяет обновления вручную, а Start запускает обновление всех приложений в менеджере."
+      },
+      "notice": "Установит приложение и команду обновления модулей в домашней папке."
+    },
+    "en": {
+      "name": "Frametanium Plus",
+      "category": "Apps",
+      "summary": "Find and update apps from GitHub, GitLab and other sources.",
+      "guide": {
+        "steps": [
+          "Open Frametanium Plus in the headset Steam library.",
+          "Choose an app in Discover or paste a link via Add App. Check that it appears in the list.",
+          "For background updates open Settings → In the background → Check and install."
+        ],
+        "note": "Background updates are optional. Press Select to check manually or Start to update all managed apps."
+      },
+      "notice": "Installs the app and module update command in your home folder."
+    }
+  },
+  "saphid/chromium-webxr-steam-frame": {
+    "ru": {
+      "name": "Chromium WebXR",
+      "category": "Приложения",
+      "summary": "Браузер Chromium для просмотра сайтов WebXR в шлеме.",
+      "manual": "Рекомендованный запуск браузера WebXR требует ослабления изоляции процесса. Перед установкой изучите параметры запуска и риски в инструкции."
+    },
+    "en": {
+      "name": "Chromium WebXR",
+      "category": "Apps",
+      "summary": "Chromium browser for WebXR sites in the headset.",
+      "manual": "Recommended WebXR launch options reduce process isolation. Review settings and risks in the guide before installing."
+    }
+  },
+  "simplysanatori/AzaharVR": {
+    "ru": {
+      "name": "Azahar VR",
+      "category": "Приложения",
+      "summary": "Эмулятор Nintendo 3DS с поддержкой VR. Для Frame предназначена сборка AzaharFrame.",
+      "guide": {
+        "steps": [
+          "Скопируйте собственные файлы игр в отдельную папку гарнитуры и запустите «Azahar VR» из меню приложений.",
+          "Добавьте папку в список игр эмулятора и выберите игру. При необходимости укажите свои системные файлы."
+        ],
+        "note": "Удерживайте Menu около секунды для вызова меню VR. На вкладке «Games» можно сменить игру, на «Main» — перейти в плоский режим."
+      },
+      "notice": "Установится нативная версия для Frame. Игры и системные файлы добавляются отдельно."
+    },
+    "en": {
+      "name": "Azahar VR",
+      "category": "Apps",
+      "summary": "Nintendo 3DS emulator with VR support. Use the AzaharFrame build on Frame.",
+      "guide": {
+        "steps": [
+          "Copy your own game files to a separate headset folder and launch Azahar VR from the apps menu.",
+          "Add the folder to the emulator’s game list and select a game. Supply your own system files if needed."
+        ],
+        "note": "Hold Menu for about one second to open the VR menu. Use Games to switch games or Main to enter flat mode."
+      },
+      "notice": "Installs the native Frame build. Add games and system files separately."
+    }
+  },
+  "SPD13/CitraVR-steam-frame": {
+    "ru": {
+      "name": "CitraVR",
+      "category": "Приложения",
+      "summary": "Порт эмулятора Nintendo 3DS с поддержкой виртуальной реальности.",
+      "notice": "Подготовится мастер для ARM64. Для установки Android-приложения и файлов данных выполните его шаги в гарнитуре."
+    },
+    "en": {
+      "name": "CitraVR",
+      "category": "Apps",
+      "summary": "Nintendo 3DS emulator port with VR support.",
+      "notice": "Prepares the ARM64 wizard. Follow the steps on the headset to install the Android app and data files."
+    }
+  },
+  "thejerf/baijiSteamVR": {
+    "ru": {
+      "name": "Baiji SteamVR",
+      "category": "Приложения",
+      "summary": "Вариант DolphinXR для запуска приложений GameCube и Wii в VR на Frame.",
+      "guide": {
+        "document": "Readme.md",
+        "steps": [
+          "Перенесите собственные образы игр GameCube или Wii в отдельную папку гарнитуры через «Файлы».",
+          "Откройте «Baiji SteamVR» из меню приложений. В настройках укажите папку игр или выберите «File» → «Open» для одного файла."
+        ],
+        "note": "Запустите игру из списка и проверьте привязки контроллеров. Образы игр в комплект не входят."
+      },
+      "notice": "Установит версию для SteamVR с ярлыком. Собственные игры добавляются отдельно."
+    },
+    "en": {
+      "name": "Baiji SteamVR",
+      "category": "Apps",
+      "summary": "DolphinXR variant for GameCube and Wii apps in VR on Frame.",
+      "guide": {
+        "document": "Readme.md",
+        "steps": [
+          "Use Files to copy your own GameCube or Wii images to a dedicated headset folder.",
+          "Launch Baiji SteamVR from the apps menu. Set a games folder in settings or select File → Open for a single file."
+        ],
+        "note": "Start a game from the list and check controller bindings. No game images are included."
+      },
+      "notice": "Installs the SteamVR version and shortcut. Add your own games separately."
+    }
+  },
+  "tpmullan/steam-frame-android": {
+    "ru": {
+      "name": "Android на Steam Frame",
+      "category": "Приложения",
+      "summary": "Альтернативная среда Android на основе Waydroid.",
+      "manual": "Пользователь выбирает системный образ Android и конфигурацию контейнера Podman. Готовый образ в проект не входит."
+    },
+    "en": {
+      "name": "Android on Steam Frame",
+      "category": "Apps",
+      "summary": "Alternative Android environment based on Waydroid.",
+      "manual": "Select your own Android system image and Podman configuration. No system image included."
+    }
+  },
+  "TheMysticle/bs-manager-steam-frame": {
+    "ru": {
+      "name": "BSManager для Frame",
+      "category": "Приложения",
+      "summary": "Версия менеджера модификаций Beat Saber для ARM64.",
+      "guide": {
+        "steps": [
+          "Откройте «BSManager для Frame» из меню приложений и выберите папку для установки версий Beat Saber.",
+          "В настройках укажите для «Proton folder» каталог Proton Experimental. Обычно путь к нему такой.\n`~/.local/share/Steam/steamapps/common/Proton - Experimental`",
+          "Выберите версию игры в BSManager и проверьте запуск до установки модов."
+        ],
+        "note": "Для нативной сборки есть отдельное поле «Native ARM64 Proton folder». Проверьте раздел про ARM64 в инструкции автора, прежде чем менять параметры запуска Steam."
+      },
+      "notice": "Экспериментальная сборка для Frame. Выбор папки Beat Saber и настройка модов выполняются в приложении."
+    },
+    "en": {
+      "name": "BSManager for Frame",
+      "category": "Apps",
+      "summary": "ARM64 Beat Saber mod manager.",
+      "guide": {
+        "steps": [
+          "Open BSManager for Frame from the apps menu and choose a folder for Beat Saber versions.",
+          "In settings, point Proton folder to Proton Experimental. The usual path is\n`~/.local/share/Steam/steamapps/common/Proton - Experimental`",
+          "Choose a game version in BSManager. Test it before installing mods."
+        ],
+        "note": "Native builds have a separate Native ARM64 Proton folder field. Check the author’s ARM64 instructions before changing Steam launch options."
+      },
+      "notice": "Experimental Frame build. Choose the Beat Saber folder and configure mods in the app."
+    }
+  },
+  "HynoR/frame-vrc": {
+    "ru": {
+      "name": "Frame VRC",
+      "category": "Приложения",
+      "summary": "Инструменты для запуска компьютерной версии VRChat непосредственно на гарнитуре.",
+      "guide": {
+        "steps": [
+          "Завершите VRChat. На панели SteamVR нажмите «+» и откройте «frame-vrc».",
+          "Если хотите перейти на версию для ПК, нажмите «Setup to PCVR Version» и повторным нажатием подтвердите выбор.",
+          "Запустите VRChat из Steam. Дождитесь загрузки выбранной сборки до первого запуска."
+        ],
+        "note": "Установка модуля сама по себе не переключает версию VRChat. Вернуться к сборке для Android можно через ту же панель."
+      },
+      "notice": "Установятся инструменты переключения сборок и панель. Версия игры, дополнительные компоненты и параметры совместимости настраиваются вручную."
+    },
+    "en": {
+      "name": "Frame VRC",
+      "category": "Apps",
+      "summary": "Tools to run PC VRChat directly on the headset.",
+      "guide": {
+        "steps": [
+          "Exit VRChat. Select + in SteamVR and open frame-vrc.",
+          "To switch to the PC build, press Setup to PCVR Version twice to confirm.",
+          "Launch VRChat from Steam. Let the selected build finish downloading before first use."
+        ],
+        "note": "Installing the module alone does not switch VRChat versions. Use the same panel to return to the Android build."
+      },
+      "notice": "Installs build switching tools and a panel. Configure the game version, extra components and compatibility manually."
+    }
+  },
+  "cympfh/vrc-wrist-notifier": {
+    "ru": {
+      "name": "VRC Wrist Notifier",
+      "category": "Приложения",
+      "summary": "Передача уведомлений на запястье в VRChat. С версии 0.6 работает на ПК.",
+      "manual": "Начиная с версии 0.6 автор устанавливает компонент только на ПК. На гарнитуру ничего ставить не нужно."
+    },
+    "en": {
+      "name": "VRC Wrist Notifier",
+      "category": "Apps",
+      "summary": "Wrist notifications for VRChat. Runs on PC since version 0.6.",
+      "manual": "Since version 0.6 this component runs only on PC. No headset installation required."
+    }
+  },
+  "Blackskydk/steam-frame-notify": {
+    "ru": {
+      "name": "Steam Frame Notify",
+      "category": "Приложения",
+      "summary": "Уведомления с iPhone на панели SteamVR.",
+      "guide": {
+        "steps": [
+          "Запустите Frame Notify из меню приложений гарнитуры и откройте «Phone Notifications» → «Pair an iPhone» на панели SteamVR.",
+          "На iPhone откройте «Настройки» → «Bluetooth» и выберите Frame. Сравните шестизначные коды и подтвердите сопряжение на обоих устройствах.",
+          "На iPhone нажмите ⓘ рядом с Frame и включите «Делиться системными уведомлениями». В гарнитуре нажмите «Done»."
+        ],
+        "note": "Проверьте новое уведомление в панели. Автозапуск выключен, его можно включить через шестерёнку в «Phone Notifications»."
+      },
+      "notice": "Установит приложение без автозапуска. Выполните сопряжение с iPhone в гарнитуре."
+    },
+    "en": {
+      "name": "Steam Frame Notify",
+      "category": "Apps",
+      "summary": "iPhone notifications in the SteamVR dashboard.",
+      "guide": {
+        "steps": [
+          "Launch Frame Notify from the headset menu and open Phone Notifications → Pair an iPhone in SteamVR.",
+          "On iPhone, open Settings → Bluetooth and select Frame. Compare the six-digit codes and confirm on both devices.",
+          "Tap ⓘ next to Frame on your iPhone. Enable Share System Notifications and press Done in the headset."
+        ],
+        "note": "Check for a new notification. Autostart is off. Enable it from the gear in Phone Notifications."
+      },
+      "notice": "Installs without autostart. Pair your iPhone on the headset."
+    }
+  },
+  "AstronautCheetah/frame-tweaks": {
+    "ru": {
+      "name": "Frame Tweaks",
+      "category": "Система",
+      "summary": "Набор настроек Steam Frame с выборочной установкой изменений.",
+      "notice": "Меню установки откроется в режиме рабочего стола. Выберите изменения самостоятельно. Отдельные настройки требуют прав администратора."
+    },
+    "en": {
+      "name": "Frame Tweaks",
+      "category": "System",
+      "summary": "Steam Frame tweaks you can install individually.",
+      "notice": "Setup opens in desktop mode. Choose changes manually. Some settings require administrator rights."
+    }
+  },
+  "lhns/steam-frame-nix": {
+    "ru": {
+      "name": "Steam Frame Nix",
+      "category": "Система",
+      "summary": "Модули Nix Home Manager с настройками и исправлениями для SteamOS.",
+      "notice": "Мастер настраивает Nix, окружение оболочки и службы. Уточните место установки и используемые профили."
+    },
+    "en": {
+      "name": "Steam Frame Nix",
+      "category": "System",
+      "summary": "Nix Home Manager modules with SteamOS settings and fixes.",
+      "notice": "The wizard configures Nix, shell environment and services. Check installation location and selected profiles."
+    }
+  },
+  "curiousjtuber/curiousj-framekit": {
+    "ru": {
+      "name": "FrameKit",
+      "category": "Система",
+      "summary": "Сценарии настройки рабочего стола, Tailscale и Distrobox.",
+      "notice": "Настраивает среду разработчика, оболочку и загрузку инструментов. Проверьте перечень изменений на экране гарнитуры."
+    },
+    "en": {
+      "name": "FrameKit",
+      "category": "System",
+      "summary": "Scripts for desktop, Tailscale and Distrobox setup.",
+      "notice": "Configures a development environment, shell and tool downloads. Review the changes on your headset."
+    }
+  },
+  "konsti219/frame-monado": {
+    "ru": {
+      "name": "Frame Monado",
+      "category": "Система",
+      "summary": "Экспериментальная среда OpenXR Monado на самой гарнитуре.",
+      "manual": "Проект заменяет компоненты среды OpenXR. Требует собственной сборки и сценария развёртывания через just на ПК."
+    },
+    "en": {
+      "name": "Frame Monado",
+      "category": "System",
+      "summary": "Experimental on-headset Monado OpenXR runtime.",
+      "manual": "Replaces OpenXR runtime components. Build and deploy using just on your PC."
+    }
+  },
+  "konsti219/frame-shell": {
+    "ru": {
+      "name": "Frame Shell",
+      "category": "Система",
+      "summary": "Экспериментальная оболочка на Monado. Меняет привычный способ запуска VR.",
+      "manual": "Модуль заменяет оболочку VR и требует прав администратора. Убедитесь, что знаете, как вернуть штатное окружение."
+    },
+    "en": {
+      "name": "Frame Shell",
+      "category": "System",
+      "summary": "Experimental Monado shell. Changes how VR starts.",
+      "manual": "Replaces the VR shell and requires administrator rights. Make sure you know how to restore the stock environment."
+    }
+  },
+  "vr-hunter/frame_wifi_scan_fix": {
+    "ru": {
+      "name": "Wi-Fi Scan Fix",
+      "category": "Система",
+      "summary": "Изменяет фоновое сканирование Wi-Fi на гарнитуре. Возможен разрыв соединения.",
+      "notice": "Изменяет системную конфигурацию Wi-Fi с правами администратора. После подтверждения в гарнитуре сеть и SSH могут отключиться."
+    },
+    "en": {
+      "name": "Wi-Fi Scan Fix",
+      "category": "System",
+      "summary": "Changes headset Wi-Fi background scanning. May interrupt connections.",
+      "notice": "Changes system Wi-Fi settings as administrator. Confirming on the headset may disconnect networking and SSH."
+    }
+  },
+  "SeanKuipers/frametoolbox": {
+    "ru": {
+      "name": "Frame Toolbox",
+      "category": "Система",
+      "summary": "Системные утилиты для гарнитуры с интерфейсом Qt Quick.",
+      "guide": {
+        "steps": [
+          "В гарнитуре откройте рабочий стол SteamOS и запустите «Frame Toolbox» из меню приложений.",
+          "Выберите «Device Info». В окне должны появиться сведения о системе, архитектуре процессора и версии ядра."
+        ],
+        "note": "Это отдельное окно рабочего стола. Включать службу или искать вкладку на панели SteamVR не требуется."
+      },
+      "notice": "Соберёт программу на гарнитуре и добавит ярлык в меню приложений рабочего стола. Нужны компилятор C++20, CMake 3.21+, Ninja и Qt 6.5+ с модулями разработки Quick и Quick Controls 2."
+    },
+    "en": {
+      "name": "Frame Toolbox",
+      "category": "System",
+      "summary": "Qt Quick system utilities for the headset.",
+      "guide": {
+        "steps": [
+          "Open the SteamOS desktop on the headset and launch Frame Toolbox from the apps menu.",
+          "Select Device Info to see the system, CPU architecture and kernel version."
+        ],
+        "note": "This is a desktop window. No service or SteamVR tab is required."
+      },
+      "notice": "Builds on the headset and adds a desktop apps menu shortcut. Requires a C++20 compiler, CMake 3.21+, Ninja and Qt 6.5+ with Quick and Quick Controls 2 development modules."
+    }
+  },
+  "redneptun/zerotier-steamframe": {
+    "ru": {
+      "name": "ZeroTier для Frame",
+      "category": "Система",
+      "summary": "Подключение гарнитуры к виртуальной сети ZeroTier.",
+      "notice": "Потребуется подтвердить системное разрешение для сетевого компонента и выбрать свою сеть ZeroTier."
+    },
+    "en": {
+      "name": "ZeroTier for Frame",
+      "category": "System",
+      "summary": "Connect the headset to a ZeroTier virtual network.",
+      "notice": "Approve system permissions for networking and choose your ZeroTier network."
+    }
+  },
+  "SaberMage/tailscale-on-frame": {
+    "ru": {
+      "name": "Tailscale на Frame",
+      "category": "Система",
+      "summary": "Настройка Tailscale с сохранением после обновлений SteamOS.",
+      "notice": "Потребуется доступ администратора для службы и вход в аккаунт Tailscale на устройстве."
+    },
+    "en": {
+      "name": "Tailscale on Frame",
+      "category": "System",
+      "summary": "Tailscale setup that persists across SteamOS updates.",
+      "notice": "Requires administrator access for the service and Tailscale sign-in on the device."
+    }
+  },
+  "WooTHaX/steam-frame-flatpak-perm-manager": {
+    "ru": {
+      "name": "Flatpak Permission Manager",
+      "category": "Система",
+      "summary": "Просмотр и изменение разрешений приложений Flatpak на гарнитуре.",
+      "guide": {
+        "steps": [
+          "На рабочем столе Frame откройте «Flatpak Permission Manager» из меню приложений. В появившемся терминале выберите приложение из списка.",
+          "Просмотрите его текущие разрешения. Выберите только нужный доступ и подтвердите изменение по подсказке в терминале."
+        ],
+        "note": "Заново откройте выбранное приложение и проверьте доступ. При установке менеджера разрешения других программ не меняются."
+      },
+      "notice": "Добавит программу управления разрешениями Flatpak в меню гарнитуры. Запуск в терминале. Сами разрешения при установке не изменяются."
+    },
+    "en": {
+      "name": "Flatpak Permission Manager",
+      "category": "System",
+      "summary": "View and edit Flatpak app permissions on the headset.",
+      "guide": {
+        "steps": [
+          "Open Flatpak Permission Manager from the Frame desktop apps menu. Select an app in the terminal.",
+          "Review its current permissions. Choose only the access you need and confirm at the terminal prompt."
+        ],
+        "note": "Reopen the app and check access. Installing the manager does not change other apps’ permissions."
+      },
+      "notice": "Adds a terminal-based Flatpak permission manager to the headset apps menu. Installation does not change permissions."
+    }
+  },
+  "wakira/Frame-Tune": {
+    "ru": {
+      "name": "Frame Tune",
+      "category": "Система",
+      "summary": "Настройка предельной частоты CPU в панели SteamVR. Влияет на нагрев и расход батареи.",
+      "notice": "Потребуются права администратора и компилятор. Перед изменением частоты процессора проверьте охлаждение и инструкцию."
+    },
+    "en": {
+      "name": "Frame Tune",
+      "category": "System",
+      "summary": "Limit CPU frequency from the SteamVR dashboard. Affects heat and battery life.",
+      "notice": "Requires administrator rights and a compiler. Check cooling and read the guide before changing CPU frequency."
+    }
+  }
+}
