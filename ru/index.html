@@ -95,8 +95,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="../assets/frame.ico">
-  <link rel="stylesheet" href="../site.css">
-  <link rel="preload" as="image" href="../assets/about.png">
+  <link rel="stylesheet" href="../site.css?v=art2">
   <script defer src="../site.js"></script>
 </head>
 <body id="top">
@@ -130,7 +129,10 @@
 </header>
 <main>
   <section class="hero">
-    <div class="art"></div>
+    <picture class="art" aria-hidden="true">
+      <source media="(prefers-reduced-motion: reduce)" srcset="../assets/about.png">
+      <img src="../assets/commander.gif" alt="" width="1517" height="1037" fetchpriority="high">
+    </picture>
     <div class="wrap intro">
       <a class="version" data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><i></i><span>Последний выпуск</span><b data-version>v0.6.2</b><svg><use href="#next"/></svg></a>
       <h1>Frame <br><span>Commander</span></h1>
