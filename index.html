@@ -7,24 +7,24 @@
   <title>Frame Commander — Steam Frame Manager for Windows and Linux</title>
   <meta name="application-name" content="Frame Commander">
   <meta name="author" content="alferiko">
-  <meta name="description" content="Free Steam Frame manager for Windows and Linux. Install 90 community modules in two clicks, launch games, transfer files and stream headset video with audio.">
+  <meta name="description" content="Install games from your Meta Quest library on Steam Frame. Add 90 community modules in two clicks, transfer files and stream headset video on Windows and Linux.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Frame Commander">
   <meta property="og:url" content="https://alferiko.github.io/FrameCommander/">
   <meta property="og:title" content="Frame Commander — Steam Frame Manager for Windows and Linux">
-  <meta property="og:description" content="Free Steam Frame manager for Windows and Linux. Install 90 community modules in two clicks, launch games, transfer files and stream headset video with audio.">
+  <meta property="og:description" content="Install games from your Meta Quest library on Steam Frame. Add 90 community modules in two clicks, transfer files and stream headset video on Windows and Linux.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
-  <meta property="og:image" content="https://alferiko.github.io/FrameCommander/assets/about.png">
+  <meta property="og:image" content="https://alferiko.github.io/FrameCommander/assets/about.png?v=hc3">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="2172">
-  <meta property="og:image:height" content="724">
+  <meta property="og:image:width" content="2048">
+  <meta property="og:image:height" content="682">
   <meta property="og:image:alt" content="Frame Commander artwork featuring a headcrab wearing a Steam Frame headset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Frame Commander — Steam Frame Manager for Windows and Linux">
-  <meta name="twitter:description" content="Free Steam Frame manager for Windows and Linux. Install 90 community modules in two clicks, launch games, transfer files and stream headset video with audio.">
-  <meta name="twitter:image" content="https://alferiko.github.io/FrameCommander/assets/about.png">
+  <meta name="twitter:description" content="Install games from your Meta Quest library on Steam Frame. Add 90 community modules in two clicks, transfer files and stream headset video on Windows and Linux.">
+  <meta name="twitter:image" content="https://alferiko.github.io/FrameCommander/assets/about.png?v=hc3">
   <meta name="twitter:image:alt" content="Frame Commander artwork featuring a headcrab wearing a Steam Frame headset">
   <link rel="canonical" href="https://alferiko.github.io/FrameCommander/">
   <link rel="alternate" hreflang="en" href="https://alferiko.github.io/FrameCommander/">
@@ -38,8 +38,8 @@
     "name": "Frame Commander",
     "alternateName": "FrameCommander",
     "url": "https://alferiko.github.io/FrameCommander/",
-    "description": "Free Steam Frame manager for Windows and Linux. Install 90 community modules in two clicks, launch games, transfer files and stream headset video with audio.",
-    "image": "https://alferiko.github.io/FrameCommander/assets/about.png",
+    "description": "Install games from your Meta Quest library on Steam Frame. Add 90 community modules in two clicks, transfer files and stream headset video on Windows and Linux.",
+    "image": "https://alferiko.github.io/FrameCommander/assets/about.png?v=hc3",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": [
       "Windows x64",
@@ -72,6 +72,7 @@
       "https://alferiko.github.io/FrameCommander/assets/tools-en.png"
     ],
     "featureList": [
+      "Install compatible games from your Meta Quest library on Steam Frame",
       "150 Steam Frame community modules",
       "Two-click installation for 90 modules",
       "SFTP file transfers",
@@ -95,7 +96,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/frame.ico">
-  <link rel="stylesheet" href="site.css?v=art2">
+  <link rel="stylesheet" href="site.css?v=quest3">
   <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -117,6 +118,7 @@
     <a class="brand" href="#top"><img src="assets/frame.ico" alt="" width="38" height="38">Frame Commander</a>
     <nav>
       <a href="#modules">Modules</a>
+      <a href="#quest">Meta Quest</a>
       <a href="#overview">Overview</a>
       <a href="#download">Download</a>
       <a href="#start">Get started</a>
@@ -130,13 +132,13 @@
 <main>
   <section class="hero">
     <picture class="art" aria-hidden="true">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/about.png">
-      <img src="assets/commander.gif" alt="" width="1517" height="1037" fetchpriority="high">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/about.png?v=hc3">
+      <img src="assets/commander.gif?v=hc3" alt="" width="1516" height="1037" fetchpriority="high">
     </picture>
     <div class="wrap intro">
       <a class="version" data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><i></i><span>Latest release</span><b data-version>v0.6.3</b><svg><use href="#next"/></svg></a>
       <h1>Frame <br><span>Commander</span></h1>
-      <p>Manage Steam Frame from your desktop. Launch games, move files and see how your headset is running.</p>
+      <p>Manage Steam Frame from your desktop. Install games from your <a href="#quest">Meta Quest library</a>, move files and monitor your headset.</p>
       <div class="ctas">
         <a class="primary" id="primary" data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Setup-x64.exe"><svg><use href="#windows"/></svg><span>Download for Windows</span></a>
         <a class="secondary" href="#download"><span>All downloads</span><svg><use href="#arrow"/></svg></a>
@@ -157,6 +159,19 @@
       <a class="guide" href="https://github.com/alferiko/FrameCommander#community-modules"><span>Module guide</span> <svg><use href="#arrow"/></svg></a>
     </div>
     <button type="button" class="shot" id="moduleZoom" aria-label="Enlarge module catalog screenshot"><img src="assets/modules-en.png" alt="Steam Frame community modules with Install buttons and GitHub star counts" width="1513" height="1045" id="moduleImage"><span><svg><use href="#expand"/></svg></span></button>
+  </section>
+  <section class="wrap quest" id="quest" aria-labelledby="quest-title">
+    <div class="questCopy">
+      <div class="kicker">Experimental feature</div>
+      <h2 id="quest-title">Your Meta Quest library on Steam Frame</h2>
+      <p>Install compatible games you already own. Commander downloads the game and its extra files from Meta and adds it to Steam on your headset.</p>
+      <a class="guide" href="https://github.com/alferiko/FrameCommander/blob/main/.github/README.md#install-games-from-your-meta-quest-library">Quest installation guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <ol>
+      <li><h3>Connect your library</h3><p>Open the Meta tab and follow the built-in guide to get a token for your account.</p></li>
+      <li><h3>Check compatibility</h3><p>Open Details to see which version FramePort has tested. Some games require Quest services.</p></li>
+      <li><h3>Install and play</h3><p>Select Install, review the settings and confirm. Launch the game from Steam.</p></li>
+    </ol>
   </section>
   <section class="wrap overview" id="overview">
     <div class="line"><h2>Inside Frame Commander</h2><span></span></div>
