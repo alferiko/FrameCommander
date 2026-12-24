@@ -6,6 +6,7 @@
   <a href="./README.md">English</a> · <strong>Русский</strong><br>
   <a href="https://alferiko.github.io/FrameCommander/ru/"><strong>Сайт Frame Commander</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/alferiko/FrameCommander/releases/latest"><strong>Последний выпуск</strong></a> &nbsp;·&nbsp;
+  <a href="#установка-игр-из-библиотеки-meta-quest">Игры Meta Quest</a> &nbsp;·&nbsp;
   <a href="../README.md">Руководство</a> &nbsp;·&nbsp;
   <a href="../BUILD.md">Сборка из исходников</a> &nbsp;·&nbsp;
   <a href="https://github.com/alferiko/FrameCommander/issues">Сообщить об ошибке</a>
@@ -15,16 +16,28 @@
 
 **[150 модулей для Steam Frame](#модули-сообщества)** · 90 устанавливаются в два клика.
 
-## Скачать 0.6.2
+## Скачать 0.6.3
 
 | Сборка | Когда выбрать |
 | --- | --- |
-| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
-| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
-| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
-| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
+| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
+| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
+| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
+| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
 
-Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.2) · [Установка в Windows](../setup/README.md)
+Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.3) · [Установка в Windows](../setup/README.md)
+
+## Установка игр из библиотеки Meta Quest
+
+**Устанавливайте на Steam Frame совместимые игры, которые вы уже купили для Quest.** Frame Commander скачает игру и дополнительные файлы из Meta, перенесёт их на гарнитуру и добавит ярлык с обложкой в библиотеку Steam.
+
+1. Откройте **Meta → Как получить токен для библиотеки Quest**. Введите токен своего аккаунта, разрешите проверку покупок и нажмите **Подключить**.
+2. Подключите Steam Frame. Выберите игру и нажмите **Подробнее**, чтобы узнать, какую версию проверило сообщество FramePort.
+3. Нажмите **Установить**. Проверьте версию игры и настройку **Применить профиль FramePort**, если профиль доступен. Подтвердите установку. Когда она завершится, нажмите **Играть** или откройте игру в Steam на гарнитуре.
+
+Доступ к библиотеке экспериментальный. Проверки лицензии сохраняются. Некоторым играм нужны службы Quest, недоступные на Steam Frame.
+
+[Подробная инструкция по подключению Meta и установке игр](../README.md#покупки-quest)
 
 ## Модули сообщества
 
@@ -65,7 +78,7 @@
 ## Возможности
 
 - **Файлы в обе стороны.** Перетаскивайте папки между панелями, просматривайте картинки и выбирайте, как поступить с совпадающими именами. На гарнитуре можно менять права доступа и владельца.
-- **Игры и приложения.** Просматривайте каталог Steam, запускайте и завершайте игры. Добавляйте приложения Linux, Windows через Proton и Android. Доступны F-Droid, Flatpak и экспериментальный импорт покупок из Meta. Совместимость зависит от игры.
+- **Игры и приложения.** Просматривайте каталог Steam, запускайте и завершайте игры. Добавляйте приложения Linux, Windows через Proton и Android. Доступны каталоги F-Droid и Flatpak.
 - **Трансляции.** Передавайте изображение и звук в OBS или Discord. Доступны режимы до 1080p и 60 кадров/с, а при поддержке устройством — аппаратное кодирование Qualcomm Iris. В гарнитуре можно открыть рабочий стол ПК и видео VR180/360.
 - **Диагностика.** Сравнивайте задержку и скорость передачи данных по разным соединениям. Следите за уровнем шума, занятостью канала, нагрузкой, температурой и расходом батареи. Набор показателей зависит от драйверов.
 - **Обслуживание SteamOS.** Открывайте несколько вкладок SSH, используйте клавиатуру и тачпад с ПК. Копируйте снимки и видео, экспортируйте клипы и сохраняйте резервные копии поддерживаемых игр и настроек.

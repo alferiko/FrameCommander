@@ -6,6 +6,7 @@
   <strong>English</strong> · <a href="./README.ru.md">Русский</a><br>
   <a href="https://alferiko.github.io/FrameCommander/"><strong>Frame Commander website</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/alferiko/FrameCommander/releases/latest"><strong>Latest release</strong></a> &nbsp;·&nbsp;
+  <a href="#install-games-from-your-meta-quest-library">Meta Quest games</a> &nbsp;·&nbsp;
   <a href="#first-connection">First connection</a> &nbsp;·&nbsp;
   <a href="../BUILD.md#english">Build from source</a> &nbsp;·&nbsp;
   <a href="https://github.com/alferiko/FrameCommander/issues">Report an issue</a>
@@ -15,16 +16,26 @@
 
 **[150 Steam Frame modules](#community-modules)** · Install 90 in two clicks.
 
-## Download 0.6.2
+## Download 0.6.3
 
 | Package | When to choose it |
 | --- | --- |
-| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
-| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
-| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
-| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/FrameCommander-0.6.2-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
+| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
+| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
+| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
+| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
 
-All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.2/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.2) · [Windows setup](../setup/README.md)
+All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.3) · [Windows setup](../setup/README.md)
+
+## Install games from your Meta Quest library
+
+**Play compatible Quest games you already own on Steam Frame.** Frame Commander downloads the game and its additional files from Meta, transfers them to the headset and adds a shortcut with cover art to your Steam library.
+
+1. Open **Meta** and follow **How to get a Quest library token**. Enter your own token, allow Commander to check your purchases and select **Connect**.
+2. Connect your Steam Frame. Choose a game and open **Details** to see which version the FramePort community has tested.
+3. Select **Install**, check the game version and review the **Apply FramePort profile** option if a profile is available. Confirm the installation, then select **Play** or launch the game from Steam on your headset.
+
+Quest library access is experimental. License checks still apply. Some titles require Quest services that Steam Frame lacks.
 
 ## Community modules
 
@@ -65,7 +76,7 @@ Pin the sensors you care about to the home screen. Check controller batteries an
 ## What you can do
 
 - **Move files both ways.** Drag folders between the PC and headset, preview images and decide whether to overwrite, skip or keep both files. Change permissions and ownership on SteamOS.
-- **Manage games and apps.** Browse Steam, launch or stop installed games and add Linux, Proton and Android titles. Explore F-Droid, Flatpak and experimental imports from your own Meta library. Compatibility varies by title.
+- **Manage games and apps.** Browse Steam, launch or stop installed games and add Linux, Proton and Android titles. Explore F-Droid and Flatpak apps.
 - **Share a session.** Mirror the headset with audio for OBS or Discord. Choose up to 1080p and 60 FPS, with Qualcomm Iris hardware encoding where available. View the PC desktop in VR or open a VR180/360 video.
 - **Find a bottleneck.** Compare latency and transfer rates across connections. Check the Wi-Fi noise floor and channel utilization alongside CPU, GPU and battery readings. Available metrics depend on the drivers.
 - **Work on SteamOS.** Use multiple interactive SSH terminals, send keystrokes or move the pointer remotely. Import screenshots and recordings, export clips and back up supported saves and settings.

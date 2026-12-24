@@ -4,7 +4,7 @@
 
 [Сайт Frame Commander](https://alferiko.github.io/FrameCommander/ru/) · [Скачать выпуск](https://github.com/alferiko/FrameCommander/releases/latest) · [Сборка и выпуск](BUILD.md) · [Безопасность](SECURITY.md) · [Лицензия MIT](LICENSE) · [Сторонние материалы](THIRD_PARTY_NOTICES.md)
 
-**English** · Manage Steam Frame over SSH and SFTP. Browse files, launch games, monitor sensors, stream video and manage community modules. [Windows setup](setup/README.md) · [Linux preview](linux/README.md) · [Build from source](BUILD.md#english)
+**English** · Manage Steam Frame over SSH and SFTP. Install compatible games from your Meta Quest library, browse files, monitor sensors, stream video and manage community modules. [Windows setup](setup/README.md) · [Linux preview](linux/README.md) · [Build from source](BUILD.md#english)
 
 Управляйте Steam Frame с компьютера по Wi-Fi, через адаптер Valve или USB-C. Переносите файлы, запускайте игры, следите за показателями гарнитуры и транслируйте изображение. Интерфейс доступен на русском и английском языках.
 
@@ -308,6 +308,8 @@ Commander запускает через SSH временный обработч�
 Команда **F-Droid → Импорт игры** открывает выбор APK, набора APK с файлами OBB или архива XAPK, APKS, APKM либо ZIP. Укажите основной APK и выберите Lepton. Для дополнительных пакетов откройте приложение на гарнитуре, затем **Экран Android → Установить дополнительные APK и OBB**. Потребуется имя папки игры в `~/devkit-game`. Набор APK должен соответствовать устройству и приложению.
 
 ### Покупки Quest
+
+**Установка игр из библиотеки Meta Quest на Steam Frame** доступна на вкладке **Meta**. Commander скачает совместимую игру со всеми дополнительными файлами и добавит её в библиотеку Steam на гарнитуре. Перед установкой откройте **Подробнее** на карточке игры и сверьте версию с данными FramePort.
 
 1. В главном меню откройте **Meta → Как получить токен для библиотеки Quest**. Справка и просмотр библиотеки доступны без подключения к гарнитуре.
 2. Войдите в [панель Meta Horizon](https://developers.meta.com/vr/manage/) с аккаунтом, которому принадлежат игры. Выберите **Account → Account settings → Get Oculus platform utility token → Generate token**. Если доступна только официальная утилита для Windows, выполните `.\ovr-platform-util.exe get-access-token` в PowerShell в её папке и следуйте запросам самой утилиты. [Инструкция Meta по пользовательскому токену](https://developers.meta.com/vr/resources/publish-reference-platform-command-line-utility/).
