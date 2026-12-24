@@ -828,7 +828,8 @@ internal sealed partial class MainForm
                     !list[slot].TryGetProperty("metaId",out var id)||id.GetString()!=S("id"))
                     throw new IOException(L10n.T("native.refreshYourLibraryAndSelectAn"));
                 repairingGame=true;
-                try{return await Task.Run(()=>meta.Repair(device,list[slot]));}
+                bool repairLaunch=B("repairLaunch");
+                try{return await Task.Run(()=>meta.Repair(device,list[slot],repairLaunch));}
                 finally{repairingGame=false;}
             }
             if(op=="metaInstall"){

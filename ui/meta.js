@@ -116,6 +116,11 @@ async function metaLibraryPage(ctx){
     }
   }
   const reopen=()=>{if(ctx.live())renderTool('metaLibrary')}
+  function launchMessage(result){
+    if(result?.state==='ok')return tr('meta.framePortVerified')
+    if(result?.state==='custom')return tr('meta.framePortCustom')
+    return tr('meta.framePortRetry')
+  }
   function shortcutMessage(result){
     if(result?.state==='custom')return tr('meta.steamAlreadyHasADifferentTitle')
     if(result?.state!=='ok')return tr('meta.steamDidNotConfirmTheChanges')
@@ -255,6 +260,7 @@ async function metaLibraryPage(ctx){
         ${hint?'<span class="profileHint">'+esc(hint)+'</span>':''}
         <div class="gameActions">${action}<button class="gray" data-quest-info="${g.id}">${tr('steam.details')}</button>
         ${apply?`<button class="blue applyProfile" data-quest-profile="${g.id}">${tr('meta.applyProfile')}</button>`:''}
+        ${found?.metaProfile&&!found.metaLegacy?`<button class="gray" data-quest-launch-fix="${g.id}">${tr('meta.repairLaunch')}</button>`:''}
         ${found?.metaNeedsShortcut&&!found.metaLegacy?`<button class="gray" data-quest-repair="${g.id}">${tr('meta.updateSteamArtwork')}</button>`:''}</div></div></article>`
     }).join('')||empty(state.items.length?tr('meta.noMatchesChangeYourSearchOr'):tr('meta.metaReturnedNoAvailableQuestGames'),false,'game')
     all('#metaRows [data-meta-cover]').forEach(bind)
@@ -299,7 +305,7 @@ async function metaLibraryPage(ctx){
       return closed
     }
     if(!online||busy)return
-    const id=button.dataset.quest||button.dataset.launchQuest||button.dataset.questRepair||button.dataset.questProfile
+    const id=button.dataset.quest||button.dataset.launchQuest||button.dataset.questRepair||button.dataset.questLaunchFix||button.dataset.questProfile
     const game=byId.get(id)
     if(!game)return
     run(async()=>{
@@ -308,17 +314,18 @@ async function metaLibraryPage(ctx){
         if(button.dataset.launchQuest){
           if(!item.launchId)throw new Error(tr('meta.steamShortcutMissingForThisGame'))
           if(await playGame(item,true))notify(tr('meta.launchRequestedInSteam'))
-        }else if(button.dataset.questRepair){
-          const change=item.metaLegacy?tr('meta.closeTheGameTheAssetsFolder'):''
-          const artwork=item.metaNeedsShortcut?tr('meta.theMetaTitleAndCoverWill'):''
+        }else if(button.dataset.questRepair||button.dataset.questLaunchFix){
+          const repairLaunch=!!button.dataset.questLaunchFix
+          const change=repairLaunch?tr('meta.repairLaunchDetails'):item.metaLegacy?tr('meta.closeTheGameTheAssetsFolder'):''
+          const artwork=!repairLaunch&&item.metaNeedsShortcut?tr('meta.theMetaTitleAndCoverWill'):''
           if(!await dialog(tr('meta.update')+game.title+tr('app.closeQuote')+'?', [change,artwork].filter(Boolean).join('\n\n'),tr('app.continue')))return
           if(!ctx.live()||!online||busy)return
           busy=true;sync()
           try{
             problem(tr('meta.checkingInstallationAndSteamShortcut'))
-            const result=await call('metaRepair',{id,slot:item.slot,confirmed:true})
+            const result=await call('metaRepair',{id,slot:item.slot,confirmed:true,repairLaunch})
             problem('')
-            notify([result.count?`${tr('meta.filesReadyToLaunch')} `+result.count+'.':'',result.decorate?shortcutMessage(result.shortcut):''].filter(Boolean).join(' '))
+            notify([result.count?`${tr('meta.filesReadyToLaunch')} `+result.count+'.':'',repairLaunch?launchMessage(result.launch):result.decorate?shortcutMessage(result.shortcut):''].filter(Boolean).join(' '))
             panes.remote.ready=false
             reopen()
           }finally{busy=false;sync()}
@@ -334,7 +341,7 @@ async function metaLibraryPage(ctx){
       const applying=!!item
       const sizeWarning=(applying?detail.apkVerified:detail.verified)?'':'\n\n<strong>'+esc(tr('meta.sizeOnlyWarning'))+'</strong>'
       const selected=compatibility?.newer?'disabled':compatibility?.status==='unsupported'?'':'checked'
-      const setup=tr('meta.frameportWillApplyLaunchSettingsAnd')
+      const setup=tr('meta.frameportWillApplyLaunchSettingsAnd')+' '+tr('meta.framePortAutoLaunch')
       if(applying){
         if(!compatibility||compatibility.package!==item.metaPackage||compatibility.newer||detail.build!==item.metaBuild)
           throw new Error(tr('meta.noProfileMatchesTheInstalledVersion'))
@@ -353,7 +360,10 @@ async function metaLibraryPage(ctx){
       $('cancel').hidden=false
       try{
         const result=await call('metaInstall',{id,build:detail.build,patch,profileUpdate:applying,confirmed:true,slot:item?.slot})
-        notify((applying?tr('meta.profileAppliedTo')+game.title+tr('app.closeQuote')+'. ':result.profile?`${tr('meta.gameInstalledWithAFrameportProfile')} `:`${tr('meta.gameInstalledOnHeadset')} `)+shortcutMessage(result.shortcut))
+        const installedText=applying?tr('meta.profileAppliedTo')+game.title+tr('app.closeQuote')+'.':result.profile?tr('meta.gameInstalledWithAFrameportProfile'):tr('meta.gameInstalledOnHeadset')
+        if(patch&&result.launch?.state!=='ok'){
+          await dialog(game.title,esc(installedText)+'\n\n'+esc(launchMessage(result.launch)))
+        }else notify([installedText,patch?launchMessage(result.launch):'',shortcutMessage(result.shortcut)].filter(Boolean).join(' '))
         panes.remote.ready=false
         reopen()
       }finally{

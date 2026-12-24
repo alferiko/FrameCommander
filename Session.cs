@@ -155,11 +155,15 @@ internal sealed partial class Session : IDisposable
         var source=Resources.Read(file);
         if(file is "input.py" or "screen.py") source=Resources.Read("display_targets.py")+"\n"+source;
         if(file=="monitor.py") source=Resources.Read("wifi.py")+"\n"+source;
-        if(file is "community.py" or "fp_install.py" or "screen.py"){
+        if(file is "community.py" or "fp_install.py" or "screen.py" or "quest_shortcut.py"){
             // The SSH exec request must fit one SSH.NET packet, including the inventory and helpers.
-            source=file=="screen.py"?"MIRROR_SOURCE="+JsonSerializer.Serialize(Resources.Read("mirror.py"))+"\n"+
+            if(file=="quest_shortcut.py"){
+                source="SHORTCUT_SOURCES="+JsonSerializer.Serialize(args.Select(Encode))+"\nimport sys\nsys.argv[1:]=SHORTCUT_SOURCES\n"+source;
+                args=[];
+            }else source=file=="screen.py"?"MIRROR_SOURCE="+JsonSerializer.Serialize(Resources.Read("mirror.py"))+"\n"+
                     Resources.Read("iris.py")+"\n"+source:
                 file=="community.py"?Resources.Read("community_inventory.py")+"\n"+source:
+                "ASSET_SOURCE="+JsonSerializer.Serialize(Resources.Read("fp_assets.py"))+"\n"+
                 "DEVKIT_SOURCES="+JsonSerializer.Serialize(new[]{Resources.Read("devkit.py"),
                     Resources.Read("devkit_utils.py"),Resources.Read("steam-client-create-shortcut")})+"\n"+source;
             using var buffer=new MemoryStream();
@@ -315,15 +319,15 @@ internal sealed partial class Session : IDisposable
         return doc.RootElement.Clone();
     }
 
-    public async Task<JsonElement> QuestShortcut(string id, string folder, MetaStore.StoreCard card)
+    public async Task<JsonElement> QuestShortcut(string id, string folder, MetaStore.StoreCard card, bool launchOnly=false)
     {
         // Artwork can be several MB. Keep it out of the command line and pass only public metadata.
         using var cmd = ssh.CreateCommand(Python("quest_shortcut.py", Resources.Read("library.py"), Resources.Read("steam_library.py")));
-        cmd.CommandTimeout = TimeSpan.FromSeconds(24);
+        cmd.CommandTimeout = TimeSpan.FromSeconds(launchOnly?35:24);
         var completion = cmd.ExecuteAsync(lifetime.Token);
         using (var input = cmd.CreateInputStream())
         {
-            await JsonSerializer.SerializeAsync(input, new { id, folder, title=card.Name, cover=card.Cover },
+            await JsonSerializer.SerializeAsync(input, new { id, folder, title=card.Name, cover=card.Cover, launchOnly },
                 cancellationToken:lifetime.Token);
             input.WriteByte(10);
         }

@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import types
 import zipfile
 
@@ -61,6 +62,23 @@ def check_idle(*ids):
             continue
         if args and b"reaper" in args[0]:
             require(not any(arg.decode(errors="ignore").split("=")[-1] in ids for arg in args), busy)
+
+
+@contextlib.contextmanager
+def game_lock(root):
+    # Share the agent's lock even during the interval before Podman starts.
+    import fcntl
+    lock = plain(root/".launch.lock")
+    require(not lock.exists() or (lock.is_file() and lock.stat().st_nlink == 1))
+    fd = os.open(lock, os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_RDONLY, 0o600)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError("Сначала закройте игру на гарнитуре.") from None
+        yield
+    finally:
+        os.close(fd)
 
 
 def validate(home, q):
@@ -195,7 +213,7 @@ def backups(stage, paths):
         recovery.unlink()
 
 
-def save_directory(home, root, pkg, fp, q):
+def save_directory(home, root, pkg, fp, legacy_id=None):
     local = plain(home/".local/share/frame-commander/saves"/pkg)
     compat = home/".local/share/Steam/steamapps/compatdata"
     if fp:
@@ -204,12 +222,120 @@ def save_directory(home, root, pkg, fp, q):
         dest = link.resolve()
         require(dest == local or dest == plain(compat/str(fp["appid"])))
         return dest
-    if q["update"]:
-        legacy = plain(compat/q["launchId"])
+    if legacy_id:
+        legacy = plain(compat/legacy_id)
         # Keep using the exact prefix instead of copying/resetting a player's saves.
         if legacy.is_dir():
             return legacy
     return local
+
+
+# The SSH payload includes the trusted helper. Local tests import from source.
+if "ASSET_SOURCE" not in globals():
+    ASSET_SOURCE = Path(__file__).with_name("fp_assets.py").read_text(encoding="utf-8")
+assets = types.ModuleType("fp_assets")
+exec(compile(ASSET_SOURCE, "fp_assets.py", "exec"), assets.__dict__)
+
+
+LAUNCH_GUARD = r'''# Frame Commander: prepare this title only
+python3 -IB "$app_dir/.fcc-sync.py"
+# Frame Commander: this Lepton adds the SteamVR paths itself.
+if [[ -n "${STEAM_COMPAT_MOUNTS:-}" ]] && command -v steamvr >/dev/null 2>&1 &&
+   grep -Fq 'podman_mount_entry "${STEAMVR_PATH}" "${STEAMVR_PATH}"' "$HOME/.local/share/Steam/steamapps/common/Lepton/liblepton/mounting.sh"; then
+    IFS=: read -r -a fc_mounts <<< "$STEAM_COMPAT_MOUNTS"
+    fc_keep=''
+    for fc_dir in "${fc_mounts[@]}"; do
+        case "${fc_dir%/}" in
+            /opt/steamvr|"$HOME/.config/openvr/config"|"$HOME/.local/share/Steam/logs") continue ;;
+        esac
+        fc_keep="${fc_keep:+$fc_keep:}$fc_dir"
+    done
+    export STEAM_COMPAT_MOUNTS="$fc_keep"
+    unset fc_mounts fc_dir fc_keep
+fi
+# End Frame Commander
+'''
+
+
+# Lepton bind-mounts the game directory but cannot follow lepton-data
+# outside it. Give this container only its own Commander save directory.
+LIBRARY_EXPORT = 'export STEAM_COMPAT_LIBRARY_PATHS="$app_dir"\n'
+SAVE_MOUNT = r'''# Frame Commander: mount this game's saves
+fc_save="$(realpath -e -- "$app_dir/lepton-data")"
+if [[ ! -d "$fc_save" || "$fc_save" == *:* || "$fc_save" != "$HOME/.local/share/frame-commander/saves/@PACKAGE@" ]]; then
+    echo "Unexpected Frame Commander save directory" >&2
+    exit 1
+fi
+case ":${STEAM_COMPAT_MOUNTS:-}:" in
+    *":$fc_save:"*|*":$fc_save/:"*) ;;
+    *) export STEAM_COMPAT_LIBRARY_PATHS="$STEAM_COMPAT_LIBRARY_PATHS:$fc_save" ;;
+esac
+unset fc_save
+'''
+
+
+# Exact helper shipped by the previous test build. Do not overwrite
+# a locally modified script when repairing an existing installation.
+PREVIOUS_SYNC = "5DC34B54CE7B6E67ECB5A16C4808225E174F9EAA60020E4A68462F9DB023D4B4"
+
+
+def check_helper(root):
+    target = plain(root/".fcc-sync.py")
+    require(not target.exists() or digest(target) in (PREVIOUS_SYNC, hashlib.sha256(
+        ASSET_SOURCE.encode("utf-8")).hexdigest().upper()), "Обнаружена другая версия проверки файлов игры.")
+    return target
+
+
+def prepare_launcher(root, stage, receipt):
+    path = plain(root/"launch.sh")
+    text = path.read_text(encoding="utf-8")
+    # Keep FramePort's lock, per-game options, hooks and launcher logic intact.
+    guard = 'exec 9>"$app_dir/.launch.lock"; flock -n 9 || '
+    require(text.startswith("#!/usr/bin/env bash\n") and text.count(guard) == 1 and
+            'export STEAM_COMPAT_INSTALL_PATH="$app_dir/lepton-app"\n' in text,
+            "Неизвестный сценарий FramePort. Обновите профиль игры.")
+    target = check_helper(root)
+    original = text
+    if LAUNCH_GUARD not in text:
+        require("# Frame Commander: prepare this title only" not in text, "Обновите профиль игры.")
+        pos = text.index("\n", text.index(guard)) + 1
+        text = text[:pos]+LAUNCH_GUARD+text[pos:]
+    # A previous Commander installation may already have the OBB guard.
+    # Steam's legacy compatdata directory is mounted by Lepton itself.
+    package, fp = receipt["package"], receipt["framePort"]
+    require(re.fullmatch(r"[a-zA-Z0-9_]+(?:\.[a-zA-Z0-9_]+)+", package))
+    home = root.parent.parent
+    data = save_directory(home, root, package, fp)
+    if data == home/".local/share/frame-commander/saves"/package:
+        mount = SAVE_MOUNT.replace("@PACKAGE@", package)
+        if mount not in text:
+            require(text.count(LIBRARY_EXPORT) == 1 and "# Frame Commander: mount" not in text,
+                    "Не удалось подключить сохранения. Обновите профиль игры.")
+            text = text.replace(LIBRARY_EXPORT, LIBRARY_EXPORT+mount)
+    changed = assets.sync(root, receipt, legacy=True)
+    helper = stage/"sync.py"
+    helper.write_bytes(ASSET_SOURCE.encode("utf-8"))
+    os.replace(helper, target)
+    if text != original:
+        launcher = stage/"guarded.sh"
+        launcher.write_bytes(text.encode("utf-8"))
+        launcher.chmod(0o755)
+        os.replace(launcher, path)
+    return changed
+
+
+def repair(q, root, receipt):
+    # Reuse an existing installation without downloading, rebuilding or executing its APK.
+    fp = receipt.get("framePort")
+    check_idle(q["launchId"], fp["appid"])
+    stage = Path(tempfile.mkdtemp(dir=root, prefix=".fcc-repair-"))
+    try:
+        with backups(stage, [root/"launch.sh", root/".fcc-sync.py"]):
+            count = prepare_launcher(root, stage, receipt)
+    finally:
+        if not (stage/"recovery.json").exists():
+            shutil.rmtree(stage, ignore_errors=True)
+    return {"ok": True, "count": count, "title": receipt["title"]}
 
 
 def configure(home, q, stage, root, anchor, receipt, cfg, agent, apk):
@@ -219,12 +345,12 @@ def configure(home, q, stage, root, anchor, receipt, cfg, agent, apk):
     require(lepton, "Установите Lepton на гарнитуре в библиотеке Steam.")
     appid = fp.get("appid") or (int(q["launchId"]) if q["update"] else agent.shortcut_appid(f'"{anchor}/launch.sh"', title))
     check_idle(appid, q.get("launchId"))
-    data = save_directory(home, root, pkg, fp, q)
+    data = save_directory(home, root, pkg, fp, q["launchId"] if q["update"] else None)
     data.mkdir(parents=True, exist_ok=True)
     files = plain(data/"external/Android/data"/pkg/"files")
     old = read(root/"deployment.json") if fp else {}
     managed = set(cfg["files"]) | set(old.get("managed_config_files", {})) | set(cfg["config_sync"])
-    paths = [root/n for n in ("fcc-quest.json", "settings.conf", "settings.conf.previous", "launch.sh", "deployment.json",
+    paths = [root/n for n in ("fcc-quest.json", ".fcc-sync.py", "settings.conf", "settings.conf.previous", "launch.sh", "deployment.json",
                               "deployment.json.tmp", "launch.sh.tmp")]
     paths += [files/n for n in ("framebridge.conf", "framebridge/controller_left.glb", "framebridge/controller_right.glb")]
     if "frame.static_openxr_loader" in cfg["recipe"]["patches"]:
@@ -234,11 +360,16 @@ def configure(home, q, stage, root, anchor, receipt, cfg, agent, apk):
                 and all(part not in ("", ".", "..") for part in rel.split("/")))
         paths.extend((files/rel, files/(rel+".frameport-config-backup")))
     if not fp:
+        paths.append(root/".fcc-assets.json")
         paths.extend(root.with_name(root.name+s) for s in SIDECARS)
     # Hard links expose canonical Lepton filenames without a second 18 GiB copy.
     app = plain(root/"lepton-app")
     work = stage/"lepton-app"
     retain = q.get("configureOnly", False)
+    if fp:
+        # Reconcile both sides before a full rebuild can replace lepton-app.
+        check_helper(root)
+        assets.sync(root, receipt, legacy=True)
     if retain:
         require(q["update"] and fp.get("apk") == q["sha256"] and old.get("sha256") == q["sha256"].lower())
         require(plain(app/"game.apk").samefile(apk))
@@ -282,11 +413,14 @@ def configure(home, q, stage, root, anchor, receipt, cfg, agent, apk):
             receipt.update(title=title, patched=q["patched"], framePort=dict(
                 appid=appid, profile=q["profile"], revision=q["revision"], version=q["version"], apk=q["sha256"],
                 configuration=q["files"]["configuration.json"], alternate=q["alternate"]))
+            if fp and not retain:
+                assets.carry_extras(old_app/"obb", app/"obb", receipt)
+            if q["update"] and not retain:
+                os.replace(apk, root/"base.apk")
+            prepare_launcher(root, stage, receipt)
             saved = stage/"receipt.json"
             saved.write_text(json.dumps(receipt), encoding="utf-8")
             os.replace(saved, root/"fcc-quest.json")
-            if q["update"] and not retain:
-                os.replace(apk, root/"base.apk")
             if not fp:
                 register(root, q["update"])
         except BaseException:
@@ -327,10 +461,14 @@ def discard_fresh(root, anchor, stage, receipt, q):
 
 
 def run(home, q):
-    require(q["op"] in ("check", "apply"))
+    require(q["op"] in ("check", "apply", "repair"))
     root, anchor, runtime, receipt = validate(home, q)
     if q["op"] == "check":
         return {"ok": True}
+    if q["op"] == "repair":
+        require(q["update"] and receipt.get("framePort"))
+        with game_lock(root):
+            return repair(q, root, receipt)
     require(re.fullmatch(r"fcc-profile-[a-f0-9]{32}", q["stage"]))
     stage = plain(root/q["stage"])
     try:
@@ -340,7 +478,8 @@ def run(home, q):
         if q["update"]:
             check_idle(q["launchId"], (receipt.get("framePort") or {}).get("appid"))
         agent = load_agent(stage, runtime, q["files"])
-        return configure(home, q, stage, root, anchor, receipt, cfg, agent, apk)
+        with game_lock(root) if receipt.get("framePort") else contextlib.nullcontext():
+            return configure(home, q, stage, root, anchor, receipt, cfg, agent, apk)
     except Exception:
         if (stage/"recovery.json").exists():
             raise RuntimeError("Не удалось завершить восстановление. Резервные файлы оставлены в "+str(stage))

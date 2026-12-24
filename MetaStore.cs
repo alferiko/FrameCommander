@@ -334,11 +334,33 @@ internal sealed partial class MetaStore : IDisposable
         }
         throw new IOException(L10n.T("native.tooManyDownloadRedirects"));
     }
-    public async Task<object> Repair(Session session,JsonElement installed){
+    // Steam writes Devkit entries asynchronously. Keep an installed game repairable
+    // even when the Steam UI is unavailable or has custom launch options.
+    static async Task<JsonElement?> ConfigureLauncher(Session session,string id,string folder,string title){
+        try{
+            return await session.QuestShortcut(id,folder,new StoreCard(title,"",null),launchOnly:true);
+        }catch(Exception e)when(OptionalFailure(e)||e is Renci.SshNet.Common.SshException or ObjectDisposedException){
+            return null;
+        }
+    }
+
+    public async Task<object> Repair(Session session,JsonElement installed,bool repairLaunch=false){
         var id=installed.GetProperty("metaId").GetString()!;
         var folder=installed.GetProperty("metaFolder").GetString()!;
         bool legacy=installed.GetProperty("metaLegacy").GetBoolean();
         bool decorate=installed.GetProperty("metaNeedsShortcut").GetBoolean();
+        if(repairLaunch){
+            if(legacy||!installed.TryGetProperty("metaProfile",out var profile)||string.IsNullOrEmpty(profile.GetString()))
+                throw new IOException(L10n.T("native.refreshGamesAndConfirmProfileChanges"));
+            var launchId=installed.GetProperty("launchId").GetString();
+            if(!uint.TryParse(launchId,out var value)||value<0x80000000)
+                throw new IOException(L10n.T("native.waitForSteamToRegisterThe"));
+            var check=session.Utility(new{op="repair",id,folder,launchId,update=true,
+                build=installed.GetProperty("metaBuild").GetString(),package=installed.GetProperty("metaPackage").GetString()},
+                "fp_install.py",timeout:60);
+            var title=check.GetProperty("title").GetString()!;
+            return new{launch=await ConfigureLauncher(session,id,folder,title),count=check.GetProperty("count").GetInt32()};
+        }
         if(!legacy&&!decorate)throw new IOException(L10n.T("native.artworkAndDataAlreadyInPlace"));
         var count=0;
         if(legacy){
@@ -422,14 +444,19 @@ internal sealed partial class MetaStore : IDisposable
                 var result=prepared==null
                     ?Games.Install(session,Games.Inspect(dir),name,"base.apk","lepton",false,progress,ct)
                     :FramePort.Deploy(session,prepared,dir,stage,id,build,plan.Game.Title,name,launchId,installed!=null,progress,ct);
-                // Registration is complete. An unavailable store image or Steam UI must not fail the install.
+                // Configure the actual Steam shortcut before optional artwork or store calls.
+                JsonElement? launch=null;
+                if(prepared!=null){
+                    progress(new{current=L10n.T("native.configuringFramePortLaunch"),done=total,total,registering=true});
+                    launch=await ConfigureLauncher(session,id,name,plan.Game.Title);
+                }
                 progress(new{current=L10n.T("native.updatingSteamArtwork"),done=total,total,registering=true});
                 JsonElement? shortcut=null;
                 try{
                     var card=await StoreDetails(plan.Game,token,ct)??new StoreCard(plan.Game.Title,"",null);
                     shortcut=await session.QuestShortcut(id,name,card);
                 }catch(Exception e)when(OptionalFailure(e)||e is Renci.SshNet.Common.SshException or ObjectDisposedException){}
-                return new{path=result,extras=assets.Length,patched,shortcut,profile=prepared?.Profile,updated=installed!=null,configureOnly=prepared?.ConfigureOnly??false};
+                return new{path=result,extras=assets.Length,patched,shortcut,launch,profile=prepared?.Profile,updated=installed!=null,configureOnly=prepared?.ConfigureOnly??false};
             }finally{
                 try{Directory.Delete(dir,true);}catch(Exception ex)when(ex is IOException or UnauthorizedAccessException){}
             }

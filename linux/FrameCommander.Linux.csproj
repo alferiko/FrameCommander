@@ -7,7 +7,7 @@
     <AssemblyName>frame-commander</AssemblyName>
     <RootNamespace>FrameControlCenter</RootNamespace>
     <Product>Frame Commander</Product>
-    <Version>0.6.2</Version>
+    <Version>0.6.3</Version>
     <DefineConstants>$(DefineConstants);LINUX_DESKTOP</DefineConstants>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
