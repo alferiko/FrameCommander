@@ -464,8 +464,12 @@ async function disconnect() {
 // Metrics are [stable id, name, unit, value, group, source] tuples.
 const samples = new Map()
 let layout={pins:null,software:{}}
+function canonicalPins(pins){
+  const aliases=lastInfo.sensorAliases || {}
+  return [...new Set(pins.map(id=>aliases[id]??id))]
+}
 function dashboardSensors(display){
-  if(layout.pins)return layout.pins.map(id=>display.get(id)).filter(Boolean)
+  if(layout.pins)return canonicalPins(layout.pins).map(id=>display.get(id)).filter(Boolean)
   const all=[...samples.values()]
   const gpu=all.find(m=>m.id.startsWith('gpu.')&&available(m))||all.find(m=>m.kind==='clock'&&/gpu/i.test(m.label))
   return [samples.get('cpu'),gpu,samples.get('ram'),samples.get('temp.cpu.max')].filter(Boolean)
@@ -483,7 +487,7 @@ async function setDashboard(pins){
 }
 $('graphs').addEventListener('change',e=>{
   if(!e.target.matches('[data-pin]'))return
-  const pins=layout.pins?new Set(layout.pins):new Set(all('#graphs [data-pin]:checked').map(b=>b.dataset.pin))
+  const pins=layout.pins?new Set(canonicalPins(layout.pins)):new Set(all('#graphs [data-pin]:checked').map(b=>b.dataset.pin))
   if(!layout.pins)for(const m of dashboardSensors(samples))pins.add(m.id)
   if(e.target.checked)pins.add(e.target.dataset.pin)
   else pins.delete(e.target.dataset.pin)
@@ -497,6 +501,7 @@ function collect(packet,now=Date.now()) {
   sampleSeconds = packet.interval ?? 2
   lastSample = now
   monitorError = ''
+  for(const id of Object.keys(lastInfo.sensorAliases || {}))samples.delete(id)
   for(const id of lastInfo.hiddenIio || [])samples.delete(id)
   const metrics=[...packet.metrics,...(packet.valve?.metrics || [])]
   const peak=cpuTemperature(packet.metrics)
@@ -583,6 +588,11 @@ function statusCard(m,footer=''){
     '<div class="time-state '+(powered(m.reason)?'powered':m.reason==='weak'?'weak':'')+'">'+
     icon(powered(m.reason)?'charging':'battery')+esc(m.title)+'</div><p>'+esc(m.detail)+'</p>'+footer+'</div>'
 }
+function measurementText(value,unit,digits=2,showUnit=true){
+  const milli=unit===tr('metrics.a')?tr('metrics.ma'):unit===tr('metrics.w')?tr('metrics.mw'):null
+  if(milli && Math.abs(value)<1)return format(value*1000,3)+' '+milli
+  return format(value,digits)+(showUnit?' '+unit:'')
+}
 function chart(m,sec,footer='') {
   const range = sec * 1000
   const data = m.values.filter(([t])=>lastSample-t <= range)
@@ -590,7 +600,8 @@ function chart(m,sec,footer='') {
   const low = Math.min(...ys), high = Math.max(...ys)
   const db=m.unit===tr('app.dbm')||m.unit===tr('app.db')
   const min = db ? low-4 : m.unit==='%' ? 0 : Math.min(0,low)
-  const max = db ? high+4 : m.unit==='%' ? 100 : Math.max(1,high*1.1)
+  const electrical=m.unit===tr('metrics.a')||m.unit===tr('metrics.w')
+  const max = db ? high+4 : m.unit==='%' ? 100 : Math.max(electrical?0.001:1,high*1.1)
   const points = data.map(([t,v])=>[(280*(1-(lastSample-t)/range)).toFixed(1), (70-68*(v-min)/(max-min)).toFixed(1)])
   let d='', area=''
   points.forEach(([x,y],i)=>{
@@ -608,12 +619,12 @@ function chart(m,sec,footer='') {
   const value = reading(m)
   const title=[m.label,m.detail,m.raw,m.source].join('\n')
   return '<div class="chart" data-metric="'+esc(m.id)+'" data-end="'+lastSample+'" data-range="'+range+'" style="--line:'+lines[m.kind]+'" title="'+esc(title)+'"><header>'+esc(m.label)+'</header><p>'+esc(m.detail)+'</p><strong>'+
-    (value==null?'—':format(value,2)+' '+esc(m.unit))+'</strong>'+
+    (value==null?'—':esc(measurementText(value,m.unit)))+'</strong>'+
     '<svg viewBox="0 0 280 72" preserveAspectRatio="none">'+
     '<path d="M0 2H280M0 25H280M0 48H280M0 70H280M70 2V70M140 2V70M210 2V70" stroke="#ffffff13"/>'+
     '<path d="'+area+'" fill="var(--line)" opacity=".16"/><path d="'+d+'" stroke="var(--line)" stroke-width="1.7" fill="none" vector-effect="non-scaling-stroke"/>'+
     (end?'<circle cx="'+end[0]+'" cy="'+end[1]+'" r="2.3" fill="var(--line)"/>':'')+
-    '<line y1="0" y2="72" stroke="white" opacity="0"/></svg><small>'+(ys.length?`<span>${tr('app.minimum')} `+format(low,2)+`</span><span>${tr('app.max')} `+format(high,2)+'</span>':tr('app.noReadings'))+'</small>'+footer+'</div>'
+    '<line y1="0" y2="72" stroke="white" opacity="0"/></svg><small>'+(ys.length?`<span>${tr('app.minimum')} `+esc(measurementText(low,m.unit,2,electrical))+`</span><span>${tr('app.max')} `+esc(measurementText(high,m.unit,2,electrical))+'</span>':tr('app.noReadings'))+'</small>'+footer+'</div>'
 }
 document.addEventListener('pointermove', e => {
   const graph = e.target.closest('.chart:not(.time-status) svg')
@@ -639,7 +650,7 @@ document.addEventListener('pointermove', e => {
   if(!panel.classList.contains('reading')) panel.dataset.limits = foot.innerHTML
   panel.classList.add('reading')
   const near = point[0]<=Number(panel.dataset.end) && Math.abs(point[0]-at)<Math.max(1600,(point[2]??2)*500+600)
-  foot.textContent = new Date(near?point[0]:at).toLocaleTimeString(uiLocale)+' · '+(near?format(point[1],3)+' '+metric.unit:tr('app.noSample'))
+  foot.textContent = new Date(near?point[0]:at).toLocaleTimeString(uiLocale)+' · '+(near?measurementText(point[1],metric.unit,3):tr('app.noSample'))
 })
 function empty(text, connect = false, glyph = 'stats') {
   return '<div class="empty">'+icon(glyph)+esc(text)+(connect?`<button class="blue" data-page="home">${tr('app.goToConnection')}</button>`:'')+'</div>'

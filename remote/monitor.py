@@ -56,6 +56,21 @@ def drm_delta(old, new, interval):
         return min(100, 100 * sum(valid) / interval)
 
 
+def fan_scale(root):
+    # Read just the two top-level scalar fields from Valve's profile.
+    config = read(root / "usr/share/deckard-fan-control/deckard-config.yaml")
+    values = {}
+    for line in config.splitlines():
+        key, sep, value = line.partition("#")[0].partition(":")
+        if sep:
+            values[key.strip()] = value.strip().strip("'\"")
+    chip = values.get("fan_hwmon_name", "")
+    scale = values.get("fan_rpm_scale", "")
+    if chip and re.fullmatch(r"[1-9]\d?(?:\.\d+)?", scale):
+        return chip, float(scale)
+    return "", 1
+
+
 def battery_state(status, current, capacity, plugged):
     """Use the battery's net current. USB input current alone cannot show discharge."""
     if current is None:
@@ -182,7 +197,9 @@ class Sampler:
             return
         if unit == "%" and not 0 <= value <= 100:
             return
-        self.metrics.append([key, label, unit, round(value, 3), group, str(source)])
+        precision = 6 if unit in ("А", "Вт") else 3
+        self.metrics.append([key, label, unit, round(value, precision), group, str(source)])
+        return True
 
     def discover(self):
         self.channels = []
@@ -201,12 +218,26 @@ class Sampler:
         def channel(path, label, unit, scale, group, fault=None, key=None):
             self.channels.append((path, label, unit, scale, group, fault, key or str(path)))
 
+        # Linux also exports thermal zones and MAX1720x readings through hwmon.
+        # Keep the original paths as aliases for existing dashboard selections.
+        aliases = self.info["sensorAliases"] = {}
+        gauges = {s.name.replace("-", "_"): s for s in children(root / "power_supply")
+                  if s.name.startswith("max1720") and read(s / "type") == "Battery"}
+        zones = {}
         for zone in sorted((root / "thermal").glob("thermal_zone*")):
-            channel(zone / "temp", read(zone / "type") or zone.name, "°C", 1000, "temp")
+            label = read(zone / "type") or zone.name
+            name = label.replace("-", "_")
+            path = zone / "temp"
+            if name in gauges:
+                aliases[str(path)] = str(gauges[name] / "temp")
+            elif name.endswith("_thermal"):
+                zones[name] = None if name in zones else (path, label)
+            channel(path, label, "°C", 1000, "temp")
         units = {"temp": ("°C", 1000, "temp"), "power": ("Вт", 1e6, "power"),
                  "in": ("В", 1000, "power"), "curr": ("А", 1000, "power"),
                  "fan": ("об/мин", 1, "power"), "freq": ("МГц", 1e6, "clock"),
                  "humidity": ("%", 1000, "power")}
+        fan_chip, rpm_scale = fan_scale(self.sys.parent)
         for hw in sorted((root / "hwmon").glob("hwmon*")):
             chip = read(hw / "name") or hw.name
             for p in sorted(hw.glob("*_input")):
@@ -215,8 +246,23 @@ class Sampler:
                     continue
                 tag = p.name[:-6]
                 label = read(hw / (tag + "_label")) or tag
+                if label.lower() == "unused":
+                    continue
+                # TCPM reports the negotiated current limit, not a measurement.
+                if chip.startswith("tcpm_source_psy") and match[1] == "curr":
+                    continue
+                name = chip.replace("-", "_")
+                prop = {"temp1": "temp", "curr1": "current_now", "in0": "voltage_now"}.get(tag)
+                if prop and name in gauges:
+                    aliases[str(p)] = str(gauges[name] / prop)
+                elif tag == "temp1" and zones.get(name) and not (hw / "temp2_input").exists():
+                    aliases[str(p)] = str(zones[name][0])
                 fault = hw / (tag + "_fault")
-                channel(p, chip + " · " + label, *units[match[1]], fault if fault.exists() else None)
+                caption = zones[name][1] if zones.get(name) and str(p) in aliases else chip + " · " + label
+                unit, divisor, group = units[match[1]]
+                if tag == "fan1" and chip == fan_chip:
+                    divisor = rpm_scale
+                channel(p, caption, unit, divisor, group, fault if fault.exists() else None)
         for p in sorted((self.sys / "devices/system/cpu/cpufreq").glob("policy*")):
             cpus = read(p / "related_cpus").replace(" ", ", ") or p.name
             channel(p / "scaling_cur_freq", "CPU " + cpus, "МГц", 1000, "clock")
@@ -272,6 +318,10 @@ class Sampler:
                 capacity = None
             current, power = num(s / "current_now"), num(s / "power_now")
             net = current if current is not None else num(s / "current_avg")
+            # On external power MAX1720x may alternate between Full and Not charging
+            # near 99%. Ignore small fluctuations only for the status indicator.
+            if main and gauge and plugged and net is not None and abs(net) <= 20000:
+                net = 0
             if net is None and gauge:
                 net = power
             # Some generic power supplies only report unsigned magnitudes.
@@ -349,14 +399,18 @@ class Sampler:
         uptime = read(self.proc / "uptime").split(".")[0]
         if uptime.isdecimal():
             self.info["uptime"] = int(uptime)
+        self.batteries()
+        recorded = {row[0] for row in self.metrics}
+        aliases = self.info["sensorAliases"]
         for path, label, unit, scale, group, fault, key in self.channels:
-            if fault and num(fault):
+            # Fall back to the mirror only when the preferred reading is missing.
+            key = aliases.get(key, key)
+            if key in recorded or (fault and num(fault)):
                 continue
             v = num(path)
-            if v is not None:
-                self.add(key, label, unit, v / scale, group, path)
+            if v is not None and self.add(key, label, unit, v / scale, group, path):
+                recorded.add(key)
         self.sample_iio()
-        self.batteries()
         if not any(row[0].startswith("gpu.") for row in self.metrics):
             self.gpu(now, elapsed)
         cpus = {}
