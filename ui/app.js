@@ -497,6 +497,7 @@ function collect(packet,now=Date.now()) {
   sampleSeconds = packet.interval ?? 2
   lastSample = now
   monitorError = ''
+  for(const id of lastInfo.hiddenIio || [])samples.delete(id)
   const metrics=[...packet.metrics,...(packet.valve?.metrics || [])]
   const peak=cpuTemperature(packet.metrics)
   if(peak)metrics.push(peak)
@@ -743,7 +744,7 @@ function paintStats() {
   if(active !== 'stats' || paused || pinPending || $('graphs').querySelector('.pinSensor:active')) return
   const search = $('sensorFilter').value.toLowerCase().trim()
   $('wifiPanel').hidden=group!=='wifi'||!!status
-  const inGroup=group==='wifi'&&!status?wifiChannels(display):m=>group==='all'||group===m.kind
+  const inGroup=group==='wifi'&&!status?wifiChannels(display):m=>group==='all'||group===m.kind||(group==='iio'&&m.id.startsWith('iio.'))
   const metrics = [...display.values()].filter(m=>inGroup(m) && [m.label,m.detail,m.raw,m.source,m.title,categories[m.kind]].join(' ').toLowerCase().includes(search))
   const order = group==='wifi'?wifiOrder:m => m.id === 'cpu'? -3 : m.id.startsWith('gpu.')? -2 : m.id==='ram'? -1 : Object.keys(categories).indexOf(m.kind)
   metrics.sort((a,b)=>order(a)-order(b) || a.label.localeCompare(b.label,uiLocale,{numeric:true}))

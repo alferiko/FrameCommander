@@ -54,7 +54,7 @@ function cpuTemperature(metrics){
   return peak
 }
 
-const wifiThermal = raw=>raw.split(' · ').some(name=>
+const wifiThermal = raw=>raw==='pcba_at_wifi'||raw.split(' · ').some(name=>
   /^(?:ath1[12]k|iwlwifi|wifi|wi-fi|wlan|wcss)(?:[-_]?hwmon)?(?:[-_]?\d+)?(?:[-_]?thermal)?$/i.test(name))
 function temperatureName(raw) {
   const clean=raw.toLowerCase().replaceAll('_','-').replace(/-?thermal$/,'')
@@ -82,7 +82,31 @@ function temperatureName(raw) {
   if(/^(soc|cpu)\d*$/.test(zone)) return [tr('metrics.processorModule')+pos,tr('metrics.chipTemperatureReportedByTheDriver')]
 }
 
+const iioChannels = {
+  display_left_therm:tr('metrics.iioLeft'),
+  display_right_therm:tr('metrics.iioRight'),
+  battery_temp:tr('metrics.iioBattery'),
+  pcba_at_40pin_connector:tr('metrics.iioConnector'),
+  pcba_at_fan_exhaust:tr('metrics.iioExhaust'),
+  pcba_at_flash:tr('metrics.iioFlash'),
+  pcba_at_heat_sink_fins:tr('metrics.iioFins'),
+  pcba_at_nrf:tr('metrics.iioNrf'),
+  pcba_at_wifi:tr('metrics.iioWifi'),
+  pm8550b_chg_temp:tr('metrics.iioCharger'),
+  pmk8550_xo_therm:tr('metrics.iioCrystal')
+}
+function iioName(raw){
+  if(Object.hasOwn(iioChannels,raw)){
+    const detail=raw.startsWith('pcba_at_')?tr('metrics.iioBoard'):
+      raw.startsWith('display_')?tr('metrics.iioDisplay'):tr('metrics.iioSensor')
+    return [iioChannels[raw],detail]
+  }
+  const chip=raw.match(/^(pm[a-z]*\d{4}[a-z]*(?:_[a-z]+)?)_die_temp$/i)
+  if(chip)return [chip[1].replaceAll('_',' ').toUpperCase()+tr('metrics.iioDie'),tr('metrics.iioDieDetail')]
+  return ['IIO · '+raw,tr('metrics.iioSensor')]
+}
 function metricName(id,raw,unit,kind,source){
+  if(id.startsWith('iio.'))return iioName(raw)
   if(Object.hasOwn(generalMetrics,id)) return generalMetrics[id]
   if(kind==='wifi'){
     const key=id.split('.').at(-1)

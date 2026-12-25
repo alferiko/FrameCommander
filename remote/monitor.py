@@ -187,6 +187,16 @@ class Sampler:
     def discover(self):
         self.channels = []
         root = self.sys / "class"
+        self.iio = []
+        for device in sorted((self.sys / "bus/iio/devices").glob("iio:device*")):
+            # IIO numbers can change on reboot. Use the backing ADC and channel instead.
+            chip = read(device / "name") or device.name
+            for path in sorted(device.glob("in_temp*_input")):
+                match = re.fullmatch(r"in_(temp\d*)(?:_(\w+))?_input", path.name)
+                if match:
+                    raw = match[2] or match[1]
+                    key = f"iio.{chip}.{path.name}"
+                    self.iio.append((key, raw, path))
 
         def channel(path, label, unit, scale, group, fault=None, key=None):
             self.channels.append((path, label, unit, scale, group, fault, key or str(path)))
@@ -225,6 +235,23 @@ class Sampler:
                 ("mem_info_vram_used", "VRAM", "МиБ", 1048576, "memory")]:
                 if (d / prop).exists():
                     channel(d / prop, label + " · " + card.name, unit, div, group)
+
+    def sample_iio(self):
+        # Processed temperature channels are already in millidegrees Celsius.
+        # Expire previous graph samples without sending suspect temperatures.
+        hidden = self.info["hiddenIio"] = []
+        readings = [(key, raw, path, num(path)) for key, raw, path in self.iio]
+        displays = {"display_left_therm", "display_right_therm"}
+        warm = {path.parent for _, raw, path, value in readings
+                if raw in displays and value is not None and 10000 <= value <= 200000}
+        for key, raw, path, value in readings:
+            if value is None:
+                continue
+            if ((raw in displays and path.parent in warm and value < 0) or
+                    (raw == "pm8550b_lite_die_temp" and value == -60000)):
+                hidden.append(key)
+            else:
+                self.add(key, raw, "°C", value / 1000, "temp", path)
 
     def batteries(self):
         # A USB power supply can appear or disappear between hardware rescans.
@@ -328,6 +355,7 @@ class Sampler:
             v = num(path)
             if v is not None:
                 self.add(key, label, unit, v / scale, group, path)
+        self.sample_iio()
         self.batteries()
         if not any(row[0].startswith("gpu.") for row in self.metrics):
             self.gpu(now, elapsed)

@@ -25,7 +25,7 @@ const toolPages = new Map([
   ...toolsByGroup.flatMap(([,items])=>items.map(([id,,name])=>[id,name])),
   ...Object.entries(steamTools), ...Object.entries(androidTools), ['metaLibrary',tr('app.metaStore')], ['view',tr('app.streaming')]
 ])
-const categories = {all:tr('app.all'),load:tr('app.load'),temp:tr('app.temperatures'),wifi:'Wi-Fi',clock:tr('app.clockSpeeds'),power:tr('app.powerAndFans'),memory:tr('app.memory'),io:tr('app.iO')}
+const categories = {all:tr('app.all'),load:tr('app.load'),temp:tr('app.temperatures'),iio:'IIO',wifi:'Wi-Fi',clock:tr('app.clockSpeeds'),power:tr('app.powerAndFans'),memory:tr('app.memory'),io:tr('app.iO')}
 
 // Settings store only stable identifiers. Neither custom captions nor user-provided
 // commands are interpreted as navigation targets.
