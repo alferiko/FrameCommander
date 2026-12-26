@@ -14,6 +14,8 @@
 
 **Frame Commander** is an independent desktop app for **Steam Frame**. Start a game from your PC, copy a recording off the headset or check why a stream is stuttering. Connect over Wi-Fi, a Valve wireless adapter or a USB-C data cable using SSH and SFTP.
 
+> **AI assistance** · I used AI tools to help write code, debug Frame Commander and prepare the documentation.
+
 **[150 Steam Frame modules](#community-modules)** · Install 90 in two clicks.
 
 ## Download 0.6.3
