@@ -6,7 +6,7 @@
 
 Find a name, author or feature on this page with **Ctrl+F** or **⌘F**. The website also filters by category, installation method and availability.
 
-Frame Commander 0.6.5 lists 150 of these 170 projects. Projects marked **In development** are planned for a future catalog update (20).
+Frame Commander 0.6.6 lists 170 of these 170 projects.
 
 Installation in two clicks means selecting **Install** and confirming in Commander. Check the author’s GitHub page for prerequisites and updates.
 
@@ -27,8 +27,8 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **Frame VRC**<br>[HynoR/frame-vrc](https://github.com/HynoR/frame-vrc) | Tools to run PC VRChat directly on the headset. | Two clicks |
 | **Frametanium**<br>[Cogential/frametanium](https://github.com/Cogential/frametanium) | Install and update headset apps from GitHub releases. | Two clicks |
 | **Frametanium Plus**<br>[simplysanatori/FrametaniumPlus](https://github.com/simplysanatori/FrametaniumPlus) | Find and update apps from GitHub, GitLab and other sources. | Two clicks |
-| **Helium Frame**<br>[nyrda/helium-steam-frame](https://github.com/nyrda/helium-steam-frame) | ARM64 build of the Helium browser with hardware video decoding. | **In development**<br>Setup wizard |
-| **itch.io Launcher**<br>[CyberPhoenix90/steam-frame-itch-launcher](https://github.com/CyberPhoenix90/steam-frame-itch-launcher) | Browse and install itch.io games on the headset. | **In development**<br>Setup wizard |
+| **Helium Frame**<br>[nyrda/helium-steam-frame](https://github.com/nyrda/helium-steam-frame) | ARM64 build of the Helium browser with hardware video decoding. | Setup wizard |
+| **itch.io Launcher**<br>[CyberPhoenix90/steam-frame-itch-launcher](https://github.com/CyberPhoenix90/steam-frame-itch-launcher) | Browse and install itch.io games on the headset. | Setup wizard |
 | **Steam Frame Notify**<br>[Blackskydk/steam-frame-notify](https://github.com/Blackskydk/steam-frame-notify) | iPhone notifications in the SteamVR dashboard. | Two clicks |
 | **VRC Wrist Notifier**<br>[cympfh/vrc-wrist-notifier](https://github.com/cympfh/vrc-wrist-notifier) | Wrist notifications for VRChat. Runs on PC since version 0.6. | Manual |
 
@@ -40,7 +40,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | --- | --- | --- |
 | **Dynamic Equalizer**<br>[ctrl-shift-win-b/Steam-Frame-Dynamic-Equalizer-to-Improve-Audio-Quality](https://github.com/ctrl-shift-win-b/Steam-Frame-Dynamic-Equalizer-to-Improve-Audio-Quality) | Automatically adjusts the equalizer based on volume. | Two clicks |
 | **Frame Audio Mixer**<br>[marcus-universe/frame-audio-mixer](https://github.com/marcus-universe/frame-audio-mixer) | Adjust individual audio source volumes in VR. | Two clicks |
-| **Frame DAC Sleep Fix**<br>[kekkodance/frame-fixDACsleep](https://github.com/kekkodance/frame-fixDACsleep) | Workaround for sleep issues with external USB-C audio converters. | **In development**<br>Manual |
+| **Frame DAC Sleep Fix**<br>[kekkodance/frame-fixDACsleep](https://github.com/kekkodance/frame-fixDACsleep) | Workaround for sleep issues with external USB-C audio converters. | Manual |
 | **Frame Mic Tuner**<br>[sasaken1102r/frame-mic-tuner](https://github.com/sasaken1102r/frame-mic-tuner) | Microphone echo cancellation and noise filtering from the SteamVR dashboard. | Two clicks |
 | **Frame Vocal Pitch**<br>[codeyumx/frame-vocal-pitch](https://github.com/codeyumx/frame-vocal-pitch) | Voice pitch training with a VR overlay. | Manual |
 | **Frame Voice**<br>[techieyann/frame-voice](https://github.com/techieyann/frame-voice) | Push-to-talk typing using a controller button. | Two clicks |
@@ -58,7 +58,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 
 | Module and GitHub | Description | Installation |
 | --- | --- | --- |
-| **Aururaam**<br>[eNotchy/aururaam](https://github.com/eNotchy/aururaam) | Desktop menu for extracting archives, downloading files and sharing folders. | **In development**<br>Two clicks |
+| **Aururaam**<br>[eNotchy/aururaam](https://github.com/eNotchy/aururaam) | Desktop menu for extracting archives, downloading files and sharing folders. | Two clicks |
 | **Command Center**<br>[nomadsgalaxy/Command-Center](https://github.com/nomadsgalaxy/Command-Center) | Combines headset windows and remote PC screens in one VR space. | Manual |
 | **Cuff**<br>[Brobert-in-aus/cuff](https://github.com/Brobert-in-aus/cuff) | Wrist clock, device batteries and quick actions. Includes PC integration. | Manual |
 | **Frame Environments**<br>[Toastconcern/FrameEnvironments](https://github.com/Toastconcern/FrameEnvironments) | Additional spaces for Frame Home. | Manual |
@@ -69,7 +69,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **FrameStudio**<br>[Toastconcern/FrameStudio](https://github.com/Toastconcern/FrameStudio) | Customize your Frame home environment. Choose the Linux ARM64 build. | Setup wizard |
 | **Frametop**<br>[Frametop/frametop](https://github.com/Frametop/frametop) | Multiple virtual KDE Plasma screens with mouse and gaze controls in SteamVR. | Setup wizard |
 | **Frametop · plugins**<br>[tovakai/frametop](https://github.com/tovakai/frametop) | Frametop fork with plugin support. | Manual |
-| **Plusmenu Settings**<br>[superpaiku/plusmenu-settings](https://github.com/superpaiku/plusmenu-settings) | Hide or restore apps in the dashboard + menu without uninstalling them. | **In development**<br>Two clicks |
+| **Plusmenu Settings**<br>[superpaiku/plusmenu-settings](https://github.com/superpaiku/plusmenu-settings) | Hide or restore apps in the dashboard + menu without uninstalling them. | Two clicks |
 | **SteamVR Home for Frame**<br>[Puffy288/steamvr-home-frame](https://github.com/Puffy288/steamvr-home-frame) | Experimental SteamVR Home installation for the headset. | Setup wizard |
 | **WayVR**<br>[wayvr-org/wayvr](https://github.com/wayvr-org/wayvr) | Wayland and X11 windows in VR. For the Frame desktop, the author recommends frame-desktop and Gear Lever. | Two clicks |
 | **WristXR**<br>[EncidXVII/WristXR](https://github.com/EncidXVII/WristXR) | Pins windows and notifications to your wrist. Experimental Frame support. | Two clicks |
@@ -80,11 +80,11 @@ Installation in two clicks means selecting **Install** and confirming in Command
 
 | Module and GitHub | Description | Installation |
 | --- | --- | --- |
-| **BeatFramer**<br>[Dri0m/beatframer](https://github.com/Dri0m/beatframer) | Rendering optimizations for standalone Beat Saber 1.44.1. | **In development**<br>Manual |
+| **BeatFramer**<br>[Dri0m/beatframer](https://github.com/Dri0m/beatframer) | Rendering optimizations for standalone Beat Saber 1.44.1. | Manual |
 | **BetterFrame XP**<br>[omuomu0909/betterframe-xp](https://github.com/omuomu0909/betterframe-xp) | AMD CAS sharpening with a SteamVR control panel. | Two clicks |
-| **Frame Column Correction**<br>[ClericC/frame-column-correction](https://github.com/ClericC/frame-column-correction) | Experimental VCOM adjustment for display column artifacts. | **In development**<br>Manual |
+| **Frame Column Correction**<br>[ClericC/frame-column-correction](https://github.com/ClericC/frame-column-correction) | Experimental VCOM adjustment for display column artifacts. | Manual |
 | **FrameColor**<br>[beko-kerbecotton/framecolor](https://github.com/beko-kerbecotton/framecolor) | Adjust headset display colors. | Two clicks |
-| **FrameFX**<br>[HresTonoseZ/software-vr-frame-fx](https://github.com/HresTonoseZ/software-vr-frame-fx) | Adjust sharpness, color and levels for games and SteamVR. | **In development**<br>Setup wizard |
+| **FrameFX**<br>[HresTonoseZ/software-vr-frame-fx](https://github.com/HresTonoseZ/software-vr-frame-fx) | Adjust sharpness, color and levels for games and SteamVR. | Setup wizard |
 | **LSFG for Frame**<br>[SylanaZero/steam-frame-lsfg](https://github.com/SylanaZero/steam-frame-lsfg) | Configure frame generation on Steam Frame. | Setup wizard |
 | **VR Pixel Refresher**<br>[breferrari/vr-pixel-refresher](https://github.com/breferrari/vr-pixel-refresher) | Display tests and color cycling. Read the author’s warnings before use. | Two clicks |
 | **VRS FOV**<br>[wakira/vrsfov](https://github.com/wakira/vrsfov) | Eye-tracked variable rate shading on Linux. | Two clicks |
@@ -105,7 +105,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **Frame JP Keyboard**<br>[sasaken1102r/frame-jp-keyboard](https://github.com/sasaken1102r/frame-jp-keyboard) | Japanese keyboard and text input for SteamVR. | Two clicks |
 | **Frame Mouse Laser**<br>[heyjva/frame-mouselaser](https://github.com/heyjva/frame-mouselaser) | Alternative mouse laser pointer implementation. | Two clicks |
 | **Frame Remote**<br>[TakeyaSaito/frame-remote](https://github.com/TakeyaSaito/frame-remote) | Remote PC controls in the SteamVR dashboard. | Manual |
-| **FrameGyroSteer**<br>[ALXGtech/FrameGyroSteer](https://github.com/ALXGtech/FrameGyroSteer) | Map controller tilt to thumbstick input for driving or flying. | **In development**<br>Setup wizard |
+| **FrameGyroSteer**<br>[ALXGtech/FrameGyroSteer](https://github.com/ALXGtech/FrameGyroSteer) | Map controller tilt to thumbstick input for driving or flying. | Setup wizard |
 | **FrameMover**<br>[NotZoeyDev/FrameMover](https://github.com/NotZoeyDev/FrameMover) | Move the play area without a PC. | Setup wizard |
 | **Full Keyboard**<br>[TaiKeid/steam-frame-full-keyboard](https://github.com/TaiKeid/steam-frame-full-keyboard) | Full-size VR keyboard with extra keys to replace the stock keyboard. | Two clicks |
 | **lhctl**<br>[PhoenixSheppy/lhctl](https://github.com/PhoenixSheppy/lhctl) | Turn SteamVR 2.0 base stations on and off from the headset. | Two clicks |
@@ -130,7 +130,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **jellyXR**<br>[Cuteminded/JellyXR](https://github.com/Cuteminded/JellyXR) | Watch movies and shows from your Jellyfin library on a virtual screen. | Two clicks |
 | **Just Video**<br>[kumorig/just-video](https://github.com/kumorig/just-video) | Standalone VR player with SMB video playback. | Manual |
 | **Pixel VR Player**<br>[Pixelplanet/Pixel-VR-Player](https://github.com/Pixelplanet/Pixel-VR-Player) | Play VR videos and browse photos from local and network folders. | Two clicks |
-| **SleepFrame**<br>[isaac-ranger/sleepframe](https://github.com/isaac-ranger/sleepframe) | Ambient sounds for relaxation with gaze selection and a timer. | **In development**<br>Two clicks |
+| **SleepFrame**<br>[isaac-ranger/sleepframe](https://github.com/isaac-ranger/sleepframe) | Ambient sounds for relaxation with gaze selection and a timer. | Two clicks |
 | **Steam Frame Ambilight**<br>[Minty245/Steam-Frame-Ambilight](https://github.com/Minty245/Steam-Frame-Ambilight) | Dynamic ambient lighting around the virtual screen. | Two clicks |
 | **Stereonaut**<br>[Erdnusschokolade/stereonaut](https://github.com/Erdnusschokolade/stereonaut) | Native VR video playback on the headset. | Two clicks |
 | **Theater 3D**<br>[banasraf/steam-frame-theater-3d](https://github.com/banasraf/steam-frame-theater-3d) | Shortcuts for flat and stereoscopic films in theater mode. | Two clicks |
@@ -144,12 +144,12 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | Module and GitHub | Description | Installation |
 | --- | --- | --- |
 | **Cockpit Portal**<br>[wazooda/cockpit-portal](https://github.com/wazooda/cockpit-portal) | Shows real hands and controls in PC simulators. | Manual |
-| **Frame Autopass**<br>[bod09/frame-autopass](https://github.com/bod09/frame-autopass) | Switches between Arcturus color passthrough and infrared in changing light. | **In development**<br>Setup wizard |
+| **Frame Autopass**<br>[bod09/frame-autopass](https://github.com/bod09/frame-autopass) | Switches between Arcturus color passthrough and infrared in changing light. | Setup wizard |
 | **Frame Chroma Key**<br>[spyjacob/steam-frame-chroma-key](https://github.com/spyjacob/steam-frame-chroma-key) | Replaces a selected color with a view of the real room. | Manual |
 | **Frame Passthrough Shortcuts**<br>[KominoVR/frame-passthrough-shortcuts](https://github.com/KominoVR/frame-passthrough-shortcuts) | Double-click the thumbstick to change room view opacity. | Two clicks |
 | **Frame Tint**<br>[ugurcansakizli/frame-tint](https://github.com/ugurcansakizli/frame-tint) | Adds a tint to passthrough video. | Manual |
 | **HandPeek**<br>[ppeau/handpeek](https://github.com/ppeau/handpeek) | Passthrough zones around your hands to see the mouse and keyboard. | Manual |
-| **Heatlayer**<br>[arealjim/heatlayer](https://github.com/arealjim/heatlayer) | Overlay thermal imagery from an InfiRay P2 Pro on passthrough. | **In development**<br>Manual |
+| **Heatlayer**<br>[arealjim/heatlayer](https://github.com/arealjim/heatlayer) | Overlay thermal imagery from an InfiRay P2 Pro on passthrough. | Manual |
 | **KeySight**<br>[philippeschots-cloud/keysight](https://github.com/philippeschots-cloud/keysight) | Mixed reality guidance for playing a real piano. | Manual |
 | **KnockThru**<br>[VioletTides/KnockThru](https://github.com/VioletTides/KnockThru) | Tap a controller to enable room view. Configure on first launch. | Two clicks |
 | **Passthrough PiP**<br>[Sippbox/frame-passthrough-pip](https://github.com/Sippbox/frame-passthrough-pip) | Camera overlay in VR. Driver installation requires restarting SteamVR. | Unavailable |
@@ -170,7 +170,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **Frame Vitals OSC**<br>[cympfh/frame-vitals-osc](https://github.com/cympfh/frame-vitals-osc) | Sends headset temperature, battery and power status to VRChat via OSC. | Two clicks |
 | **SFrameOverlay**<br>[MWGIH/SFrameOverlay](https://github.com/MWGIH/SFrameOverlay) | SteamVR performance overlay for the headset. | Two clicks |
 | **SweatXR**<br>[EncidXVII/SweatXR](https://github.com/EncidXVII/SweatXR) | Wrist activity, heart rate and workout tracking. Experimental on Frame. | Two clicks |
-| **Wi-Fi Congestion VR**<br>[owca6666/wifi-congestion-vr](https://github.com/owca6666/wifi-congestion-vr) | Map Wi-Fi congestion around your room and investigate streaming latency. | **In development**<br>Setup wizard |
+| **Wi-Fi Congestion VR**<br>[owca6666/wifi-congestion-vr](https://github.com/owca6666/wifi-congestion-vr) | Map Wi-Fi congestion around your room and investigate streaming latency. | Setup wizard |
 
 [↑ Categories](#categories) · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/?category=monitoring)
 
@@ -200,11 +200,11 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **Frame Fan Panel**<br>[dhies23/steam-frame-fan-panel](https://github.com/dhies23/steam-frame-fan-panel) | Temperature and fan speed in SteamOS Quick Settings. Changes cooling mode. | Manual |
 | **Frame Power Alert**<br>[Duinrahaic/frame-power-alert](https://github.com/Duinrahaic/frame-power-alert) | SteamVR alert when the headset stops charging. | Setup wizard |
 | **Frame Rechargeables**<br>[kekkodance/frame-rechargeables](https://github.com/kekkodance/frame-rechargeables) | Adjusts controller charge estimates for rechargeable Ni-MH AA batteries. | Manual |
-| **FrameFan**<br>[HresTonoseZ/software-vr-frame-fan](https://github.com/HresTonoseZ/software-vr-frame-fan) | Fan speed profiles with an option to return control to SteamVR. | **In development**<br>Setup wizard |
+| **FrameFan**<br>[HresTonoseZ/software-vr-frame-fan](https://github.com/HresTonoseZ/software-vr-frame-fan) | Fan speed profiles with an option to return control to SteamVR. | Setup wizard |
 | **HEV Power Level**<br>[royal32/Frame-HEV-Power-Level-SFX](https://github.com/royal32/Frame-HEV-Power-Level-SFX) | Double-press the power button to hear the battery level. | Setup wizard |
-| **Keep Awake Frame**<br>[purnell-dev/keep-awake-frame](https://github.com/purnell-dev/keep-awake-frame) | Manage headset sleep from a KDE window or tray icon. | **In development**<br>Manual |
+| **Keep Awake Frame**<br>[purnell-dev/keep-awake-frame](https://github.com/purnell-dev/keep-awake-frame) | Manage headset sleep from a KDE window or tray icon. | Manual |
 | **Power Bank Meter**<br>[KrazenLabs/power-bank-meter](https://github.com/KrazenLabs/power-bank-meter) | Power bank charge indicator in the headset interface. | Two clicks |
-| **Steam Frame Charge Notify**<br>[asktoby/steamframe-charge-notify](https://github.com/asktoby/steamframe-charge-notify) | Charging notifications on a phone or computer via ntfy. | **In development**<br>Setup wizard |
+| **Steam Frame Charge Notify**<br>[asktoby/steamframe-charge-notify](https://github.com/asktoby/steamframe-charge-notify) | Charging notifications on a phone or computer via ntfy. | Setup wizard |
 
 [↑ Categories](#categories) · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/?category=power)
 
@@ -227,7 +227,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **SFRecorder**<br>[MWGIH/SFRecorder](https://github.com/MWGIH/SFRecorder) | Record Steam Frame video with overlays. | Setup wizard |
 | **Sideframe**<br>[Wurby/sideframe](https://github.com/Wurby/sideframe) | View a Mac desktop in a SteamVR panel on the headset. | Two clicks |
 | **VR Recorder**<br>[DeeJanuz/vr-recorder](https://github.com/DeeJanuz/vr-recorder) | Record and stream the headset view with hardware encoding. | Two clicks |
-| **vrboot**<br>[ppeau/vrboot](https://github.com/ppeau/vrboot) | Start, stop or restart SteamVR on your PC from the headset dashboard. | **In development**<br>Manual |
+| **vrboot**<br>[ppeau/vrboot](https://github.com/ppeau/vrboot) | Start, stop or restart SteamVR on your PC from the headset dashboard. | Manual |
 | **WiVRn**<br>[WiVRn/WiVRn](https://github.com/WiVRn/WiVRn) | Stream OpenXR apps from Linux. Requires a PC server. | Manual |
 
 [↑ Categories](#categories) · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/?category=streaming-and-recording)
@@ -239,7 +239,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **Flatpak Permission Manager**<br>[WooTHaX/steam-frame-flatpak-perm-manager](https://github.com/WooTHaX/steam-frame-flatpak-perm-manager) | View and edit Flatpak app permissions on the headset. | Two clicks |
 | **Frame Monado**<br>[konsti219/frame-monado](https://github.com/konsti219/frame-monado) | Experimental on-headset Monado OpenXR runtime. | Manual |
 | **Frame Shell**<br>[konsti219/frame-shell](https://github.com/konsti219/frame-shell) | Experimental Monado shell. Changes how VR starts. | Manual |
-| **Frame SLO**<br>[kekkodance/frame-SLO](https://github.com/kekkodance/frame-SLO) | Configures Wi-Fi and the Valve adapter on the shared WCN7850 radio. | **In development**<br>Manual |
+| **Frame SLO**<br>[kekkodance/frame-SLO](https://github.com/kekkodance/frame-SLO) | Configures Wi-Fi and the Valve adapter on the shared WCN7850 radio. | Manual |
 | **Frame Toolbox**<br>[SeanKuipers/frametoolbox](https://github.com/SeanKuipers/frametoolbox) | Qt Quick system utilities for the headset. | Two clicks |
 | **Frame Tune**<br>[wakira/Frame-Tune](https://github.com/wakira/Frame-Tune) | Limit CPU frequency from the SteamVR dashboard. Affects heat and battery life. | Setup wizard |
 | **Frame Tweaks**<br>[AstronautCheetah/frame-tweaks](https://github.com/AstronautCheetah/frame-tweaks) | Steam Frame tweaks you can install individually. | Setup wizard |
@@ -258,7 +258,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **Babble Frame Runtime**<br>[Project-Babble/Babble-Frame-Runtime](https://github.com/Project-Babble/Babble-Frame-Runtime) | On-headset facial tracking for VRCFaceTracking. | Two clicks |
 | **Babble · smoothing**<br>[finaea/Babble-Frame-Runtime](https://github.com/finaea/Babble-Frame-Runtime) | Fork with squint adjustment and eye movement smoothing. | Two clicks |
 | **Babble · VIVE**<br>[Vamprigamer005/Babble-Frame-Runtime](https://github.com/Vamprigamer005/Babble-Frame-Runtime) | Babble runtime variant for VIVE Facial Tracker. | Two clicks |
-| **Controller Utils**<br>[kallupx/controller-utils](https://github.com/kallupx/controller-utils) | Tracks the 2026 Steam Controller using Bluetooth, its IR LED and motion sensors. | **In development**<br>Manual |
+| **Controller Utils**<br>[kallupx/controller-utils](https://github.com/kallupx/controller-utils) | Tracks the 2026 Steam Controller using Bluetooth, its IR LED and motion sensors. | Manual |
 | **Finger Correction**<br>[wassan0330/frame-finger-correction](https://github.com/wassan0330/frame-finger-correction) | Custom controller finger curl dead zones. | Two clicks |
 | **Frame Eye Camera Feed**<br>[Curtis-VL/FrameEyeCameraFeed](https://github.com/Curtis-VL/FrameEyeCameraFeed) | Sends internal camera video to EyeTrackVR. Requires camera access. | Manual |
 | **Frame EyeCal**<br>[Shark1nat0r/frame-eyecal](https://github.com/Shark1nat0r/frame-eyecal) | Manual eye tracking calibration and accuracy check. | Two clicks |
@@ -271,6 +271,6 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **ROY Finger Smoother**<br>[ShigemoriYuuya/roy-controller-finger-smoother](https://github.com/ShigemoriYuuya/roy-controller-finger-smoother) | Reduces finger jitter on ROY controllers. | Manual |
 | **SRanipatch**<br>[SteffanDonal/SRanipatch](https://github.com/SteffanDonal/SRanipatch) | Use VIVE Facial Tracker on the headset with VRCFaceTracking. | Setup wizard |
 | **Steam Frame Hand Tracking**<br>[spyjacob/steam-frame-hand-tracking](https://github.com/spyjacob/steam-frame-hand-tracking) | Experimental controller-free hand tracking. | Manual |
-| **UmeFrame**<br>[Minty245/UmeFrame](https://github.com/Minty245/UmeFrame) | Camera-based hand tracking with UmeTrack or MediaPipe. | **In development**<br>Manual |
+| **UmeFrame**<br>[Minty245/UmeFrame](https://github.com/Minty245/UmeFrame) | Camera-based hand tracking with UmeTrack or MediaPipe. | Manual |
 
 [↑ Categories](#categories) · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/?category=tracking)

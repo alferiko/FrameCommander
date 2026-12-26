@@ -15,19 +15,19 @@
 **Frame Commander** позволяет управлять **Steam Frame** с компьютера. Запустите игру, перенесите запись на ПК или проверьте, почему трансляция идёт с задержкой. Программа использует SSH и SFTP через Wi-Fi, беспроводной адаптер Valve или кабель USB-C.
 
 <!-- modules:intro -->
-**[170 модулей для Steam Frame](./MODULES.ru.md)** · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/) · В версии 0.6.5 можно установить 90 модулей в два клика.
+**[170 модулей для Steam Frame](./MODULES.ru.md)** · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/) · В версии 0.6.6 можно установить 93 модуля в два клика.
 <!-- /modules -->
 
-## Скачать 0.6.5
+## Скачать 0.6.6
 
 | Сборка | Когда выбрать |
 | --- | --- |
-| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
-| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
-| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
-| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
+| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.6/FrameCommander-0.6.6-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
+| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.6/FrameCommander-0.6.6-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
+| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.6/FrameCommander-0.6.6-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
+| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.6/FrameCommander-0.6.6-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
 
-Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.5) · [Установка в Windows](../setup/README.md)
+Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.6/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.6) · [Установка в Windows](../setup/README.md)
 
 ## Установка игр из библиотеки Meta Quest
 
@@ -46,7 +46,7 @@
 **[Все модули на GitHub](./MODULES.ru.md)** · **[Поиск и фильтры на сайте](https://alferiko.github.io/FrameCommander/ru/modules/)**
 
 <!-- modules:details -->
-В Frame Commander 0.6.5 входят 150 из 170 проектов. Ещё 20 проектов отмечены как **В разработке**. В версии 0.6.5 можно установить 90 модулей в два клика.
+В Frame Commander 0.6.6 входят 170 из 170 проектов. В версии 0.6.6 можно установить 93 модуля в два клика.
 <!-- /modules -->
 
 Подключите гарнитуру и откройте **Модули → Автоустановка**. Найдите, например, **Full Keyboard** или **FramePlayerX**.
