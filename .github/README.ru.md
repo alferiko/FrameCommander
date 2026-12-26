@@ -14,18 +14,18 @@
 
 **Frame Commander** позволяет управлять **Steam Frame** с компьютера. Запустите игру, перенесите запись на ПК или проверьте, почему трансляция идёт с задержкой. Программа использует SSH и SFTP через Wi-Fi, беспроводной адаптер Valve или кабель USB-C.
 
-**[150 модулей для Steam Frame](#модули-сообщества)** · 90 устанавливаются в два клика.
+**[170 модулей для Steam Frame](./MODULES.ru.md)** · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/) · В версии 0.6.5 можно установить 90 модулей в два клика.
 
-## Скачать 0.6.3
+## Скачать 0.6.5
 
 | Сборка | Когда выбрать |
 | --- | --- |
-| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
-| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
-| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
-| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
+| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
+| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
+| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
+| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
 
-Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.3) · [Установка в Windows](../setup/README.md)
+Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.5) · [Установка в Windows](../setup/README.md)
 
 ## Установка игр из библиотеки Meta Quest
 
@@ -41,18 +41,20 @@
 
 ## Модули сообщества
 
-**В каталоге 150 модулей для Steam Frame. 90 из них можно установить в два клика.**
+**[Все модули на GitHub](./MODULES.ru.md)** · **[Поиск и фильтры на сайте](https://alferiko.github.io/FrameCommander/ru/modules/)**
+
+В Frame Commander 0.6.5 доступны 150 позиций каталога. Из них 90 можно установить в два клика. Ещё 20 проектов в списке отмечены как **В разработке**.
 
 Подключите гарнитуру и откройте **Модули → Автоустановка**. Найдите, например, **Full Keyboard** или **FramePlayerX**.
 
 1. Нажмите **Установить** рядом с модулем.
 2. Проверьте источник и список изменений, затем подтвердите установку.
 
-После установки откроется краткая инструкция. Повторно её можно открыть по ссылке **Как включить**. Для ещё 25 модулей есть мастер установки, 35 устанавливаются вручную.
+После установки откроется краткая инструкция. Повторно её можно открыть по ссылке **Как включить**. Для каждого проекта в каталоге есть ссылка на GitHub автора.
 
 [![Каталог модулей Steam Frame с кнопками установки, звёздами GitHub и числом загрузок](./screenshots/modules-ru.png)](./screenshots/modules-ru.png)
 
-[Поиск, обновление и удаление модулей](../README.md#модули-сообщества) · [Каталог на сайте](https://alferiko.github.io/FrameCommander/ru/#modules)
+[Поиск, обновление и удаление модулей](../README.md#модули-сообщества)
 
 ## Первое подключение
 

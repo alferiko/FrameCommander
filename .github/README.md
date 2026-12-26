@@ -14,18 +14,18 @@
 
 **Frame Commander** is an independent desktop app for **Steam Frame**. Start a game from your PC, copy a recording off the headset or check why a stream is stuttering. Connect over Wi-Fi, a Valve wireless adapter or a USB-C data cable using SSH and SFTP.
 
-**[150 Steam Frame modules](#community-modules)** · Install 90 in two clicks.
+**[170 Steam Frame modules](./MODULES.md)** · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/) · Install 90 in two clicks with version 0.6.5.
 
-## Download 0.6.3
+## Download 0.6.5
 
 | Package | When to choose it |
 | --- | --- |
-| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
-| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
-| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
-| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/FrameCommander-0.6.3-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
+| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
+| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
+| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
+| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/FrameCommander-0.6.5-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
 
-All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.3/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.3) · [Windows setup](../setup/README.md)
+All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.5/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.5) · [Windows setup](../setup/README.md)
 
 ## Install games from your Meta Quest library
 
@@ -39,18 +39,20 @@ Quest library access is experimental. License checks still apply. Some titles re
 
 ## Community modules
 
-**Browse 150 modules for Steam Frame. Install 90 of them in two clicks.**
+**[Full module list on GitHub](./MODULES.md)** · **[Search and filter modules](https://alferiko.github.io/FrameCommander/modules/)**
+
+Frame Commander 0.6.5 lists 150 projects. You can install 90 in two clicks. The catalog marks 20 additional projects as **In development**.
 
 Connect your headset and open **Modules → Automatic install**. Try **Full Keyboard** for typing in VR or **FramePlayerX** for watching videos.
 
 1. Click **Install** next to the module.
 2. Review the source and proposed changes, then confirm the installation.
 
-A short setup guide opens when the installation finishes. Select **How to enable** to read it again. Another 25 modules have setup wizards and 35 support manual installation.
+A short setup guide opens when installation finishes. Select **How to enable** to read it again. Each catalog entry links to the author’s GitHub repository.
 
 [![Steam Frame module catalog with Install buttons, GitHub stars and downloads](./screenshots/modules-en.png)](./screenshots/modules-en.png)
 
-Sort by stars or downloads, check the author’s repository and manage supported modules from the headset tab. [Explore modules on the website](https://alferiko.github.io/FrameCommander/#modules)
+Sort by stars or downloads, check the author’s repository and manage supported modules from the headset tab.
 
 ## First connection
 

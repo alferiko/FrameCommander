@@ -4,7 +4,7 @@
 
 [Сайт Frame Commander](https://alferiko.github.io/FrameCommander/ru/) · [Скачать выпуск](https://github.com/alferiko/FrameCommander/releases/latest) · [Сборка и выпуск](BUILD.md) · [Безопасность](SECURITY.md) · [Лицензия MIT](LICENSE) · [Сторонние материалы](THIRD_PARTY_NOTICES.md)
 
-**English** · Manage Steam Frame over SSH and SFTP. Install compatible games from your Meta Quest library, browse files, monitor sensors, stream video and manage community modules. [Windows setup](setup/README.md) · [Linux preview](linux/README.md) · [Build from source](BUILD.md#english)
+**English** · Manage Steam Frame over SSH and SFTP. Install compatible games from your Meta Quest library, browse files, monitor sensors, stream video and manage community modules. [Module list](https://github.com/alferiko/FrameCommander/blob/main/.github/MODULES.md) · [Search modules](https://alferiko.github.io/FrameCommander/modules/) · [Windows setup](setup/README.md) · [Linux preview](linux/README.md) · [Build from source](BUILD.md#english)
 
 Управляйте Steam Frame с компьютера по Wi-Fi, через адаптер Valve или USB-C. Переносите файлы, запускайте игры, следите за показателями гарнитуры и транслируйте изображение. Интерфейс доступен на русском и английском языках.
 
@@ -211,7 +211,11 @@ Commander запускает через SSH временный обработч�
 
 ### Модули сообщества
 
-**В каталоге 150 модулей для Steam Frame. 90 из них можно установить в два клика.** Подключите гарнитуру, откройте **Модули → Автоустановка** и нажмите **Установить** рядом с нужным модулем. Проверьте источник и подтвердите установку. Для 25 модулей есть мастер, ещё 35 устанавливаются вручную.
+**[Все 170 модулей на GitHub](https://github.com/alferiko/FrameCommander/blob/main/.github/MODULES.ru.md)** · **[Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/)**
+
+В списке для каждого проекта указаны назначение, способ установки и ссылка на репозиторий автора. На сайте можно искать по названию, описанию или автору и выбирать категорию. Фильтр **В версии 0.6.5** оставит 150 позиций из текущего выпуска. Ещё 20 отмечены как **В разработке**.
+
+В версии 0.6.5 можно установить 90 модулей в два клика. Подключите гарнитуру, откройте **Модули → Автоустановка** и нажмите **Установить** рядом с нужным модулем. Проверьте источник и подтвердите установку.
 
 [![Модули сообщества, доступные для установки на Steam Frame](.github/screenshots/modules-ru.png)](.github/screenshots/modules-ru.png)
 
