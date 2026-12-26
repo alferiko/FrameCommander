@@ -242,16 +242,20 @@ def render(lang, rows, automatic, version, site):
     landing = replace_one(landing, r'(?<=<div class="moduleCopy">)\s*<div class="kicker">.*?(?=\n    </div>)',
                           '\n      <div class="kicker">' + t('Community catalog','Каталог сообщества') + '</div>\n' + hero)
     # Metadata that describes the complete catalog and the released installer.
-    landing = re.sub(r'(Explore |из )\d+(?= Steam Frame modules| модулей для Steam Frame)', lambda m: m[1]+str(total), landing)
-    landing = replace_one(landing, r'"(?:Search \d+ Steam Frame community projects|Поиск по \d+ проектам для Steam Frame)"',
-                          t(f'"Search {total} Steam Frame community projects"', f'"Поиск по {total} проектам для Steam Frame"'))
-    changes[home] = replace_one(landing, r'"(?:Two-click installation for \d+ modules|Установка \d+ модулей в два клика)"',
-                                t(f'"Two-click installation for {automatic} modules"', f'"Установка {automatic} модулей в два клика"'))
+    landing = re.sub(r'Explore \d+ Steam Frame modules', f'Explore {total} Steam Frame modules', landing)
+    landing = re.sub(r'каталог из \d+ (?:модуля|модулей) для Steam Frame',
+                     f'каталог из {total} ' + plural(total, 'модуля', 'модулей', 'модулей') + ' для Steam Frame', landing)
+    landing = replace_one(landing, r'"(?:Search \d+ Steam Frame community projects|Поиск по \d+ (?:проекту|проектам) для Steam Frame)"',
+                          t(f'"Search {total} Steam Frame community projects"', f'"Поиск по {total} ' + plural(total, 'проекту', 'проектам', 'проектам') + ' для Steam Frame"'))
+    changes[home] = replace_one(landing, r'"(?:Two-click installation for \d+ modules|Установка \d+ (?:модуля|модулей) в два клика)"',
+                                t(f'"Two-click installation for {automatic} modules"', f'"Установка {automatic} ' + plural(automatic, 'модуля', 'модулей', 'модулей') + ' в два клика"'))
 
     # Keep header, footer, search UI, artwork and icons owned by the website.
     page_file = site / folder / 'modules/index.html'
     page = page_file.read_text('utf-8')
-    page = re.sub(r'(Browse |В каталоге )\d+(?= community projects| проектов сообщества)', lambda m: m[1]+str(total), page)
+    page = re.sub(r'Browse \d+ community projects', f'Browse {total} community projects', page)
+    page = re.sub(r'В каталоге \d+ (?:проект|проекта|проектов) сообщества',
+                  f'В каталоге {total} ' + plural(total, 'проект', 'проекта', 'проектов') + ' сообщества', page)
     totals = [(t('All modules','Все модули'), total, 'all'), (t('In','В версии') + ' ' + version, available, 'released')]
     if planned:
         totals.append((preview, planned, 'preview'))

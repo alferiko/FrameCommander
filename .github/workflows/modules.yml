@@ -92,14 +92,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # A branch push by GITHUB_TOKEN does not start a Pages build.
+          # Some Pages configurations enqueue a build asynchronously. Give it time to appear.
           api="repos/$GITHUB_REPOSITORY/pages/builds"
           latest() { gh api "$api/latest" --jq '[.commit,.status] | join(" ")'; }
-          state=$(latest)
+          for i in {1..7}; do
+            state=$(latest)
+            if [[ "$state" == "$SITE_COMMIT "* ]]; then break; fi
+            sleep 5
+          done
           case "$state" in
             "$SITE_COMMIT built") echo "Site is current"; exit 0 ;;
-            "$SITE_COMMIT building"|"$SITE_COMMIT queued") ;;
-            *) gh api --method POST "$api" ;;
+            "$SITE_COMMIT errored") gh api --method POST "$api" --silent ;;
+            "$SITE_COMMIT "*) echo "Waiting for existing Pages build" ;;
+            *)
+              # Do not request a deployment if someone else has already advanced the branch.
+              [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/gh-pages" --jq .object.sha)" == "$SITE_COMMIT" ]]
+              gh api --method POST "$api" --silent ;;
           esac
           for i in {1..48}; do
             sleep 5
@@ -108,7 +116,7 @@ jobs:
               echo "Published $SITE_COMMIT"
               exit 0
             fi
-            if [[ "$state" == "$SITE_COMMIT errored" ]]; then break; fi
+            if [[ "$state" == "$SITE_COMMIT errored" && $i -gt 3 ]]; then break; fi
           done
           echo "::error::Pages did not confirm $SITE_COMMIT ($state)"
           exit 1
