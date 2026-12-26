@@ -531,12 +531,6 @@ FramePort анализирует APK, выбирает профиль по ид�
 
 При запуске программа загружает интерфейс и параллельно устанавливает соединение с уже проверенной гарнитурой, если вы включили автоподключение. Для запуска без автоматического входа используйте `& '.\Frame Commander.exe' --no-autoconnect`.
 
-## Использование искусственного интеллекта
-
-При разработке Frame Commander я использовал инструменты искусственного интеллекта для написания кода, отладки и подготовки документации.
-
-**English** · I used AI tools to help write code, debug Frame Commander and prepare the documentation.
-
 ## Материалы
 
 Баннер `ui/about.png` предоставлен владельцем проекта. Сведения об авторах остальных материалов доступны в разделе **Сторонние компоненты**.
@@ -546,3 +540,9 @@ FramePort анализирует APK, выбирает профиль по ид�
 - [SteamOS Devkit Client](https://gitlab.steamos.cloud/devkit/steamos-devkit/-/tree/9a1a28240c232e1ef9f8ec4202cddaf868e4bb0e/client/devkit-utils) поставляется по MIT. Файлы `steam-client-create-shortcut` и `devkit_utils.py` происходят из этой версии. В модуле добавлено явное закрытие файлов и исключён отладочный вывод команды с токеном Steam.
 - [SSH.NET](https://github.com/sshnet/SSH.NET) и [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) обеспечивают транспорт и интерфейс.
 - [Makaretu.Dns.New](https://www.nuget.org/packages/Makaretu.Dns.New/3.1.2) используется для формирования и разбора сообщений mDNS. Лицензия MIT включена в архив.
+
+## Использование искусственного интеллекта
+
+При разработке Frame Commander я использовал инструменты искусственного интеллекта для написания кода, отладки и подготовки документации.
+
+**English** · I used AI tools to help write code, debug Frame Commander and prepare the documentation.
