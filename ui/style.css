@@ -255,17 +255,30 @@ select{cursor:pointer;background-color:var(--ui-select);box-shadow:none}
 .details{user-select:text;font-variant-numeric:tabular-nums}
 .details>div span{flex-shrink:0;max-width:48%}
 .details h3{margin:17px 0 11px;padding-top:12px;border-top:1px solid var(--stroke);color:#72c6ff;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
-#homeStorage{display:block;margin:0 0 12px;width:100%;padding-block:13px 15px;text-align:left;white-space:normal}
+#overview .deviceGroup{margin:0;min-width:0}
+#overview .deviceGroup+details{border-top:1px solid var(--stroke)}
+#overview .deviceGroup>summary{padding:14px 0;gap:9px;color:#72c6ff;background:none;font-size:13px;letter-spacing:.55px;user-select:none}
+#overview .deviceGroup>summary:hover{color:white}
+#overview .deviceGroup>summary::-webkit-details-marker{display:none}
+#details{padding-block:2px}
+#overview #homeStorage{margin-bottom:12px;padding-block:0}
+#storageLink{height:auto;white-space:normal;padding:0 0 15px;text-align:left;align-items:center;color:var(--light)}
+#storageLink:hover{color:#72c6ff;background:none}
+#storageLink>svg{flex:none}
+#panelTable{font-variant-numeric:tabular-nums;user-select:text;padding-bottom:14px}
+#panelTable table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}
+#panelTable th,#panelTable td{padding:7px 4px;overflow-wrap:anywhere;text-align:right;font-weight:500}
+#panelTable th:first-child{width:42%;text-align:left;color:#a8b7ca}
+#panelTable tbody tr:nth-child(odd){background:#10182050}
+#panelTable tr th[colspan]{width:auto;color:#72c6ff;padding-top:14px;font-size:13px}
+#panelTable p{color:var(--dim);font-size:13px;margin:6px 0}
 .chart .pinSensor{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--stroke);color:var(--dim);font-size:13px;cursor:pointer}
 .chart .pinSensor input{flex:none;width:16px;height:16px;margin:0;box-shadow:none;padding:0;accent-color:var(--blue)}
 .chart .pinSensor:hover,.chart .pinSensor:has(:checked){color:var(--light)}
 #filePeek{position:fixed;z-index:90;pointer-events:none;background:#14202d;padding:7px;box-shadow:0 8px 34px #000b;border:1px solid #53677e;width:min(330px,44vw)}
 #filePeek img{width:100%;height:min(240px,45vh);object-fit:contain;display:block;background:#0b121a}
 #filePeek span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:5px;color:var(--dim);font-size:13px}
-#homeStorage:is(:hover,:focus-visible){background:var(--ui-hover)}
-.storageTitle{display:flex;align-items:center;justify-content:space-between;color:var(--light);font-size:13px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}
-#homeStorage:is(:hover,:focus-visible) .storageTitle{color:white}
-#storageVolumes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:15px 26px;margin-top:8px}
+#storageVolumes{display:grid;flex:1;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:15px 26px;margin-top:0}
 .volume{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;overflow-wrap:anywhere;min-width:0}
 .volume b{font-weight:500;color:#e2e8ef;font-variant-numeric:tabular-nums}
 .volume progress{width:100%;height:5px;border:0;appearance:none}

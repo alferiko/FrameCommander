@@ -186,9 +186,11 @@ def preflight(home, pkg, replacing=False):
     if pkg["folder"] == "Frametanium" and any((home / path).exists() for path in
             ("devkit-game/Port_Manager", ".config/systemd/user/frame-port-manager.service")):
         raise ValueError("Обнаружен Port Manager. Используйте инструкцию по переходу на новую версию.")
+    if kind == "videoframevr" and replacing:
+        return  # Recreating a shortcut needs no download or staging space.
     if not replacing:
         layout = installation_layout(home, pkg)
-        if layout.get("multiple") or layout.get("alternate"):
+        if layout.get("legacy") or layout.get("multiple") or layout.get("alternate"):
             raise ValueError("Найдена другая установка. Нажмите «Проверить гарнитуру».")
         available(home, pkg)
     if shutil.disk_usage(home).free < pkg["bytes"] * 2 + (256 << 20):
@@ -273,6 +275,16 @@ def command(pkg, root, upload):
 
 def deploy(pkg, title, root, home, upload):
     kind = pkg["kind"]
+    if kind in ("wizard", "desktop") and pkg.get("file", "").endswith(".desktop"):
+        # Keep the author's desktop entry intact. Its Exec may read its own embedded payload via %k.
+        entry = within(root, pkg["entry"])
+        entry.chmod(0o755)
+        if kind == "wizard":
+            start = within(home, pkg["keep"] + "/FrameCommander.desktop")
+            move_new(entry, start)
+            return "Откройте в гарнитуре " + str(start)
+        move_new(entry, within(home, pkg["launcher"]))
+        return "В меню приложений гарнитуры · " + title
     if kind == "plugin":
         return install_plugins(home, root)
     if kind in ("flatpak", "wizard-flatpak"):
@@ -382,7 +394,9 @@ def target(home, name):
 
 
 def available(home, pkg):
-    if receipt(home, pkg).exists():
+    # VideoFrameVR also has its own uninstaller. A stale receipt is not an install.
+    # Both application paths must still be vacant before a new install can proceed.
+    if receipt(home, pkg).exists() and pkg["kind"] != "videoframevr":
         raise ValueError("Модуль уже зарегистрирован. Обновите список модулей.")
     plan = pkg["uninstall"]
     if plan["method"] == "flatpak":
@@ -520,11 +534,12 @@ def remove_module(home, pkg):
     return "Удаление завершено."
 
 
-def previous_install(home, request, update):
+def previous_install(home, request, update, repair=False):
     pkg = installation_layout(home, request["package"])
     flats = flatpak_inventory() if pkg["uninstall"]["method"] == "flatpak" else {}
     state = scan_module(home, pkg, flats, siblings=request.get("siblings"))
-    if not state or not state.get("canUpdate" if update else "canRemove") or not state.get("stamp") or \
+    action = "canRepairSteam" if repair else "canUpdate" if update else "canRemove"
+    if not state or not state.get(action) or not state.get("stamp") or \
             request.get("stamp") != state["stamp"]:
         raise ValueError("Установка изменилась. Проверьте гарнитуру ещё раз и повторите действие.")
     return pkg, state
@@ -711,7 +726,92 @@ def upgrade_module(home, pkg, state, title, root, upload):
     return change_files(home, pkg, state, (title, root, upload))
 
 
+def player_helper(home, pkg, upload=None):
+    """Use only the pinned helper, never the desktop Exec line or an unverified local program."""
+    if upload is not None:
+        blocks = []
+        for line in upload:
+            if line.startswith(b"#A"):
+                break
+            if line.startswith(b"#H"):
+                blocks.append(base64.b64decode(line[2:]))
+        data = b"".join(blocks)
+    else:
+        # Keep the Steam integration working even when the player's updater replaces helper.pyz.
+        rec = receipt(home, pkg)
+        cached = read_record(rec).get("steamHelper") if rec.exists() else None
+        data = base64.b64decode(cached, validate=True) if cached else b""
+        if hashlib.sha256(data).hexdigest() != pkg["helperSha256"]:
+            helper = within(home, "Applications/VideoFrameVR/helper.pyz")
+            with helper.open("rb") as stream:
+                data = stream.read(1024 * 1024)
+    if not data or hashlib.sha256(data).hexdigest() != pkg["helperSha256"]:
+        raise ValueError("Не удалось проверить помощник VideoFrameVR. Обновите Frame Commander.")
+    return data
+
+
+def player_steam(app, remove=False):
+    # The official GUI's fallback can stop Steam. Only use its live client API.
+    try:
+        if app.through_steam(remove=remove) and (app.steam_client.find(app.LAUNCHER) is None) == remove:
+            return
+    except Exception:
+        pass
+    if remove:
+        raise ValueError("Steam не подтвердил удаление ярлыка. Файлы VideoFrameVR сохранены.")
+    raise ValueError("VideoFrameVR установлен. Войдите в Steam и нажмите «Добавить в Steam» в карточке плеера.")
+
+
+def video_player(home, pkg, upload=None, state=None, remove=False):
+    data = player_helper(home, pkg, upload)
+    with tempfile.TemporaryDirectory(prefix=".fc-video-", dir=home) as temp:
+        archive = Path(temp) / "helper.pyz"
+        archive.write_bytes(data)
+        # One isolated Python interpreter per SSH request. Import the verified copy only.
+        sys.path.insert(0, str(archive))
+        try:
+            import installer as app
+        finally:
+            sys.path.pop(0)
+        if (app.ROOT != within(home, "Applications/VideoFrameVR")
+                or app.MENU_ENTRY != within(home, ".local/share/applications/videoframevr.desktop")
+                or app.LOG != within(home, ".local/state/videoframevr-installer.log")):
+            raise ValueError("Нестандартные пути VideoFrameVR. Проверьте домашнюю папку гарнитуры.")
+        app.require_steam()
+        if not app.steam_client.available():
+            raise ValueError("Войдите в Steam на гарнитуре и повторите действие.")
+        if upload is not None:
+            if not app.runtime_installed():
+                raise ValueError("Для VideoFrameVR установите Steam Linux Runtime 4.0 в Steam на гарнитуре.")
+            # Reserve an empty directory: the official activator prunes older releases.
+            app.ROOT.mkdir(parents=True, exist_ok=False)
+            try:
+                if app.install(Path(upload.name)) != pkg["tag"]:
+                    raise ValueError("Не совпадает версия VideoFrameVR.")
+                record = receipt(home, pkg)
+                record.parent.mkdir(parents=True, exist_ok=True)
+                app.atomic_write(record, json.dumps({
+                    "tag": pkg["tag"], "sha256": pkg["sha256"], "files": {},
+                    "steamHelper": base64.b64encode(data).decode("ascii")}).encode(), 0o600)
+            except Exception:
+                # A failed unpack may leave .lock and staging files that prevent a retry.
+                if not app.LAUNCHER.exists() and not app.MENU_ENTRY.exists():
+                    trash_item(home, app.ROOT, app.ROOT)
+                raise
+        within(home, "Applications/VideoFrameVR/.lock")
+        with app.locked():
+            if remove:
+                if app.in_use(app.ROOT / "releases"):
+                    raise ValueError("Закройте VideoFrameVR на гарнитуре и повторите удаление.")
+                player_steam(app, remove=True)
+                return change_files(home, pkg, state)
+            player_steam(app)
+            return "VideoFrameVR · Steam"
+
+
 def uninstall_detected(home, pkg, state):
+    if pkg["kind"] == "videoframevr":
+        return video_player(home, pkg, state=state, remove=True)
     if state["source"] == "managed":
         # Older Commander builds may have pinned a different release. The receipt is still
         # constrained to the current, embedded path allowlist and the just rechecked installation.
@@ -737,6 +837,10 @@ def process(request):
     lock = os.open(home, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if request["op"] == "repairSteam" and pkg["kind"] == "videoframevr":
+            pkg, state = previous_install(home, request, False, repair=True)
+            preflight(home, pkg, replacing=True)
+            return {"result": video_player(home, pkg, state=state)}
         if request["op"] == "remove":
             if os.getuid() == 0:
                 raise ValueError("Удаление модуля доступно только обычному пользователю гарнитуры.")
@@ -752,6 +856,10 @@ def process(request):
         preflight(home, pkg, update)
         with path.open("rb") as stream, tempfile.TemporaryDirectory(prefix=".fc-unpack-", dir=home) as temp:
             verify(stream, pkg)
+            if pkg["kind"] == "videoframevr":
+                if update:
+                    raise ValueError("Обновления устанавливаются в VideoFrameVR.")
+                return {"result": video_player(home, pkg, upload=stream)}
             directory = Path(temp) / "bundle"
             directory.mkdir(mode=0o700)
             root = unpack(stream, pkg, directory)
@@ -776,6 +884,8 @@ def process(request):
 
 if __name__ == "__main__":
     try:
+        if len(sys.argv) == 1:
+            sys.argv.extend(sys.stdin.readline().split())
         print(json.dumps(process(json.loads(base64.b64decode(sys.argv[1])))))
     except BlockingIOError:
         print(json.dumps({"error": "Дождитесь окончания другой установки."}))

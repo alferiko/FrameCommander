@@ -135,6 +135,8 @@ def markers(home, pkg, paths):
         return [main] if probe_file(home, main) else []
     if kind == "wizard":
         start = pkg["keep"] + "/FrameCommander.desktop"
+        if pkg.get("file", "").endswith(".desktop"):
+            return [start] if probe_file(home, start) and (home / start).stat().st_size == pkg["bytes"] else []
         return [start] if "FrameCommander-start.sh" in little_text(home / start) else []
     if kind in ("desktop", "terminal"):
         where = pkg.get("launcher") or pkg["keep"] + "/" + pkg["entry"]
@@ -238,14 +240,20 @@ def installation_layout(home, pkg, entries=None):
     """Alternative documented and Devkit locations. Never use a path supplied by a launcher."""
     plan = pkg["uninstall"]
     kind, folder = pkg["kind"], pkg["folder"]
-    if kind not in ("desktop", "steam") or pkg.get("build"):
+    # Only the previous Commander receipt authorizes cleanup of the archive install.
+    # The official ~/Applications copy and user settings must never enter its removal plan.
+    if kind == "videoframevr" and (home / ".local/state/frame-commander/modules/VideoFrameVR.json").is_file():
+        old = ".local/opt/VideoFrameVR"
+        return dict(pkg, legacy=True, kind="desktop", folder="VideoFrameVR", keep=old, entry="launch.sh",
+                    uninstall={"method": "files", "paths": [old, ".local/share/applications/fc-VideoFrameVR.desktop"],
+                               "services": []})
+    if kind not in ("desktop", "steam") or pkg.get("build") or pkg.get("file", "").endswith(".desktop"):
         return pkg
     dirs = {
         "FramePlayerX": ["frameplayerx", "Applications/FramePlayerX"],
         "FramePlayer": ["frameplayer", "Applications/FramePlayer"],
         "FrameTube": ["Applications/FrameTube"],
         "KnockThru": ["KnockThru", "Applications/KnockThru", "Games/KnockThru"],
-        "VideoFrameVR": ["Applications/VideoFrameVR"],
     }.get(folder, [])
     if kind == "desktop" and pkg["entry"] not in ("launch.sh", "install.sh"):
         dirs = dirs + ["devkit-game/" + folder]
@@ -282,11 +290,42 @@ def installation_layout(home, pkg, entries=None):
     return dict(pkg, alternate=root, uninstall=dict(plan, paths=paths, shortcut=shortcut))
 
 
+def player_files(home, pkg, paths):
+    """Recognize the official layout without importing anything from the device."""
+    root, menu = (local_path(home, name) for name in pkg["uninstall"]["paths"])
+    releases, link = root / "releases", root / "current"
+    if (root.is_symlink() or root.is_mount() or releases.is_symlink() or releases.is_mount()
+            or not link.is_symlink() or menu.is_symlink()):
+        return None
+    version = version_text(small_metadata(root / "install.json").get("version"))
+    target = os.readlink(link)
+    if not version or not re.fullmatch("releases/" + re.escape(version) + r"-[a-f0-9]{16}(-[a-f0-9]{8})?", target):
+        return None
+    current = root / target
+    if current.is_symlink() or current.is_mount():
+        return None
+    meta = small_metadata(current / "RELEASE.json")
+    if (meta.get("app_id"), meta.get("architecture"), meta.get("version")) != ("videoframevr", "aarch64", version):
+        return None
+    launcher, helper = root / "videoframevr.sh", root / "helper.pyz"
+    if any(p.is_symlink() or not p.is_file() or p.stat().st_size == 0
+           for p in (launcher, helper, current / "launch.sh")):
+        return None
+    if "VIDEOFRAMEVR_UPDATE_HELPER=" not in little_text(launcher):
+        return None
+    if menu.exists() and ('Exec="' + str(launcher) + '"') not in little_text(menu).splitlines():
+        return None
+    files = [home / name for name in paths] + [launcher, helper, link, root / "install.json",
+                                                current / "RELEASE.json", current / "launch.sh"]
+    return version, {str(p.relative_to(home)): file_key(p) for p in files}
+
+
 def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
     """Return only the metadata needed to show and revalidate the proposed actions."""
     extra = catalog_evidence(home, signals)
     if not pkg:
         return {"source": "detected", "paths": extra} if extra else None
+    official_player = pkg["kind"] == "videoframevr"
     if pkg.get("multiple"):
         return {"source": "conflict", "paths": pkg["multiple"]}
     folder, plan = pkg["folder"], pkg["uninstall"]
@@ -307,7 +346,24 @@ def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
     version = ""
     mode = ""
     identity = {}
-    if plan["method"] == "flatpak":
+    if official_player:
+        if not paths:
+            return None
+        player = player_files(home, pkg, paths)
+        if not player:
+            return {"source": "conflict", "paths": paths}
+        version, identity = player
+        # External installations lack the verified helper saved by Commander.
+        # Keep a newer player visible, but only offer actions we can perform.
+        if not saved:
+            helper = local_path(home, "Applications/VideoFrameVR/helper.pyz")
+            with helper.open("rb") as stream:
+                digest = hashlib.sha256(stream.read(1024 * 1024)).hexdigest()
+            if digest != pkg.get("helperSha256"):
+                return {"source": source, "version": version, "paths": paths,
+                        "selfUpdating": True, "helperMismatch": True,
+                        "canRemove": False, "canRepairSteam": False, "canUpdate": False}
+    elif plan["method"] == "flatpak":
         app = pkg["args"][0]
         if app in flatpaks:
             scope, ver, commit = flatpaks[app]
@@ -354,14 +410,17 @@ def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
     if saved:
         identity["receipt"] = file_key(rec)
         version = version or version_text(saved.get("tag")) or (pkg["tag"] if saved["sha256"] == pkg["sha256"] else "")
-    if pkg["kind"].startswith("wizard"):
+    if pkg.get("legacy"):
+        mode = "legacy"
+    elif pkg["kind"].startswith("wizard"):
         mode = "wizard"
     mode = mode or version_state(version, pkg["tag"])
     stamp = hashlib.sha256(json.dumps([folder, source, version, mode, identity],
                                      sort_keys=True, ensure_ascii=True).encode()).hexdigest()
     return {"source": source, "version": version, "paths": paths, "stamp": stamp, "state": mode,
-            "canRemove": True, "canUpdate": mode in ("available", "unknown"),
-            "found": extra, "shortcut": plan.get("shortcut"), "alternate": pkg.get("alternate")}
+            "canRemove": True, "canUpdate": not official_player and mode in ("available", "unknown"),
+            "canRepairSteam": official_player,
+            "found": extra, "selfUpdating": official_player, "shortcut": plan.get("shortcut"), "alternate": pkg.get("alternate")}
 
 
 def inventory(home, packed):

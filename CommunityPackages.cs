@@ -61,6 +61,18 @@ internal sealed partial class CommunityCatalog
     {
         var package=archive.Inspect(path);
         var runtime=pin.File.EndsWith(".apk",StringComparison.Ordinal)?"lepton":"SteamLinuxRuntime_4-arm64";
+        // Some Devkit packages use a Python launcher to coordinate a companion ARM64 binary.
+        // This is restricted to pinned recipes, never general drag-and-drop imports.
+        if(pin.Interpreter=="python3" && pin.Helper!=null && package.IsDirectory &&
+           Regex.IsMatch(pin.Entry,@"\A[A-Za-z0-9][A-Za-z0-9_.-]*\z") &&
+           package.Choices.Any(x=>x.Entry==pin.Helper && x.Runtime=="SteamLinuxRuntime_4-arm64")){
+            using var script=File.OpenRead(Path.Combine(package.Path,pin.Entry));
+            ReadOnlySpan<byte> shebang="#!/usr/bin/env python3\n"u8;
+            Span<byte> header=stackalloc byte[shebang.Length];
+            script.ReadExactly(header);
+            if(header.SequenceEqual(shebang))
+                package=package with { Choices=[..package.Choices,new Launcher(pin.Entry,runtime)] };
+        }
         if(!package.Choices.Any(x=>x.Entry==pin.Entry && x.Runtime==runtime) ||
            pin.Helper!=null && !package.Choices.Any(x=>x.Entry==pin.Helper && x.Runtime==runtime))
             throw new IOException(L10n.T("native.expectedSteamFrameExecutableMissingFrom"));
@@ -117,6 +129,16 @@ internal sealed partial class CommunityCatalog
             throw new IOException(L10n.T("native.scanInstalledModulesOnYourHeadset"));
     }
 
+    public string RepairSteamShortcut(Session device, string repo, string sha256, string stamp)
+    {
+        CheckStamp(stamp);
+        if(!bundled.TryGetValue(repo,out var module) || module.Package is not {Kind:"videoframevr",Uninstall:not null} pin
+            || pin.Sha256!=sha256 || pin.RemovalOnly)
+            throw new IOException(L10n.T("native.automaticInstallationIsUnavailableForThis"));
+        var result=device.Utility(new {op="repairSteam",stamp,package=Recipe(pin)},"community.py",180);
+        return result.GetProperty("result").GetString()!;
+    }
+
     public string Uninstall(Session device, string repo, string sha256, string stamp, Action<object> status)
     {
         CheckStamp(stamp);
@@ -130,7 +152,7 @@ internal sealed partial class CommunityCatalog
     public async Task<string> Install(Session device,string repo,string sha256,Action<object> status,CancellationToken cancel,string? stamp=null)
     {
         if(stamp!=null)CheckStamp(stamp);
-        if(!bundled.TryGetValue(repo,out var module) || module.Package is not {Uninstall:not null} pin || pin.Sha256!=sha256)
+        if(!bundled.TryGetValue(repo,out var module) || module.Package is not {Uninstall:not null} pin || pin.RemovalOnly || pin.Sha256!=sha256)
             throw new IOException(L10n.T("native.automaticInstallationIsUnavailableForThis"));
         using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(cancel,device.Lifetime,stop.Token);
         var folder=Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(file)!,"Packages",Guid.NewGuid().ToString("N")));

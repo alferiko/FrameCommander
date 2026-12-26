@@ -43,8 +43,9 @@ async function toolJob(operation,params,message){
   if(busy)return false
   busy=true;sync()
   transferStatus(operation==='record'?tr('tools.recordingScreen'):
+    operation==='communityRepairSteam'?tr('community.videoAdding'):
     operation==='communityUninstall'?tr('tools.removingModule'):tr('tools.downloadingApp'))
-  $('cancel').hidden=operation==='communityUninstall'
+  $('cancel').hidden=operation==='communityUninstall'||operation==='communityRepairSteam'
   try{
     const path=await call(operation,params)
     notify(message+'\n'+path,false,operation==='record'?{path}:null)

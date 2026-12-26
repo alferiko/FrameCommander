@@ -814,9 +814,11 @@ internal sealed partial class MainForm
             }
             if (op == "steamInstall") { await Task.Run(() => device.RequestSteamGame(S("appId"))); return null; }
             if(op=="communityInstalled")return await Task.Run(()=>community.Installed(device));
-            if(op is "communityInstall" or "communityUninstall" or "communityUpgrade"){
+            if(op is "communityInstall" or "communityUninstall" or "communityUpgrade" or "communityRepairSteam"){
                 if(!B("confirmed"))throw new IOException(L10n.T("native.confirmModuleAction"));
                 job=new CancellationTokenSource();
+                if(op=="communityRepairSteam")
+                    return await Task.Run(()=>community.RepairSteamShortcut(device,S("repo"),S("sha256"),S("stamp")));
                 if(op=="communityUninstall")
                     return await Task.Run(()=>community.Uninstall(device,S("repo"),S("sha256"),S("stamp"),info=>Event("progress",info)));
                 return await Task.Run(()=>community.Install(device,S("repo"),S("sha256"),info=>Event("progress",info),job.Token,

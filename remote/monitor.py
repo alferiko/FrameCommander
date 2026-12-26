@@ -120,6 +120,67 @@ def arcturus_status(sys_root):
         return "unknown"
 
 
+def display_panels(root):
+    # debugfs can expose the same connector under multiple DRM aliases.
+    panels = [{}, {}]
+    vendors = {0x42: "BOE", 0x4A: "Japan Display (JDI)", 0x53: "Sharp"}
+    for device in sorted(children(root / "sys/kernel/debug/dri")):
+        folder = device / "DSI-1/panel"
+        raw = read(folder / "panel_mfg_info").split()
+        text = read(folder / "panel_info")
+        if not raw and not text:
+            continue
+        if len(raw) == 80 and all(re.fullmatch(r"[0-9]{1,3}", s) and int(s) <= 255 for s in raw):
+            for panel, offset in zip(panels, (27, 67)):
+                code = int(raw[offset])
+                if code == 1:
+                    code = int(raw[offset + 1])
+                if code in vendors:
+                    panel["vendor"] = vendors[code]
+        # The driver's "JDI Panel info" heading is shared by all vendors.
+        current = None
+        allowed = {"supplierid", "drivericproductcode", "brightnessdataw255", "brightnessdataw32",
+                   "contrast", "gamma", "format", "vendor1", "year", "week", "day",
+                   "mdlbasecode1", "mdlbasecode2", "mdlbasecode3"}
+        for line in text.lower().splitlines():
+            if "panel info" in line:
+                current = panels[0] if "left panel" in line else panels[1] if "right panel" in line else None
+                continue
+            if current is None:
+                continue
+            field = re.fullmatch(r"\s*((?:90|120)\s+vcom[12]|\w+)\s+(?:0x)?([a-f0-9]{1,4})\s*", line)
+            if field:
+                key = "".join(field[1].split())
+                if key in allowed or re.fullmatch(r"colorpointof(red|green|blue|white)[xy]|(90|120)vcom[12]", key):
+                    current[key] = int(field[2], 16)
+        for panel in panels:
+            code = panel.pop("format", None)
+            old = panel.pop("vendor1", None)
+            code = old if code == 1 else code
+            if code in vendors:
+                panel.setdefault("vendor", vendors[code])
+            for hz in ("90", "120"):
+                hi = panel.pop(hz + "vcom1", None)
+                lo = panel.pop(hz + "vcom2", None)
+                if hi is not None and lo is not None and max(hi, lo) <= 255:
+                    panel["vcom" + hz] = hi * 256 + lo
+        if any(panels):
+            break
+    if root == Path("/") and not all("vendor" in p for p in panels):
+        try:
+            import subprocess
+            log = subprocess.run(["journalctl", "-k", "-b", "--no-pager", "-o", "cat", "-n", "5",
+                                  "-g", "Displays match"], stdout=subprocess.PIPE,
+                                 stderr=subprocess.DEVNULL, timeout=1, check=False).stdout
+            for code in re.findall(rb"Displays match\s*\(\s*([BJS])\s*==\s*\1\s*\),\s*using\s+\1\b", log)[-1:]:
+                if all(p.get("vendor", vendors[code[0]]) == vendors[code[0]] for p in panels):
+                    for panel in panels:
+                        panel["vendor"] = vendors[code[0]]
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    return panels if any(panels) else []
+
+
 def system_info(base):
     root = Path(base)
     tree = root / "sys/firmware/devicetree/base"
@@ -168,6 +229,11 @@ def system_info(base):
             info["gpu"] = first(gpu/"compatible")
             if info["gpu"]:
                 break
+    info["panels"] = display_panels(root)
+    revision = first(tree/"board-info/board_revision")
+    minor = first(tree/"board-info/board_minor")
+    if revision:
+        info["boardRevision"] = revision.upper() + ("." + minor if minor else "")
     displays = []
     for connector in sorted((root/"sys/class/drm").glob("card*-DSI-*")):
         if first(connector/"status") == "connected" and (modes := read(connector/"modes").splitlines()):

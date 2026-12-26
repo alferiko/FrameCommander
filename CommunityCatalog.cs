@@ -15,7 +15,7 @@ internal sealed partial class CommunityCatalog : IDisposable
         string Folder, string Entry, string Notice, string? Helper = null,
         string Kind = "steam", string[]? Args = null, string? Keep = null, string? Check = null,
         string? Build = null, string? Source = null, string? Interpreter = null,
-        Removal? Uninstall = null, string? Launcher = null);
+        Removal? Uninstall = null, string? Launcher = null, bool RemovalOnly = false, string? HelperSha256 = null);
     internal sealed record QuickGuide(string[] Steps, string Note, string Document = "README.md");
     internal sealed record Module(string Repo, string Name, string Summary, string Category,
         int Stars, long? Downloads, bool Approximate = false, PackageInfo? Package = null,

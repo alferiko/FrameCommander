@@ -126,16 +126,34 @@
           <div><h2>{{index.performance}} <button class="text-btn" data-page="stats">{{index.allSensors}} <i data-icon="right"></i></button></h2>
             <div id="quickCharts" class="charts"></div></div>
           <div><h2>{{index.aboutDevice}}</h2>
-            <button type="button" class="panel" id="homeStorage" data-tool="storage" hidden>
-              <span class="storageTitle">{{index.storage}} <i data-icon="right"></i></span>
-              <span id="storageVolumes"></span>
-            </button>
+            <details class="panel deviceGroup" id="homeStorage" open hidden>
+              <summary><i data-icon="down"></i>{{index.storage}}</summary>
+              <button type="button" id="storageLink" data-tool="storage" title="{{panel.storage}}">
+                <span id="storageVolumes"></span><i data-icon="right"></i>
+              </button>
+            </details>
             <div class="panel" id="details">
+              <details class="deviceGroup" open>
+                <summary><i data-icon="down"></i>{{index.headset}}</summary>
               <div id="arcturus" role="status">
                 <span><i data-icon="camera"></i>{{app.arcturusCamera}}</span>
                 <b><i class="dot"></i><span id="arcturusStatus"></span></b>
               </div>
-              <div class="details" id="deviceRows"></div>
+                <div class="details" id="deviceRows"></div>
+              </details>
+              <details class="deviceGroup" id="displayGroup">
+                <summary><i data-icon="down"></i>{{panel.title}}</summary>
+                <div class="details" id="displayRows"></div>
+                <div id="panelTable"></div>
+              </details>
+              <details class="deviceGroup">
+                <summary><i data-icon="down"></i>{{index.system}}</summary>
+                <div class="details" id="systemRows"></div>
+              </details>
+              <details class="deviceGroup">
+                <summary><i data-icon="down"></i>{{app.hardware}}</summary>
+                <div class="details" id="hardwareRows"></div>
+              </details>
             </div></div>
         </div>
       </section>

@@ -368,7 +368,7 @@ function sync() {
   updateBattery()
   $('install').disabled = !online || busy || !pkg || inspecting
   $('steamInstall').disabled = !online || busy
-  all('[data-module-install],[data-module-remove],[data-module-upgrade],#moduleScan').forEach(button=>button.disabled=busy||!online)
+  all('[data-module-install],[data-module-remove],[data-module-upgrade],[data-module-repair-steam],#moduleScan').forEach(button=>button.disabled=busy||!online)
   all('[data-remove]').forEach(button=>button.disabled = busy || !online)
   if(active==='games')updateGameActions()
   $('gameHint').textContent = online ? tr('app.afterInstallationOpenLibraryNonSteam') : tr('app.connectYourSteamFrameToInstall')
@@ -662,15 +662,52 @@ function paintStorage(){
     '<span class="volume"><span>'+esc(d.path)+'</span><b>'+size(d.free)+` ${tr('app.freeOf')} `+size(d.total)+'</b>'+
     '<progress aria-hidden="true" max="'+d.total+'" value="'+(d.total-d.free)+'"></progress></span>').join('')
 }
+function paintPanels(panels){
+  const pair=[panels?.[0]||{},panels?.[1]||{}]
+  const lines=[]
+  function add(name,value){
+    const vals=pair.map(value)
+    if(vals.every(v=>v==null))return
+    const cells=vals.map(v=>{
+      if(v==null)return '<td>—</td>'
+      if(typeof v!=='object')return '<td>'+esc(v)+'</td>'
+      const raw=v.codes.map(n=>'0x'+n.toString(16).toUpperCase().padStart(2,'0')).join(' ')
+      return '<td title="'+raw+'">'+esc(v.text)+'</td>'
+    })
+    lines.push('<tr><th scope="row">'+esc(name)+'</th>'+cells.join('')+'</tr>')
+  }
+  function factory(p,keys,asText=false){
+    const codes=keys.map(k=>p[k])
+    if(!codes.every(Number.isInteger))return null
+    const ascii=asText&&codes.every(n=>n>=33&&n<=126)?String.fromCharCode(...codes):''
+    return {codes,text:/^[A-Za-z0-9_-]+$/.test(ascii)?ascii:codes.join(' / ')}
+  }
+  add(tr('app.manufacturer'),p=>p.vendor)
+  for(const hz of [90,120])add('VCOM · '+hz+' '+tr('app.hz'),p=>p['vcom'+hz])
+  const primary=lines.length
+  add(tr('panel.model'),p=>factory(p,['mdlbasecode1','mdlbasecode2','mdlbasecode3'],true))
+  for(const key of ['gamma','contrast','brightnessdataw32','brightnessdataw255','supplierid','drivericproductcode'])
+    add(tr('panel.'+key),p=>factory(p,[key]))
+  for(const key of ['white','red','green','blue']){
+    const prefix='colorpointof'+key
+    add(tr('panel.'+key)+' X / Y',p=>factory(p,[prefix+'x',prefix+'y']))
+  }
+  const production=lines.length
+  for(const key of ['year','week','day'])
+    add(tr('panel.'+key),p=>factory(p,[key],true))
+  if(lines.length>production)lines.splice(production,0,'<tr><th colspan="3">'+esc(tr('panel.production'))+'</th></tr>')
+  const calibration=lines.length>primary
+  if(calibration)lines.splice(primary,0,'<tr><th colspan="3">'+esc(tr('panel.codes'))+'</th></tr>')
+  const html=(lines.length?'<table><thead><tr><th></th><th scope="col">'+esc(tr('panel.left'))+'</th><th scope="col">'+esc(tr('panel.right'))+'</th></tr></thead><tbody>'+lines.join('')+'</tbody></table>':'')+
+    (calibration?'':'<p>'+esc(tr('panel.noCalibration'))+'</p>')
+  const node=$('panelTable')
+  if(node.dataset.content!==html)node.innerHTML=node.dataset.content=html
+}
 function paintDeviceInfo(){
   const info=lastInfo, hmd=headsetInfo, wifi=info.wifi||{}
   const join=(...items)=>[...new Set(items.filter(Boolean))].join(' · ')
   const rows=pairs=>pairs.filter(([,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>
     '<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')
-  const group=(title,pairs)=>{
-    const body=rows(pairs)
-    return body?'<h3>'+title+'</h3>'+body:''
-  }
   const minutes=Math.floor((info.uptime||0)/60)
   const memory=key=>info[key]===0?tr('app.deviceDisconnected'):info[key]?join(size(info[key]),
     info[key+'Available']!=null?size(info[key+'Available'])+` ${tr('app.available')}`:''):''
@@ -681,15 +718,22 @@ function paintDeviceInfo(){
     [tr('app.serialNumber'),info.serial||hmd.serial||(lastSample?tr('app.unavailable'):tr('app.loading'))],
     [tr('app.steamvrSerialNumber'),info.serial&&hmd.serial!==info.serial?hmd.serial:''],
     [tr('app.headsetRevision'),hmd.revision],[tr('app.trackingFirmware'),hmd.firmware],
-    [tr('app.trackingSystem'),hmd.tracking],[tr('app.displays'),info.displays],[tr('app.displayRefreshRate'),hmd.hz&&hmd.hz+` ${tr('app.hz')}`]
-  ])+group(tr('index.system'),[
+    [tr('app.trackingSystem'),hmd.tracking]
+  ])
+  paintPanels(info.panels)
+  $('displayRows').innerHTML=rows([
+    [tr('app.displays'),info.displays],[tr('app.displayRefreshRate'),hmd.hz&&hmd.hz+` ${tr('app.hz')}`]
+  ])
+  $('systemRows').innerHTML=rows([
     [tr('app.deviceName'),info.host],[tr('app.os'),join(info.os,info.version&&!info.os?.includes(info.version)?info.version:'')],
     [tr('app.build'),join(info.build,info.variant)],[tr('app.activeSteamosSlot'),info.slot],[tr('app.kernel'),info.kernel],[tr('app.architecture'),info.arch],
     [tr('app.uptime'),info.uptime!=null?join(minutes>=1440&&Math.floor(minutes/1440)+` ${tr('app.d')}`,
        Math.floor(minutes/60)%24+` ${tr('app.h')} `+minutes%60+` ${tr('app.min')}`):''],
     [tr('app.sshAddress'),getDevice().addressHint||getDevice().host],[tr('index.username'),getDevice().user],
     ['Wi-Fi',join(wifi.name,wifi.signal&&wifi.signal+' %',wifi.frequency?.replace('MHz',tr('app.mhz')))]
-  ])+group(tr('app.hardware'),[
+  ])
+  $('hardwareRows').innerHTML=rows([
+    [tr('panel.boardRevision'),info.boardRevision],
     [tr('app.board'),info.board||(info.model!==hmd.model&&hmd.model?info.model:'')],
     ['BIOS',join(info.bios,info.biosDate)],[tr('app.systemOnChip'),join(info.soc,info.socId&&'ID '+info.socId)],
     [tr('app.chipRevision'),info.socRevision],[tr('app.chipSerialNumber'),info.socSerial],

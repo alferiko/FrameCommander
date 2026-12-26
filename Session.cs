@@ -223,11 +223,18 @@ internal sealed partial class Session : IDisposable
     public JsonElement Utility(object request,string module="utilities.py",int timeout=40,params string[] helpers)
     {
         string payload=JsonSerializer.Serialize(request);
-        if(payload.Length>60000)throw new IOException(L10n.T("native.requestTooLarge"));
-        var command=Python(module,[payload, .. helpers.Select(Resources.Read)]);
-        using var cmd=ssh.CreateCommand(command);
+        // SSH exec must fit one packet. Stream the growing catalog and removal helpers separately.
+        bool streamArgs=module=="community.py";
+        if(payload.Length>(streamArgs?524288:60000))throw new IOException(L10n.T("native.requestTooLarge"));
+        string[] args=[payload, .. helpers.Select(Resources.Read)];
+        using var cmd=ssh.CreateCommand(streamArgs?Python(module):Python(module,args));
         cmd.CommandTimeout=TimeSpan.FromSeconds(timeout);
-        var result=cmd.Execute();
+        string result;
+        if(streamArgs){
+            var input=Encoding.ASCII.GetBytes(string.Join(" ",args.Select(Encode)));
+            ExecuteWithInput(cmd,input,timeout).GetAwaiter().GetResult();
+            result=cmd.Result;
+        }else result=cmd.Execute();
         if(cmd.ExitStatus!=0)throw new IOException(L10n.T("native.headsetOperationFailed") + " "+cmd.Error.Trim()[..Math.Min(380,cmd.Error.Trim().Length)]);
         using var doc=JsonDocument.Parse(result);
         if(doc.RootElement.ValueKind==JsonValueKind.Object&&doc.RootElement.TryGetProperty("error",out var error))
@@ -294,17 +301,17 @@ internal sealed partial class Session : IDisposable
             throw new IOException(L10n.T("native.steamosRejectedTheCommandCheckPermissions") + " "+command.Error[..Math.Min(300,command.Error.Length)]);
     }
 
-    async Task ExecuteWithInput(SshCommand command,byte[] login)
+    async Task ExecuteWithInput(SshCommand command,byte[] data,int timeout=25)
     {
-        command.CommandTimeout=TimeSpan.FromSeconds(25);
+        command.CommandTimeout=TimeSpan.FromSeconds(timeout);
         var completion=command.ExecuteAsync(lifetime.Token);
-        if (login.Length>0 && !completion.IsCompleted)
+        if (data.Length>0 && !completion.IsCompleted)
         {
             using var input=command.CreateInputStream();
-            input.Write(login);
+            input.Write(data);
             input.WriteByte(10);
         }
-        await completion;
+        await completion.ConfigureAwait(false);
     }
 
     public JsonElement Library()

@@ -79,7 +79,7 @@ internal sealed class DiagnosticJournal
         {
             "init" or "connect" or "disconnect" or "commanderSettings" or "streamQuality"
             or "inspect" or "install" or "steamInstall" or "metaInstall" or "metaRepair"
-            or "framePort" or "communityInstall" or "communityUpgrade" or "communityUninstall"
+            or "framePort" or "communityInstall" or "communityUpgrade" or "communityUninstall" or "communityRepairSteam"
             or "communityUpdate" or "fdroid" or "power" or "launchGame" or "quitGame"
             or "removeGame" or "copy" or "dropCopy" or "deleteFiles" or "renameFile"
             or "mkdir" or "setFileAccess" or "broadcast" or "headsetVideo" or "record"

@@ -1706,13 +1706,15 @@
       "name": "Passthrough PiP",
       "category": "Смешанная реальность",
       "summary": "Окно камеры поверх VR. Установка драйвера требует перезапуска SteamVR.",
-      "notice": "В мастере устанавливается драйвер камеры. При подтверждении в гарнитуре SteamVR перезапустится."
+      "notice": "В мастере устанавливается драйвер камеры. При подтверждении в гарнитуре SteamVR перезапустится.",
+      "manual": "Репозиторий недоступен. Можно удалить ранее подготовленный мастер."
     },
     "en": {
       "name": "Passthrough PiP",
       "category": "Mixed reality",
       "summary": "Camera overlay in VR. Driver installation requires restarting SteamVR.",
-      "notice": "The wizard installs a camera driver. Confirming on the headset restarts SteamVR."
+      "notice": "The wizard installs a camera driver. Confirming on the headset restarts SteamVR.",
+      "manual": "The repository is unavailable. You can still remove a previously staged installer."
     }
   },
   "spyjacob/steam-frame-chroma-key": {
@@ -2122,13 +2124,14 @@
       "summary": "Плеер для видео высокого разрешения с отслеживанием взгляда и аппаратным декодированием.",
       "guide": {
         "steps": [
-          "Запустите «VideoFrameVR» из списка приложений SteamOS.",
-          "Выберите файл на гарнитуре, карте памяти или USB-накопителе. Для сетевой папки укажите доступ SMB или SFTP в проигрывателе.",
-          "Для фильма выберите зал и плоский экран, для панорамы — 180° или 360°."
+          "Откройте библиотеку Steam на гарнитуре и найдите VideoFrameVR среди сторонних приложений.",
+          "Запустите плеер из библиотеки и выберите видео.",
+          "Если ярлык пропал, войдите в Steam и нажмите «Добавить в Steam» в карточке плеера в Commander.",
+          "Проверяйте и устанавливайте обновления в самом VideoFrameVR."
         ],
-        "note": "Если изображение двоится, проверьте режим 2D или 3D и расположение кадров для левого и правого глаза."
+        "note": "Повторное добавление восстанавливает ярлык и недостающие обложки без переустановки плеера."
       },
-      "notice": "Установится проигрыватель с комплектными библиотеками и ярлыком в меню гарнитуры."
+      "notice": "Для установки войдите в Steam на гарнитуре. Commander установит официальный плеер с помощником обновлений и добавит VR-ярлык с обложками. Переход на рабочий стол не нужен."
     },
     "en": {
       "name": "VideoFrameVR",
@@ -2136,13 +2139,14 @@
       "summary": "High-resolution video player with eye tracking and hardware decoding.",
       "guide": {
         "steps": [
-          "Launch VideoFrameVR from the SteamOS app list.",
-          "Choose a headset, memory card or USB file. For a network folder configure SMB or SFTP in the player.",
-          "For films choose a theater and flat screen. For panoramas choose 180° or 360°."
+          "Find VideoFrameVR under non-Steam apps in the headset’s Steam library.",
+          "Launch the player from the library and choose a video.",
+          "If the shortcut disappears, sign in to Steam and select “Add to Steam” on the player’s card in Commander.",
+          "Check for and install updates in VideoFrameVR itself."
         ],
-        "note": "If you see double, check 2D or 3D mode and left/right frame layout."
+        "note": "Adding the shortcut again restores missing artwork without reinstalling the player."
       },
-      "notice": "Installs the player with bundled libraries and a headset menu shortcut."
+      "notice": "Sign in to Steam on the headset first. Commander installs the official player with its update helper and adds a VR shortcut with artwork. Desktop Mode is not required."
     }
   },
   "Cuteminded/JellyXR": {
@@ -3463,6 +3467,328 @@
       "category": "System",
       "summary": "Limit CPU frequency from the SteamVR dashboard. Affects heat and battery life.",
       "notice": "Requires administrator rights and a compiler. Check cooling and read the guide before changing CPU frequency."
+    }
+  },
+  "isaac-ranger/sleepframe": {
+    "ru": {
+      "name": "SleepFrame",
+      "category": "Мультимедиа",
+      "summary": "Звуки природы и шума для отдыха. Выбор звуков взглядом и таймер.",
+      "notice": "Добавит SleepFrame в библиотеку Steam через Devkit.",
+      "guide": {
+        "steps": [
+          "В библиотеке Steam откройте «Сторонние игры» → SleepFrame.",
+          "Взглядом выберите до трёх звуков и задайте таймер. Кнопка Aux завершает сеанс."
+        ],
+        "note": "Не закрывайте вентиляционные отверстия гарнитуры."
+      }
+    },
+    "en": {
+      "name": "SleepFrame",
+      "category": "Media",
+      "summary": "Ambient sounds for relaxation with gaze selection and a timer.",
+      "notice": "Adds SleepFrame to your Steam library via Devkit.",
+      "guide": {
+        "steps": [
+          "Open SleepFrame under Non-Steam games in your Steam library.",
+          "Use your gaze to choose up to three sounds and set a timer. Press Aux to end the session."
+        ],
+        "note": "Keep the headset vents clear."
+      }
+    }
+  },
+  "eNotchy/aururaam": {
+    "ru": {
+      "name": "Aururaam",
+      "category": "Рабочий стол",
+      "summary": "Графическое меню для распаковки архивов, загрузки файлов и общего доступа к папкам.",
+      "notice": "Добавит приложение в меню SteamOS. Общий доступ к папкам включается вручную.",
+      "guide": {
+        "steps": [
+          "Перейдите на рабочий стол SteamOS и откройте Aururaam в меню приложений.",
+          "Выберите распаковку архива, загрузку файла или общий доступ к папке."
+        ],
+        "note": "Открывайте общий доступ только в доверенной сети и только к нужной папке."
+      }
+    },
+    "en": {
+      "name": "Aururaam",
+      "category": "Desktop",
+      "summary": "Desktop menu for extracting archives, downloading files and sharing folders.",
+      "notice": "Adds an entry to the SteamOS menu. Folder sharing starts only when requested.",
+      "guide": {
+        "steps": [
+          "Switch to the SteamOS desktop and open Aururaam in the application menu.",
+          "Choose archive extraction, file download or folder sharing."
+        ],
+        "note": "Only share the intended folder on a trusted network."
+      }
+    }
+  },
+  "owca6666/wifi-congestion-vr": {
+    "ru": {
+      "name": "Wi-Fi Congestion VR",
+      "category": "Мониторинг",
+      "summary": "Карта загруженности Wi-Fi в комнате и поиск причин задержек при трансляции.",
+      "notice": "Для SteamOS 0.5 и новее. Мастер может установить или обновить Chromium из Flathub и добавить ярлык в Steam."
+    },
+    "en": {
+      "name": "Wi-Fi Congestion VR",
+      "category": "Monitoring",
+      "summary": "Map Wi-Fi congestion around your room and investigate streaming latency.",
+      "notice": "Requires SteamOS 0.5 or later. The installer may install or update Chromium from Flathub and add a Steam shortcut."
+    }
+  },
+  "asktoby/steamframe-charge-notify": {
+    "ru": {
+      "name": "Steam Frame Charge Notify",
+      "category": "Питание",
+      "summary": "Уведомления о зарядке на телефон и компьютер через ntfy.",
+      "notice": "Мастер настроит службу и отправку уведомлений через ntfy. Не публикуйте адрес подписки."
+    },
+    "en": {
+      "name": "Steam Frame Charge Notify",
+      "category": "Power",
+      "summary": "Charging notifications on a phone or computer via ntfy.",
+      "notice": "The wizard configures a service and sends notifications through ntfy. Keep your subscription URL private."
+    }
+  },
+  "nyrda/helium-steam-frame": {
+    "ru": {
+      "name": "Helium Frame",
+      "category": "Приложения",
+      "summary": "Браузер Helium для ARM64 с аппаратным декодированием видео.",
+      "notice": "При открытии мастер скачает браузер. Для установки нужен интернет."
+    },
+    "en": {
+      "name": "Helium Frame",
+      "category": "Apps",
+      "summary": "ARM64 build of the Helium browser with hardware video decoding.",
+      "notice": "The installer downloads the browser when opened. Internet access is required."
+    }
+  },
+  "CyberPhoenix90/steam-frame-itch-launcher": {
+    "ru": {
+      "name": "itch.io Launcher",
+      "category": "Приложения",
+      "summary": "Поиск и установка игр itch.io на гарнитуре.",
+      "notice": "Мастер скачает и запустит актуальный скрипт автора и добавит приложение в Steam. Проверка Commander охватывает только сам мастер."
+    },
+    "en": {
+      "name": "itch.io Launcher",
+      "category": "Apps",
+      "summary": "Browse and install itch.io games on the headset.",
+      "notice": "This installer downloads and runs the latest setup script and adds the launcher to Steam. Commander verifies only the installer."
+    }
+  },
+  "HresTonoseZ/software-vr-frame-fx": {
+    "ru": {
+      "name": "FrameFX",
+      "category": "Графика",
+      "summary": "Настройка резкости, цвета и уровней изображения для игр и интерфейса SteamVR.",
+      "notice": "Устанавливает пользовательский слой Vulkan. Проверьте совместимость с другими графическими модами."
+    },
+    "en": {
+      "name": "FrameFX",
+      "category": "Graphics",
+      "summary": "Adjust sharpness, color and levels for games and SteamVR.",
+      "notice": "Installs a user Vulkan layer. Check compatibility with your other graphics mods."
+    }
+  },
+  "HresTonoseZ/software-vr-frame-fan": {
+    "ru": {
+      "name": "FrameFan",
+      "category": "Питание",
+      "summary": "Профили скорости вентилятора с возможностью возврата к управлению SteamVR.",
+      "notice": "Для службы управления охлаждением нужны права администратора. Не совмещайте с другими программами управления вентилятором."
+    },
+    "en": {
+      "name": "FrameFan",
+      "category": "Power",
+      "summary": "Fan speed profiles with an option to return control to SteamVR.",
+      "notice": "Cooling control requires an administrator service. Do not combine with other fan controllers."
+    }
+  },
+  "bod09/frame-autopass": {
+    "ru": {
+      "name": "Frame Autopass",
+      "category": "Смешанная реальность",
+      "summary": "Переключение между цветной картинкой Arcturus и ИК-камерами при изменении освещения.",
+      "notice": "Нужен модуль Arcturus Vision. Устанавливает службу и окно настроек."
+    },
+    "en": {
+      "name": "Frame Autopass",
+      "category": "Mixed reality",
+      "summary": "Switches between Arcturus color passthrough and infrared in changing light.",
+      "notice": "Requires Arcturus Vision. Adds a service and a settings app."
+    }
+  },
+  "superpaiku/plusmenu-settings": {
+    "ru": {
+      "name": "Plusmenu Settings",
+      "category": "Рабочий стол",
+      "summary": "Скрывает и возвращает приложения в меню «+» без удаления.",
+      "notice": "Добавит приложение и пользовательские службы синхронизации списка скрытых приложений.",
+      "guide": {
+        "steps": [
+          "В меню приложений запустите «Plusmenu-Settings».",
+          "Выберите, какие приложения показывать в меню «+» гарнитуры. Скрытые приложения останутся на рабочем столе."
+        ],
+        "note": "Перед удалением верните нужные приложения в меню. Удаление модуля не отменяет скрытие."
+      }
+    },
+    "en": {
+      "name": "Plusmenu Settings",
+      "category": "Desktop",
+      "summary": "Hide or restore apps in the dashboard + menu without uninstalling them.",
+      "notice": "Adds an app and user units to sync hidden app entries.",
+      "guide": {
+        "steps": [
+          "Open Plusmenu-Settings from the application menu.",
+          "Choose which apps to show in the headset + menu. Hidden apps remain available on the desktop."
+        ],
+        "note": "Restore hidden entries before uninstalling. Removing the module does not undo your choices."
+      }
+    }
+  },
+  "ALXGtech/FrameGyroSteer": {
+    "ru": {
+      "name": "FrameGyroSteer",
+      "category": "Ввод и управление",
+      "summary": "Управление стиками наклоном контроллеров для вождения и полётов.",
+      "notice": "Только для новой установки. Оставьте Steam и SteamVR запущенными. Изменения вступят в силу при следующей загрузке гарнитуры."
+    },
+    "en": {
+      "name": "FrameGyroSteer",
+      "category": "Input and controls",
+      "summary": "Map controller tilt to thumbstick input for driving or flying.",
+      "notice": "Fresh installations only. Keep Steam and SteamVR running. Changes take effect at the next headset boot."
+    }
+  },
+  "Minty245/UmeFrame": {
+    "ru": {
+      "name": "UmeFrame",
+      "category": "Трекинг",
+      "summary": "Отслеживание рук камерами Frame с помощью UmeTrack или MediaPipe.",
+      "manual": "Установщик на ПК подготавливает модель и передаёт её по SSH. Выберите вариант для своей ОС."
+    },
+    "en": {
+      "name": "UmeFrame",
+      "category": "Tracking",
+      "summary": "Camera-based hand tracking with UmeTrack or MediaPipe.",
+      "manual": "The PC installer prepares the model and transfers it over SSH. Choose the build for your OS."
+    }
+  },
+  "kallupx/controller-utils": {
+    "ru": {
+      "name": "Controller Utils",
+      "category": "Трекинг",
+      "summary": "Отслеживание Steam Controller 2026 по Bluetooth, ИК-метке и датчикам движения.",
+      "manual": "Используйте установщик автора для выбора Stable или Beta. Может потребоваться пароль. Steam и SteamVR перезапустятся."
+    },
+    "en": {
+      "name": "Controller Utils",
+      "category": "Tracking",
+      "summary": "Tracks the 2026 Steam Controller using Bluetooth, its IR LED and motion sensors.",
+      "manual": "Use the upstream installer to select Stable or Beta. It may prompt for a password and will restart Steam and SteamVR."
+    }
+  },
+  "ppeau/vrboot": {
+    "ru": {
+      "name": "vrboot",
+      "category": "Передача и запись",
+      "summary": "Управление запуском SteamVR на компьютере из панели гарнитуры.",
+      "manual": "Установите обе части на Windows и Frame. Для сопряжения введите на гарнитуре шестизначный код с ПК."
+    },
+    "en": {
+      "name": "vrboot",
+      "category": "Streaming and recording",
+      "summary": "Start, stop or restart SteamVR on your PC from the headset dashboard.",
+      "manual": "Install on Windows and Frame. Pair them by entering the six-digit code from the PC on the headset."
+    }
+  },
+  "ClericC/frame-column-correction": {
+    "ru": {
+      "name": "Frame Column Correction",
+      "category": "Графика",
+      "summary": "Экспериментальная коррекция вертикальных полос на дисплеях через VCOM.",
+      "manual": "Автор проверял на одной гарнитуре с матрицами BOE. Сверьте тип дисплеев, требования к прошивке и инструкцию по откату. Нужны права администратора."
+    },
+    "en": {
+      "name": "Frame Column Correction",
+      "category": "Graphics",
+      "summary": "Experimental VCOM adjustment for display column artifacts.",
+      "manual": "Tested by the author on one BOE headset. Check your panel type, firmware and rollback instructions. Requires administrator privileges."
+    }
+  },
+  "kekkodance/frame-SLO": {
+    "ru": {
+      "name": "Frame SLO",
+      "category": "Система",
+      "summary": "Настройка совместной работы Wi-Fi и адаптера Valve на радиомодуле WCN7850.",
+      "manual": "Меняет системные настройки сети. Проверьте совместимость и способ отката до установки. Соединение может прерваться."
+    },
+    "en": {
+      "name": "Frame SLO",
+      "category": "System",
+      "summary": "Configures Wi-Fi and the Valve adapter on the shared WCN7850 radio.",
+      "manual": "Changes system network settings. Check compatibility and rollback instructions first. The connection may drop."
+    }
+  },
+  "kekkodance/frame-fixDACsleep": {
+    "ru": {
+      "name": "Frame DAC Sleep Fix",
+      "category": "Звук и речь",
+      "summary": "Временное решение проблемы сна при использовании внешнего ЦАП USB-C.",
+      "manual": "Сверьте версию ядра и SteamOS с описанием автора. Для исправленной прошивки обходной путь может быть не нужен."
+    },
+    "en": {
+      "name": "Frame DAC Sleep Fix",
+      "category": "Audio and voice",
+      "summary": "Workaround for sleep issues with external USB-C audio converters.",
+      "manual": "Check your kernel and SteamOS version against the author’s notes. Updated firmware may not need this workaround."
+    }
+  },
+  "arealjim/heatlayer": {
+    "ru": {
+      "name": "Heatlayer",
+      "category": "Смешанная реальность",
+      "summary": "Наложение теплового изображения InfiRay P2 Pro на вид с камер.",
+      "manual": "Нужны внешняя тепловизионная камера и калибровка её положения по инструкции автора."
+    },
+    "en": {
+      "name": "Heatlayer",
+      "category": "Mixed reality",
+      "summary": "Overlay thermal imagery from an InfiRay P2 Pro on passthrough.",
+      "manual": "Requires a separate thermal camera and manual alignment following the project guide."
+    }
+  },
+  "purnell-dev/keep-awake-frame": {
+    "ru": {
+      "name": "Keep Awake Frame",
+      "category": "Питание",
+      "summary": "Управление переходом гарнитуры в сон через окно и значок в трее KDE.",
+      "manual": "Соберите ARM64 AppImage по инструкции проекта и выберите подходящий режим блокировки сна."
+    },
+    "en": {
+      "name": "Keep Awake Frame",
+      "category": "Power",
+      "summary": "Manage headset sleep from a KDE window or tray icon.",
+      "manual": "Build the ARM64 AppImage using the project instructions, then choose a sleep inhibition mode."
+    }
+  },
+  "Dri0m/beatframer": {
+    "ru": {
+      "name": "BeatFramer",
+      "category": "Графика",
+      "summary": "Оптимизация рендеринга для автономной версии Beat Saber 1.44.1.",
+      "manual": "Для конкретной версии игры. Проверьте загрузчик модов и сохраните резервную копию перед установкой."
+    },
+    "en": {
+      "name": "BeatFramer",
+      "category": "Graphics",
+      "summary": "Rendering optimizations for standalone Beat Saber 1.44.1.",
+      "manual": "Version-specific mod. Check the mod loader and back up your files before installation."
     }
   }
 }

@@ -5,7 +5,7 @@ const moduleNumbers=new Intl.NumberFormat(uiLocale)
 const moduleOrder=new Intl.Collator(uiLocale,{numeric:true,sensitivity:'base'})
 const moduleLink=(repo,caption,suffix='')=>`<a target="_blank" rel="noopener noreferrer" title="${tr('community.openOnGithub')}" href="https://github.com/`+esc(repo+suffix)+'">'+esc(caption)+' '+icon('external')+'</a>'
 function moduleMode(m){
-  return !m.package?'manual':m.package.kind?.startsWith('wizard')?'wizard':'auto'
+  return !m.package||m.package.removalOnly?'manual':m.package.kind?.startsWith('wizard')?'wizard':'auto'
 }
 function filteredModules(items,filter,managed=new Set()){
   const {query,mode,category,sort,reverse}=filter
@@ -123,21 +123,26 @@ async function communityPage(ctx){
     rows.innerHTML=data.map(m=>{
       const pkg=m.package,repo=esc(m.repo),title=esc(m.name)
       const stars=number(m.stars),loads=(m.approximate?'≈ ':'')+number(m.downloads)
-      const state=managed.get(m.repo),wizard=moduleMode(m)==='wizard',installed=!!state?.canRemove
+      const state=managed.get(m.repo),installed=!!state?.canRemove
+      const wizard=pkg?.kind?.startsWith('wizard')&&state?.state!=='legacy'
       const badge=state?({managed:'Frame Commander',external:tr('community.externalInstallation'),system:tr('community.systemInstallation'),
         detected:tr('community.detected'),ambiguous:tr('community.unknownVariant'),conflict:tr('community.reviewRequired')}[state.source]||tr('community.onHeadset')):
-        wizard?tr('community.setupWizard'):tr('community.automaticInstall')
+        pkg?.removalOnly?tr('app.unavailable'):wizard?tr('community.setupWizard'):tr('community.automaticInstall')
       const action=installed?(wizard?tr('community.removeWizard'):tr('app.delete')):wizard?tr('community.prepare'):tr('index.install')
-      const hint=state?.source==='conflict'?tr('community.onlySomeFilesMatchedOrMultiple'):
+      const hint=state?.state==='legacy'?tr('community.videoLegacy'):
+        state?.source==='conflict'?tr('community.onlySomeFilesMatchedOrMultiple'):
         state?.source==='ambiguous'?tr('community.severalProjectsShareThisDriverAutomatic'):
         state?.source==='system'?tr('community.installedSystemWideUseTheSystem'):
+        state?.helperMismatch?state.version+' · '+tr('community.videoHelperMismatch'):
+        state?.selfUpdating?state.version+' · '+tr('community.videoUpdates'):
         state?.source==='detected'?tr('community.followTheAuthorSInstructions')+(wizard?` ${tr('community.orUseTheWizardOnThe')}`:'.'):
         state?.state==='wizard'?tr('community.wizardReady')+(state.found?.length?` ${tr('community.appFilesAlsoFound')}`:'.'):
         state?.state==='partial'?tr('community.incompleteInstallationYouCanRemoveThe'):
         state?(state.version?`${tr('community.installed')} `+state.version:tr('community.unknownVersion'))+({current:` ${tr('community.upToDate')}`,newer:` ${tr('community.newerThanTheCatalogVersion')}`,
           available:` ${tr('community.updateAvailable')}`,unknown:state.canUpdate?` ${tr('community.checkVersionBeforeUpdating')}`:` ${tr('community.seeAuthorSGuide')}`}[state.state]||''):''
       const disabled=!online||busy||scanning?'disabled':''
-      const controls=pkg&&(installed||!state||wizard&&state.source==='detected')?
+      const controls=pkg?.removalOnly&&!installed?'':pkg&&(installed||!state||wizard&&state.source==='detected')?
+        (state?.canRepairSteam?`<button class="blue" data-module-repair-steam ${disabled}>${tr('community.videoAdd')}</button>`:'')+
         (state?.canUpdate?'<button class="blue" data-module-upgrade '+disabled+`>${tr('index.refresh')}</button>`:'')+
         `<button class="${installed||wizard?'gray':'blue'}" ${installed?'data-module-remove':'data-module-install'} ${disabled} title="${online?action:tr('community.connectYourHeadset')}">${action}</button><small>${pkg.source?tr('community.revision'):pkg.file.endsWith('.flatpak')?'Flatpak':pkg.file.endsWith('.apk')?'Lepton':tr('community.inCatalog')} · ${esc(pkg.tag)}</small>`:
         moduleLink(m.repo,tr('community.guide'),'#readme')
@@ -221,19 +226,32 @@ async function communityPage(ctx){
       scan.innerHTML=icon('refresh')+` ${tr('community.scanHeadset')}`
     }
   }
+  async function repairSteamShortcut(m){
+    const state=managed.get(m.repo)
+    if(!online||busy||scanning||!state?.canRepairSteam)return
+    const action=tr('community.videoAdd')
+    if(!await dialog(action+' · '+m.name+'?',`<p>${tr('community.videoRepair')}</p>`,action))return
+    if(!ctx.live()||!online||busy)return
+    await toolJob('communityRepairSteam',{repo:m.repo,sha256:m.package.sha256,stamp:state.stamp,confirmed:true},
+      tr('community.videoAdded')+' · '+m.name)
+    if(ctx.live())await readInstalled()
+    if(ctx.live()){tabs();draw()}
+  }
   async function changeModule(m,remove,upgrade){
     if(!online||busy||scanning||!m.package)return
-    const pkg=m.package,wizard=moduleMode(m)==='wizard',plan=pkg.uninstall,state=managed.get(m.repo)
+    const pkg=m.package,plan=pkg.uninstall,state=managed.get(m.repo)
+    const wizard=pkg.kind?.startsWith('wizard')&&state?.state!=='legacy'
+    if(pkg.removalOnly&&!remove)return
     if((remove&&!state?.canRemove)||(upgrade&&!state?.canUpdate))return
     const button=remove?(wizard?tr('community.removeWizard'):tr('app.delete')):upgrade?tr('index.refresh'):wizard?tr('community.prepare'):tr('index.install')
     const kind=pkg.kind
-    const launch=kind==='steam'?tr('community.thisAddsTheModuleToYour'):
+    const launch=kind==='steam'||kind==='videoframevr'?tr('community.thisAddsTheModuleToYour'):
       kind==='wizard'?`${tr('index.onTheHeadsetOpen')} ~/`+pkg.keep+`/${tr('community.framecommanderDesktopTheScriptWillNot')}`:
       kind==='wizard-flatpak'?tr('community.onlyTheFlatpakWizardWillBe'):
       kind==='flatpak'?tr('community.thisInstallsFlatpakForTheCurrent'):
       kind==='script'?tr('community.theAuthorSInstallerWillRun'):
       kind==='plugin'?tr('community.pluginsWillBeCopiedToThe'):tr('community.componentsWillBeInstalledInYour')
-    const cleanup=wizard?tr('community.onlyThePreparedWizardWillBe'):
+    const cleanup=state?.selfUpdating?tr('community.videoRemove'):wizard?tr('community.onlyThePreparedWizardWillBe'):
       plan.method==='flatpak'?tr('community.theFlatpakAppWillBeUninstalled'):
       state?.source==='external'?tr('community.closeTheModuleItWasInstalled'):
       tr('community.closeTheModuleFilesRecordedAt')
@@ -241,6 +259,7 @@ async function communityPage(ctx){
     const entries=[...paths.map(x=>'~/'+x),...plan.services.filter(x=>!remove||paths.includes('.config/systemd/user/'+x)).map(x=>`${tr('community.service')} `+x)]
     if(plan.driver)entries.push(`${tr('community.steamvrDriver')} ~/`+plan.driver)
     if(remove?state.shortcut:plan.shortcut)entries.push(`${tr('community.steamShortcut')} `+(remove?state.shortcut:plan.shortcut))
+    if(kind==='videoframevr'&&state?.state!=='legacy')entries.push(tr('community.steamShortcut')+' VideoFrameVR')
     if(plan.method==='flatpak')entries.push('Flatpak · '+pkg.args[0])
     const details='<details'+(state?.source==='external'?' open':'')+`><summary>${tr('community.filesAndComponents')}</summary><ul>`+entries.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'
     const keyboard=remove&&pkg.folder==='FullKeyboard'?`<p>${tr('community.ifYouEnabledStartupOrStreaming')}</p>`:''
@@ -276,6 +295,7 @@ async function communityPage(ctx){
     const repo=e.target.closest('[data-module]')?.dataset.module
     if(!repo)return
     const selected=catalog.items.find(m=>m.repo===repo)
+    if(e.target.closest('[data-module-repair-steam]'))repairSteamShortcut(selected).catch(report)
     if(e.target.closest('[data-module-guide]'))showModuleGuide(selected)
     if(e.target.closest('[data-module-reload]'))refresh(selected)
     if(e.target.closest('[data-module-install],[data-module-remove],[data-module-upgrade]'))
