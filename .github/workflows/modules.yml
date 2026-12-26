@@ -1,0 +1,114 @@
+name: Sync module catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - catalog/community.json
+      - Modules/community.json
+      - .github/catalog/announced.json
+      - .github/catalog/sync.py
+      - .github/workflows/modules.yml
+  release:
+    types: [published, released]
+  # Releases created by the release workflow's GITHUB_TOKEN need this trigger.
+  workflow_run:
+    workflows: ['Release Frame Commander']
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-module-catalog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'alferiko/FrameCommander' &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') &&
+      (github.event_name != 'release' || !github.event.release.prerelease) &&
+      (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read the current stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq 'select(.draft == false and .prerelease == false) | .tag_name')
+          [[ "$tag" =~ ^v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$ ]]
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "SITE=$RUNNER_TEMP/website" >> "$GITHUB_ENV"
+
+      - name: Generate the English and Russian pages
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$SITE" refs/remotes/origin/gh-pages
+          python3 -IB .github/catalog/sync.py --site "$SITE" --release "$TAG"
+          python3 -IB .github/catalog/sync.py --site "$SITE" --release "$TAG" --check
+
+      - name: Commit only the generated files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit_if_changed() {
+            local dir=$1
+            shift
+            git -C "$dir" add -- "$@"
+            git -C "$dir" diff --cached --check
+            if ! git -C "$dir" diff --cached --quiet; then
+              git -C "$dir" commit -m "Sync module directory for $TAG" -- "$@"
+            fi
+          }
+          commit_if_changed . README.md .github/README{,.ru}.md .github/MODULES{,.ru}.md .github/catalog/announced.json
+          commit_if_changed "$SITE" index.html ru/index.html modules/index.html ru/modules/index.html
+
+      - name: Publish both branches together without a force push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          site_commit=$(git -C "$SITE" rev-parse HEAD)
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --atomic origin \
+            "HEAD:refs/heads/main" "$site_commit:refs/heads/gh-pages"
+          echo "SITE_COMMIT=$site_commit" >> "$GITHUB_ENV"
+
+      - name: Request and verify the GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # A branch push by GITHUB_TOKEN does not start a Pages build.
+          api="repos/$GITHUB_REPOSITORY/pages/builds"
+          latest() { gh api "$api/latest" --jq '[.commit,.status] | join(" ")'; }
+          state=$(latest)
+          case "$state" in
+            "$SITE_COMMIT built") echo "Site is current"; exit 0 ;;
+            "$SITE_COMMIT building"|"$SITE_COMMIT queued") ;;
+            *) gh api --method POST "$api" ;;
+          esac
+          for i in {1..48}; do
+            sleep 5
+            state=$(latest)
+            if [[ "$state" == "$SITE_COMMIT built" ]]; then
+              echo "Published $SITE_COMMIT"
+              exit 0
+            fi
+            if [[ "$state" == "$SITE_COMMIT errored" ]]; then break; fi
+          done
+          echo "::error::Pages did not confirm $SITE_COMMIT ($state)"
+          exit 1

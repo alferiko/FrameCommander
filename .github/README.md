@@ -14,7 +14,9 @@
 
 **Frame Commander** is an independent desktop app for **Steam Frame**. Start a game from your PC, copy a recording off the headset or check why a stream is stuttering. Connect over Wi-Fi, a Valve wireless adapter or a USB-C data cable using SSH and SFTP.
 
+<!-- modules:intro -->
 **[170 Steam Frame modules](./MODULES.md)** · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/) · Install 90 in two clicks with version 0.6.5.
+<!-- /modules -->
 
 ## Download 0.6.5
 
@@ -41,7 +43,9 @@ Quest library access is experimental. License checks still apply. Some titles re
 
 **[Full module list on GitHub](./MODULES.md)** · **[Search and filter modules](https://alferiko.github.io/FrameCommander/modules/)**
 
+<!-- modules:details -->
 Frame Commander 0.6.5 lists 150 projects. You can install 90 in two clicks. The catalog marks 20 additional projects as **In development**.
+<!-- /modules -->
 
 Connect your headset and open **Modules → Automatic install**. Try **Full Keyboard** for typing in VR or **FramePlayerX** for watching videos.
 
