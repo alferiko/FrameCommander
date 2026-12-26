@@ -44,7 +44,7 @@ Quest library access is experimental. License checks still apply. Some titles re
 **[Full module list on GitHub](./MODULES.md)** · **[Search and filter modules](https://alferiko.github.io/FrameCommander/modules/)**
 
 <!-- modules:details -->
-Frame Commander 0.6.5 lists 150 projects. You can install 90 in two clicks. The catalog marks 20 additional projects as **In development**.
+Frame Commander 0.6.5 lists 150 of these 170 projects. Projects marked **In development** are planned for a future catalog update (20). Install 90 in two clicks with version 0.6.5.
 <!-- /modules -->
 
 Connect your headset and open **Modules → Automatic install**. Try **Full Keyboard** for typing in VR or **FramePlayerX** for watching videos.

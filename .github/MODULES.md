@@ -6,7 +6,7 @@
 
 Find a name, author or feature on this page with **Ctrl+F** or **⌘F**. The website also filters by category, installation method and availability.
 
-Frame Commander 0.6.5 lists 150 of these 170 projects. The 20 marked **In development** are planned for a future catalog update.
+Frame Commander 0.6.5 lists 150 of these 170 projects. Projects marked **In development** are planned for a future catalog update (20).
 
 Installation in two clicks means selecting **Install** and confirming in Commander. Check the author’s GitHub page for prerequisites and updates.
 
