@@ -36,7 +36,7 @@ def children(path):
 
 
 def fields(text):
-    return {k: v.strip() for line in text.splitlines()
+    return {k.strip(): v.strip() for line in text.splitlines()
             for k, sep, v in [line.partition(":")] if sep}
 
 
@@ -93,8 +93,9 @@ def arcturus_status(sys_root):
     """Observe the two colour sensors without probing the bus or opening video devices."""
     devices = sys_root / "bus/i2c/devices"
     try:
-        # The device tree may list both sensors without a successful probe.
-        # EEPROM, LED and temperature clients also start with "arcimx616".
+        # Both I2C drivers may stay bound with the removable module absent.
+        # Only the client with the detect GPIO reports its presence.
+        present = None
         bound = 0
         declared = False
         for client in devices.iterdir():
@@ -109,15 +110,44 @@ def arcturus_status(sys_root):
             try:
                 if Path(os.readlink(client / "driver")).name == "arcimx616":
                     bound += 1
+                    if (client / "of_node/detect-gpios").exists():
+                        flag = re.search(r"(?:^|\s)present=([01])(?:\s|$)", read(client / "led_status"))
+                        if flag:
+                            present = flag[1] == "1"
             except FileNotFoundError:
                 continue  # Unbound, or unplugged during this sample.
-            if bound == 2:
-                return "connected"
+        if present is False:
+            return "absent"
+        if bound == 2:
+            return "connected" if present else "unknown"
         if bound == 1:
             return "partial"
         return "unbound" if declared else "absent"
     except OSError:
         return "unknown"
+
+
+# panel-deckard.c prints these same 13 bytes as JDI fields for every supplier.
+# Do not export the serial number or interpret the tail as year/week/day.
+_PANEL_MARKING = ("format", "vendor1", "vendor2", "mdlbasecode1", "mdlbasecode2",
+                  "mdlbasecode3", "id", "serialization3", "serialization2", "serialization1",
+                  "year", "week", "day")
+
+
+def panel_marking(panel, raw, vendors):
+    fields = [panel.pop(k, None) for k in _PANEL_MARKING]
+    values = raw[27:40] if raw else fields
+    vendor = values[1] if values[0] == 1 else values[0]
+    if vendor in vendors:
+        panel["vendor"] = vendors[vendor]
+    if raw and any(a is not None and a != b for a, b in zip(fields, values)):
+        return  # The two debugfs views disagree.
+    model = values[3:6]
+    if all(v is not None and v <= 255 for v in model) and model not in ([0]*3, [255]*3):
+        panel.update(zip(_PANEL_MARKING[3:6], model))
+    tail = values[-3:]
+    if all(v is not None and v <= 255 for v in tail) and tail not in ([0]*3, [255]*3):
+        panel["markingSuffix"] = tail
 
 
 def display_panels(root):
@@ -131,17 +161,13 @@ def display_panels(root):
         if not raw and not text:
             continue
         if len(raw) == 80 and all(re.fullmatch(r"[0-9]{1,3}", s) and int(s) <= 255 for s in raw):
-            for panel, offset in zip(panels, (27, 67)):
-                code = int(raw[offset])
-                if code == 1:
-                    code = int(raw[offset + 1])
-                if code in vendors:
-                    panel["vendor"] = vendors[code]
+            raw = list(map(int, raw))
+        else:
+            raw = []
         # The driver's "JDI Panel info" heading is shared by all vendors.
         current = None
         allowed = {"supplierid", "drivericproductcode", "brightnessdataw255", "brightnessdataw32",
-                   "contrast", "gamma", "format", "vendor1", "year", "week", "day",
-                   "mdlbasecode1", "mdlbasecode2", "mdlbasecode3"}
+                   "contrast", "gamma", *_PANEL_MARKING}
         for line in text.lower().splitlines():
             if "panel info" in line:
                 current = panels[0] if "left panel" in line else panels[1] if "right panel" in line else None
@@ -153,12 +179,8 @@ def display_panels(root):
                 key = "".join(field[1].split())
                 if key in allowed or re.fullmatch(r"colorpointof(red|green|blue|white)[xy]|(90|120)vcom[12]", key):
                     current[key] = int(field[2], 16)
-        for panel in panels:
-            code = panel.pop("format", None)
-            old = panel.pop("vendor1", None)
-            code = old if code == 1 else code
-            if code in vendors:
-                panel.setdefault("vendor", vendors[code])
+        for panel, offset in zip(panels, (0, 40)):
+            panel_marking(panel, raw[offset:offset+40], vendors)
             for hz in ("90", "120"):
                 hi = panel.pop(hz + "vcom1", None)
                 lo = panel.pop(hz + "vcom2", None)
@@ -190,7 +212,7 @@ def system_info(base):
     if not soc.is_dir():
         soc = root / "sys/bus/soc/devices/soc0"
     dmi = root / "sys/class/dmi/id"
-    cpu = {k.strip():v for k,v in fields(read(root / "proc/cpuinfo")).items()}
+    cpu = fields(read(root / "proc/cpuinfo"))
     release = {}
     for line in (read(root / "etc/os-release") or read(root / "usr/lib/os-release")).splitlines():
         k, _, v = line.partition("=")
@@ -209,7 +231,7 @@ def system_info(base):
                 model=first(tree/"model", dmi/"product_name", soc/"machine"),
                 vendor=first(dmi/"sys_vendor"), board=first(dmi/"board_name"),
                 bios=first(dmi/"bios_version"), biosDate=first(dmi/"bios_date"),
-                serial=first(tree/"serial-number", dmi/"product_serial", dmi/"chassis_serial"),
+                serial=first(tree/"board-info/unit_sn", tree/"serial-number", dmi/"product_serial", dmi/"chassis_serial"),
                 soc=first(soc/"machine", soc/"family") or cpu.get("Hardware"),
                 socId=first(soc/"soc_id"), socRevision=first(soc/"revision"),
                 socSerial=first(soc/"serial_number") or cpu.get("Serial"),
@@ -234,13 +256,268 @@ def system_info(base):
     minor = first(tree/"board-info/board_minor")
     if revision:
         info["boardRevision"] = revision.upper() + ("." + minor if minor else "")
-    displays = []
+    # 'modes' is a list of supported timings, not the current refresh rate.
+    # Only use a per-eye resolution shared by all stereo modes.
     for connector in sorted((root/"sys/class/drm").glob("card*-DSI-*")):
-        if first(connector/"status") == "connected" and (modes := read(connector/"modes").splitlines()):
-            displays.append(modes[0])
-    if displays:
-        info["displays"] = " + ".join(displays)
+        if first(connector/"status") != "connected":
+            continue
+        modes = read(connector/"modes").splitlines()
+        timings = [re.fullmatch(r"2\*(\d{1,5})x(\d{1,5})(?:_\d+)?", m) for m in modes]
+        if timings and all(timings) and len({m.groups() for m in timings}) == 1:
+            info["displayPerEye"] = " × ".join(timings[0].groups())
+            break
     return {k:v for k,v in info.items() if v}
+
+
+def spmi_alarm_zones(sys_root):
+    """Match threshold-only PMIC alarms to thermal zones via binary DT phandles."""
+    tree = sys_root / "firmware/devicetree/base"
+    if not tree.is_dir():
+        tree = sys_root.parent / "proc/device-tree"
+    # Without an ADC the driver returns 37 °C or a trip threshold, not a reading.
+    # Limit discovery to the SPMI bus instead of walking the whole device tree.
+    alarms = set()
+    for node in tree.glob("soc*/spmi@*/pmic@*/temp-alarm@*"):
+        if "qcom,spmi-temp-alarm" not in read(node / "compatible").split("\0"):
+            continue
+        try:
+            handle = (node / "phandle").read_bytes()
+            try:
+                adc = (node / "io-channels").read_bytes()
+            except FileNotFoundError:
+                adc = b""
+        except OSError:
+            continue
+        if len(handle) == 4 and any(handle) and not any(adc[:4]):
+            alarms.add(handle)
+    names = set()
+    if alarms:
+        for prop in (tree / "thermal-zones").glob("*/thermal-sensors"):
+            try:
+                # The alarm providers have #thermal-sensor-cells = <0>.
+                if prop.read_bytes() in alarms:
+                    names.add(prop.parent.name.replace("-", "_"))
+            except OSError:
+                continue
+    return names
+
+
+def discover_extra(sys_root):
+    """Keep hardware indices out of dashboard IDs; rediscover paths with the other sensors."""
+    root = sys_root / "class"
+    devices = {}
+    for hw in sorted((root / "hwmon").glob("hwmon*")):
+        if read(hw / "name") == "slg4ax46073v":
+            devices["fan"] = hw
+            break
+    for device in sorted((sys_root / "bus/i2c/devices").glob("*-006c")):
+        if read(device / "name") == "als31300":
+            devices["hall"] = device / "last_raw_sample"
+            break
+    for device in sorted((sys_root / "bus/iio/devices").glob("iio:device*")):
+        if read(device / "name") == "vcnl4000":
+            # Use the I2C parent's runtime state, not the IIO child's "unsupported".
+            try:
+                devices["optical"] = device.resolve(strict=True)
+            except (OSError, RuntimeError):
+                continue
+            break
+    for dev in sorted((root / "devfreq").glob("*")):
+        if dev.name.endswith(".ufshc"):
+            devices["ufs"] = dev / "device"
+        elif dev.name.endswith(".gpu"):
+            devices["ceiling.gpu"] = dev / "max_freq", "GPU", 1e6
+    for policy in (sys_root / "devices/system/cpu/cpufreq").glob("policy*"):
+        if match := re.fullmatch(r"policy(\d+)", policy.name):
+            cores = ", ".join(read(policy / "related_cpus").split()) or match[1]
+            devices["ceiling.cpu" + match[1]] = policy / "scaling_max_freq", "CPU " + cores, 1000
+    for dev in (root / "thermal").glob("cooling_device*"):
+        kind = read(dev / "type")
+        if match := re.fullmatch(r"cpufreq-(cpu\d+)", kind):
+            target = match[1]
+        elif re.fullmatch(r"devfreq-[\da-fA-F]+\.gpu", kind):
+            target = "gpu"
+        elif kind == "ath12k_thermal":
+            target = "wifi"
+        else:
+            continue
+        maximum = num(dev / "max_state")
+        if maximum and maximum > 0:
+            devices["cooling." + target] = dev / "cur_state", maximum
+    # The short summary avoids enumerating thousands of objects in debugfs/gem.
+    for path in sorted((sys_root / "kernel/debug/dri").glob("[0-9]*/gemstat")):
+        if path.parent.name.isdecimal():
+            devices["gem"] = path
+            break
+    return devices
+
+
+def extra_sensors(sampler, now):
+    paths, add = sampler.extra, sampler.add
+    for key, entry in paths.items():
+        if key.startswith("ceiling."):
+            path, label, scale = entry
+            freq = num(path)
+            if freq and 0 < freq / scale < 20000:
+                add(key, label, "МГц", freq / scale, "clock", path)
+        elif key.startswith("cooling."):
+            path, maximum = entry
+            value = num(path)
+            if value is not None and 0 <= value <= maximum:
+                add(key, str(maximum), "", value, "load", path)
+
+    # SLG4AX46073V exports duty directly as a percentage, unlike hwmon's usual 0..255.
+    if hw := paths.get("fan"):
+        for key, name, unit, low, high in (
+                ("fan.pwm", "pwm1", "%", 0, 100), ("fan.freq", "pwm1_freq", "Гц", 1, 1000000),
+                ("fan.alarm", "fan1_alarm", "", 0, 15)):
+            val = num(hw / name)
+            if val is not None and low <= val <= high:
+                add(key, name, unit, val, "power", hw / name)
+
+    if hall := paths.get("hall"):
+        sample = read(hall).split(";")
+        if len(sample) == 5:
+            try:
+                stamp, _, _, _, temp = map(int, sample)
+                # ktime_get_ns() is CLOCK_MONOTONIC. The kernel caches the last sample.
+                if stamp > 0 and 0 <= time.monotonic_ns() - stamp <= 2_000_000_000 and -40000 <= temp <= 125000:
+                    add("hall.temp", "ALS31300", "°C", temp / 1000, "temp", hall)
+            except ValueError:
+                pass
+
+    if optical := paths.get("optical"):
+        # A raw IIO read can wake the sensor. Do not query a suspended device.
+        if read(optical.parent / "power/runtime_status") == "active":
+            raw = num(optical / "in_illuminance_raw")
+            try:
+                scale = float(read(optical / "in_illuminance_scale"))
+                if raw is not None and 0 <= raw <= 65535 and 0 < scale <= 1:
+                    add("optical.lux", "VCNL4040", "лк", raw * scale, "system", optical / "in_illuminance_raw")
+            except ValueError:
+                pass
+            try:
+                signal = float(read(optical / "in_proximity_raw"))
+                if 0 <= signal <= 65535:
+                    add("optical.proximity", "VCNL4040", "", signal, "system", optical / "in_proximity_raw")
+            except ValueError:
+                pass
+
+    if gem := paths.get("gem"):
+        previous, deadline, resident = sampler.prev.get("gem", (None, 0, None))
+        if previous != gem or now >= deadline:
+            match = re.search(r"^Resident:\s+\d+ objects,\s+(\d{1,18}) bytes\s*$", read(gem), re.M)
+            resident = int(match[1]) / 1048576 if match else None
+            sampler.prev["gem"] = gem, now + 10, resident
+        if resident is not None and gem.exists():
+            add("gem.resident", "GEM", "МиБ", resident, "memory", gem)
+
+    if ufs := paths.get("ufs"):
+        # Health descriptors involve a controller query and change very slowly.
+        previous, deadline, values = sampler.prev.get("ufs", (None, 0, {}))
+        if previous != ufs or now >= deadline:
+            values = {}
+            for key, name, limit in (("ufs.eol", "eol_info", 3),
+                                     ("ufs.lifeA", "life_time_estimation_a", 11),
+                                     ("ufs.lifeB", "life_time_estimation_b", 11)):
+                path = ufs / "health_descriptor" / name
+                try:
+                    code = int(read(path), 0)
+                except ValueError:
+                    continue
+                if 1 <= code <= limit:
+                    values[key] = path, code
+            sampler.prev["ufs"] = ufs, now + (300 if values else 30), values
+        for key, (path, code) in values.items():
+            if path.exists():
+                add(key, path.name, "", code, "system", path)
+        count = num(ufs / "critical_health")
+        if count is not None and count >= 0:
+            add("ufs.critical", "critical_health", "", count, "system", ufs / "critical_health")
+
+
+def battery_details(supply, add):
+    # The fuel gauge exports charge in µAh. Compare full capacities, not state of charge.
+    charges = {}
+    for field in ("charge_now", "charge_full", "charge_full_design"):
+        value = num(supply / field)
+        if value is not None and (0 if field == "charge_now" else 1) <= value < 100_000_000:
+            add("battery." + field, field, "мА·ч", value / 1000, "power", supply / field)
+            charges[field] = value
+    full, design = charges.get("charge_full"), charges.get("charge_full_design")
+    if full and design:
+        # Learned capacity may exceed the nominal value, especially on a new pack.
+        loss = max(0, 100 * (design - full) / design)
+        add("battery.wear", "charge_full / charge_full_design", "%", loss, "power",
+            str(supply / "charge_full") + " / charge_full_design")
+
+    for field in ("voltage_avg", "voltage_ocv", "current_avg"):
+        value = num(supply / field)
+        current = field == "current_avg"
+        if value is not None and (-20_000_000 if current else 1) <= value <= 20_000_000:
+            add("battery." + field, field, "А" if current else "В", value / 1e6, "power", supply / field)
+
+    device = supply / "device"
+    cells = fields(read(device / "cell"))
+    volts = []
+    for key in ("Cell_1", "Cell_2"):
+        raw = cells.get(key, "")
+        if re.fullmatch(r"\d{7}", raw) and 1_000_000 <= int(raw) <= 5_000_000:
+            volts.append(int(raw))
+            add("battery.cell" + key[-1], key, "В", int(raw) / 1e6, "power", device / "cell")
+    if len(volts) == 2:
+        add("battery.imbalance", "Δ Cell", "мВ", abs(volts[0] - volts[1]) / 1000, "power", device / "cell")
+    temp = fields(read(device / "temp")).get("DieTemp", "")
+    if re.fullmatch(r"-?\d{1,3}", temp) and -40 <= int(temp) <= 125:
+        add("battery.die", "DieTemp", "°C", int(temp), "temp", device / "temp")
+    health = read(supply / "health")
+    if health and health != "Unknown":
+        add("battery.health", health, "", int(health != "Good"), "power", supply / "health")
+    path = device / "max17320_protstat"
+    status = read(path)
+    if status == "No Fault!" or status.startswith("Protection Alert:"):
+        add("battery.protection", status, "", int(status != "No Fault!"), "power", path)
+
+
+def charger_details(sampler, supplies):
+    add = sampler.add
+    charger = sampler.sys / "class/power_supply/pm8550b-charger"
+    mode = read(charger / "charge_type")
+    if mode in ("None", "Trickle", "Standard", "Bypass"):
+        add("usb.mode", mode, "", 0, "power", charger / "charge_type")
+    if num(charger / "online") != 1:
+        return
+    path = sampler.usb_adc
+    if path:
+        value = num(path)
+        # Processed µV already includes the divider correction.
+        if value is not None and 1_000_000 <= value <= 50_000_000:
+            add("usb.voltage", "VBUS", "В", value / 1e6, "power", path)
+
+    path = charger / "status_detailed"
+    flags = fields(read(path))
+    # Report the charger checks as one status, never infer a fault from a missing flag.
+    checks = ("Input OK", "Temp OK", "BATT OK", "CHG Ctrl OK", "USB UV", "USB OV",
+              "Die Temp Bad", "JEITA Cold", "JEITA Hot")
+    if all(flags.get(k) in ("0", "1") for k in checks):
+        mask = sum(1 << i for i, key in enumerate(checks) if flags[key] != ("1" if i < 4 else "0"))
+        add("usb.checks", "PM8550B", "", mask, "power", path)
+    # A negotiated input limit is distinct from actual battery or port current.
+    ports = [s for s in supplies if s.name.startswith("tcpm-source-psy") and (num(s / "online") or 0) > 0]
+    if len(ports) != 1:
+        return
+    limit = num(ports[0] / "current_max")
+    if limit is not None and 0 < limit <= 5_000_000:
+        add("usb.limit", "current_max", "А", limit / 1e6, "power", ports[0] / "current_max")
+    port = sampler.sys / "class/typec/port0"
+    for field, roles in (("power_role", ("sink", "source")), ("data_role", ("device", "host"))):
+        match = re.search(r"\[(\w+)\]", read(port / field))
+        if match and match[1] in roles:
+            add("usb." + field, match[1], "", roles.index(match[1]), "power", port / field)
+    if read(port / "power_operation_mode") == "usb_power_delivery":
+        version = read(port / "usb_power_delivery_revision")
+        if re.fullmatch(r"\d\.\d", version):
+            add("usb.pd", version, "", float(version), "power", port / "usb_power_delivery_revision")
 
 
 class Sampler:
@@ -249,7 +526,6 @@ class Sampler:
         self.sys = Path(base) / "sys"
         self.home = Path.home()
         self.prev = {}
-        self.last = None
         self.refresh = 0
         self.gpu_fds = []
         self.rescan = 0
@@ -263,7 +539,7 @@ class Sampler:
             return
         if unit == "%" and not 0 <= value <= 100:
             return
-        precision = 6 if unit in ("А", "Вт") else 3
+        precision = 6 if unit in ("А", "Вт") or key.startswith(("battery.cell", "usb.voltage")) else 3
         self.metrics.append([key, label, unit, round(value, precision), group, str(source)])
         return True
 
@@ -271,9 +547,13 @@ class Sampler:
         self.channels = []
         root = self.sys / "class"
         self.iio = []
+        self.extra = discover_extra(self.sys)
+        self.usb_adc = None
         for device in sorted((self.sys / "bus/iio/devices").glob("iio:device*")):
             # IIO numbers can change on reboot. Use the backing ADC and channel instead.
             chip = read(device / "name") or device.name
+            if chip.endswith("vadc@9000"):
+                self.usb_adc = device / "in_voltage_pm8550b_usb_sns_v_div_16_input"
             for path in sorted(device.glob("in_temp*_input")):
                 match = re.fullmatch(r"in_(temp\d*)(?:_(\w+))?_input", path.name)
                 if match:
@@ -287,6 +567,18 @@ class Sampler:
         # Linux also exports thermal zones and MAX1720x readings through hwmon.
         # Keep the original paths as aliases for existing dashboard selections.
         aliases = self.info["sensorAliases"] = {}
+        alarm_zones = spmi_alarm_zones(self.sys)
+        dies = {raw.removesuffix("_die_temp") + "_thermal": key
+                for key, raw, _ in self.iio if raw.endswith("_die_temp")}
+
+        def skip_alarm(name, path):
+            if name not in alarm_zones:
+                return False
+            # Preserve pins, but never fall back to a threshold when IIO fails.
+            if name in dies:
+                aliases[str(path)] = dies[name]
+            return True
+
         gauges = {s.name.replace("-", "_"): s for s in children(root / "power_supply")
                   if s.name.startswith("max1720") and read(s / "type") == "Battery"}
         zones = {}
@@ -294,6 +586,8 @@ class Sampler:
             label = read(zone / "type") or zone.name
             name = label.replace("-", "_")
             path = zone / "temp"
+            if skip_alarm(name, path):
+                continue
             if name in gauges:
                 aliases[str(path)] = str(gauges[name] / "temp")
             elif name.endswith("_thermal"):
@@ -318,6 +612,8 @@ class Sampler:
                 if chip.startswith("tcpm_source_psy") and match[1] == "curr":
                     continue
                 name = chip.replace("-", "_")
+                if match[1] == "temp" and skip_alarm(name, p):
+                    continue
                 prop = {"temp1": "temp", "curr1": "current_now", "in0": "voltage_now"}.get(tag)
                 if prop and name in gauges:
                     aliases[str(p)] = str(gauges[name] / prop)
@@ -325,6 +621,8 @@ class Sampler:
                     aliases[str(p)] = str(zones[name][0])
                 fault = hw / (tag + "_fault")
                 caption = zones[name][1] if zones.get(name) and str(p) in aliases else chip + " · " + label
+                if chip.startswith("tcpm_source_psy") and tag == "in0":
+                    caption = "Согласованное напряжение USB"
                 unit, divisor, group = units[match[1]]
                 if tag == "fan1" and chip == fan_chip:
                     divisor = rpm_scale
@@ -369,8 +667,10 @@ class Sampler:
         # A USB power supply can appear or disappear between hardware rescans.
         supplies = sorted(children(self.sys / "class/power_supply"))
         cells = [s for s in supplies if read(s / "type") == "Battery"]
-        plugged = any(num(s / "online") == 1 and read(s / "scope") != "Device"
+        # USB-PD can report fixed (1), PPS (2) or AVS (3) power.
+        plugged = any((num(s / "online") or 0) > 0 and read(s / "scope") != "Device"
                       for s in supplies if s not in cells)
+        charger_details(self, supplies)
         self.info["battery"] = None
         self.info["timeNotes"] = []
         for s in sorted(cells, key=lambda p: not p.name.startswith("max1720")):
@@ -396,6 +696,8 @@ class Sampler:
             state = battery_state(status, net, capacity, plugged and main)
             if main:
                 self.info["battery"] = dict(name=s.name, capacity=capacity, state=state)
+                if gauge:
+                    battery_details(s, self.add)
 
             for prop, label, unit, div, group, value in [
                 ("capacity", "Заряд", "%", 1, "power", capacity),
@@ -407,25 +709,29 @@ class Sampler:
                 if value is not None:
                     self.add(str(s / prop), label + " · " + s.name, unit, value / div, group, s / prop)
 
+            # Cached charge and discharge estimates can both look plausible.
+            # When the current is unavailable, status may still rule one out.
+            direction = state if state != "unknown" else status.lower()
             powered = state in ("charging", "full", "external")
             for prop, label in (("time_to_empty", "До разряда"), ("time_to_full", "До зарядки")):
                 empty = prop == "time_to_empty"
-                path = s / (prop + "_now")
-                if not path.exists() and (s / (prop + "_avg")).exists():
-                    path = s / (prop + "_avg")
-                if not path.exists() and not (main and empty and powered):
+                paths = [p for p in (s / (prop + "_now"), s / (prop + "_avg")) if p.exists()]
+                if not paths and not (main and empty and powered):
                     continue
+                # Preserve the pin when a transient read error forces an average.
+                key = str(paths[0] if paths else s / (prop + "_now"))
                 raw = label + " · " + s.name
-                seconds = num(path)
-                blocked = powered if empty else state in ("discharging", "weak", "full", "external")
-                invalid = seconds is None or seconds <= 0 or seconds == MAX1720X_NO_TIME
-                if blocked or invalid:
-                    reason = state if blocked else "unavailable"
-                    self.info["timeNotes"].append(dict(source=str(path), raw=raw, reason=reason))
+                allowed = direction in ("discharging", "weak") if empty else direction == "charging"
+                for path in paths if allowed else ():
+                    seconds = num(path)
+                    if seconds and seconds > 0 and not (gauge and seconds == MAX1720X_NO_TIME):
+                        self.add(key, raw, "мин", seconds / 60, "power", path)
+                        break
                 else:
-                    self.add(str(path), raw, "мин", seconds / 60, "power", path)
+                    reason = "unavailable" if allowed or state == "unknown" else state
+                    self.info["timeNotes"].append(dict(source=key, raw=raw, reason=reason))
 
-    def gpu(self, now, elapsed):
+    def gpu(self, now):
         if now >= self.rescan:
             self.rescan = now + 10
             self.gpu_fds = []
@@ -445,15 +751,21 @@ class Sampler:
             if len(val) != 2 or val[1] != "ns" or not val[0].isdecimal():
                 continue
             key = (data.get("drm-pdev", data.get("drm-driver")), data.get("drm-client-id", str(fd)))
-            current[key] = int(val[0])
-        value = drm_delta(self.prev.get("drm", {}), current, elapsed * 1e9)
-        self.prev["drm"] = current
+            current[key] = max(current.get(key, 0), int(val[0]))
+        stamp = time.monotonic_ns()
+        interval = stamp - self.prev.get("drm_at", stamp)
+        old = self.prev.get("drm", {})
+        value = drm_delta(old, current, interval)
+        # DRM fdinfo counters can temporarily regress. Retain the high-water
+        # mark until they catch up. Discard impossible jumps rather than
+        # retaining a corrupt timestamp for the lifetime of the client.
+        self.prev["drm"] = {k: max(old.get(k, v), v) for k, v in current.items()
+                            if k not in old or v - old[k] <= interval}
+        self.prev["drm_at"] = stamp
         self.add("gpu.estimate", "GPU · оценка DRM", "%", value, "load", "/proc/*/fdinfo · drm-engine-gpu")
 
     def sample(self, previous_interval=2):
         now = time.monotonic()
-        elapsed = now - self.last if self.last is not None else 0
-        self.last = now
         self.metrics = []
         if now >= self.refresh:
             self.discover()
@@ -477,8 +789,12 @@ class Sampler:
             if v is not None and self.add(key, label, unit, v / scale, group, path):
                 recorded.add(key)
         self.sample_iio()
+        extra_sensors(self, now)
         if not any(row[0].startswith("gpu.") for row in self.metrics):
-            self.gpu(now, elapsed)
+            self.gpu(now)
+        else:
+            self.prev.pop("drm", None)
+            self.prev.pop("drm_at", None)
         cpus = {}
         for row in read(self.proc / "stat").splitlines():
             if not row.startswith("cpu"):
@@ -511,34 +827,44 @@ class Sampler:
         mounts = [self.home] + [p for pattern in ("*", "*/*") for p in media.glob(pattern) if p.is_mount()]
         for path in mounts:
             try:
-                total, used, free = shutil.disk_usage(path)
+                total, _, free = shutil.disk_usage(path)
                 self.info["storage"].append(dict(path=str(path), total=total, free=free))
                 if total:
-                    self.add("disk." + str(path), "Занято · " + str(path), "%", used*100/total, "memory", path)
+                    self.add("disk." + str(path), "Занято · " + str(path), "%", (total-free)*100/total, "memory", path)
             except OSError:
                 continue
+        # Wi-Fi queries and hardware discovery may vary in duration. Measure
+        # throughput between reads of each counter source, not loop starts.
         counters = {}
-        for line in read(self.proc / "net/dev").splitlines():
+        net = read(self.proc / "net/dev")
+        net_at = time.monotonic_ns()
+        for line in net.splitlines():
             dev, _, data = line.strip().partition(":")
             if dev != "lo" and len(data.split()) >= 16:
                 for i, label in [(0, "Приём"), (8, "Отдача")]:
                     key = f"net.{dev}.{i}"
-                    counters[key] = (int(data.split()[i]), label + " · " + dev, "/proc/net/dev", 1)
-        for row in read(self.proc / "diskstats").splitlines():
+                    counters[key] = (int(data.split()[i]), net_at, label + " · " + dev, "/proc/net/dev", 1)
+        disks = read(self.proc / "diskstats")
+        disk_at = time.monotonic_ns()
+        for row in disks.splitlines():
             parts = row.split()
             if len(parts) < 14 or not re.fullmatch(r"sd[a-z]+|nvme\d+n\d+|mmcblk\d+|vd[a-z]+", parts[2]):
                 continue
             for i, label in [(5, "Чтение"), (9, "Запись"), (12, "Активность")]:
                 key = f"disk.{parts[2]}.{i}"
-                counters[key] = (int(parts[i]), label + " · " + parts[2], "/proc/diskstats", 512 if i != 12 else 0)
-        for key, (count, label, source, scale) in counters.items():
-            if elapsed and key in self.prev.get("counters", {}):
-                diff = count - self.prev["counters"][key][0]
-                if diff >= 0:
-                    if scale:
-                        self.add(key, label, "МиБ/с", diff * scale / elapsed / 1048576, "io", source)
-                    else:
-                        self.add(key, label, "%", min(100, diff / elapsed / 10), "load", source)
+                counters[key] = (int(parts[i]), disk_at, label + " · " + parts[2], "/proc/diskstats", 512 if i != 12 else 0)
+        previous = self.prev.get("counters", {})
+        for key, (count, stamp, label, source, scale) in counters.items():
+            if key not in previous:
+                continue
+            diff = count - previous[key][0]
+            elapsed = (stamp - previous[key][1]) / 1e9
+            if diff < 0 or elapsed <= 0:
+                continue
+            if scale:
+                self.add(key, label, "МиБ/с", diff * scale / elapsed / 1048576, "io", source)
+            else:
+                self.add(key, label, "%", min(100, diff / elapsed / 10), "load", source)
         self.prev["counters"] = counters
         return dict(info=self.info, metrics=self.metrics)
 

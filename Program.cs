@@ -55,6 +55,8 @@ internal sealed partial class MainForm
     bool editingFiles;
     sealed record CopyPrompt(string Id, TaskCompletionSource<ConflictAnswer> Reply);
     CopyPrompt? copyPrompt;
+    sealed record ModuleClosePrompt(string Id, TaskCompletionSource<bool> Reply);
+    ModuleClosePrompt? moduleClosePrompt;
     bool repairingGame;
     bool backingUp;
     Task<Session>? startup;
@@ -337,6 +339,26 @@ internal sealed partial class MainForm
         finally { Interlocked.CompareExchange(ref copyPrompt, null, prompt); }
     }
 
+    // The operation holds remoteGate, but no headset lock is held while the user decides.
+    void AskModuleClose(string name, bool resume, string[] services, string op, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        var prompt = new ModuleClosePrompt(Guid.NewGuid().ToString("N"), new(TaskCreationOptions.RunContinuationsAsynchronously));
+        if (Interlocked.CompareExchange(ref moduleClosePrompt, prompt, null) != null)
+            throw new OperationCanceledException();
+        try
+        {
+            Event("moduleClose", new { prompt.Id, name, resume, services, op });
+            if (!prompt.Reply.Task.WaitAsync(token).GetAwaiter().GetResult()) throw new OperationCanceledException();
+            token.ThrowIfCancellationRequested();
+        }
+        finally
+        {
+            Interlocked.CompareExchange(ref moduleClosePrompt, null, prompt);
+            Event("moduleCloseEnd", new { prompt.Id });
+        }
+    }
+
     async Task<object?> Dispatch(string op, JsonElement a)
     {
         string S(string key) => a.TryGetProperty(key, out var value) ? value.GetString() ?? "" : "";
@@ -509,6 +531,10 @@ internal sealed partial class MainForm
                 package = null;
                 try { return package = await Task.Run(() => archive.Inspect(S("path"))); }
                 finally { inspecting=false; if(shuttingDown) archive.Dispose(); }
+            case "moduleCloseAnswer":
+                var closing = Volatile.Read(ref moduleClosePrompt);
+                if (closing != null && closing.Id == S("id")) closing.Reply.TrySetResult(B("accepted"));
+                return null;
             case "copyAnswer":
                 var prompt = Volatile.Read(ref copyPrompt);
                 if (prompt == null || prompt.Id != S("id")) return null;
@@ -816,13 +842,15 @@ internal sealed partial class MainForm
             if(op=="communityInstalled")return await Task.Run(()=>community.Installed(device));
             if(op is "communityInstall" or "communityUninstall" or "communityUpgrade" or "communityRepairSteam"){
                 if(!B("confirmed"))throw new IOException(L10n.T("native.confirmModuleAction"));
-                job=new CancellationTokenSource();
+                job=CancellationTokenSource.CreateLinkedTokenSource(device.Lifetime);
+                var operationToken=job.Token;
+                void AskClose(string name, bool resume, string[] services) => AskModuleClose(name,resume,services,op,operationToken);
                 if(op=="communityRepairSteam")
                     return await Task.Run(()=>community.RepairSteamShortcut(device,S("repo"),S("sha256"),S("stamp")));
                 if(op=="communityUninstall")
-                    return await Task.Run(()=>community.Uninstall(device,S("repo"),S("sha256"),S("stamp"),info=>Event("progress",info)));
+                    return await Task.Run(()=>community.Uninstall(device,S("repo"),S("sha256"),S("stamp"),info=>Event("progress",info),AskClose));
                 return await Task.Run(()=>community.Install(device,S("repo"),S("sha256"),info=>Event("progress",info),job.Token,
-                    op=="communityUpgrade"?S("stamp"):null));
+                    op=="communityUpgrade"?S("stamp"):null,AskClose));
             }
             if(op=="metaRepair"){
                 var slot=a.GetProperty("slot").GetInt32();

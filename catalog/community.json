@@ -1,8 +1,9 @@
 {
-  "updated": "2026-12-26T13:49:39+00:00",
+  "updated": "2026-12-27T23:15:13+00:00",
   "items": [
     {
       "repo": "chaosfox26/framey",
+      "aiAssisted": true,
       "name": "Framey",
       "stars": 13,
       "downloads": 0,
@@ -31,6 +32,7 @@
     },
     {
       "repo": "chaosfox26/frame-fan",
+      "aiAssisted": true,
       "name": "Framey · Fan Control",
       "stars": 3,
       "downloads": 0,
@@ -109,6 +111,7 @@
     },
     {
       "repo": "EpicGazel/frame-battery",
+      "aiAssisted": true,
       "name": "Frame Battery",
       "stars": 0,
       "downloads": 0,
@@ -301,6 +304,7 @@
     },
     {
       "repo": "nomadsgalaxy/Command-Center",
+      "aiAssisted": true,
       "name": "Command Center",
       "stars": 12,
       "downloads": 0,
@@ -310,6 +314,7 @@
     },
     {
       "repo": "guix8/framedock",
+      "aiAssisted": true,
       "name": "FrameDock",
       "stars": 18,
       "downloads": 309,
@@ -408,6 +413,7 @@
     },
     {
       "repo": "Puffy288/steamvr-home-frame",
+      "aiAssisted": true,
       "name": "SteamVR Home для Frame",
       "stars": 3,
       "downloads": 56,
@@ -480,6 +486,7 @@
     },
     {
       "repo": "sasaken1102r/frame-perf-overlay",
+      "aiAssisted": true,
       "name": "Frame Perf Overlay",
       "stars": 67,
       "downloads": 8800,
@@ -729,6 +736,7 @@
     },
     {
       "repo": "frame-commons/charge-watch",
+      "aiAssisted": true,
       "name": "Charge Watch",
       "stars": 14,
       "downloads": 0,
@@ -904,6 +912,7 @@
     },
     {
       "repo": "TaiKeid/steam-frame-full-keyboard",
+      "aiAssisted": true,
       "name": "Full Keyboard",
       "stars": 156,
       "downloads": 13588,
@@ -962,6 +971,7 @@
     },
     {
       "repo": "sasaken1102r/frame-jp-keyboard",
+      "aiAssisted": true,
       "name": "Frame JP Keyboard",
       "stars": 7,
       "downloads": 5269,
@@ -1050,6 +1060,7 @@
     },
     {
       "repo": "sasaken1102r/frame-aux-shortcuts",
+      "aiAssisted": true,
       "name": "Frame AUX Shortcuts",
       "stars": 15,
       "downloads": 5509,
@@ -1085,6 +1096,7 @@
     },
     {
       "repo": "RxVreality/UTMTFTM",
+      "aiAssisted": true,
       "name": "UTMTFTM",
       "stars": 18,
       "downloads": 1152,
@@ -1165,6 +1177,7 @@
     },
     {
       "repo": "Andalu30/frame-unboundedMouse-vibed",
+      "aiAssisted": true,
       "name": "Unbounded Mouse",
       "stars": 7,
       "downloads": 0,
@@ -1192,6 +1205,7 @@
     },
     {
       "repo": "heyjva/frame-mouselaser",
+      "aiAssisted": true,
       "name": "Frame Mouse Laser",
       "stars": 0,
       "downloads": 0,
@@ -1334,6 +1348,7 @@
     },
     {
       "repo": "PhoenixSheppy/lhctl",
+      "aiAssisted": true,
       "name": "lhctl",
       "stars": 1,
       "downloads": 107,
@@ -1366,6 +1381,7 @@
     },
     {
       "repo": "sasaken1102r/frameeyeosc",
+      "aiAssisted": true,
       "name": "FrameEyeOSC",
       "stars": 170,
       "downloads": 47294,
@@ -1488,6 +1504,7 @@
     },
     {
       "repo": "Shark1nat0r/frame-eyecal",
+      "aiAssisted": true,
       "name": "Frame EyeCal",
       "stars": 41,
       "downloads": 954,
@@ -1512,6 +1529,7 @@
     },
     {
       "repo": "Curtis-VL/FrameEyeCameraFeed",
+      "aiAssisted": true,
       "name": "Frame Eye Camera Feed",
       "stars": 19,
       "downloads": 1563
@@ -1539,6 +1557,7 @@
     },
     {
       "repo": "wassan0330/frame-finger-correction",
+      "aiAssisted": true,
       "name": "Finger Correction",
       "stars": 14,
       "downloads": 535,
@@ -1564,12 +1583,14 @@
     },
     {
       "repo": "ShigemoriYuuya/roy-controller-finger-smoother",
+      "aiAssisted": true,
       "name": "ROY Finger Smoother",
       "stars": 10,
       "downloads": 149
     },
     {
       "repo": "SteffanDonal/SRanipatch",
+      "aiAssisted": true,
       "name": "SRanipatch",
       "stars": 7,
       "downloads": 397,
@@ -1665,6 +1686,7 @@
     },
     {
       "repo": "VioletTides/KnockThru",
+      "aiAssisted": true,
       "name": "KnockThru",
       "stars": 43,
       "downloads": 8254,
@@ -1691,6 +1713,7 @@
     },
     {
       "repo": "KominoVR/frame-passthrough-shortcuts",
+      "aiAssisted": true,
       "name": "Frame Passthrough Shortcuts",
       "stars": 31,
       "downloads": 901,
@@ -1785,6 +1808,7 @@
     },
     {
       "repo": "philippeschots-cloud/keysight",
+      "aiAssisted": true,
       "name": "KeySight",
       "stars": 8,
       "downloads": 0,
@@ -1794,6 +1818,7 @@
     },
     {
       "repo": "sasaken1102r/frame-mic-tuner",
+      "aiAssisted": true,
       "name": "Frame Mic Tuner",
       "stars": 71,
       "downloads": 16679,
@@ -2114,6 +2139,7 @@
     },
     {
       "repo": "remotesojourner/frameplayerx",
+      "aiAssisted": true,
       "name": "FramePlayerX",
       "stars": 194,
       "downloads": 95974,
@@ -2139,6 +2165,7 @@
     },
     {
       "repo": "seaweeduk/VideoFrameVR",
+      "aiAssisted": true,
       "name": "VideoFrameVR",
       "stars": 75,
       "downloads": 4045,
@@ -2167,6 +2194,7 @@
     },
     {
       "repo": "Cuteminded/JellyXR",
+      "aiAssisted": true,
       "name": "jellyXR",
       "stars": 16,
       "downloads": 362,
@@ -2358,6 +2386,7 @@
     },
     {
       "repo": "Minty245/Steam-Frame-Ambilight",
+      "aiAssisted": true,
       "name": "Steam Frame Ambilight",
       "stars": 7,
       "downloads": 15,
@@ -2415,6 +2444,7 @@
     },
     {
       "repo": "Erdnusschokolade/stereonaut",
+      "aiAssisted": true,
       "name": "Stereonaut",
       "stars": 1,
       "downloads": 90,
@@ -2473,6 +2503,7 @@
     },
     {
       "repo": "simplysanatori/moonlight-xr-steam-frame",
+      "aiAssisted": true,
       "name": "Moonlight XR · ARM64",
       "stars": 53,
       "downloads": 2029,
@@ -2527,6 +2558,7 @@
     },
     {
       "repo": "bangfireball/Phonecast_VR",
+      "aiAssisted": true,
       "name": "Phonecast VR",
       "stars": 53,
       "downloads": 714,
@@ -2552,6 +2584,7 @@
     },
     {
       "repo": "xhuytox/scrcpy4Frame",
+      "aiAssisted": true,
       "name": "scrcpy4Frame",
       "stars": 29,
       "downloads": 475,
@@ -2603,6 +2636,7 @@
     },
     {
       "repo": "arealjim/frame-stream",
+      "aiAssisted": true,
       "name": "Frame Stream",
       "stars": 14,
       "downloads": 22
@@ -2637,6 +2671,7 @@
     },
     {
       "repo": "RxVreality/FrameGrab",
+      "aiAssisted": true,
       "name": "FrameGrab",
       "stars": 8,
       "downloads": 45,
@@ -2693,6 +2728,7 @@
     },
     {
       "repo": "ShadowBrian/FrameRecorder",
+      "aiAssisted": true,
       "name": "FrameRecorder",
       "stars": 1,
       "downloads": 10,
@@ -2856,6 +2892,7 @@
     },
     {
       "repo": "frame-commons/xr-tweak",
+      "aiAssisted": true,
       "name": "XR Tweak",
       "stars": 0,
       "downloads": 0,
@@ -2865,6 +2902,7 @@
     },
     {
       "repo": "beko-kerbecotton/framecolor",
+      "aiAssisted": true,
       "name": "FrameColor",
       "stars": 23,
       "downloads": 286,
@@ -3047,6 +3085,7 @@
     },
     {
       "repo": "simplysanatori/FrametaniumPlus",
+      "aiAssisted": true,
       "name": "Frametanium Plus",
       "stars": 3,
       "downloads": 122,
@@ -3084,6 +3123,7 @@
     },
     {
       "repo": "simplysanatori/AzaharVR",
+      "aiAssisted": true,
       "name": "Azahar VR",
       "stars": 25,
       "downloads": 1002,
@@ -3110,6 +3150,7 @@
     },
     {
       "repo": "SPD13/CitraVR-steam-frame",
+      "aiAssisted": true,
       "name": "CitraVR",
       "stars": 29,
       "downloads": 1352,
@@ -3169,6 +3210,7 @@
     },
     {
       "repo": "TheMysticle/bs-manager-steam-frame",
+      "aiAssisted": true,
       "name": "BSManager для Frame",
       "stars": 13,
       "downloads": 631,
@@ -3264,6 +3306,7 @@
     },
     {
       "repo": "AstronautCheetah/frame-tweaks",
+      "aiAssisted": true,
       "name": "Frame Tweaks",
       "stars": 6,
       "downloads": 83,
@@ -3554,6 +3597,7 @@
     },
     {
       "repo": "eNotchy/aururaam",
+      "aiAssisted": true,
       "name": "Aururaam",
       "package": {
         "tag": "v0.1.0",
@@ -3661,6 +3705,7 @@
     },
     {
       "repo": "CyberPhoenix90/steam-frame-itch-launcher",
+      "aiAssisted": true,
       "name": "itch.io Launcher",
       "package": {
         "tag": "v0.2.6",
@@ -3739,6 +3784,7 @@
     },
     {
       "repo": "bod09/frame-autopass",
+      "aiAssisted": true,
       "name": "Frame Autopass",
       "package": {
         "tag": "v0.2.0",
@@ -3830,6 +3876,7 @@
     },
     {
       "repo": "Minty245/UmeFrame",
+      "aiAssisted": true,
       "name": "UmeFrame",
       "stars": 127,
       "downloads": 2322
@@ -3851,6 +3898,7 @@
     },
     {
       "repo": "ClericC/frame-column-correction",
+      "aiAssisted": true,
       "name": "Frame Column Correction",
       "stars": 2,
       "downloads": 29
@@ -3869,6 +3917,7 @@
     },
     {
       "repo": "arealjim/heatlayer",
+      "aiAssisted": true,
       "name": "Heatlayer",
       "detect": [
         ".local/bin/heatlayer"
@@ -3884,9 +3933,34 @@
     },
     {
       "repo": "Dri0m/beatframer",
+      "aiAssisted": true,
       "name": "BeatFramer",
       "stars": 0,
       "downloads": 4
+    },
+    {
+      "repo": "alferiko/FrameORec",
+      "name": "FrameORec",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "v0.3.5",
+        "file": "FrameORec-SteamFrame-arm64.pyz",
+        "bytes": 1059725,
+        "sha256": "cf645fd9362e9884badac4e7d5fa31feaaca8cc323dd2d861e1540eee073f9ef",
+        "folder": "FrameORec",
+        "entry": "frameorec",
+        "kind": "frameorec",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/FrameORec"
+          ],
+          "services": []
+        },
+        "helperSha256": "e801eea2ccbd0c02cd0dbe74a644058c1a044201bd50d0f34de5de1e7ab9b6bb"
+      },
+      "aiAssisted": true
     }
   ]
 }

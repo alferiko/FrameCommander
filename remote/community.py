@@ -14,6 +14,8 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
+from contextlib import contextmanager
 import types
 import uuid
 from datetime import datetime
@@ -394,9 +396,9 @@ def target(home, name):
 
 
 def available(home, pkg):
-    # VideoFrameVR also has its own uninstaller. A stale receipt is not an install.
-    # Both application paths must still be vacant before a new install can proceed.
-    if receipt(home, pkg).exists() and pkg["kind"] != "videoframevr":
+    # Self-managed apps have their own uninstaller. A stale receipt is not
+    # an install. All application paths must still be vacant.
+    if receipt(home, pkg).exists() and pkg["kind"] not in ("videoframevr", "frameorec"):
         raise ValueError("Модуль уже зарегистрирован. Обновите список модулей.")
     plan = pkg["uninstall"]
     if plan["method"] == "flatpak":
@@ -465,7 +467,7 @@ def remove_steam_shortcut(home, shortcut):
     helper.remove_shortcut(home, shortcut, base64.b64decode(sys.argv[3]))
 
 
-def unregister(home, plan, files):
+def unregister(home, plan, files, approved=None):
     # Service names, driver folders and shortcut IDs never come from the receipt.
     units = []
     for unit in plan["services"]:
@@ -475,6 +477,7 @@ def unregister(home, plan, files):
             if not matches(path, files[name]):
                 raise ValueError("Изменён файл службы " + unit + ". Автоудаление остановлено.")
             units.append(unit)
+    check_units(home, units, approved)
     driver = plan.get("driver")
     if driver and driver in files:
         path = target(home, driver)
@@ -488,11 +491,11 @@ def unregister(home, plan, files):
     if plan.get("shortcut") and "devkit-game/" + plan["shortcut"] in files:
         remove_steam_shortcut(home, plan["shortcut"])
     for unit in units:
-        run(["systemctl", "--user", "disable", "--now", unit], home)
+        disable_unit(home, unit, approved)
     return units
 
 
-def remove_module(home, pkg):
+def remove_module(home, pkg, approved=None):
     path = receipt(home, pkg)
     record = read_record(path)
     if record.get("sha256") != pkg["sha256"]:
@@ -510,7 +513,7 @@ def remove_module(home, pkg):
             candidates.append((item, expected))
     if plan["method"] == "flatpak":
         run(["flatpak", "uninstall", "--user", "--noninteractive", "-y", pkg["args"][0]], home)
-    units = unregister(home, plan, files)
+    units = unregister(home, plan, files, approved)
     kept = 0
     # Delete only the individual recorded objects, children first. New files are never traversed.
     for item, expected in sorted(candidates, key=lambda x: len(x[0].parts), reverse=True):
@@ -562,6 +565,56 @@ def trash_item(home, current, original):
         raise
 
 
+UNIT_CHANGED = "Состояние служб модуля изменилось. Проверьте гарнитуру и повторите действие."
+UNIT_FAILED = "Не удалось проверить пользовательские службы модуля. Изменения отменены."
+CLOSE_FAILED = "Не удалось безопасно закрыть модуль. Закройте его на гарнитуре и повторите действие."
+
+
+def active_units(home, names):
+    if not names:
+        return {}
+    # Ask the user manager once. Timers and path units can be active with no PID.
+    fields = "Id,ActiveState,FragmentPath,InvocationID,MainPID,ActiveEnterTimestampMonotonic"
+    try:
+        result = subprocess.run(["systemctl", "--user", "show", "--no-pager", "--property=" + fields, "--", *names],
+                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=8, env=environment())
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise ValueError(UNIT_FAILED) from error
+    if result.returncode:
+        raise ValueError(UNIT_FAILED)
+    seen, active = set(), {}
+    for block in result.stdout.strip().split("\n\n"):
+        row = dict(line.split("=", 1) for line in block.splitlines() if "=" in line)
+        name = row.get("Id")
+        if name not in names or name in seen:
+            raise ValueError(UNIT_FAILED)
+        seen.add(name)
+        state = row.get("ActiveState")
+        fragment = target(home, ".config/systemd/user/" + name)
+        if fragment.is_symlink() or row.get("FragmentPath") != str(fragment):
+            raise ValueError(UNIT_FAILED)
+        if state in ("inactive", "failed"):
+            continue
+        invocation = row.get("InvocationID") or row.get("ActiveEnterTimestampMonotonic")
+        if state != "active" or not invocation or not invocation.strip("0"):
+            raise ValueError(UNIT_CHANGED)
+        active[name] = (invocation, row.get("MainPID", "0"))
+    if seen != set(names):
+        raise ValueError(UNIT_FAILED)
+    return dict(sorted(active.items()))
+
+
+def check_units(home, names, approved):
+    if approved is not None and active_units(home, names) != approved:
+        raise ValueError(UNIT_CHANGED)
+
+
+def disable_unit(home, name, approved):
+    # A previously idle unit must not be stopped implicitly if it has since started.
+    now = ["--now"] if approved is None or name in approved else []
+    run(["systemctl", "--user", "disable", *now, name], home)
+
+
 def service_state(home, unit, action):
     result = subprocess.run(["systemctl", "--user", action, "--quiet", unit], cwd=home, timeout=12,
                             stdin=subprocess.DEVNULL, capture_output=True, env=environment())
@@ -584,10 +637,11 @@ class ModuleChange:
         self.paths = [target(home, name) for name in self.plan["paths"]]
 
     def pause(self):
-        for unit in self.plan["services"]:
+        approved = self.state.get("approvedUnits")
+        names = [name for name in self.plan["services"] if ".config/systemd/user/" + name in self.state["paths"]]
+        check_units(self.home, names, approved)
+        for unit in names:
             name = ".config/systemd/user/" + unit
-            if name not in self.state["paths"]:
-                continue
             path = target(self.home, name)
             if path.is_symlink() and not path.resolve().is_relative_to(self.home):
                 raise ValueError("Ссылка службы выходит за пределы домашней папки.")
@@ -597,7 +651,7 @@ class ModuleChange:
                     raise ValueError("Изменился файл службы " + unit + ". Обновление остановлено.")
             self.units[unit] = (service_state(self.home, unit, "is-enabled"),
                                 service_state(self.home, unit, "is-active"))
-            run(["systemctl", "--user", "disable", "--now", unit], self.home)
+            disable_unit(self.home, unit, approved)
 
     def hold(self, path):
         if not os.path.lexists(path):
@@ -726,6 +780,343 @@ def upgrade_module(home, pkg, state, title, root, upload):
     return change_files(home, pkg, state, (title, root, upload))
 
 
+class CloseRequired(Exception):
+    """Unwind the SSH request before asking. Never hold the install lock across a dialog."""
+
+    def __init__(self, token, resume):
+        self.response = {"needsClose": token, "resume": resume}
+
+
+def module_processes(home, keyboard):
+    # Only the main executable of a known release owned by this user. A name,
+    # command line substring, helper or a SteamVR process is never sufficient.
+    root = within(home, ".local/share/framekeyboard/releases" if keyboard else "Applications/VideoFrameVR/releases")
+    binary = "framekeyboard" if keyboard else "videoframevr"
+    found = []
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            if proc.stat().st_uid != os.getuid():
+                continue
+            exe = Path(os.readlink(proc / "exe").removesuffix(" (deleted)"))
+            if exe.parent.parent.parent != root or exe.parent.name != "bin" or exe.name != binary:
+                continue
+            # Field 22, counted after the last ')' in comm. Bind consent to this instance.
+            start = (proc / "stat").read_text().rsplit(")", 1)[1].split()[19]
+            found.append((int(proc.name), start, str(exe)))
+        except (OSError, UnicodeError, IndexError):
+            continue
+    return sorted(found)
+
+
+def confirm_instance(request, instances, resume=False, services=None):
+    key = [request["op"], request.get("stamp"), request.get("leaf"), instances, resume]
+    token = hashlib.sha256(json.dumps(key).encode()).hexdigest()
+    if not request.get("closeToken"):
+        prompt = CloseRequired(token, resume)
+        prompt.response["services"] = services or []
+        raise prompt
+    if request["closeToken"] != token:
+        raise ValueError("Модуль перезапустился. Проверьте гарнитуру и повторите действие.")
+
+
+def desktop_entry(home, pkg):
+    # These installers generate a local desktop entry. Read a literal path only,
+    # never evaluate Exec or use it to identify programs outside the private tree.
+    launcher = home / relative(pkg["check"])
+    root = home / {"FrameRecorder": "FrameRecorder", "OBSFrame": "obs-arm64"}[pkg["folder"]]
+    try:
+        if (not launcher.is_file() or launcher.resolve() != launcher or root.resolve() != root
+                or launcher.stat().st_uid != os.getuid() or launcher.stat().st_size > 65536):
+            return
+        main = False
+        for line in launcher.read_text(encoding="utf-8").splitlines():
+            if line.startswith("["):
+                main = line == "[Desktop Entry]"
+            if main and line.startswith("Exec="):
+                args = shlex.split(line[5:])
+                if args and args[0] in ("python3", "/usr/bin/python3", "bash", "/usr/bin/bash", "/bin/bash"):
+                    args = args[1:]
+                if args and Path(args[0]).is_relative_to(root):
+                    path = Path(args[0])
+                    if path.is_file() and path.resolve() == path:
+                        return str(path.relative_to(home))
+                return
+    except (ValueError, OSError, RuntimeError):
+        return
+
+
+def entry_files(home, pkg):
+    # Match installed entrypoints, never the setup script or process name alone.
+    # Alternate roots have already passed inventory.
+    kind, folder, plan = pkg["kind"], pkg["folder"], pkg["uninstall"]
+    if kind in ("plugin", "wizard") or pkg["entry"].endswith((".apk", ".desktop")):
+        return set()
+    names = set()
+    if pkg.get("single"):
+        names.add(pkg["alternate"])
+    elif kind in ("desktop", "terminal", "steam"):
+        base = pkg.get("alternate") or pkg.get("keep") or plan["paths"][0]
+        names.add(pkg.get("launcher") or base + "/" + pkg["entry"])
+        if folder in ("FramePlayerX", "FramePlayer"):
+            names.add(base + "/" + folder.lower())
+    else:
+        names.update(path for path in (pkg.get("check"), pkg.get("launcher")) if path)
+        names.update(path for path in plan["paths"] if path.startswith((".local/bin/", "bin/")))
+        if kind == "recorder":
+            names.add(pkg["keep"] + "/" + pkg["entry"])
+    if folder == "Framey":
+        names.add("framey/framey.py")
+    if folder in ("FrameRecorder", "OBSFrame"):
+        binary = desktop_entry(home, pkg)
+        if binary:
+            names.add(binary)
+    # Accept internal links to a versioned executable only inside this module.
+    roots = [home / relative(p) for p in plan["paths"]]
+    result = set()
+    for name in names:
+        if name.endswith((".desktop", ".service", ".timer", ".path", ".vrdrivermanifest", ".json")):
+            continue
+        path = home / relative(name)
+        real = path.resolve()
+        if (real.is_file() and any(real == p or real.is_relative_to(p) for p in roots)
+                and real.stat().st_uid == os.getuid()):
+            result.add(str(real))
+            result.add(str(path))
+    return result
+
+
+def flatpak_tasks(app):
+    try:
+        ps = subprocess.run(["flatpak", "ps", "--columns=instance,application,child-pid"],
+                            stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=6, env=environment())
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise ValueError(CLOSE_FAILED) from error
+    if ps.returncode:
+        raise ValueError(CLOSE_FAILED)
+    tasks = {}
+    for line in ps.stdout.splitlines():
+        fields = line.split()
+        if len(fields) >= 2 and fields[1] == app:
+            if len(fields) != 3 or not fields[0].isdigit() or not fields[2].isdigit() or int(fields[2]) <= 1:
+                raise ValueError(CLOSE_FAILED)
+            tasks[Path("/proc") / fields[2]] = fields[0]
+    return tasks
+
+
+def application_tasks(home, pkg, units):
+    flatpak = pkg["uninstall"]["method"] == "flatpak"
+    images = set()
+    files = set() if flatpak else entry_files(home, pkg)
+    if not flatpak and not files:
+        return []
+    if flatpak:
+        tasks = flatpak_tasks(pkg["args"][0])
+    else:
+        images = {name for name in files if name.lower().endswith(".appimage")}
+        tasks = Path("/proc").glob("[0-9]*")
+    matches = []
+    for proc in tasks:
+        try:
+            if proc.stat().st_uid != os.getuid():
+                continue
+            exe = os.readlink(proc / "exe").removesuffix(" (deleted)")
+            if flatpak:
+                entry = tasks[proc]
+            elif exe in files and exe not in images:
+                entry = exe
+            elif exe.startswith("/usr/bin/") and re.fullmatch(r"python3(?:\.\d+)?|bash|dash", Path(exe).name):
+                # Never match a command string, a generic interpreter or a file opened as data.
+                argv = (proc / "cmdline").read_bytes().split(b"\0")
+                entry = os.fsdecode(argv[1])
+                if entry not in files or entry in images:
+                    continue
+            elif images and exe.startswith("/tmp/.mount_"):
+                values = (proc / "environ").read_bytes().split(b"\0")
+                entry = next((os.fsdecode(v[9:]) for v in values if v.startswith(b"APPIMAGE=")), "")
+                if entry not in images or os.fsencode("APPDIR=/tmp/" + exe.split("/")[2]) not in values:
+                    continue
+            else:
+                continue
+            if entry in (str(home / ".local/bin/betterframe-xp-update"),
+                         str(home / ".local/bin/frametanium-plus-update-all")):
+                raise ValueError("Дождитесь окончания другой установки.")
+            # The user manager will stop its own services. Do not separately
+            # terminate their main PID or helpers and trigger Restart=always.
+            if units and (any(proc.name == pid for _, pid in units.values())
+                          or units.keys().intersection((proc / "cgroup").read_text().strip().split("/"))):
+                continue
+            meta = (proc / "stat").read_text().rsplit(")", 1)[1].split()
+            matches.append((int(proc.name), meta[19], exe, entry))
+        except (OSError, IndexError, UnicodeError):
+            if flatpak:
+                raise ValueError(CLOSE_FAILED) from None
+    if flatpak and len(matches) != len(tasks):
+        raise ValueError(CLOSE_FAILED)
+    return sorted(matches)
+
+
+def request_exit(instances, inspect, message):
+    # Revalidate the whole selection with pidfds held. A recycled PID or a
+    # different launch must not inherit consent. Never fall back to SIGKILL.
+    if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
+        raise ValueError(message)
+    handles = []
+    try:
+        for pid, *_ in instances:
+            handles.append(os.pidfd_open(pid))
+        if inspect() != instances:
+            raise ValueError(message)
+        for fd in handles:
+            signal.pidfd_send_signal(fd, signal.SIGTERM)
+    except OSError as error:
+        raise ValueError(message) from error
+    finally:
+        for fd in handles:
+            os.close(fd)
+
+
+def guard_module(home, request, pkg, state):
+    if pkg["folder"] == "FullKeyboard" or pkg["kind"] in ("videoframevr", "frameorec"):
+        return  # These have their own instance locks.
+    names = []
+    plan = pkg["uninstall"]
+    files = None
+    for name in plan["services"]:
+        rel = ".config/systemd/user/" + name
+        if rel not in state["paths"]:
+            continue
+        if state["source"] == "managed":
+            if files is None:
+                files = read_record(receipt(home, pkg))["files"]
+            if rel not in files and request["op"] == "remove":
+                continue
+            if not matches(target(home, rel), files.get(rel)):
+                raise ValueError(UNIT_CHANGED)
+        names.append(name)
+    units = active_units(home, names)
+    state["approvedUnits"] = units
+    def inspect():
+        return application_tasks(home, pkg, units)
+    tasks = inspect()
+    if not units and not tasks:
+        return
+    confirm_instance(request, [units, tasks], services=list(units))
+    if tasks:
+        check_units(home, names, units)
+        request_exit(tasks, inspect, CLOSE_FAILED)
+        # A Flatpak instance can outlive its child. Wait for deregistration
+        # without reopening the exited child's /proc entry.
+        remaining = (lambda: flatpak_tasks(pkg["args"][0])) if plan["method"] == "flatpak" else inspect
+        if not wait_for_exit(remaining):
+            raise ValueError(CLOSE_FAILED)
+
+
+def keyboard_busy(runtime):
+    import fcntl
+    try:
+        if runtime.is_symlink() or runtime.stat().st_uid != os.getuid():
+            return True
+        fd = os.open(runtime / "vr.lock", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except FileNotFoundError:
+        return False
+    except OSError:
+        return True
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            return True
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return False
+    except OSError:
+        return True
+    finally:
+        os.close(fd)
+
+
+def quit_keyboard(runtime, pid):
+    # Full Keyboard's own Quit request. Check the socket owner and exact peer,
+    # then wait for the instance lock as well as the process to go away.
+    import socket
+    import struct
+    with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as client:
+        client.settimeout(2)
+        client.connect(str(runtime / "vr.sock"))
+        peer, uid, _ = struct.unpack("3i", client.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+        if (peer, uid) != (pid, os.getuid()):
+            return False
+        client.sendall(b"quit-v1\0")
+        return client.recv(64) == b"accepted\0"
+
+
+def keyboard_service(pid):
+    try:
+        result = subprocess.run(["systemctl", "--user", "show", "framekeyboard-autostart.service",
+                                 "--property=MainPID", "--value"], timeout=4, env=environment(),
+                                capture_output=True, stdin=subprocess.DEVNULL)
+        return result.returncode == 0 and result.stdout.strip() == str(pid).encode()
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def wait_for_exit(still_running):
+    deadline = time.monotonic() + 10
+    while still_running():
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(0.2)
+    return True
+
+
+@contextmanager
+def keyboard_idle(home, request, pkg):
+    if pkg["folder"] != "FullKeyboard":
+        yield
+        return
+    runtime = Path(environment()["XDG_RUNTIME_DIR"]) / "framekeyboard"
+    instances = module_processes(home, True)
+    if not instances and not keyboard_busy(runtime):
+        yield
+        return
+    manual = "Не удалось закрыть Full Keyboard. Выйдите через меню клавиатуры и повторите действие."
+    if len(instances) != 1 or runtime.is_symlink():
+        raise ValueError(manual)
+    pid = instances[0][0]
+    service = keyboard_service(pid)
+    confirm_instance(request, instances, service and request["op"] != "remove")
+    try:
+        if module_processes(home, True) != instances or not quit_keyboard(runtime, pid):
+            raise ValueError(manual)
+    except OSError as error:
+        raise ValueError(manual) from error
+    if not wait_for_exit(lambda: keyboard_busy(runtime) or module_processes(home, True)):
+        raise ValueError(manual)
+    done = False
+    try:
+        yield
+        done = True
+    finally:
+        # Restart only a previously running user service. Never enable it or touch SteamVR.
+        if service and (not done or request["op"] != "remove"):
+            try:
+                run(["systemctl", "--user", "start", "framekeyboard-autostart.service"], home)
+            except (OSError, ValueError):
+                if done:
+                    raise ValueError("Модуль обновлён. Запустите Full Keyboard вручную.") from None
+
+
+def close_player(home, request, app):
+    releases = app.ROOT / "releases"
+    if not app.in_use(releases):
+        return
+    manual = "Закройте VideoFrameVR на гарнитуре и повторите удаление."
+    instances = module_processes(home, False)
+    if len(instances) != 1 or not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
+        raise ValueError(manual)
+    confirm_instance(request, instances)
+    request_exit(instances, lambda: module_processes(home, False), manual)
+    if not wait_for_exit(lambda: app.in_use(releases)):
+        raise ValueError(manual)
+
+
 def player_helper(home, pkg, upload=None):
     """Use only the pinned helper, never the desktop Exec line or an unverified local program."""
     if upload is not None:
@@ -762,7 +1153,7 @@ def player_steam(app, remove=False):
     raise ValueError("VideoFrameVR установлен. Войдите в Steam и нажмите «Добавить в Steam» в карточке плеера.")
 
 
-def video_player(home, pkg, upload=None, state=None, remove=False):
+def video_player(home, pkg, upload=None, state=None, removal=None):
     data = player_helper(home, pkg, upload)
     with tempfile.TemporaryDirectory(prefix=".fc-video-", dir=home) as temp:
         archive = Path(temp) / "helper.pyz"
@@ -800,23 +1191,64 @@ def video_player(home, pkg, upload=None, state=None, remove=False):
                 raise
         within(home, "Applications/VideoFrameVR/.lock")
         with app.locked():
-            if remove:
-                if app.in_use(app.ROOT / "releases"):
-                    raise ValueError("Закройте VideoFrameVR на гарнитуре и повторите удаление.")
+            if removal is not None:
+                close_player(home, removal, app)
                 player_steam(app, remove=True)
                 return change_files(home, pkg, state)
             player_steam(app)
             return "VideoFrameVR · Steam"
 
 
-def uninstall_detected(home, pkg, state):
+def install_recorder(home, pkg, stream, temp):
+    # Run only a private copy of the exact ARM64 zipapp verified by Commander.
+    bundle = temp / "FrameORec.pyz"
+    with bundle.open("xb+") as output:
+        shutil.copyfileobj(stream, output)
+        output.flush()
+        output.seek(0)
+        verify(output, pkg)
+    available(home, pkg)
+    try:
+        run([sys.executable, "-I", "-B", str(bundle)], home)
+    except ValueError as error:
+        # The upstream installer reports a registration failure after it
+        # has already activated the package. Keep it visible and removable.
+        if "Start SteamVR and retry registration" not in str(error):
+            raise
+        raise ValueError("FrameORec установлен. Запустите SteamVR и выполните в консоли ~/.local/share/FrameORec/frameorec --autostart on") from error
+    state = scan_module(home, pkg, {})
+    if not state or not state.get("canRemove"):
+        raise ValueError("Установщик не создал ожидаемых файлов.")
+    receipt(home, pkg).unlink(missing_ok=True)
+    remember(home, pkg)
+    return "~/.local/share/FrameORec/frameorec"
+
+
+def uninstall_recorder(home, pkg):
+    # previous_install has rechecked launcher, binary, library and manifest.
+    # Pin the path as well, so switching 'current' cannot select another script.
+    version = pkg["tag"].removeprefix("v")
+    launcher = within(home, f".local/share/FrameORec/versions/{version}-arm64/launcher.py")
+    try:
+        run([sys.executable, "-I", "-B", str(launcher), "--uninstall"], home, {"DISPLAY": os.getenv("DISPLAY", ":0")})
+    except ValueError as error:
+        if "Close FrameORec before uninstalling" not in str(error):
+            raise
+        raise ValueError("Перед удалением отключите автозапуск FrameORec и перезапустите SteamVR.") from error
+    receipt(home, pkg).unlink(missing_ok=True)
+    return "Удаление завершено."
+
+
+def uninstall_detected(home, pkg, state, request=None):
+    if pkg["kind"] == "frameorec":
+        return uninstall_recorder(home, pkg)
     if pkg["kind"] == "videoframevr":
-        return video_player(home, pkg, state=state, remove=True)
+        return video_player(home, pkg, state=state, removal=request or {"op": "remove"})
     if state["source"] == "managed":
         # Older Commander builds may have pinned a different release. The receipt is still
         # constrained to the current, embedded path allowlist and the just rechecked installation.
         record = read_record(receipt(home, pkg))
-        return remove_module(home, dict(pkg, sha256=record["sha256"]))
+        return remove_module(home, dict(pkg, sha256=record["sha256"]), state.get("approvedUnits"))
     if pkg["uninstall"]["method"] == "flatpak":
         run(["flatpak", "uninstall", "--user", "--noninteractive", "-y", pkg["args"][0]], home)
         return "Данные приложения Flatpak сохранены."
@@ -845,7 +1277,9 @@ def process(request):
             if os.getuid() == 0:
                 raise ValueError("Удаление модуля доступно только обычному пользователю гарнитуры.")
             pkg, state = previous_install(home, request, False)
-            return {"result": uninstall_detected(home, pkg, state)}
+            guard_module(home, request, pkg, state)
+            with keyboard_idle(home, request, pkg):
+                return {"result": uninstall_detected(home, pkg, state, request)}
         if request["op"] == "trackSteam" and pkg["kind"] == "steam":
             remember(home, pkg)
             return {"result": "Steam"}
@@ -856,6 +1290,10 @@ def process(request):
         preflight(home, pkg, update)
         with path.open("rb") as stream, tempfile.TemporaryDirectory(prefix=".fc-unpack-", dir=home) as temp:
             verify(stream, pkg)
+            if pkg["kind"] == "frameorec":
+                if update:
+                    raise ValueError("Установка изменилась. Проверьте гарнитуру ещё раз и повторите действие.")
+                return {"result": install_recorder(home, pkg, stream, Path(temp))}
             if pkg["kind"] == "videoframevr":
                 if update:
                     raise ValueError("Обновления устанавливаются в VideoFrameVR.")
@@ -865,19 +1303,24 @@ def process(request):
             root = unpack(stream, pkg, directory)
             if update:
                 pkg, state = previous_install(home, request, True)
-                return {"result": upgrade_module(home, pkg, state, request["title"], root, path)}
-            try:
-                result = deploy(pkg, request["title"], root, home, path)
-            except Exception as error:
-                # Save only files actually created by a partially completed installation.
-                if pkg["uninstall"]["method"] != "flatpak" and any(
-                        os.path.lexists(home / p) for p in pkg["uninstall"]["paths"]):
-                    remember(home, pkg)
-                    raise ValueError("Установка не завершена. Убрать созданные файлы можно во вкладке "
-                                     "«На гарнитуре». " + str(error)) from error
-                raise
-            remember(home, pkg)
-            return {"result": result}
+                guard_module(home, request, pkg, state)
+                with keyboard_idle(home, request, pkg):
+                    return {"result": upgrade_module(home, pkg, state, request["title"], root, path)}
+            with keyboard_idle(home, request, pkg):
+                try:
+                    result = deploy(pkg, request["title"], root, home, path)
+                except Exception as error:
+                    # Save only files actually created by a partially completed installation.
+                    if pkg["uninstall"]["method"] != "flatpak" and any(
+                            os.path.lexists(home / p) for p in pkg["uninstall"]["paths"]):
+                        remember(home, pkg)
+                        raise ValueError("Установка не завершена. Убрать созданные файлы можно во вкладке "
+                                         "«На гарнитуре». " + str(error)) from error
+                    raise
+                remember(home, pkg)
+                return {"result": result}
+    except CloseRequired as prompt:
+        return prompt.response
     finally:
         os.close(lock)
 

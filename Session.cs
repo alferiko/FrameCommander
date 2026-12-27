@@ -155,12 +155,12 @@ internal sealed partial class Session : IDisposable
         var source=Resources.Read(file);
         if(file is "input.py" or "screen.py") source=Resources.Read("display_targets.py")+"\n"+source;
         if(file=="monitor.py") source=Resources.Read("wifi.py")+"\n"+source;
-        if(file is "community.py" or "fp_install.py" or "screen.py" or "quest_shortcut.py"){
+        if(file is "community.py" or "fp_install.py" or "screen.py" or "quest_shortcut.py" or "monitor.py"){
             // The SSH exec request must fit one SSH.NET packet, including the inventory and helpers.
             if(file=="quest_shortcut.py"){
                 source="SHORTCUT_SOURCES="+JsonSerializer.Serialize(args.Select(Encode))+"\nimport sys\nsys.argv[1:]=SHORTCUT_SOURCES\n"+source;
                 args=[];
-            }else source=file=="screen.py"?"MIRROR_SOURCE="+JsonSerializer.Serialize(Resources.Read("mirror.py"))+"\n"+
+            }else if(file!="monitor.py") source=file=="screen.py"?"MIRROR_SOURCE="+JsonSerializer.Serialize(Resources.Read("mirror.py"))+"\n"+
                     Resources.Read("iris.py")+"\n"+source:
                 file=="community.py"?Resources.Read("community_inventory.py")+"\n"+source:
                 "ASSET_SOURCE="+JsonSerializer.Serialize(Resources.Read("fp_assets.py"))+"\n"+

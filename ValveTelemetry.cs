@@ -46,6 +46,14 @@ internal sealed class ValveTelemetry
         return totals;
     }
 
+    // The SDK calls this field ulChannelCenterFrequencyMhz, but the
+    // WLAN_REALTIME_CONNECTION_QUALITY_LINK_INFO documentation specifies kHz.
+    internal static int? FrequencyMHz(int raw) => raw switch {
+        >=2300 and <=7200 => raw,
+        >=2300000 and <=7200000 when raw%1000==0 => raw/1000,
+        _ => null
+    };
+
     long[]? previous;
     long timestamp;
     string? adapter;
@@ -73,7 +81,7 @@ internal sealed class ValveTelemetry
                 }else if(device.Speed>0)Add("rate","Мбит/с",device.Speed,"NetworkInterface.Speed");
                 // Report per-link values only when the driver identifies a single link.
                 if(quality.Length>=10&&quality[5]==1){
-                    if(quality[7] is >=2300 and <=7200)Add("frequency","МГц",quality[7]);
+                    if(FrequencyMHz(quality[7]) is int mhz)Add("frequency","МГц",mhz);
                     if(quality[8] is 20 or 40 or 80 or 160 or 320)Add("width","МГц",quality[8]);
                     if(quality[9] is >=-127 and <0)Add("signal","дБм",quality[9]);
                 }

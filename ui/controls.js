@@ -31,23 +31,30 @@ function resetControls(){
 }
 function paintControllers(list){
   const sides={left:tr('controls.leftController'),right:tr('controls.rightController')}
-  const known=new Map(), other=new Map()
-  for(const c of list){
-    if(!sides[c.side])other.set(c.index??c,c)
-    else if(!known.has(c.side)||Number.isFinite(c.capacity))known.set(c.side,c)
+  const devices=[...new Map(list.map(c=>[c.index??c,c])).values()]
+  // A role assigned by SteamVR wins over hints and model-name guesses.
+  // Keep the remaining devices visible without guessing their hand.
+  const priority={role:3,hint:2,model:1}
+  const known=[], other=[]
+  for(const side of ['left','right']){
+    const matches=devices.filter(c=>c.side===side)
+    const rank=c=>priority[c.sideSource]??3
+    const best=matches.filter(c=>!matches.some(d=>rank(d)>rank(c)))
+    if(best.length===1)known.push(best[0])
   }
-  // An unassigned SteamVR role is a real device, not a third controller.
-  const devices=other.size?[...known.values(),...other.values()]:['left','right'].map(side=>known.get(side)||{side})
-  $('controllers').innerHTML=devices.map((c,i)=>{
+  for(const c of devices)if(!known.includes(c))other.push(c)
+  const rows=other.length?[...known,...other]:['left','right'].map(side=>known.find(c=>c.side===side)||{side})
+  $('controllers').innerHTML=rows.map(c=>{
     const level=Number.isFinite(c.capacity)?c.capacity:null
-    const name=sides[c.side]||(tr('controls.controller')+(other.size>1?' '+(i+1):''))
+    const extra=other.indexOf(c)
+    const name=extra<0?sides[c.side]:tr('controls.controller')+(other.length>1?' '+(extra+1):'')
     return '<div class="handBattery" title="'+(level==null?tr('controls.steamvrIsNotReportingBatteryLevel'):tr('controls.steamvrData'))+'">'+
       icon(c.charging?'charging':'battery')+'<span>'+name+'</span><b class="'+(level==null?'muted':level<20?'low':'')+'">'+
       (level==null?'—':level+' %')+'</b></div>'
   }).join('')+`<button class="text-btn" data-mode="settings">${tr('controls.headsetSettings')} `+icon('right')+'</button>'
 }
 function paintHardware(result){
-  if(result.headset)headsetInfo={...headsetInfo,...result.headset}
+  headsetInfo=result.headset?{...result.headset,sampledAt:Date.now()}:{}
   paintControllers(result.controllers||[])
   if(active==='home')paintDeviceInfo()
 }
@@ -58,7 +65,7 @@ async function updateControllers(){
   try{
     const result=await call('controllers')
     if(online && seq===controllerSeq)paintHardware(result)
-  }catch{if(online && seq===controllerSeq)paintControllers([])}
+  }catch{if(online && seq===controllerSeq)paintHardware({})}
 }
 let phoneTimer,phoneBusy=false
 function paintPhone(state){
@@ -94,8 +101,8 @@ $('phoneButton').onclick=async()=>{
   if(await dialog(tr('controls.phoneControl'),`${tr('controls.enableOnlyOnTrustedWiFi')}<p>${tr('controls.theCodeExpiresInTwoMinutes')}</p>`,tr('app.enable')))
     managePhone('start').catch(report)
 }
-setInterval(()=>{if(active==='home' && online && !document.hidden) updateControllers()},15000)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden && online && active==='home')updateControllers()})
+setInterval(()=>{if((active==='home'||active==='stats') && online && !document.hidden) updateControllers()},15000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && online && (active==='home'||active==='stats'))updateControllers()})
 function showControls(next=mode){return go('control:'+next)}
 async function renderControls(next){
   mode=next

@@ -54,10 +54,17 @@ class OpenVR:
         values = {key: self.property_text(0, prop) for key, prop in (
             ("model", 1001), ("serial", 1002), ("manufacturer", 1005),
             ("firmware", 1006), ("revision", 1007), ("tracking", 1000))}
-        err = INT()
-        hz = C.CFUNCTYPE(C.c_float, UINT, INT, ERROR)(self.system[23])(0, 2002, C.byref(err))
-        if not err.value and 0 < hz < 1000:
-            values["hz"] = round(hz, 2)
+        # Read all three from the same background session. The timing property
+        # is the panel's configured interval, not measured streaming latency.
+        number = C.CFUNCTYPE(C.c_float, UINT, INT, ERROR)(self.system[23])
+        for prop, key, scale, low, high, digits in (
+                (2002, "hz", 1, 0, 1000, 2),
+                (2003, "ipdMm", 1000, 30, 100, 3),
+                (2001, "vsyncToPhotonsMs", 1000, 0, 100, 3)):
+            err = INT()
+            value = number(0, prop, C.byref(err)) * scale
+            if not err.value and low < value < high:
+                values[key] = round(value, digits)
         return {k:v for k,v in values.items() if v}
 
     def controllers(self):
@@ -80,19 +87,31 @@ class OpenVR:
                 continue
             seen.add(serial)
             hand = role(i)
-            if hand not in (1, 2):
+            source = "role"
+            # Only Invalid (0) permits inference. OptOut, Treadmill and Stylus
+            # must never displace a hand, even if the model mentions a side.
+            if hand == 0:
                 hint = integer(i, 3007, C.byref(err))  # Prop_ControllerRoleHint_Int32
                 hand = 0 if err.value else hint
-            if hand not in (1, 2):
+                source = "hint"
+            if hand == 0:
+                source = "model"
                 model = " ".join(self.property_text(i, prop) for prop in (1001, 1003, 7000))
                 words = set(re.findall(r"[a-z]+", model.lower()))
                 if ("left" in words) != ("right" in words):
                     hand = 1 if "left" in words else 2
-            value = number(i, 1012, C.byref(err))
-            charge = round(value * 100) if not err.value and 0 <= value <= 1 else None
-            active = flag(i, 1011, C.byref(err))
-            found.append(dict(side={1:"left",2:"right"}.get(hand,"other"), index=i,
-                              capacity=charge, charging=active if not err.value else None))
+            charge = active = None
+            # Older drivers can supply readings without publishing this capability.
+            provides = flag(i, 1026, C.byref(err))  # Prop_DeviceProvidesBatteryStatus_Bool
+            if provides or err.value:
+                value = number(i, 1012, C.byref(err))
+                if not err.value and 0 <= value <= 1:
+                    charge = round(value * 100)
+                charging = flag(i, 1011, C.byref(err))
+                if not err.value:
+                    active = charging
+            found.append(dict(side={1:"left",2:"right"}.get(hand,"other"), sideSource=source,
+                              index=i, capacity=charge, charging=active))
         return found
 
     def value(self, section, key, kind, value=None, reset=False):

@@ -225,23 +225,26 @@ select{cursor:pointer;background-color:var(--ui-select);box-shadow:none}
 #meta{margin:0 0 13px}
 .charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:12px}
 #wifiPanel:not([hidden]) ~ #graphs{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-#wifiPanel:not([hidden]) ~ #graphs .chart{display:flex;flex-direction:column}
-#wifiPanel:not([hidden]) ~ #graphs .chart p{flex:1}
-#wifiPanel:not([hidden]) ~ #graphs .chart header{white-space:normal;overflow-wrap:anywhere}
 #quickCharts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.chart{padding:12px 14px;min-width:0;background:linear-gradient(115deg,#27323f,#1d2732);box-shadow:0 1px 5px #0003}
-.chart header{color:#c8d3df;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:none;background:none;z-index:auto}
-.chart p{color:#99abbf;line-height:1.35;font-size:12px;min-height:3em;margin:4px 0;overflow-wrap:anywhere}
+.chart{display:flex;flex-direction:column;padding:12px 14px;min-width:0;background:linear-gradient(115deg,#27323f,#1d2732);box-shadow:0 1px 5px #0003}
+.chart header{color:#c8d3df;font-size:14px;line-height:1.35;overflow-wrap:anywhere;box-shadow:none;background:none;z-index:auto}
+.chart p{flex:1;color:#99abbf;line-height:1.35;font-size:12px;min-height:3em;margin:4px 0;overflow-wrap:anywhere}
 #quickCharts p{display:none}
+#quickCharts .statusMetric{min-height:108px}
+#quickCharts .statusMetric strong{margin:auto 0}
 .chart strong{font-weight:400;font-variant-numeric:tabular-nums;font-size:24px;color:var(--line)}
 .chart svg{display:block;width:100%;height:75px;margin:6px 0;overflow:visible;cursor:crosshair}
 .chart.reading small{color:var(--line)}
 #quickCharts svg{height:42px}
 .chart small{display:flex;justify-content:space-between;gap:4px;color:#92a3b6;font-size:11px}
+.chart.statusMetric strong{font-size:20px;line-height:1.25;overflow-wrap:anywhere;margin:12px 0 auto}
+.chart.statusMetric strong.alert{color:#ffbd76}
+.chart.statusMetric p{flex:none}
+.chart.statusMetric{min-height:180px}
 .time-status{display:flex;flex-direction:column;min-height:202px}
 .time-state{display:flex;gap:11px;align-items:center;margin:auto 0 9px;font-size:19px;color:#b9c9dc;line-height:1.2}
 .time-state svg{height:30px;width:30px;cursor:default;margin:0}
-.time-status p{font-size:13px;min-height:0;margin:0 0 auto;color:#aebfd2;line-height:1.5}
+.time-status p{flex:none;font-size:13px;min-height:0;margin:0 0 auto;color:#aebfd2;line-height:1.5}
 #arcturus{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;border-bottom:1px solid var(--stroke);padding-bottom:13px;margin-bottom:14px}
 #arcturus>span,#arcturus b{display:flex;align-items:center;gap:8px}
 #arcturus svg{color:#72c6ff;width:20px;height:20px}
@@ -284,6 +287,13 @@ select{cursor:pointer;background-color:var(--ui-select);box-shadow:none}
 .volume progress{width:100%;height:5px;border:0;appearance:none}
 .volume progress::-webkit-progress-bar{background:#101820;border-radius:2px;overflow:hidden}
 .volume progress::-webkit-progress-value{background:var(--blue)}
+.ufsHealth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 20px;font-variant-numeric:tabular-nums}
+#storageVolumes .ufsHealth{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.volume+.ufsHealth{padding-top:12px;border-top:1px solid var(--stroke)}
+.ufsEntry{display:grid;grid-template-rows:1fr auto;gap:3px;color:var(--dim);font-size:13px;overflow-wrap:anywhere;line-height:1.35}
+.ufsEntry b{color:var(--light);font-weight:500;font-size:15px}
+#storageUfs .ufsEntry b{font-size:18px}
+.ufsEntry b.ufsAlert,#storageUfs b.ufsAlert{color:#ffbd76}
 .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px;gap:13px;color:#afbfce;grid-column:1/-1;min-height:160px;background:#13182142;overflow-wrap:anywhere}
 .empty>svg,.empty>.headset{width:40px;height:40px;color:#8aa2bc}
 #installer .columns{margin-bottom:26px}

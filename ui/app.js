@@ -88,6 +88,10 @@ bridge?.addEventListener('message', ({data:m}) => {
     case 'mediaProgress': mediaProgress(m.data); break
     case 'copyProgress': showCopyProgress(m.data); break
     case 'speedProgress': speedTest.progress(m.data); break
+    case 'moduleClose': confirmModuleClose(m.data).catch(report); break
+    case 'moduleCloseEnd':
+      if($('moduleClosePrompt')?.dataset.prompt===m.data.id && $('dialog').open)$('dialog').close('no')
+      break
     case 'copyConflict': showConflict(m.data); break
     case 'output':
       if (online && m.data.run === commandId) appendOutput(m.data.chunk, m.data.error?'stderr':'stdout')
@@ -189,7 +193,7 @@ function go(route, push = true, directory = '', localDirectory = '') {
   const [page,detail,subpage]=route.split(':')
   if(page==='tool'&&detail==='community'){
     if(subpage&&quickLinks.has(route)){
-      Object.assign(moduleFilter,{mode:subpage,category:'',query:''})
+      Object.assign(moduleFilter,{mode:subpage,category:'',query:'',ai:''})
     }else moduleFilter.mode='all'
   }
   if(active==='games'&&page!=='games')leaveLibrary()
@@ -217,6 +221,7 @@ function go(route, push = true, directory = '', localDirectory = '') {
     if (localDirectory || !panes.local.ready) loadPane('local',localDirectory)
     if (directory || !panes.remote.ready) loadPane('remote',directory)
   } else if(page==='stats'){
+    if(online && (!headsetInfo.sampledAt || Date.now()-headsetInfo.sampledAt>15000))updateControllers()
     if(detail)$('sensorFilter').value=''
     chooseGroup(Object.hasOwn(categories,detail)?detail:'all')
   } else if(page==='home')paintStats()
@@ -466,7 +471,7 @@ const samples = new Map()
 let layout={pins:null,software:{}}
 function canonicalPins(pins){
   const aliases=lastInfo.sensorAliases || {}
-  return [...new Set(pins.map(id=>aliases[id]??id))]
+  return [...new Set(pins.map(id=>aliases[id]??id).filter(id=>!detailOnly.has(id)))]
 }
 function dashboardSensors(display){
   if(layout.pins)return canonicalPins(layout.pins).map(id=>display.get(id)).filter(Boolean)
@@ -493,7 +498,7 @@ $('graphs').addEventListener('change',e=>{
   else pins.delete(e.target.dataset.pin)
   setDashboard([...pins])
 })
-const lines = {load:'#3da8fb',temp:'#ffa963',wifi:'#50d9de',power:'#91cc65',clock:'#b998ff',memory:'#4ed8c2',io:'#78bbf4'}
+const lines = {load:'#3da8fb',temp:'#ffa963',wifi:'#50d9de',power:'#91cc65',clock:'#b998ff',memory:'#4ed8c2',io:'#78bbf4',system:'#8ac8ff'}
 let group = 'all', paused = false, wifiSource='', sampleSeconds=2
 const staleSample = () => Date.now()-lastSample > Math.max(8500,sampleSeconds*1000+5000)
 function collect(packet,now=Date.now()) {
@@ -503,18 +508,22 @@ function collect(packet,now=Date.now()) {
   monitorError = ''
   for(const id of Object.keys(lastInfo.sensorAliases || {}))samples.delete(id)
   for(const id of lastInfo.hiddenIio || [])samples.delete(id)
-  const metrics=[...packet.metrics,...(packet.valve?.metrics || [])]
+  const metrics=[...packet.metrics,...(packet.valve?.metrics || []),...opticalReadings(headsetInfo,now)]
   const peak=cpuTemperature(packet.metrics)
   if(peak)metrics.push(peak)
   for (const [id,raw,rawUnit,value,kind,source] of metrics) {
     if (!Number.isFinite(value)) continue
     const unit=displayLabel(rawUnit)
-    if (samples.get(id)?.raw!==raw) {
+    const previous=samples.get(id)
+    if (!previous || previous.raw!==raw || previous.source!==source || previous.unit!==unit || previous.kind!==kind) {
+      // A hwmon mirror of the same battery or thermal channel can take over mid-graph.
+      const aliases=lastInfo.sensorAliases||{}
+      const continuous=previous && previous.unit===unit && previous.kind===kind &&
+        (previous.raw===raw || aliases[source]===id || aliases[previous.source]===id)
       const [label,detail]=metricName(id,raw,unit,kind,source)
-      samples.set(id,{id,raw,label,detail,unit,kind,source,values:[]})
+      samples.set(id,{id,raw,label,detail,unit,kind,source,values:continuous?previous.values:[]})
     }
     const metric=samples.get(id)
-    metric.source=source
     // Keep the cadence of each point, including history collected while minimized.
     metric.values.push([now,value,sampleSeconds])
   }
@@ -591,9 +600,20 @@ function statusCard(m,footer=''){
 function measurementText(value,unit,digits=2,showUnit=true){
   const milli=unit===tr('metrics.a')?tr('metrics.ma'):unit===tr('metrics.w')?tr('metrics.mw'):null
   if(milli && Math.abs(value)<1)return format(value*1000,3)+' '+milli
-  return format(value,digits)+(showUnit?' '+unit:'')
+  return format(value,digits)+(showUnit&&unit?' '+unit:'')
 }
 function chart(m,sec,footer='') {
+  const value=reading(m)
+  const state=indicator(m,value)
+  const detail=m.detail
+  const title=[m.label,detail,m.raw,m.source]
+  const header='<header>'+esc(m.label)+'</header><p>'+esc(detail)+'</p>'
+  const attrs=' data-metric="'+esc(m.id)+'" style="--line:'+lines[m.kind]+'" title="'+esc(title.join('\n'))+'"'
+  if(state!==null){
+    const warning=['fan.alarm','battery.protection','battery.health','usb.checks'].includes(m.id)&&value>0
+    return '<div class="chart statusMetric"'+attrs+'>'+header+'<strong class="'+(warning?'alert':'')+'">'+
+      (value==null?'—':esc(state))+'</strong>'+footer+'</div>'
+  }
   const range = sec * 1000
   const data = m.values.filter(([t])=>lastSample-t <= range)
   const ys = data.map(x=>x[1])
@@ -601,7 +621,7 @@ function chart(m,sec,footer='') {
   const db=m.unit===tr('app.dbm')||m.unit===tr('app.db')
   const min = db ? low-4 : m.unit==='%' ? 0 : Math.min(0,low)
   const electrical=m.unit===tr('metrics.a')||m.unit===tr('metrics.w')
-  const max = db ? high+4 : m.unit==='%' ? 100 : Math.max(electrical?0.001:1,high*1.1)
+  const max = m.id.startsWith('cooling.') ? Number(m.raw) : db ? high+4 : m.unit==='%' ? 100 : Math.max(electrical?0.001:1,high*1.1)
   const points = data.map(([t,v])=>[(280*(1-(lastSample-t)/range)).toFixed(1), (70-68*(v-min)/(max-min)).toFixed(1)])
   let d='', area=''
   points.forEach(([x,y],i)=>{
@@ -616,15 +636,13 @@ function chart(m,sec,footer='') {
   })
   const end = points.at(-1)
   if (end) area+='L'+end[0]+',70Z'
-  const value = reading(m)
-  const title=[m.label,m.detail,m.raw,m.source].join('\n')
-  return '<div class="chart" data-metric="'+esc(m.id)+'" data-end="'+lastSample+'" data-range="'+range+'" style="--line:'+lines[m.kind]+'" title="'+esc(title)+'"><header>'+esc(m.label)+'</header><p>'+esc(m.detail)+'</p><strong>'+
-    (value==null?'—':esc(measurementText(value,m.unit)))+'</strong>'+
+  return '<div class="chart"'+attrs+' data-end="'+lastSample+'" data-range="'+range+'">'+header+'<strong>'+
+    (value==null?'—':esc(sensorText(m,value)))+'</strong>'+
     '<svg viewBox="0 0 280 72" preserveAspectRatio="none">'+
     '<path d="M0 2H280M0 25H280M0 48H280M0 70H280M70 2V70M140 2V70M210 2V70" stroke="#ffffff13"/>'+
     '<path d="'+area+'" fill="var(--line)" opacity=".16"/><path d="'+d+'" stroke="var(--line)" stroke-width="1.7" fill="none" vector-effect="non-scaling-stroke"/>'+
     (end?'<circle cx="'+end[0]+'" cy="'+end[1]+'" r="2.3" fill="var(--line)"/>':'')+
-    '<line y1="0" y2="72" stroke="white" opacity="0"/></svg><small>'+(ys.length?`<span>${tr('app.minimum')} `+esc(measurementText(low,m.unit,2,electrical))+`</span><span>${tr('app.max')} `+esc(measurementText(high,m.unit,2,electrical))+'</span>':tr('app.noReadings'))+'</small>'+footer+'</div>'
+    '<line y1="0" y2="72" stroke="white" opacity="0"/></svg><small>'+(ys.length?`<span>${tr('app.minimum')} `+esc(sensorText(m,low,2,electrical))+`</span><span>${tr('app.max')} `+esc(sensorText(m,high,2,electrical))+'</span>':tr('app.noReadings'))+'</small>'+footer+'</div>'
 }
 document.addEventListener('pointermove', e => {
   const graph = e.target.closest('.chart:not(.time-status) svg')
@@ -650,17 +668,37 @@ document.addEventListener('pointermove', e => {
   if(!panel.classList.contains('reading')) panel.dataset.limits = foot.innerHTML
   panel.classList.add('reading')
   const near = point[0]<=Number(panel.dataset.end) && Math.abs(point[0]-at)<Math.max(1600,(point[2]??2)*500+600)
-  foot.textContent = new Date(near?point[0]:at).toLocaleTimeString(uiLocale)+' · '+(near?measurementText(point[1],metric.unit,3):tr('app.noSample'))
+  foot.textContent = new Date(near?point[0]:at).toLocaleTimeString(uiLocale)+' · '+(near?sensorText(metric,point[1],3):tr('app.noSample'))
 })
 function empty(text, connect = false, glyph = 'stats') {
   return '<div class="empty">'+icon(glyph)+esc(text)+(connect?`<button class="blue" data-page="home">${tr('app.goToConnection')}</button>`:'')+'</div>'
 }
+function storageHealth(){
+  if(!online)return ''
+  return storageIds.map(id=>{
+    const m=samples.get(id),value=reading(m)
+    const text=storageText(id,value)
+    if(!text)return ''
+    const alert=id==='ufs.eol'?value>1:id==='ufs.critical'?value>0:value===11
+    return '<span class="ufsEntry" title="'+esc(m.detail)+'"><span>'+esc(m.label)+'</span>'+
+      '<b'+(alert?' class="ufsAlert"':'')+'>'+esc(text)+'</b></span>'
+  }).join('')
+}
+function paintStorageHealth(){
+  const target=$('storageUfs')
+  if(!target)return
+  const html=storageHealth()
+  target.hidden=!html
+  if(target.dataset.content!==html)target.innerHTML=target.dataset.content=html
+}
 function paintStorage(){
   const disks=(lastInfo.storage||[]).filter(d=>Number.isFinite(d.total)&&d.total>0&&Number.isFinite(d.free)&&d.free>=0&&d.free<=d.total)
-  $('homeStorage').hidden=!disks.length
+  const health=storageHealth()
+  $('homeStorage').hidden=!disks.length&&!health
   $('storageVolumes').innerHTML=disks.map(d=>
     '<span class="volume"><span>'+esc(d.path)+'</span><b>'+size(d.free)+` ${tr('app.freeOf')} `+size(d.total)+'</b>'+
-    '<progress aria-hidden="true" max="'+d.total+'" value="'+(d.total-d.free)+'"></progress></span>').join('')
+    '<progress aria-hidden="true" max="'+d.total+'" value="'+(d.total-d.free)+'"></progress></span>').join('')+
+    (health?'<span class="ufsHealth">'+health+'</span>':'')
 }
 function paintPanels(panels){
   const pair=[panels?.[0]||{},panels?.[1]||{}]
@@ -676,26 +714,22 @@ function paintPanels(panels){
     })
     lines.push('<tr><th scope="row">'+esc(name)+'</th>'+cells.join('')+'</tr>')
   }
-  function factory(p,keys,asText=false){
-    const codes=keys.map(k=>p[k])
-    if(!codes.every(Number.isInteger))return null
+  function factory(codes,asText=false){
+    if(!codes?.length||!codes.every(Number.isInteger))return null
     const ascii=asText&&codes.every(n=>n>=33&&n<=126)?String.fromCharCode(...codes):''
     return {codes,text:/^[A-Za-z0-9_-]+$/.test(ascii)?ascii:codes.join(' / ')}
   }
   add(tr('app.manufacturer'),p=>p.vendor)
   for(const hz of [90,120])add('VCOM · '+hz+' '+tr('app.hz'),p=>p['vcom'+hz])
   const primary=lines.length
-  add(tr('panel.model'),p=>factory(p,['mdlbasecode1','mdlbasecode2','mdlbasecode3'],true))
+  add(tr('panel.model'),p=>factory([p.mdlbasecode1,p.mdlbasecode2,p.mdlbasecode3],true))
+  add(tr('panel.suffix'),p=>factory(p.markingSuffix,true))
   for(const key of ['gamma','contrast','brightnessdataw32','brightnessdataw255','supplierid','drivericproductcode'])
-    add(tr('panel.'+key),p=>factory(p,[key]))
+    add(tr('panel.'+key),p=>factory([p[key]]))
   for(const key of ['white','red','green','blue']){
     const prefix='colorpointof'+key
-    add(tr('panel.'+key)+' X / Y',p=>factory(p,[prefix+'x',prefix+'y']))
+    add(tr('panel.'+key)+' X / Y',p=>factory([p[prefix+'x'],p[prefix+'y']]))
   }
-  const production=lines.length
-  for(const key of ['year','week','day'])
-    add(tr('panel.'+key),p=>factory(p,[key],true))
-  if(lines.length>production)lines.splice(production,0,'<tr><th colspan="3">'+esc(tr('panel.production'))+'</th></tr>')
   const calibration=lines.length>primary
   if(calibration)lines.splice(primary,0,'<tr><th colspan="3">'+esc(tr('panel.codes'))+'</th></tr>')
   const html=(lines.length?'<table><thead><tr><th></th><th scope="col">'+esc(tr('panel.left'))+'</th><th scope="col">'+esc(tr('panel.right'))+'</th></tr></thead><tbody>'+lines.join('')+'</tbody></table>':'')+
@@ -706,8 +740,8 @@ function paintPanels(panels){
 function paintDeviceInfo(){
   const info=lastInfo, hmd=headsetInfo, wifi=info.wifi||{}
   const join=(...items)=>[...new Set(items.filter(Boolean))].join(' · ')
-  const rows=pairs=>pairs.filter(([,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>
-    '<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')
+  const rows=pairs=>pairs.filter(([,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v,hint])=>
+    '<div'+(hint?' title="'+esc(hint)+'"':'')+'><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')
   const minutes=Math.floor((info.uptime||0)/60)
   const memory=key=>info[key]===0?tr('app.deviceDisconnected'):info[key]?join(size(info[key]),
     info[key+'Available']!=null?size(info[key+'Available'])+` ${tr('app.available')}`:''):''
@@ -722,7 +756,10 @@ function paintDeviceInfo(){
   ])
   paintPanels(info.panels)
   $('displayRows').innerHTML=rows([
-    [tr('app.displays'),info.displays],[tr('app.displayRefreshRate'),hmd.hz&&hmd.hz+` ${tr('app.hz')}`]
+    [tr('app.resolutionPerEye'),info.displayPerEye],
+    [tr('sensor.optical.ipd'),Number.isFinite(hmd.ipdMm)?format(hmd.ipdMm,2)+' '+tr('metrics.mm'):''],
+    [tr('sensor.optical.vsync'),Number.isFinite(hmd.vsyncToPhotonsMs)?format(hmd.vsyncToPhotonsMs,3)+' '+tr('speed.ms'):''],
+    [tr('app.displayRefreshRate'),Number.isFinite(hmd.hz)&&hmd.hz>0?hmd.hz+` ${tr('app.hz')}`:'']
   ])
   $('systemRows').innerHTML=rows([
     [tr('app.deviceName'),info.host],[tr('app.os'),join(info.os,info.version&&!info.os?.includes(info.version)?info.version:'')],
@@ -732,13 +769,16 @@ function paintDeviceInfo(){
     [tr('app.sshAddress'),getDevice().addressHint||getDevice().host],[tr('index.username'),getDevice().user],
     ['Wi-Fi',join(wifi.name,wifi.signal&&wifi.signal+' %',wifi.frequency?.replace('MHz',tr('app.mhz')))]
   ])
+  const wear=reading(samples.get('battery.wear'))
+  const wearHint=wear===0?tr('sensor.status.wearFloor'):tr('sensor.battery.wear.hint')
   $('hardwareRows').innerHTML=rows([
     [tr('panel.boardRevision'),info.boardRevision],
-    [tr('app.board'),info.board||(info.model!==hmd.model&&hmd.model?info.model:'')],
+    [tr('app.board'),info.board!==info.soc?info.board:''],
     ['BIOS',join(info.bios,info.biosDate)],[tr('app.systemOnChip'),join(info.soc,info.socId&&'ID '+info.socId)],
     [tr('app.chipRevision'),info.socRevision],[tr('app.chipSerialNumber'),info.socSerial],
     [tr('app.processor'),info.cpu],[tr('app.cpuCores'),info.cores||''],[tr('app.graphicsProcessor'),info.gpu],
-    [tr('app.ram'),memory('ram')],[tr('app.swap'),memory('swap')]
+    [tr('app.usableRam'),memory('ram')],[tr('app.swap'),memory('swap')],
+    [tr('sensor.battery.wear'),wear==null?'':'≈ '+format(wear,2)+' %',wearHint+'\n'+tr('sensor.status.wearFormula')]
   ])
 }
 function wifiChannels(display) {
@@ -774,16 +814,22 @@ function wifiChannels(display) {
   return m=>{
     if(m.kind==='wifi')return m.id.slice(0,m.id.lastIndexOf('.')+1)===prefix
     if(pc)return false
-    if(thermal(m))return true
+    if(thermal(m)||m.id==='cooling.wifi')return true
     return m.id.startsWith('net.')&&'hmd.'+m.id.slice(4,m.id.lastIndexOf('.'))===wifiSource
   }
 }
-const wifiOrderKeys=['quality','signal','noise','snr','busy','temp','average','rx','tx','rate','io','retry','failed','fcs','frequency','width']
+const wifiOrderKeys=['quality','signal','noise','snr','busy','bssLoad','temp','average','ack','beacon',
+  ...Array.from({length:8},(_,i)=>'chain'+(i+1)),'rx','tx','rxMcs','txMcs','rxNss','txNss','rate','io','retry','failed','fcs','frequency','width']
 function wifiOrder(m) {
   return wifiOrderKeys.indexOf(m.kind==='wifi'?m.id.split('.').at(-1):m.kind)
 }
 function paintStats() {
+  if(active==='tool'&&toolPage==='storage'){
+    paintStorageHealth()
+    return
+  }
   const display=new Map(samples)
+  for(const id of detailOnly)display.delete(id)
   for(const note of lastInfo.timeNotes || []) display.set(note.source,timeStatus(note))
   const pinned=dashboardSensors(display)
   const duration = Number($('duration').value)
@@ -1850,8 +1896,8 @@ async function chooseConnection(){
         row('wifi','Wi-Fi',wireless?currentText:online?wifi?.ip||tr('app.headsetNotConnectedToWiFi'):savedWifi,
           'data-route="wifi" data-adapter-id="'+esc(current?.id)+'"',online&&!wifi,wireless)+
         (adapters.map(a=>row('wifi',tr('app.valveAdapter')+(adapters.length>1?' · '+a.name:''),
-          a===current?currentText:!a.enabled?tr('app.disabledInWindows'):a.peer||tr('app.waitingForPairing'),
-          'data-route="direct" data-adapter-id="'+esc(a.id)+'" data-peer="'+esc(a.peer)+'"',!a.enabled||!a.peer,a===current)).join('')||
+          a===current?currentText:adapterStatus(a,true),
+          'data-route="direct" data-adapter-id="'+esc(a.id)+'" data-peer="'+esc(a.peer)+'"',!a.enabled||!!a.problem||!a.peer,a===current)).join('')||
           row('wifi',tr('app.valveAdapter'),tr('app.connectTheUsbAdapterAndPair'),'data-route="direct"',true))
     }catch(e){if(token===seq)dest.textContent=tr('app.couldNotCheckNetwork')+' '+e.message}
   }

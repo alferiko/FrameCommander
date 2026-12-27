@@ -891,7 +891,7 @@
         ],
         "note": "Откройте поиск Steam. Должна появиться Full Keyboard. В полях пароля Steam по-прежнему открывает штатную клавиатуру."
       },
-      "notice": "Закройте Full Keyboard перед установкой. Штатный install.sh добавит Full Keyboard в меню приложений SteamOS. Замена клавиатуры Steam и автозапуск включаются отдельно в настройках Full Keyboard."
+      "notice": "Если клавиатура запущена, Commander предложит её закрыть. Штатный install.sh добавит Full Keyboard в меню приложений SteamOS. Замена клавиатуры Steam и автозапуск включаются отдельно в настройках Full Keyboard."
     },
     "en": {
       "name": "Full Keyboard",
@@ -906,7 +906,7 @@
         ],
         "note": "Open Steam search. Full Keyboard should appear. Steam still uses its stock keyboard for password fields."
       },
-      "notice": "Close Full Keyboard before installing. The supplied install.sh adds it to the SteamOS apps menu. Enable Steam keyboard replacement and autostart separately in Full Keyboard settings."
+      "notice": "If the keyboard is running, Commander will ask to close it. The supplied install.sh adds it to the SteamOS apps menu. Enable Steam keyboard replacement and autostart separately in Full Keyboard settings."
     }
   },
   "hardwaresteam/BetterFrameKeyboard": {
@@ -3789,6 +3789,36 @@
       "category": "Graphics",
       "summary": "Rendering optimizations for standalone Beat Saber 1.44.1.",
       "manual": "Version-specific mod. Check the mod loader and back up your files before installation."
+    }
+  },
+  "alferiko/FrameORec": {
+    "ru": {
+      "name": "FrameORec",
+      "category": "Передача и запись",
+      "summary": "Запись игр SteamVR на гарнитуре в H.264 или HEVC. Управление с запястья, звук игры и микрофон.",
+      "guide": {
+        "steps": [
+          "После установки перезапустите SteamVR и откройте «Steam → FrameORec».",
+          "На вкладке «Общие» выберите «Авто» и нажмите «Начать запись». Дождитесь индикатора REC. Чтобы управлять записью с запястья, поверните руку к себе и нажмите курок второго контроллера.",
+          "Нажмите «Стоп» и дождитесь сообщения о сохранении. По умолчанию записи находятся в `~/Videos/FrameORec`."
+        ],
+        "note": "Если панель не появилась, запустите SteamVR, выполните в консоли `~/.local/share/FrameORec/frameorec --autostart on` и перезапустите SteamVR. Перед удалением выполните `~/.local/share/FrameORec/frameorec --autostart off` и перезапустите SteamVR."
+      },
+      "notice": "Завершите запись и оставьте SteamVR запущенным. Установщик FrameORec включит автозапуск оверлея и проверку обновлений. Перезапустите SteamVR самостоятельно после установки."
+    },
+    "en": {
+      "name": "FrameORec",
+      "category": "Streaming and recording",
+      "summary": "Record SteamVR gameplay on the headset in H.264 or HEVC with wrist controls, game audio and microphone support.",
+      "guide": {
+        "steps": [
+          "After installation, restart SteamVR and open Steam → FrameORec.",
+          "Under General, select Auto and start recording. Wait for REC. To use the wrist controls, turn your wrist toward you and pull the other controller’s trigger.",
+          "Select Stop and wait for confirmation. Recordings go to `~/Videos/FrameORec` by default."
+        ],
+        "note": "If the panel is missing, start SteamVR, run `~/.local/share/FrameORec/frameorec --autostart on` in the terminal and restart SteamVR. Before removal, run `~/.local/share/FrameORec/frameorec --autostart off` and restart SteamVR."
+      },
+      "notice": "Stop recording and leave SteamVR running. The FrameORec installer enables overlay autostart and update checks. Restart SteamVR yourself after installation."
     }
   }
 }

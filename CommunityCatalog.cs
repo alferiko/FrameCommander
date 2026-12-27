@@ -19,7 +19,8 @@ internal sealed partial class CommunityCatalog : IDisposable
     internal sealed record QuickGuide(string[] Steps, string Note, string Document = "README.md");
     internal sealed record Module(string Repo, string Name, string Summary, string Category,
         int Stars, long? Downloads, bool Approximate = false, PackageInfo? Package = null,
-        DateTimeOffset? Checked = null, string? Manual = null, string[]? Detect = null, QuickGuide? Guide = null);
+        DateTimeOffset? Checked = null, string? Manual = null, string[]? Detect = null, QuickGuide? Guide = null,
+        bool? AiAssisted = null);
     internal sealed record Snapshot(DateTimeOffset Updated, Module[] Items);
     sealed record Counters(int Stars, long Downloads, DateTimeOffset Checked);
     sealed record Cache(DateTimeOffset Updated, Dictionary<string,int> Stars,

@@ -320,6 +320,42 @@ def player_files(home, pkg, paths):
     return version, {str(p.relative_to(home)): file_key(p) for p in files}
 
 
+def recorder_files(home, pkg):
+    # The official installer owns current/previous symlinks. Never run a
+    # discovered launcher just to find a version, or trust its local digest.
+    root = local_path(home, ".local/share/FrameORec")
+    versions, link, entry = root / "versions", root / "current", root / "frameorec"
+    if (root.is_symlink() or root.is_mount() or versions.is_symlink() or versions.is_mount()
+            or not link.is_symlink() or not entry.is_symlink()
+            or os.readlink(entry) != "current/launcher.py"):
+        return None
+    target = os.readlink(link)
+    match = re.fullmatch(r"versions/(\d+\.\d+\.\d+)-arm64", target)
+    if not match:
+        return None
+    current = root / target
+    if current.is_symlink() or current.is_mount():
+        return None
+    meta = small_metadata(current / "package.json")
+    version = match[1]
+    if (meta.get("app"), meta.get("arch"), meta.get("version")) != ("FrameORec", "arm64", version):
+        return None
+    launcher, manifest = current / "launcher.py", root / "frameorec.vrmanifest"
+    # helperSha256 pins the concatenated SHA-256 digests in this order.
+    # Removal may invoke the native overlay to unregister its VR manifest.
+    files = [launcher, current / "frameorec", current / "libopenvr_api.so", manifest]
+    if any(p.is_symlink() or not p.is_file() or p.stat().st_size > 8 << 20 for p in files):
+        return None
+    digest = hashlib.sha256()
+    for path in files:
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    verified = (version == pkg["tag"].removeprefix("v")
+                and digest.hexdigest() == pkg.get("helperSha256")
+                and little_text(current / "digest") == pkg["sha256"])
+    identity = {str(p.relative_to(home)): file_key(p) for p in files + [link, entry, current / "package.json"]}
+    return version, identity, verified
+
+
 def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
     """Return only the metadata needed to show and revalidate the proposed actions."""
     extra = catalog_evidence(home, signals)
@@ -346,7 +382,20 @@ def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
     version = ""
     mode = ""
     identity = {}
-    if official_player:
+    recorder = pkg["kind"] == "frameorec"
+    if recorder:
+        if not paths:
+            return None
+        found = recorder_files(home, pkg)
+        if not found:
+            return {"source": "conflict", "paths": paths}
+        version, identity, verified = found
+        if not verified:
+            # FrameORec can update itself. Show the installed version even
+            # when its uninstaller is newer than the one in our allowlist.
+            return {"source": source, "version": version, "paths": paths, "selfUpdating": True,
+                    "helperMismatch": True, "canRemove": False, "canUpdate": False}
+    elif official_player:
         if not paths:
             return None
         player = player_files(home, pkg, paths)
@@ -418,9 +467,9 @@ def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
     stamp = hashlib.sha256(json.dumps([folder, source, version, mode, identity],
                                      sort_keys=True, ensure_ascii=True).encode()).hexdigest()
     return {"source": source, "version": version, "paths": paths, "stamp": stamp, "state": mode,
-            "canRemove": True, "canUpdate": not official_player and mode in ("available", "unknown"),
+            "canRemove": True, "canUpdate": not (official_player or recorder) and mode in ("available", "unknown"),
             "canRepairSteam": official_player,
-            "found": extra, "selfUpdating": official_player, "shortcut": plan.get("shortcut"), "alternate": pkg.get("alternate")}
+            "found": extra, "selfUpdating": official_player or recorder, "shortcut": plan.get("shortcut"), "alternate": pkg.get("alternate")}
 
 
 def inventory(home, packed):

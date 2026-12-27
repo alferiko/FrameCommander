@@ -105,11 +105,76 @@ function iioName(raw){
   if(chip)return [chip[1].replaceAll('_',' ').toUpperCase()+tr('metrics.iioDie'),tr('metrics.iioDieDetail')]
   return ['IIO · '+raw,tr('metrics.iioSensor')]
 }
+// Match only the stable IDs sent by known drivers. Never infer units from a label.
+const driverMetrics=new Set([
+  'battery.charge_now','battery.charge_full','battery.charge_full_design','battery.wear',
+  'battery.voltage_avg','battery.voltage_ocv','battery.current_avg','battery.cell1','battery.cell2',
+  'battery.imbalance','battery.die','battery.health','battery.protection',
+  'usb.mode','usb.checks','usb.voltage','usb.limit','usb.power_role','usb.data_role','usb.pd',
+  'fan.pwm','fan.freq','fan.alarm','hall.temp','optical.lux','optical.proximity','optical.ipd',
+  'optical.vsync','ufs.eol','ufs.lifeA','ufs.lifeB','ufs.critical','gem.resident'
+])
+function driverLabel(key,suffix=''){
+  return [tr('sensor.'+key)+suffix,tr('sensor.'+key+'.hint')]
+}
+function opticalReadings(hmd,now){
+  // SteamVR is polled separately, at most once per 15 s during steady monitoring.
+  const rows=[]
+  if(!hmd?.sampledAt || now-hmd.sampledAt>30000)return rows
+  if(Number.isFinite(hmd.ipdMm))
+    rows.push(['optical.ipd','IPD','мм',hmd.ipdMm,'system','SteamVR · Prop_UserIpdMeters_Float'])
+  if(Number.isFinite(hmd.vsyncToPhotonsMs))
+    rows.push(['optical.vsync','VSync','мс',hmd.vsyncToPhotonsMs,'system','SteamVR · Prop_SecondsFromVsyncToPhotons_Float'])
+  return rows
+}
+
+// These readings have dedicated locations even when an older profile pinned them.
+const storageIds=['ufs.lifeA','ufs.lifeB','ufs.eol','ufs.critical']
+const detailOnly=new Set([...storageIds,'battery.wear'])
+function storageText(id,value){
+  if(!Number.isInteger(value))return ''
+  if(id==='ufs.critical')return value>=0?format(value):''
+  if(id==='ufs.eol')return value>=1&&value<=3?tr('sensor.status.'+['','normal','warning','critical'][value]):''
+  if(id!=='ufs.lifeA'&&id!=='ufs.lifeB')return ''
+  // JEDEC reports consumed life in ten-point bands. Reverse both ends of the interval.
+  if(value===11)return tr('sensor.status.exceeded')
+  if(value<1||value>10)return ''
+  const low=100-value*10
+  return low+'–'+(low+10)+' %'
+}
+
+// A mask or status code should not become a numeric graph.
+function indicator(m,value){
+  const text=key=>tr('sensor.status.'+key)
+  const flags=keys=>keys.filter((_,bit)=>value & (1<<bit)).map(key=>key==='I²C'?key:text(key)).join(' · ')
+  switch(m.id){
+    case 'battery.protection':return text(value?'alerts':'clear')
+    case 'battery.health':return text(value?'warning':'normal')
+    case 'usb.checks':return value?flags(['input','temperature','battery','control','low','high','die','cold','hot']):text('normal')
+    case 'usb.mode':case 'usb.power_role':case 'usb.data_role':return text(m.raw)
+    case 'usb.pd':return 'PD '+m.raw
+    case 'fan.alarm':return value?flags(['I²C','rpm','tach','supply']):text('clear')
+    default:return null
+  }
+}
+function sensorText(m,value,digits=2,withUnit=true){
+  if(m.id.startsWith('cooling.'))return withUnit?value+' / '+m.raw:String(value)
+  if(/MCS$/.test(m.unit))return m.unit+' '+value
+  if(m.id.startsWith('battery.cell'))digits=4
+  if(m.id==='optical.vsync'||m.id==='battery.imbalance')digits=3
+  return measurementText(value,m.unit,digits,withUnit)
+}
 function metricName(id,raw,unit,kind,source){
+  if(driverMetrics.has(id))return driverLabel(id)
+  if(id.startsWith('ceiling.'))return driverLabel('ceiling',' · '+raw)
+  if(id.startsWith('cooling.'))return driverLabel('cooling',' · '+(id==='cooling.wifi'?'Wi-Fi':id.slice(8).toUpperCase()))
   if(id.startsWith('iio.'))return iioName(raw)
+  if(raw==='Согласованное напряжение USB')return [tr('metrics.usbNegotiated'),tr('metrics.usbNegotiatedHint')]
   if(Object.hasOwn(generalMetrics,id)) return generalMetrics[id]
   if(kind==='wifi'){
     const key=id.split('.').at(-1)
+    if(['ack','beacon','txMcs','txNss','rxMcs','rxNss','bssLoad'].includes(key))return driverLabel('wifi.'+key,' · '+raw)
+    if(/^chain[1-8]$/.test(key))return driverLabel('wifi.chain',' '+key.at(-1)+' · '+raw)
     if(Object.hasOwn(wifiMetrics,key)){
       const [name,detail]=wifiMetrics[key]
       const pc=id.startsWith('wifi.valve.')

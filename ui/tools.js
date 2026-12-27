@@ -50,7 +50,11 @@ async function toolJob(operation,params,message){
     const path=await call(operation,params)
     notify(message+'\n'+path,false,operation==='record'?{path}:null)
     return true
-  }catch(e){report(e);return false}
+  }catch(e){
+    if(e.canceled&&operation.startsWith('community'))notify(e.message)
+    else report(e)
+    return false
+  }
   finally{
     busy=false;sync()
     transferStatus(null)
@@ -115,9 +119,10 @@ function diskSize(d){
 async function storagePage(ctx){
   const mounts=await toolRequest('storage')
   ctx.html(`<div class="toolLine"><p class="fill">${tr('tools.librariesOnTheSameDriveShare')}</p>
-    <button class="gray" data-tool="storage">${tr('index.refresh')}</button></div><div id="storageResult">${mounts.map((d,i)=>`<section class="panel">
+    <button class="gray" data-tool="storage">${tr('index.refresh')}</button></div><div id="storageResult"><section id="storageUfs" class="panel ufsHealth" hidden></section>${mounts.map((d,i)=>`<section class="panel">
     <div class="toolLine"><h2 class="fill">${i?esc(d.path):tr('tools.userDataPartition')}</h2><button class="gray" data-directory="${esc(d.path)}">${tr('index.files')}</button></div>
     ${diskSize(d)}${d.apps.sort((a,b)=>b.size-a.size).map(g=>`<div class="toolItem"><b class="fill">${esc(g.name)}</b><span>${size(g.size)}</span></div>`).join('')}</section>`).join('')}</div>`)
+  if(ctx.live())paintStorageHealth()
 }
 async function mediaPage(ctx){
   const media=await toolRequest('media')
@@ -386,6 +391,14 @@ async function switchRoute(action,id,live){
     notify(`${tr('tools.connected')} `+(profile.addressHint||profile.host))
   }finally{busy=false;connecting=false;sync()}
 }
+function adapterStatus(a,showAddress=false){
+  if(!a)return tr('tools.notConnected')
+  if(a.problem===28)return tr('app.driverMissing')
+  if(!a.enabled)return tr('app.disabledInWindows')
+  if(a.problem)return tr('tools.deviceError')+' '+a.problem
+  if(a.peer)return showAddress?a.peer:tr('tools.directNetworkConnected')
+  return a.online?tr('tools.waitingForAddress'):tr('app.waitingForPairing')
+}
 async function wirelessPage(ctx){
   const radioCodes=new Map()
   let selected='',refreshing=false,pending=false,timer,state
@@ -402,9 +415,8 @@ async function wirelessPage(ctx){
     const region=radioCodes.get(selected)
     const code=region?.code??region
     const regionLocked=linuxDesktop&&state.connected&&!getDevice().viaUsb
-    const missingDriver=linuxDesktop&&a?.problem===28
-    const status=!a?tr('tools.notConnected'):missingDriver?tr('tools.driver')+' · '+esc(a.driver):!a.enabled?tr('app.disabledInWindows'):a.problem?`${tr('tools.deviceError')} `+a.problem:
-      direct?tr('tools.sshAndSftpViaValve'):a.peer?tr('tools.directNetworkConnected'):a.online?tr('tools.waitingForAddress'):tr('app.waitingForPairing')
+    const missingDriver=a?.problem===28
+    const status=direct?tr('tools.sshAndSftpViaValve'):adapterStatus(a)
     const button=(act,text,disabled=false,cls='gray')=>`<button class="${cls}" data-adapter="${act}" ${disabled?'disabled':''}>${text}</button>`
     const picker=state.adapters.length>1?`<select id="adapterSelect">${state.adapters.map(n=>`<option value="${esc(n.id)}" ${n.id===selected?'selected':''}>${esc(n.name)}</option>`).join('')}</select>`:''
     ctx.html(`<section class="panel" id="valvePanel">
@@ -418,7 +430,7 @@ async function wirelessPage(ctx){
       ${a.speed?value(tr('tools.windowsLinkSpeed'),a.speed+` ${tr('tools.mbps')}`):''}
       ${wifi?value(tr('tools.headsetWiFi'),wifi.ip+' · '+freq(wifi)):''}
       ${value(tr('tools.currentSession'),direct?tr('app.valveAdapter'):state.connected?(getDevice().viaUsb?'USB-C · ':'Wi-Fi · ')+state.connected:tr('tools.noSshConnection'))}</div>
-      <div class="toolLine">${button('direct',direct?tr('tools.viaValveAdapter'):tr('tools.connectViaValve'),direct||!a.peer,'blue')}
+      <div class="toolLine">${button('direct',direct?tr('tools.viaValveAdapter'):tr('tools.connectViaValve'),direct||!a.enabled||!!a.problem||!a.peer,'blue')}
         ${button('wifi',tr('tools.switchToWiFiButton'),(!direct&&!getDevice().viaUsb)||!wifi)}
         ${missingDriver?'':a.enabled?button('restart',tr('tools.restart'),direct)+button('disable',tr('tools.disableAdapter'),direct):button('enable',tr('tools.enableAdapter'))}</div>
       <p>${tr('tools.theHeadsetKeyIsVerifiedBefore')}</p>
@@ -499,7 +511,7 @@ function powerReport(ctx){
     const running=powerRun?.running
     $('measure').textContent=running?tr('community.stop'):tr('tools.start')
     $('measureNote').textContent=powerRun?`${tr('tools.samplesCollected')} `+powerRun.items.length+(running?` ${tr('tools.recording')}`:` ${tr('tools.recordingComplete')}`):tr('tools.noReadingsYet')
-    $('meterValues').innerHTML=(powerRun?.items.at(-1)?.values||[]).map(([k,v,u])=>`<div class="toolItem"><span class="fill">${esc(k)}</span>${format(v,2)} ${esc(u)}</div>`).join('')
+    $('meterValues').innerHTML=(powerRun?.items.at(-1)?.values||[]).map(([k,v,u])=>`<div class="toolItem"><span class="fill">${esc(k)}</span>${esc(typeof v==='string'?v:measurementText(v,u))}</div>`).join('')
     for(const id of ['saveJson','saveCsv','saveHtml'])$(id).disabled=!powerRun?.items.length
   }
   $('measure').onclick=()=>{
@@ -514,7 +526,10 @@ function powerReport(ctx){
 function samplePower(){
   if(!powerRun?.running)return
   if(Date.now()>powerRun.end||!online){powerRun.running=false;return}
-  const values=[...samples.values()].filter(m=>['power','temp'].includes(m.kind)&&available(m)).map(m=>[m.label,reading(m),m.unit])
+  const values=[...samples.values()].filter(m=>['power','temp'].includes(m.kind)&&available(m)).map(m=>{
+    const value=reading(m),state=indicator(m,value)
+    return [m.label,state??value,state===null?m.unit:'']
+  })
   powerRun.items.push({time:new Date().toISOString(),values})
 }
 async function flatpakPage(ctx){

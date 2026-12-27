@@ -1,6 +1,28 @@
 'use strict'
 
-const moduleFilter={query:'',mode:'all',category:'',sort:'stars',reverse:false}
+async function confirmModuleClose({id,name,op,resume,services=[]}){
+  let accepted=false
+  try{
+    if(!busy||!online||$('dialog').open)return
+    const units=services.length>0
+    const action=units?(op==='communityUninstall'?tr('community.stopRemove'):tr('community.stopUpgrade')):
+      op==='communityUninstall'?tr('community.closeRemove'):
+      op==='communityUpgrade'?tr('community.closeUpgrade'):tr('community.closeInstall')
+    const reason=units?tr('community.closeUnits'):tr('community.closeReason')
+    const list=units?'<b>'+esc(tr('community.activeUnits'))+'</b><ul>'+
+      services.map(service=>'<li>'+esc(service)+'</li>').join('')+'</ul>':''
+    const body='<div class="modulePrompt" id="moduleClosePrompt"><p>'+esc(reason)+'</p>'+list+
+      (resume?'<p>'+esc(tr('community.closeResume'))+'</p>':'')+'</div>'
+    const title=units?tr('community.closeUnitsTitle'):tr('community.closeTitle')
+    const answer=dialog(title.replace('{0}',()=>name),body,action,false,true)
+    $('moduleClosePrompt').dataset.prompt=id
+    accepted=!!(await answer)&&online&&busy
+  }finally{
+    await call('moduleCloseAnswer',{id,accepted})
+  }
+}
+
+const moduleFilter={query:'',mode:'all',category:'',ai:'',sort:'stars',reverse:false}
 const moduleNumbers=new Intl.NumberFormat(uiLocale)
 const moduleOrder=new Intl.Collator(uiLocale,{numeric:true,sensitivity:'base'})
 const moduleLink=(repo,caption,suffix='')=>`<a target="_blank" rel="noopener noreferrer" title="${tr('community.openOnGithub')}" href="https://github.com/`+esc(repo+suffix)+'">'+esc(caption)+' '+icon('external')+'</a>'
@@ -13,6 +35,7 @@ function filteredModules(items,filter,managed=new Set()){
   return items.filter(m=>{
     if(mode==='installed'?!managed.has(m.repo):mode!=='all'&&mode!==moduleMode(m))return false
     if(category&&m.category!==category)return false
+    if(filter.ai && (m.aiAssisted===true)!==(filter.ai==='used'))return false
     const text=[m.name,m.repo,m.summary,m.category,m.package?.file].join(' ').toLowerCase()
     return words.every(w=>text.includes(w))
   }).sort((a,b)=>{
@@ -81,6 +104,11 @@ async function communityPage(ctx){
     <div class="moduleFilters">
       <label>${icon('search')}<input type="search" id="moduleQuery" placeholder="${tr('community.searchModulesAndAuthors')}" aria-label="${tr('community.searchModulesAndAuthors')}"></label>
       <select id="moduleCategory" aria-label="${tr('community.moduleCategory')}"></select>
+      <select id="moduleAi" aria-label="${tr('community.aiLabel')}" title="${tr('community.aiHelp')}">
+        <option value="">${tr('community.aiAll')}</option>
+        <option value="used">${tr('community.aiUsed')}</option>
+        <option value="unknown">${tr('community.aiUnknown')}</option>
+      </select>
       <div><select id="moduleSort" aria-label="${tr('community.sortModules')}">
         <option value="stars">${tr('community.byStars')}</option><option value="downloads">${tr('community.byDownloads')}</option><option value="name">${tr('community.byName')}</option>
       </select><button class="gray" id="moduleDirection"></button></div>
@@ -95,6 +123,8 @@ async function communityPage(ctx){
   const scan=$('moduleScan')
   const query=$('moduleQuery'),categories=$('moduleCategory'),sort=$('moduleSort'),direction=$('moduleDirection')
   const update=$('moduleUpdate'),status=$('moduleStatus'),rows=$('moduleRows'),modes=$('moduleModes')
+  const ai=$('moduleAi')
+  ai.value=f.ai
   query.value=f.query
   sort.value=f.sort
   function tabs(){
@@ -108,7 +138,7 @@ async function communityPage(ctx){
     highlightShortcut(history[position])
     modes.innerHTML=options
       .map(([id,title,count])=>`<button data-module-mode="${id}" aria-pressed="${f.mode===id}">${title} <span>${count}</span></button>`).join('')
-    const list=[...new Set(filteredModules(catalog.items,{...f,query:'',category:''},managed).map(x=>x.category))].sort(moduleOrder.compare)
+    const list=[...new Set(filteredModules(catalog.items,{...f,query:'',category:'',ai:''},managed).map(x=>x.category))].sort(moduleOrder.compare)
     categories.innerHTML=`<option value="">${tr('community.allCategories')}</option>`+list.map(x=>'<option>'+esc(x)+'</option>').join('')
     if(!list.includes(f.category))f.category=''
     categories.value=f.category
@@ -133,8 +163,9 @@ async function communityPage(ctx){
         state?.source==='conflict'?tr('community.onlySomeFilesMatchedOrMultiple'):
         state?.source==='ambiguous'?tr('community.severalProjectsShareThisDriverAutomatic'):
         state?.source==='system'?tr('community.installedSystemWideUseTheSystem'):
+        state?.helperMismatch&&pkg?.kind==='frameorec'?state.version+' · '+tr('community.recorderMismatch'):
         state?.helperMismatch?state.version+' · '+tr('community.videoHelperMismatch'):
-        state?.selfUpdating?state.version+' · '+tr('community.videoUpdates'):
+        state?.selfUpdating?state.version+' · '+(pkg?.kind==='frameorec'?tr('community.recorderUpdates'):tr('community.videoUpdates')):
         state?.source==='detected'?tr('community.followTheAuthorSInstructions')+(wizard?` ${tr('community.orUseTheWizardOnThe')}`:'.'):
         state?.state==='wizard'?tr('community.wizardReady')+(state.found?.length?` ${tr('community.appFilesAlsoFound')}`:'.'):
         state?.state==='partial'?tr('community.incompleteInstallationYouCanRemoveThe'):
@@ -149,7 +180,7 @@ async function communityPage(ctx){
       return `<article data-module="${repo}" class="moduleItem ${wizard?'wizard':pkg?'supported':''}">
         <div class="moduleSymbol">${icon(groups[m.category]||'grid')}</div>
         <div class="moduleMain">
-          <div class="moduleTitle"><b>${title}</b>${pkg||state?'<span>'+badge+'</span>':''}</div>
+          <div class="moduleTitle"><b>${title}</b>${m.aiAssisted===true?moduleLink(m.repo,tr('community.aiUsed'),'#readme'):''}${pkg||state?'<span>'+badge+'</span>':''}</div>
           ${hint?'<div class="moduleDetected">'+esc(hint)+'</div>':''}
           <div class="moduleSummary">${esc(m.summary)}</div>
           ${m.manual?'<div class="moduleReason">'+esc(m.manual)+'</div>':''}
@@ -163,7 +194,7 @@ async function communityPage(ctx){
         </div>
         <div class="moduleAction">${controls}</div>
       </article>`
-    }).join('')||(f.mode==='installed'&&!f.query&&!f.category?
+    }).join('')||(f.mode==='installed'&&!f.query&&!f.category&&!f.ai?
       `<div class="moduleEmpty">${tr('community.noCatalogModulesFoundOnThe')}</div>`:
       `<div class="moduleEmpty">${tr('community.noMatchingModules')} <button class="text-btn" id="clearModules">${tr('community.clearFilters')}</button></div>`)
   }
@@ -249,9 +280,9 @@ async function communityPage(ctx){
       kind==='wizard'?`${tr('index.onTheHeadsetOpen')} ~/`+pkg.keep+`/${tr('community.framecommanderDesktopTheScriptWillNot')}`:
       kind==='wizard-flatpak'?tr('community.onlyTheFlatpakWizardWillBe'):
       kind==='flatpak'?tr('community.thisInstallsFlatpakForTheCurrent'):
-      kind==='script'?tr('community.theAuthorSInstallerWillRun'):
+      kind==='script'||kind==='frameorec'?tr('community.theAuthorSInstallerWillRun'):
       kind==='plugin'?tr('community.pluginsWillBeCopiedToThe'):tr('community.componentsWillBeInstalledInYour')
-    const cleanup=state?.selfUpdating?tr('community.videoRemove'):wizard?tr('community.onlyThePreparedWizardWillBe'):
+    const cleanup=kind==='frameorec'?tr('community.recorderRemove'):state?.selfUpdating?tr('community.videoRemove'):wizard?tr('community.onlyThePreparedWizardWillBe'):
       plan.method==='flatpak'?tr('community.theFlatpakAppWillBeUninstalled'):
       state?.source==='external'?tr('community.closeTheModuleItWasInstalled'):
       tr('community.closeTheModuleFilesRecordedAt')
@@ -263,6 +294,9 @@ async function communityPage(ctx){
     if(plan.method==='flatpak')entries.push('Flatpak · '+pkg.args[0])
     const details='<details'+(state?.source==='external'?' open':'')+`><summary>${tr('community.filesAndComponents')}</summary><ul>`+entries.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'
     const keyboard=remove&&pkg.folder==='FullKeyboard'?`<p>${tr('community.ifYouEnabledStartupOrStreaming')}</p>`:''
+    const shared=kind==='plugin'||plan.driver||['UTMTFTM','FrameFinger'].includes(pkg.folder)
+    const manualClose=(remove||upgrade)&&!wizard&&shared?'<p>'+esc(tr('community.closeShared'))+'</p>':
+      (remove||upgrade)&&pkg.entry.endsWith('.apk')?'<p>'+esc(tr('community.closeManually'))+'</p>':''
     const upgradeInfo=upgrade?`<p>${tr('community.closeTheModuleInstalledVersion')} ${esc(state.version||tr('community.unknown'))}${tr('community.catalogVersion')} ${esc(pkg.tag)}.</p>
         ${state.state==='unknown'?`<p>${tr('community.couldNotCompareVersionsTheCatalog')}</p>`:''}
         ${plan.method==='flatpak'?`<p>${tr('community.appDataWillStay')}</p>`:`<p>${tr('community.oldFilesAndFoldersWillMove')}</p>`}`:''
@@ -270,7 +304,7 @@ async function communityPage(ctx){
       `<p>${esc(pkg.file)} · ${size(pkg.bytes)}</p>
       <p>${tr('community.thePackageSha256WillBe')} ${esc(upgrade&&(state.alternate||kind==='steam')?tr('community.thisReplacesThePackageAtIts'):launch)}</p><p>${esc(pkg.notice)}</p>
       ${details}<p>${tr('community.continueOnlyIfYouTrustThe')}</p>`
-    const yes=await dialog(button+' · '+m.name+'?',`<div class="modulePrompt"><p>${moduleLink(m.repo,m.repo)}</p>${body}</div>`,button,false,remove||upgrade)
+    const yes=await dialog(button+' · '+m.name+'?',`<div class="modulePrompt"><p>${moduleLink(m.repo,m.repo)}</p>${manualClose}${body}</div>`,button,false,remove||upgrade)
     if(!yes||!ctx.live()||!online||busy)return
     const result=remove?(wizard?tr('community.wizardRemoved'):tr('community.moduleRemoved')):upgrade?tr('community.moduleUpdated'):wizard?tr('community.wizardPrepared'):tr('community.moduleInstalled')
     const success=await toolJob(remove?'communityUninstall':upgrade?'communityUpgrade':'communityInstall',
@@ -281,6 +315,7 @@ async function communityPage(ctx){
     if(ctx.live()){tabs();draw()}
   }
   query.oninput=()=>{f.query=query.value;draw()}
+  ai.onchange=()=>{f.ai=ai.value;draw()}
   categories.onchange=()=>{f.category=categories.value;draw()}
   sort.onchange=()=>{f.sort=sort.value;f.reverse=false;draw()}
   direction.onclick=()=>{f.reverse=!f.reverse;draw()}
@@ -290,7 +325,7 @@ async function communityPage(ctx){
   }
   rows.onclick=e=>{
     if(e.target.closest('#clearModules')){
-      f.query=query.value='';f.category='';f.mode='all';tabs();draw();return
+      f.query=query.value='';f.ai=ai.value='';f.category='';f.mode='all';tabs();draw();return
     }
     const repo=e.target.closest('[data-module]')?.dataset.module
     if(!repo)return
@@ -306,6 +341,7 @@ async function communityPage(ctx){
   $('moduleHelp').onclick=()=>dialog(tr('app.communityModules'),`<div class="modulePrompt">
     <p>${tr('community.builtInCatalogDated')} ${date(catalog.updated)} ${tr('community.isAvailableOfflineSourcesIncludeGithub')}, ${moduleLink('frame-commons/catalog','Frame Commons')} ${tr('community.and')} ${moduleLink('kosantosbik/awesome-steam-frame','Awesome Steam Frame')}.</p>
     <p>${tr('community.starsShowGithubPopularityDownloadsCount')} ≈ ${tr('community.meansARoundedEstimateADash')}</p>
+    <p>${tr('community.aiHelp')}</p>
     <p>${tr('community.refreshCatalogFindsNewModulesIn')}</p>
     <p>${tr('community.automaticInstallationUsesASpecificRelease')}</p>
     <p>${tr('community.aQuickGuideOpensAfterAutomatic')}</p>

@@ -72,7 +72,8 @@ def load_data(tag):
         stars, downloads, approx = stats.get('counts', {}).get(
             name, [entry['stars'], entry['downloads'], entry.get('approximate', False)])
         rows.append(dict(repo=name, method=method(entry), stars=stars, downloads=downloads,
-                         approximate=approx, en=labels['en'], ru=labels['ru']))
+                         approximate=approx, aiAssisted=entry.get('aiAssisted') is True,
+                         en=labels['en'], ru=labels['ru']))
     rows.extend(dict(values, repo=name) for name, values in pending.items())
     if len({checked_repo(row['repo']) for row in rows}) != len(rows):
         raise ValueError('Duplicate announced project')
@@ -176,8 +177,13 @@ def render(lang, rows, automatic, version, site):
     guide = t('README.md', 'README.ru.md')
     title = t('Steam Frame modules', 'Модули для Steam Frame')
     search = t('Search the catalog', 'Поиск по каталогу')
+    ai_link = t('Modules with disclosed AI use', 'Модули, авторы которых сообщили об использовании ИИ')
+    ai_label = t('AI-assisted', 'С помощью ИИ')
+    ai_hint = t('The authors report using AI in development or design. Read their README.',
+                'Авторы сообщили об использовании ИИ при разработке или оформлении. Открыть README.')
     summary = t(f'Frame Commander {version} lists {available} of these {total} projects.',
-                f'В Frame Commander {version} входят {available} из {total} проектов.')
+                f'В каталоге Frame Commander {version} — {count(available)}.' if not planned else
+                f'В Frame Commander {version} доступно {available} из {total} ' + plural(total, 'проекта', 'проектов', 'проектов') + '.')
     if planned:
         summary += t(f' Projects marked **{preview}** are planned for a future catalog update ({planned}).',
                      f' Ещё {planned} ' + plural(planned, 'проект отмечен', 'проекта отмечены', 'проектов отмечены') +
@@ -191,7 +197,7 @@ def render(lang, rows, automatic, version, site):
     lines = [
         f'# {title}', '',
         f'[English](./MODULES.md) · [Русский](./MODULES.ru.md) · [Frame Commander](./{guide})', '',
-        f'**[🔎 {search} ↗]({url})**', '',
+        f'**[🔎 {search} ↗]({url})** · [{ai_link}]({url}?ai=used)', '',
         t('Find a name, author or feature on this page with **Ctrl+F** or **⌘F**. The website also filters by category, installation method and availability.',
           'Для поиска по названию, автору или описанию на этой странице нажмите **Ctrl+F** или **⌘F**. На сайте можно также выбрать категорию, способ установки и доступность.'), '',
         summary, '',
@@ -278,10 +284,14 @@ def render(lang, rows, automatic, version, site):
         status, stage = row['method'], row['stage']
         badge = f'<small class="preview">{preview}</small>' if stage == 'preview' else ''
         note = f'<small class="archived">{archived(row)}</small>' if archived(row) else ''
+        ai = 'used' if row.get('aiAssisted') is True else 'unknown'
+        if ai == 'used':
+            note += (f'<a class="aiTag" href="https://github.com/{repo}#readme" title="{ai_hint}" '
+                     f'target="_blank" rel="noopener noreferrer">{ai_label}</a>')
         star_label, load_label = t('GitHub stars','Звёзды GitHub'), t('Downloads','Загрузки')
         stars = number(row['stars'])
         dl = ('≈' if row.get('approximate') else '') + number(row['downloads'])
-        entries.append(f'''    <li data-cat="{tag}" data-method="{status}" data-stage="{stage}" data-stars="{row['stars']}" data-loads="{row['downloads']}" data-alias="{extras}">
+        entries.append(f'''    <li data-cat="{tag}" data-method="{status}" data-stage="{stage}" data-ai="{ai}" data-stars="{row['stars']}" data-loads="{row['downloads']}" data-alias="{extras}">
       <div class="tile">{icon(symbol)}</div>
       <div class="about"><div class="heading"><h2>{name}</h2><span class="category">{escape(info(row)['category'])}</span>{badge}{note}</div>
         <p>{desc}</p>

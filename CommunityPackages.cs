@@ -81,7 +81,27 @@ internal sealed partial class CommunityCatalog
 
     // Nothing from the web view, the discovery index or the writable cache is used as a command.
     // The remote side verifies the upload again before extracting it as the headset user.
-    string InstallOnFrame(Session device, Module module, string path, Action<object> status, CancellationToken token, string? stamp)
+    internal static JsonElement SubmitModuleChange(Module module, Func<string?,JsonElement> submit, Action<string,bool,string[]>? askClose)
+    {
+        var response=submit(null);
+        if(!response.TryGetProperty("needsClose",out var prompt))return response;
+        var token=prompt.GetString();
+        if(askClose==null || token?.Length!=64 || !token.All(char.IsAsciiHexDigit) ||
+           module.Package is not {Uninstall:not null} pin || pin.Kind is "wizard" or "plugin")
+            throw new OperationCanceledException();
+        var services=response.TryGetProperty("services",out var units)?units.Deserialize<string[]>()??[]:[];
+        if(services.Length>pin.Uninstall.Services.Length ||
+           services.Any(name=>!pin.Uninstall.Services.Contains(name,StringComparer.Ordinal)))
+            throw new OperationCanceledException();
+        // Keep the validated upload. Only the worker gets the instance token, never the web view.
+        askClose(module.Name,pin.Folder=="FullKeyboard" && response.GetProperty("resume").GetBoolean(),services);
+        response=submit(token);
+        if(response.TryGetProperty("needsClose",out _))throw new OperationCanceledException();
+        return response;
+    }
+
+    string InstallOnFrame(Session device, Module module, string path, Action<object> status, CancellationToken token,
+                          string? stamp, Action<string,bool,string[]>? askClose)
     {
         var pin=module.Package!;
         var leaf=".fc-module-"+Guid.NewGuid().ToString("N");
@@ -92,8 +112,11 @@ internal sealed partial class CommunityCatalog
             token.ThrowIfCancellationRequested();
             status(new {current=stamp!=null?L10n.T("native.updatingHeadset"):pin.Kind.StartsWith("wizard")?L10n.T("native.preparingWizard"):L10n.T("native.installingOnHeadset"),
                 done=pin.Bytes,total=pin.Bytes,registering=true});
-            var result=device.Utility(new {op=stamp==null?"install":"upgrade",leaf,stamp,siblings=Siblings(pin),
-                title=module.Name,package=Recipe(pin)},"community.py",960);
+            var result=SubmitModuleChange(module,closeToken=>{
+                token.ThrowIfCancellationRequested();
+                return device.Utility(new {op=stamp==null?"install":"upgrade",leaf,stamp,closeToken,siblings=Siblings(pin),
+                    title=module.Name,package=Recipe(pin)},"community.py",960);
+            },askClose);
             if(!result.TryGetProperty("result",out var output)||output.ValueKind!=JsonValueKind.String)
                 throw new IOException(L10n.T("native.theHeadsetDidNotConfirmInstallation"));
             return CommanderLanguage.Current.Label(output.GetString()!);
@@ -139,17 +162,19 @@ internal sealed partial class CommunityCatalog
         return result.GetProperty("result").GetString()!;
     }
 
-    public string Uninstall(Session device, string repo, string sha256, string stamp, Action<object> status)
+    public string Uninstall(Session device, string repo, string sha256, string stamp, Action<object> status, Action<string,bool,string[]>? askClose=null)
     {
         CheckStamp(stamp);
         if(!bundled.TryGetValue(repo,out var module) || module.Package is not {Uninstall:not null} pin || pin.Sha256!=sha256)
             throw new IOException(L10n.T("native.removalUnavailableRefreshTheModuleList"));
         status(new {current=L10n.T("native.checkingAndRemovingModule"),done=0,total=0,registering=true});
-        var response=device.Utility(new {op="remove",stamp,siblings=Siblings(pin),package=Recipe(pin)},"community.py",240,"remove.py","devkit_utils.py");
+        var response=SubmitModuleChange(module,closeToken=>device.Utility(
+            new {op="remove",stamp,closeToken,siblings=Siblings(pin),package=Recipe(pin)},
+            "community.py",240,"remove.py","devkit_utils.py"),askClose);
         return CommanderLanguage.Current.Label(response.GetProperty("result").GetString()!);
     }
 
-    public async Task<string> Install(Session device,string repo,string sha256,Action<object> status,CancellationToken cancel,string? stamp=null)
+    public async Task<string> Install(Session device,string repo,string sha256,Action<object> status,CancellationToken cancel,string? stamp=null,Action<string,bool,string[]>? askClose=null)
     {
         if(stamp!=null)CheckStamp(stamp);
         if(!bundled.TryGetValue(repo,out var module) || module.Package is not {Uninstall:not null} pin || pin.RemovalOnly || pin.Sha256!=sha256)
@@ -167,7 +192,7 @@ internal sealed partial class CommunityCatalog
                 await Download(module,path,status,timeout.Token);
             }
             lifetime.Token.ThrowIfCancellationRequested();
-            if(pin.Kind!="steam"||stamp!=null)return InstallOnFrame(device,module,path,status,lifetime.Token,stamp);
+            if(pin.Kind!="steam"||stamp!=null)return InstallOnFrame(device,module,path,status,lifetime.Token,stamp,askClose);
             using var archive=new DroppedGame();
             var package=Inspect(archive,path,pin);
             var entry=package.Choices.Single(x=>x.Entry==pin.Entry);
