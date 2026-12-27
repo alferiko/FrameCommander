@@ -2,17 +2,17 @@
 
 [English](./MODULES.md) · [Русский](./MODULES.ru.md) · [Frame Commander](./README.md)
 
-**[🔎 Search the catalog ↗](https://alferiko.github.io/FrameCommander/modules/)**
+**[🔎 Search the catalog ↗](https://alferiko.github.io/FrameCommander/modules/)** · [Modules with disclosed AI use](https://alferiko.github.io/FrameCommander/modules/?ai=used)
 
 Find a name, author or feature on this page with **Ctrl+F** or **⌘F**. The website also filters by category, installation method and availability.
 
-Frame Commander 0.6.6 lists 170 of these 170 projects.
+Frame Commander 0.6.6 lists 170 of these 171 projects. Projects marked **In development** are planned for a future catalog update (1).
 
 Installation in two clicks means selecting **Install** and confirming in Commander. Check the author’s GitHub page for prerequisites and updates.
 
 ## Categories
 
-[Apps (13)](#apps) · [Audio and voice (13)](#audio-and-voice) · [Desktop (15)](#desktop) · [Graphics (9)](#graphics) · [Input and controls (18)](#input-and-controls) · [Media (15)](#media) · [Mixed reality (11)](#mixed-reality) · [Monitoring (10)](#monitoring) · [Plugins (9)](#plugins) · [Power (11)](#power) · [Streaming and recording (17)](#streaming-and-recording) · [System (12)](#system) · [Tracking (17)](#tracking)
+[Apps (13)](#apps) · [Audio and voice (13)](#audio-and-voice) · [Desktop (15)](#desktop) · [Graphics (9)](#graphics) · [Input and controls (18)](#input-and-controls) · [Media (15)](#media) · [Mixed reality (11)](#mixed-reality) · [Monitoring (10)](#monitoring) · [Plugins (9)](#plugins) · [Power (11)](#power) · [Streaming and recording (18)](#streaming-and-recording) · [System (12)](#system) · [Tracking (17)](#tracking)
 
 ## Apps
 
@@ -216,6 +216,7 @@ Installation in two clicks means selecting **Install** and confirming in Command
 | **FrameCast**<br>[nickgkg/FrameCast](https://github.com/nickgkg/FrameCast) | Cast headset video and audio to Chromecast. | Two clicks |
 | **Framecorder**<br>[coah80/framecorder](https://github.com/coah80/framecorder) | Record on the headset and sync finished clips to other devices. | Setup wizard |
 | **FrameGrab**<br>[RxVreality/FrameGrab](https://github.com/RxVreality/FrameGrab) | Capture HDMI video via a USB adapter. | Two clicks |
+| **FrameORec**<br>[alferiko/FrameORec](https://github.com/alferiko/FrameORec) | Record SteamVR gameplay on the headset in H.264 or HEVC with wrist controls, game audio and microphone support. | **In development**<br>Two clicks |
 | **FrameRecorder**<br>[ShadowBrian/FrameRecorder](https://github.com/ShadowBrian/FrameRecorder) | Screen and audio recording with VR controls. | Two clicks |
 | **LocalSend for Frame**<br>[Zhong-Xiangshi/localsend-steamframe](https://github.com/Zhong-Xiangshi/localsend-steamframe) | Transfer files between devices on the local network. | Two clicks |
 | **Moonlight XR · ARM64**<br>[simplysanatori/moonlight-xr-steam-frame](https://github.com/simplysanatori/moonlight-xr-steam-frame) | Native PC game streaming via Moonlight. The author provides a Frame build. | Two clicks |
