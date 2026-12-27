@@ -22,8 +22,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="../assets/frame.ico">
   <link rel="stylesheet" href="../site.css?v=quest3">
-  <link rel="stylesheet" href="../modules.css">
-  <script defer src="../modules.js"></script>
+  <link rel="stylesheet" href="../modules.css?v=ai1">
+  <script defer src="../modules.js?v=ai1"></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -85,6 +85,7 @@
       <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="q" aria-label="Search by name, author or description" placeholder="Search by name, author or description" autocomplete="off" maxlength="160" spellcheck="false"></label>
       <select id="category" aria-label="Category"><option value="">All categories</option><option value="apps">Apps</option><option value="audio-and-voice">Audio and voice</option><option value="desktop">Desktop</option><option value="graphics">Graphics</option><option value="input-and-controls">Input and controls</option><option value="media">Media</option><option value="mixed-reality">Mixed reality</option><option value="monitoring">Monitoring</option><option value="plugins">Plugins</option><option value="power">Power</option><option value="streaming-and-recording">Streaming and recording</option><option value="system">System</option><option value="tracking">Tracking</option></select>
       <select id="method" aria-label="Installation method"><option value="">Any installation method</option><option value="auto">Two clicks</option><option value="wizard">Setup wizard</option><option value="manual">Manual</option><option value="unavailable">Unavailable</option></select>
+      <select id="ai" hidden aria-label="AI use in development" title="Based on the authors’ own README disclosures about AI in development or design."><option value="">AI use · All modules</option><option value="used">AI used in development</option><option value="unknown">Not specified</option></select>
       <select id="sort" aria-label="Sort by"><option value="stars">Most stars</option><option value="downloads">Most downloads</option><option value="name">Name A–Z</option></select>
     </div>
     <div class="summary">

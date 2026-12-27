@@ -21,11 +21,11 @@ nav a[aria-current]::after{content:"";display:block;width:100%;height:2px;backgr
 .views button[aria-pressed=true]{color:#79d3ff}
 .views button[aria-pressed=true] b{color:#9fe0ff;background:#1686df40}
 .views button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:#35baff;box-shadow:0 0 10px #18b0ff50}
-.toolbar{gap:10px;background:linear-gradient(115deg,#254460,#20364e);border-top:1px solid #92c1f03b;padding:14px;border-radius:0 0 4px 4px;box-shadow:0 6px 20px #0001}
+.toolbar{flex-wrap:wrap;gap:10px;background:linear-gradient(115deg,#254460,#20364e);border-top:1px solid #92c1f03b;padding:14px;border-radius:0 0 4px 4px;box-shadow:0 6px 20px #0001}
 .search,select{height:45px;padding:0 12px;border:1px solid #a2d0ff2b;border-radius:3px;background:#122335;color:#eef6ff;font:15px "Segoe UI",Roboto,Arial,sans-serif}
-select{max-width:26%;padding-right:7px;cursor:pointer;background:#192e44}
+select{flex:1;min-width:0;padding-right:7px;cursor:pointer;background:#192e44}
 select option{background:#192d42;color:#eef7ff}
-.search{flex:1;min-width:0;gap:10px;background:#0c1a29;color:var(--sky);box-shadow:inset 0 2px 6px #030e184d}
+.search{flex:1 0 100%;min-width:0;gap:10px;background:#0c1a29;color:var(--sky);box-shadow:inset 0 2px 6px #030e184d}
 .search:focus-within,select:focus-visible{outline:2px solid #56bffe;outline-offset:0}
 input{width:100%;height:100%;min-width:0;border:0;background:transparent;color:#fff;font:inherit;padding:0}
 input:focus{outline:none}
@@ -46,6 +46,8 @@ input::placeholder{color:#95aac1}
 .heading h2,.empty h2{color:#f3f8ff;font-size:19px;line-height:1.3;letter-spacing:-.015em;font-weight:650}
 .category{font-size:13px;color:#9ebbd6}
 .heading small{font-size:12px;padding:1px 6px;border-radius:3px;background:#b598ff21;color:#d4beff}
+.aiTag{font-size:12px;padding:1px 6px;border-radius:3px;color:#95dcff;background:#1686df30}
+.aiTag:hover,.aiTag:focus-visible{color:#fff;text-decoration:underline}
 .heading .archived{color:#d6dfe7;background:#8b9db430}
 .about p,.empty p{color:#c3d3e2;font-size:15px;line-height:1.5;margin:6px 0 7px}
 .source{width:fit-content;max-width:100%;gap:6px;font-size:13px;line-height:1.4;color:#74cdff;overflow-wrap:anywhere}
@@ -64,10 +66,11 @@ input::placeholder{color:#95aac1}
 .empty>svg{width:36px;height:36px;color:#8ebadf;margin-bottom:14px}
 .bottom{justify-content:space-between;margin:26px 0 50px;color:#9cb2c9;font-size:14px;gap:25px}
 .bottom a{white-space:nowrap}
+@media(min-width:1141px){
+  #ai{flex-grow:1.15}
+}
 @media(max-width:1140px){
-  .toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .toolbar select{width:100%;max-width:none}
-  .search{grid-column:1/-1}
+  .toolbar select{flex-basis:45%}
   #results li{grid-template-columns:48px minmax(0,1fr) 155px;gap:8px 18px}
   .method{align-self:end}
   .numbers{align-self:start;grid-column:3}
@@ -78,8 +81,6 @@ input::placeholder{color:#95aac1}
   .layers{display:none}
   .catalogIntro p{max-width:none}
   .catalogIntro{padding:34px 0 24px}
-  .toolbar{grid-template-columns:1fr 1fr}
-  .toolbar #category{grid-column:1/-1}
   .views{gap:18px}
   .views button{font-size:14px}
   select{padding:0 8px;font-size:14px}
@@ -88,7 +89,7 @@ input::placeholder{color:#95aac1}
   .catalogIntro p{font-size:15px}
   .views{gap:10px;justify-content:space-between}
   .views button{flex-direction:column-reverse;font-size:13px;gap:3px;white-space:nowrap}
-  .toolbar{padding:10px;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .toolbar{padding:10px;gap:8px}
   .toolbar select{font-size:14px}
   .search{gap:6px;padding:0 8px;font-size:14px}
   #results li{grid-template-columns:1fr auto;gap:12px 6px;padding:15px}
@@ -102,8 +103,10 @@ input::placeholder{color:#95aac1}
   .source{min-height:25px}
   .bottom{flex-direction:column;align-items:start}
 }
+@media(max-width:610px){
+  .toolbar select{flex-basis:100%}
+}
 @media(max-width:510px){
-  .toolbar{grid-template-columns:minmax(0,1fr)}
   .views button{font-size:clamp(10px,3.2vw,14px)}
   .views{gap:5px}
   .summary{justify-content:space-between;gap:3px;font-size:13px}

@@ -22,8 +22,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="../../assets/frame.ico">
   <link rel="stylesheet" href="../../site.css?v=quest3">
-  <link rel="stylesheet" href="../../modules.css">
-  <script defer src="../../modules.js"></script>
+  <link rel="stylesheet" href="../../modules.css?v=ai1">
+  <script defer src="../../modules.js?v=ai1"></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -85,6 +85,7 @@
       <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="q" aria-label="Поиск по названию, автору или описанию" placeholder="Поиск по названию, автору или описанию" autocomplete="off" maxlength="160" spellcheck="false"></label>
       <select id="category" aria-label="Категория"><option value="">Все категории</option><option value="input-and-controls">Ввод и управление</option><option value="graphics">Графика</option><option value="audio-and-voice">Звук и речь</option><option value="monitoring">Мониторинг</option><option value="media">Мультимедиа</option><option value="streaming-and-recording">Передача и запись</option><option value="power">Питание</option><option value="plugins">Плагины</option><option value="apps">Приложения</option><option value="desktop">Рабочий стол</option><option value="system">Система</option><option value="mixed-reality">Смешанная реальность</option><option value="tracking">Трекинг</option></select>
       <select id="method" aria-label="Способ установки"><option value="">Любой способ установки</option><option value="auto">В два клика</option><option value="wizard">Мастер установки</option><option value="manual">Вручную</option><option value="unavailable">Недоступно</option></select>
+      <select id="ai" hidden aria-label="ИИ в разработке" title="Учитываются только сообщения авторов в README об использовании ИИ при разработке или оформлении."><option value="">ИИ в разработке · Все</option><option value="used">В разработке использован ИИ</option><option value="unknown">Не указано</option></select>
       <select id="sort" aria-label="Сортировка"><option value="stars">Больше звёзд</option><option value="downloads">Больше загрузок</option><option value="name">По названию</option></select>
     </div>
     <div class="summary">

@@ -17,6 +17,10 @@ const entries = [...results.children].map(element => {
   const text = normalize(element.querySelector('.about').textContent+' '+element.dataset.alias)
   return {element, name, text, compact:text.replaceAll(' ',''), ...element.dataset}
 })
+// The catalog and the site assets may arrive in different Pages builds.
+const ai = entries.some(item=>item.ai) ? byId('ai') : null
+if(ai)ai.hidden=false
+const fields = [category,method,ai,sort].filter(Boolean)
 let view = 'all'
 let orderedBy = ''
 
@@ -34,7 +38,7 @@ function render(){
   let count=0
   for(const item of entries){
     const show = (view==='all'||item.stage===view) && (!category.value||category.value===item.cat) &&
-      (!method.value||method.value===item.method) &&
+      (!method.value||method.value===item.method) && (!ai?.value||ai.value===item.ai) &&
       words.every(word=>item.text.includes(word)||item.compact.includes(word))
     item.element.hidden=!show
     if(show)count++
@@ -46,6 +50,7 @@ function render(){
   if(view!=='all')params.set('view',view)
   if(category.value)params.set('category',category.value)
   if(method.value)params.set('method',method.value)
+  if(ai?.value)params.set('ai',ai.value)
   if(sort.value!=='stars')params.set('sort',sort.value)
   byId('reset').hidden=!params.size
   const search=params.size?'?'+params:''
@@ -59,7 +64,7 @@ function restore(){
   const params=new URLSearchParams(location.search)
   query.value=(params.get('q')||'').slice(0,query.maxLength)
   view=tabs.find(tab=>tab.dataset.view===params.get('view'))?.dataset.view||'all'
-  for(const field of [category,method,sort]){
+  for(const field of fields){
     field.value=params.get(field.id)||''
     if(field.selectedIndex<0)field.selectedIndex=0
   }
@@ -67,12 +72,12 @@ function restore(){
 }
 
 for(const tab of tabs)tab.onclick=()=>{view=tab.dataset.view;render()}
-for(const field of [category,method,sort])field.onchange=render
+for(const field of fields)field.onchange=render
 query.oninput=render
 byId('reset').onclick=()=>{
   query.value=''
   view='all'
-  for(const field of [category,method,sort])field.selectedIndex=0
+  for(const field of fields)field.selectedIndex=0
   render()
   query.focus()
 }
