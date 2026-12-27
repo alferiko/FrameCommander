@@ -6,7 +6,7 @@
 
 Для поиска по названию, автору или описанию на этой странице нажмите **Ctrl+F** или **⌘F**. На сайте можно также выбрать категорию, способ установки и доступность.
 
-В Frame Commander 0.6.6 доступно 170 из 171 проекта. Ещё 1 проект отмечен как **В разработке**.
+В каталоге Frame Commander 0.6.7 — 171 модуль.
 
 Установка в два клика означает, что достаточно нажать **Установить** и подтвердить выбор в Commander. Требования и обновления смотрите на GitHub у автора.
 
@@ -122,7 +122,7 @@
 | **FrameCast**<br>[nickgkg/FrameCast](https://github.com/nickgkg/FrameCast) | Передаёт изображение гарнитуры и звук на Chromecast. | В два клика |
 | **Framecorder**<br>[coah80/framecorder](https://github.com/coah80/framecorder) | Запись видео на гарнитуре с синхронизацией готовых клипов на другие устройства. | Мастер установки |
 | **FrameGrab**<br>[RxVreality/FrameGrab](https://github.com/RxVreality/FrameGrab) | Захват изображения с HDMI-источника через USB-адаптер. | В два клика |
-| **FrameORec**<br>[alferiko/FrameORec](https://github.com/alferiko/FrameORec) | Запись игр SteamVR на гарнитуре в H.264 или HEVC. Управление с запястья, звук игры и микрофон. | **В разработке**<br>В два клика |
+| **FrameORec**<br>[alferiko/FrameORec](https://github.com/alferiko/FrameORec) | Запись игр SteamVR на гарнитуре в H.264 или HEVC. Управление с запястья, звук игры и микрофон. | В два клика |
 | **FrameRecorder**<br>[ShadowBrian/FrameRecorder](https://github.com/ShadowBrian/FrameRecorder) | Запись экрана и звука с управлением из VR. | В два клика |
 | **LocalSend для Frame**<br>[Zhong-Xiangshi/localsend-steamframe](https://github.com/Zhong-Xiangshi/localsend-steamframe) | Передача файлов между устройствами в локальной сети. | В два клика |
 | **Moonlight XR · ARM64**<br>[simplysanatori/moonlight-xr-steam-frame](https://github.com/simplysanatori/moonlight-xr-steam-frame) | Нативная трансляция игр с компьютера через Moonlight. Для установки автор предлагает сборку для Frame. | В два клика |
