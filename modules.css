@@ -46,8 +46,23 @@ input::placeholder{color:#95aac1}
 .heading h2,.empty h2{color:#f3f8ff;font-size:19px;line-height:1.3;letter-spacing:-.015em;font-weight:650}
 .category{font-size:13px;color:#9ebbd6}
 .heading small{font-size:12px;padding:1px 6px;border-radius:3px;background:#b598ff21;color:#d4beff}
-.aiTag{font-size:12px;padding:1px 6px;border-radius:3px;color:#95dcff;background:#1686df30}
-.aiTag:hover,.aiTag:focus-visible{color:#fff;text-decoration:underline}
+.aiInfo{min-width:0;max-width:100%}
+.aiInfo[open]{flex-basis:100%}
+.aiTag{display:flex;align-items:center;gap:7px;max-width:100%;width:fit-content;min-height:24px;padding:2px 8px;font-size:12px;line-height:1.4;border-radius:4px;color:#a8e1ff;background:#1686df30;cursor:pointer}
+.aiTag::-webkit-details-marker{display:none}
+.aiTag::after{content:"";flex:none;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+.aiInfo[open] .aiTag::after{transform:translateY(1px) rotate(225deg)}
+.aiTag:hover,.aiTag:focus-visible,.aiInfo[open] .aiTag{color:#fff;background:#1686df59}
+.aiEvidence{margin:6px 0 3px;padding:6px 12px;border-left:2px solid #6ccaff88;background:#0a1a2c66;border-radius:0 4px 4px 0}
+.aiLine,.aiSource{display:flex;align-items:center;font-size:13px;line-height:1.4}
+.aiLine{flex-wrap:wrap;gap:1px 12px;padding:4px 0}
+.aiLine+.aiLine{border-top:1px solid #a9d8ff1a}
+.aiTool{flex:1 1 155px;min-width:0;color:#e3f2ff;font-weight:600}
+.aiSource{gap:4px;color:#87d4ff;min-height:24px}
+.aiSource:hover,.aiSource:focus-visible{color:#fff;text-decoration:underline}
+.aiSource svg{width:13px;height:13px}
+.aiEvidence p.aiFork{font-size:13px;color:#b9cbda;margin:4px 0}
+@media(max-width:700px){.aiTag,.aiSource{min-height:30px}.aiTool{flex-basis:100%}}
 .heading .archived{color:#d6dfe7;background:#8b9db430}
 .about p,.empty p{color:#c3d3e2;font-size:15px;line-height:1.5;margin:6px 0 7px}
 .source{width:fit-content;max-width:100%;gap:6px;font-size:13px;line-height:1.4;color:#74cdff;overflow-wrap:anywhere}

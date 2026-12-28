@@ -14,7 +14,9 @@ const normalize = text => text.toLowerCase().replace(/ё/g,'е').normalize('NFKD
   .replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 const entries = [...results.children].map(element => {
   const name = element.querySelector('h2').textContent
-  const text = normalize(element.querySelector('.about').textContent+' '+element.dataset.alias)
+  // Index model names even when the source panel is closed. Skip repeated link and fork labels.
+  const parts = element.querySelectorAll('.heading h2, .category, .heading small, .about > p, .source, .aiTool')
+  const text = normalize([...parts].map(node=>node.textContent).join(' ')+' '+element.dataset.alias)
   return {element, name, text, compact:text.replaceAll(' ',''), ...element.dataset}
 })
 // The catalog and the site assets may arrive in different Pages builds.
