@@ -1,9 +1,14 @@
 {
-  "updated": "2026-12-27T23:15:13+00:00",
+  "updated": "2026-12-28T10:39:33+00:00",
   "items": [
     {
       "repo": "chaosfox26/framey",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Framey",
       "stars": 13,
       "downloads": 0,
@@ -33,6 +38,11 @@
     {
       "repo": "chaosfox26/frame-fan",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Framey · Fan Control",
       "stars": 3,
       "downloads": 0,
@@ -64,6 +74,14 @@
     },
     {
       "repo": "adepssimius/frame-lights-out",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.2",
+          "commit": "a0dcd842cf345371511105c5df376bc1c556c907"
+        }
+      ],
       "name": "Framey · Lights Out",
       "stars": 0,
       "downloads": 15,
@@ -112,6 +130,11 @@
     {
       "repo": "EpicGazel/frame-battery",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Frame Battery",
       "stars": 0,
       "downloads": 0,
@@ -175,6 +198,24 @@
     },
     {
       "repo": "ZoliSoft/FrameWork",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.2",
+          "commit": "5974521a07c08bf2a3150010abf5bb10dbbbe4b9"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "9807220bb9943d1f0b3d1c3d540d271c9d91b280"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "2ca5f45b1a0e32a3e1e2ad73159d03fd19b0ac0e"
+        }
+      ],
       "name": "FrameWork",
       "stars": 15,
       "downloads": 2032,
@@ -203,6 +244,34 @@
     },
     {
       "repo": "Frametop/frametop",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "OpenAI Codex",
+          "commit": "ba6ccdfbd1c39af9b4dfbe289b7448d6a5959045"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "5f2091310772e0a966ecadcba2a66e5f45fd2057"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "d2690dd0e9cb7dc4bcd8974cd573c58c4cff3088"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Cursor",
+          "commit": "2c416d6cccaa493b36fe8ba7bd7f451abb2ff097"
+        },
+        {
+          "source": "coauthor",
+          "tool": "OpenAI Codex",
+          "commit": "9d7c8a0b918e740ac564f36d136146f4e87bd3a4"
+        }
+      ],
       "name": "Frametop",
       "stars": 479,
       "downloads": 13712,
@@ -231,6 +300,25 @@
     },
     {
       "repo": "AlistairBishop06/frametop-hands-only",
+      "aiAssisted": true,
+      "aiFork": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "OpenAI Codex",
+          "commit": "ba6ccdfbd1c39af9b4dfbe289b7448d6a5959045"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "2f0cbdaaefb22a02c90b64a1dd6e2f579822f9ab"
+        },
+        {
+          "source": "coauthor",
+          "tool": "OpenAI Codex",
+          "commit": "9d7c8a0b918e740ac564f36d136146f4e87bd3a4"
+        }
+      ],
       "name": "FrameHands",
       "stars": 108,
       "downloads": 6521,
@@ -274,6 +362,25 @@
     },
     {
       "repo": "tovakai/frametop",
+      "aiAssisted": true,
+      "aiFork": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "OpenAI Codex",
+          "commit": "ba6ccdfbd1c39af9b4dfbe289b7448d6a5959045"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "9349d4fc74af2d9e544772265d0aa263cc11f02f"
+        },
+        {
+          "source": "coauthor",
+          "tool": "OpenAI Codex",
+          "commit": "9d7c8a0b918e740ac564f36d136146f4e87bd3a4"
+        }
+      ],
       "name": "Frametop · плагины",
       "stars": 7,
       "downloads": 0
@@ -305,6 +412,11 @@
     {
       "repo": "nomadsgalaxy/Command-Center",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Command Center",
       "stars": 12,
       "downloads": 0,
@@ -315,6 +427,12 @@
     {
       "repo": "guix8/framedock",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude Code"
+        }
+      ],
       "name": "FrameDock",
       "stars": 18,
       "downloads": 309,
@@ -386,6 +504,24 @@
     },
     {
       "repo": "Toastconcern/FrameStudio",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 4.8",
+          "commit": "dc9cfd983801212534fe8a3180fefe73fcbae6d5"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "30938c8804ba26b285dee393d26fa218521924d8"
+        },
+        {
+          "source": "coauthor",
+          "tool": "GitHub Copilot",
+          "commit": "221411a528de39ad883dc7a03a75d77b620f520a"
+        }
+      ],
       "name": "FrameStudio",
       "stars": 36,
       "downloads": 1080,
@@ -414,6 +550,11 @@
     {
       "repo": "Puffy288/steamvr-home-frame",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "SteamVR Home для Frame",
       "stars": 3,
       "downloads": 56,
@@ -487,6 +628,22 @@
     {
       "repo": "sasaken1102r/frame-perf-overlay",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "3c48e52b3e086584938413904fa04fe3587c9bd8"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5",
+          "commit": "19ff5ba294a73aa385dd2ee7e734e9e70db84981"
+        }
+      ],
       "name": "Frame Perf Overlay",
       "stars": 67,
       "downloads": 8800,
@@ -544,6 +701,24 @@
     },
     {
       "repo": "kazu0617/frame-dfr-overlay",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "ba3261c4b0c5681d427c91ffde0533c6ed2c2548"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "8baaf7e753ebd449c035c1d11a9830eba04d0201"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5",
+          "commit": "19ff5ba294a73aa385dd2ee7e734e9e70db84981"
+        }
+      ],
       "name": "Frame DFR Overlay",
       "stars": 0,
       "downloads": 0,
@@ -578,6 +753,24 @@
     },
     {
       "repo": "MWGIH/SFrameOverlay",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "6f678e57a85b40458c4ec0f3512cba0071ede69b"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "91c804bdbe60bf149fd3e2972d3f181945b9ed5f"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "b1667dcb6aa76f41b75d5ddde30b897a39412152"
+        }
+      ],
       "name": "SFrameOverlay",
       "stars": 0,
       "downloads": 0,
@@ -737,6 +930,12 @@
     {
       "repo": "frame-commons/charge-watch",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        }
+      ],
       "name": "Charge Watch",
       "stars": 14,
       "downloads": 0,
@@ -882,6 +1081,24 @@
     },
     {
       "repo": "HresTonoseZ/software-vr-frame-awake",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "b382d56704b7a242a970afcc9980db11487abac5"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "3faaaff427d541c8ab81366c85dd8fbd6e95ad2d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "2d56a08f5671297c3af0a9560c71d6f5667c43e8"
+        }
+      ],
       "name": "Frame Awake",
       "stars": 0,
       "downloads": 66,
@@ -913,6 +1130,16 @@
     {
       "repo": "TaiKeid/steam-frame-full-keyboard",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        },
+        {
+          "source": "coauthor",
+          "tool": "GLM 5.3 Flash",
+          "commit": "c851a9d2f4e2c24e5c68a76854a8ef215f048299"
+        }
+      ],
       "name": "Full Keyboard",
       "stars": 156,
       "downloads": 13588,
@@ -972,6 +1199,17 @@
     {
       "repo": "sasaken1102r/frame-jp-keyboard",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "f15959257a053eb21bac053c61e36806169beb6d"
+        }
+      ],
       "name": "Frame JP Keyboard",
       "stars": 7,
       "downloads": 5269,
@@ -1000,6 +1238,14 @@
     },
     {
       "repo": "CarbonSheild/ft-duokeys",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "01131f4622fab43740ca4ec5dd547985684877a8"
+        }
+      ],
       "name": "DuoKeys",
       "stars": 0,
       "downloads": 0,
@@ -1029,6 +1275,19 @@
     },
     {
       "repo": "Malorn44/steam-frame-polykey",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.2",
+          "commit": "d27c1a92ee50745026a4f500336bb2bcb3003629"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "235665c34f5b3c3f480de502dab0a3d380e33f2b"
+        }
+      ],
       "name": "PolyKey",
       "stars": 2,
       "downloads": 77,
@@ -1061,6 +1320,17 @@
     {
       "repo": "sasaken1102r/frame-aux-shortcuts",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "ee18526f645732ed1254619aee750a7e8fe5b28a"
+        }
+      ],
       "name": "Frame AUX Shortcuts",
       "stars": 15,
       "downloads": 5509,
@@ -1097,6 +1367,27 @@
     {
       "repo": "RxVreality/UTMTFTM",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude Code"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "7b20885761b1e949daa5eb2b1632cf0613cb97ef"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "80c4853f99e02aaa8903c4109c1580efe82085c1"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "0b2e9f1d9ba90faff56e8747206fd195c71916ac"
+        }
+      ],
       "name": "UTMTFTM",
       "stars": 18,
       "downloads": 1152,
@@ -1125,6 +1416,14 @@
     },
     {
       "repo": "NotZoeyDev/FrameMover",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "0f652201ad2963871911966a31f9259bd0e09bcd"
+        }
+      ],
       "name": "FrameMover",
       "stars": 51,
       "downloads": 1214,
@@ -1152,6 +1451,24 @@
     },
     {
       "repo": "new-waifu/Recline-VR",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 4.8",
+          "commit": "b8fe9228b6f616c459b936d3ca3c1384f8986309"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "f2508b4e8e0244ffb12b71e24f7f3810d1cbd5dc"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "e271c6c8bbd2b70b5f3f2271b1c6822fb18a7529"
+        }
+      ],
       "name": "Recline VR",
       "stars": 29,
       "downloads": 184,
@@ -1178,6 +1495,17 @@
     {
       "repo": "Andalu30/frame-unboundedMouse-vibed",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "17ce72ea1af7c92a5e3d81d8fee9a10ab8db021e"
+        }
+      ],
       "name": "Unbounded Mouse",
       "stars": 7,
       "downloads": 0,
@@ -1206,6 +1534,12 @@
     {
       "repo": "heyjva/frame-mouselaser",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        }
+      ],
       "name": "Frame Mouse Laser",
       "stars": 0,
       "downloads": 0,
@@ -1233,6 +1567,14 @@
     },
     {
       "repo": "FarhanTheTinkerer/FrameEyePointer",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "d2f69c09e66b4512dec3c9b6c56faf33b408d230"
+        }
+      ],
       "name": "Frame Eye Pointer",
       "stars": 1,
       "downloads": 28,
@@ -1261,6 +1603,14 @@
     },
     {
       "repo": "turboncelucionce/steam-frame-drawing-tablet",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "0ea517f5363a51a96aba5aee1b0f0852833d8c91"
+        }
+      ],
       "name": "Drawing Tablet",
       "stars": 0,
       "downloads": 0,
@@ -1349,6 +1699,12 @@
     {
       "repo": "PhoenixSheppy/lhctl",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude Code"
+        }
+      ],
       "name": "lhctl",
       "stars": 1,
       "downloads": 107,
@@ -1372,6 +1728,14 @@
     },
     {
       "repo": "TakeyaSaito/frame-remote",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "cd00f252296de488957fb152ca4cce5990b8a4e8"
+        }
+      ],
       "name": "Frame Remote",
       "stars": 3,
       "downloads": 0,
@@ -1382,6 +1746,18 @@
     {
       "repo": "sasaken1102r/frameeyeosc",
       "aiAssisted": true,
+      "aiFork": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude Opus 5.5"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "6c17600255bae502ce9c8136275006661dacdf29"
+        }
+      ],
       "name": "FrameEyeOSC",
       "stars": 170,
       "downloads": 47294,
@@ -1476,6 +1852,20 @@
     },
     {
       "repo": "Vamprigamer005/Babble-Frame-Runtime",
+      "aiAssisted": true,
+      "aiFork": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.1",
+          "commit": "1abfd6d060d746de254d3721e0d31ad67e22355e"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "2e07f9f652bbb43174cfea752924b74229ffac4b"
+        }
+      ],
       "name": "Babble · VIVE",
       "stars": 2,
       "downloads": 177,
@@ -1505,6 +1895,21 @@
     {
       "repo": "Shark1nat0r/frame-eyecal",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "e0e6210638508dc2a0c8d093c664f6aabb8b0dbf"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "bc694c0ceae0190a911536e667b4fa4d3b2e9bb3"
+        }
+      ],
       "name": "Frame EyeCal",
       "stars": 41,
       "downloads": 954,
@@ -1530,12 +1935,25 @@
     {
       "repo": "Curtis-VL/FrameEyeCameraFeed",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Frame Eye Camera Feed",
       "stars": 19,
       "downloads": 1563
     },
     {
       "repo": "spyjacob/steam-frame-hand-tracking",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "8852ec9bdd4f81fb5a359e5bf88ed25f0e6fc89e"
+        }
+      ],
       "name": "Steam Frame Hand Tracking",
       "stars": 20,
       "downloads": 0,
@@ -1558,6 +1976,12 @@
     {
       "repo": "wassan0330/frame-finger-correction",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "OpenAI Codex"
+        }
+      ],
       "name": "Finger Correction",
       "stars": 14,
       "downloads": 535,
@@ -1584,6 +2008,16 @@
     {
       "repo": "ShigemoriYuuya/roy-controller-finger-smoother",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "6a57896f0f09611c76be835c1b159e6c5fd28917"
+        }
+      ],
       "name": "ROY Finger Smoother",
       "stars": 10,
       "downloads": 149
@@ -1591,6 +2025,11 @@
     {
       "repo": "SteffanDonal/SRanipatch",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "SRanipatch",
       "stars": 7,
       "downloads": 397,
@@ -1621,6 +2060,14 @@
     },
     {
       "repo": "Futuremappermydud/nice-touch",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "e2fbe8a2cef75c5be1d83f5439bb673ad869084b"
+        }
+      ],
       "name": "Nice Touch",
       "stars": 6,
       "downloads": 74,
@@ -1652,6 +2099,19 @@
     },
     {
       "repo": "nautymac/JoyConFrame",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.2",
+          "commit": "c5792c92cd6e7a86442dc674316c41ffc8362daf"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "80a6ef37eead315ad559f58af56f1918975f7172"
+        }
+      ],
       "name": "JoyConFrame",
       "stars": 3,
       "downloads": 9
@@ -1687,6 +2147,11 @@
     {
       "repo": "VioletTides/KnockThru",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "KnockThru",
       "stars": 43,
       "downloads": 8254,
@@ -1714,6 +2179,11 @@
     {
       "repo": "KominoVR/frame-passthrough-shortcuts",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Frame Passthrough Shortcuts",
       "stars": 31,
       "downloads": 901,
@@ -1765,6 +2235,14 @@
     },
     {
       "repo": "spyjacob/steam-frame-chroma-key",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "535c5f224768f85d7f011fce9e1cf03e0ea802f8"
+        }
+      ],
       "name": "Frame Chroma Key",
       "stars": 11,
       "downloads": 0,
@@ -1783,6 +2261,19 @@
     },
     {
       "repo": "ppeau/handpeek",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "955f2dbe59892b320979b01551273cb83f18ca98"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "7d86a0af7c5d316aa066b0ba2ecc6b7278fbd970"
+        }
+      ],
       "name": "HandPeek",
       "stars": 6,
       "downloads": 52,
@@ -1793,6 +2284,14 @@
     },
     {
       "repo": "ugurcansakizli/frame-tint",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "6f11f74f23a61da9f8a1cfd7d553433689c57f05"
+        }
+      ],
       "name": "Frame Tint",
       "stars": 5,
       "downloads": 0,
@@ -1802,6 +2301,14 @@
     },
     {
       "repo": "wazooda/cockpit-portal",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "987d04bc5c22a7cb77ebeb5a5756a43b144f3bc9"
+        }
+      ],
       "name": "Cockpit Portal",
       "stars": 4,
       "downloads": 4
@@ -1809,6 +2316,22 @@
     {
       "repo": "philippeschots-cloud/keysight",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "readme",
+          "tool": "ChatGPT",
+          "artwork": true
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "29bc889afd04f08bffaa1aab29772b91a73fdeec"
+        }
+      ],
       "name": "KeySight",
       "stars": 8,
       "downloads": 0,
@@ -1819,6 +2342,17 @@
     {
       "repo": "sasaken1102r/frame-mic-tuner",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude Opus 5.5"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "50e455c08eff1d83a3a99a75624e14d2ff726fc6"
+        }
+      ],
       "name": "Frame Mic Tuner",
       "stars": 71,
       "downloads": 16679,
@@ -1850,6 +2384,19 @@
     },
     {
       "repo": "baketnk/frame-yap",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "bbbd31fa6db92f36f7234fb7e2bb0927a36c4557"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5",
+          "commit": "1e451347550b879565c0dde9293d5220f174001f"
+        }
+      ],
       "name": "Frame Yap",
       "stars": 35,
       "downloads": 917,
@@ -1998,6 +2545,24 @@
     },
     {
       "repo": "marcus-universe/frame-audio-mixer",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "a2189198dfdd91473199314e8c6ccc77023dac05"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "3178a048dba07726306f3712731e38058b2ab344"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Cursor",
+          "commit": "20ed3e9881dd912b785d7e7f593ecfdaeda8ed30"
+        }
+      ],
       "name": "Frame Audio Mixer",
       "stars": 6,
       "downloads": 251,
@@ -2030,6 +2595,14 @@
     },
     {
       "repo": "DeeJanuz/frame-voice",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "ef10d84e2f58e0632dc9761094658dac33564815"
+        }
+      ],
       "name": "Frame Voice · локальная диктовка",
       "stars": 4,
       "downloads": 0,
@@ -2049,6 +2622,14 @@
     },
     {
       "repo": "HappyPhoton26/FrameVoice",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "b95f0b49ed371ebadf32b570f8a06776e4397eac"
+        }
+      ],
       "name": "FrameVoice",
       "stars": 0,
       "downloads": 0,
@@ -2140,6 +2721,42 @@
     {
       "repo": "remotesojourner/frameplayerx",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude Code"
+        },
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "00168ac29fab279265f72f2373a0dd53b5ba4f4d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "0edd71d137979888097416e11ba4935458f12ef6"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.1",
+          "commit": "4ca81dc81438d963d7932c094485693a2098eb1d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.2",
+          "commit": "d92be32d21e377893607827714183fc63a1b2557"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "bf943af47640695388396e0290efde5628c7344e"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "c84c842e7226f8f555d0e90d0303b66253db25fe"
+        }
+      ],
       "name": "FramePlayerX",
       "stars": 194,
       "downloads": 95974,
@@ -2166,6 +2783,17 @@
     {
       "repo": "seaweeduk/VideoFrameVR",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "OpenCode (Anthropic, OpenAI)"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "beae11bf5c3f43d62d569b502c4c01a09e154991"
+        }
+      ],
       "name": "VideoFrameVR",
       "stars": 75,
       "downloads": 4045,
@@ -2195,6 +2823,11 @@
     {
       "repo": "Cuteminded/JellyXR",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "jellyXR",
       "stars": 16,
       "downloads": 362,
@@ -2220,6 +2853,49 @@
     },
     {
       "repo": "Pixelplanet/Pixel-VR-Player",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Mistral Vibe",
+          "commit": "6c04496832267664c8bb915123cb43e4d324964d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Code",
+          "commit": "67bb6ce2e3b299068b7ffc29e9bd7939816b4ded"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.2",
+          "commit": "8281df75090aac9443214e286329be84806d430f"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "c7f4bb5cc1960f8a4d8f9c75c741c4996985e63d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "fd6a41dcf6657912ea89cc9743c12ff04845a92c"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "1469101e3fd3b8551a22aa60dcc1b16824924f8c"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Devin",
+          "commit": "97087c89e14e5633e8964c288fabbc50648eb7c2"
+        },
+        {
+          "source": "coauthor",
+          "tool": "GitHub Copilot",
+          "commit": "858293663b922549998ff181fa1467015effdaa1"
+        }
+      ],
       "name": "Pixel VR Player",
       "stars": 12,
       "downloads": 1462,
@@ -2277,6 +2953,29 @@
     },
     {
       "repo": "yellkell/frameplayer",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "d702f4c9b6a008856de91fbaef75a993fe878e8c"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.1",
+          "commit": "4ca81dc81438d963d7932c094485693a2098eb1d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.2",
+          "commit": "973ad060fb8d03a6c85a64b4221b72ba4a18b128"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "4bf86f603aba40930b20cb9916bbb9cd9a962cb5"
+        }
+      ],
       "name": "FramePlayer",
       "stars": 16,
       "downloads": 22890,
@@ -2380,6 +3079,24 @@
     },
     {
       "repo": "kumorig/just-video",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.1",
+          "commit": "d4dea395ae1fb020e3d5d7bdaa0a3b59862b00fb"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "cbdaf290a4504f35feaa964413b2e2c2f3d2c927"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "8a007f22adee9ccb630b66a78043ace90084a783"
+        }
+      ],
       "name": "Just Video",
       "stars": 7,
       "downloads": 0
@@ -2387,6 +3104,11 @@
     {
       "repo": "Minty245/Steam-Frame-Ambilight",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Steam Frame Ambilight",
       "stars": 7,
       "downloads": 15,
@@ -2445,6 +3167,36 @@
     {
       "repo": "Erdnusschokolade/stereonaut",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "readme",
+          "tool": "OpenAI Codex"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "2378d7a6c8c0daa1e155a7a93f7d5c01719f5c5c"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "48c0de66e5bec61ee95551a6426dca722be35d3d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "55865212e674822dbeb0af7307187572b25d8d03"
+        },
+        {
+          "source": "coauthor",
+          "tool": "OpenAI Codex",
+          "commit": "448acebf753a8125cbd8e8910b8d46a9968b6e93"
+        }
+      ],
       "name": "Stereonaut",
       "stars": 1,
       "downloads": 90,
@@ -2471,6 +3223,14 @@
     },
     {
       "repo": "akalajzi/VRWatch",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "919e01ff907e87c44df6c9c03e34ff5c7edc9e72"
+        }
+      ],
       "name": "VRWatch",
       "stars": 1,
       "downloads": 15,
@@ -2504,6 +3264,46 @@
     {
       "repo": "simplysanatori/moonlight-xr-steam-frame",
       "aiAssisted": true,
+      "aiFork": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude Code"
+        },
+        {
+          "source": "readme",
+          "tool": "Claude Fable 5.1"
+        },
+        {
+          "source": "readme",
+          "tool": "Claude Opus 5.5"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "ae3871734b5844d30abce8684c662b97ba7583a0"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.1",
+          "commit": "e4ad86ab2a39aab782e6145f314da79e2d13373b"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Haiku 5.5",
+          "commit": "03ab2f0491926d169d13decc01718a6993f5a487"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "b85041323526192f3c34fef4bdf6e8d1fd34e5e3"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "7b418e3b22e71b1720984dd29629c2f9c3fca5c4"
+        }
+      ],
       "name": "Moonlight XR · ARM64",
       "stars": 53,
       "downloads": 2029,
@@ -2533,6 +3333,25 @@
     },
     {
       "repo": "simplysanatori/moonlight-xr-lepton",
+      "aiAssisted": true,
+      "aiFork": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "bde4a4c45c67b5b9d8e77f15b36a2e2e23793b60"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.1",
+          "commit": "a28ca0a8e4d344fe3ea210eb30dd408e578ed7d0"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "bde4a4c45c67b5b9d8e77f15b36a2e2e23793b60"
+        }
+      ],
       "name": "Moonlight XR · Lepton",
       "stars": 11,
       "downloads": 131,
@@ -2559,6 +3378,11 @@
     {
       "repo": "bangfireball/Phonecast_VR",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Phonecast VR",
       "stars": 53,
       "downloads": 714,
@@ -2585,6 +3409,16 @@
     {
       "repo": "xhuytox/scrcpy4Frame",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "c7d5763520f17c085731f48066ae7734615dd014"
+        }
+      ],
       "name": "scrcpy4Frame",
       "stars": 29,
       "downloads": 475,
@@ -2608,6 +3442,19 @@
     },
     {
       "repo": "nickgkg/FrameCast",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "438b07e1feda7d7f7b8cf99b11eded17d3b3459b"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "19d61295138b39236a6740ba1dbbc33779ff4bec"
+        }
+      ],
       "name": "FrameCast",
       "stars": 3,
       "downloads": 37,
@@ -2637,12 +3484,31 @@
     {
       "repo": "arealjim/frame-stream",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        }
+      ],
       "name": "Frame Stream",
       "stars": 14,
       "downloads": 22
     },
     {
       "repo": "Wurby/sideframe",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "897c8cdee0a44f80899b71f7d44a4976105a9328"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "2b9aa5264d2e52fea03ef4f7a0374084a9ddbfea"
+        }
+      ],
       "name": "Sideframe",
       "stars": 9,
       "downloads": 90,
@@ -2672,6 +3538,17 @@
     {
       "repo": "RxVreality/FrameGrab",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "50d2c433d7c7d7dfd1d04a4c7fbf06c911f549bb"
+        }
+      ],
       "name": "FrameGrab",
       "stars": 8,
       "downloads": 45,
@@ -2700,6 +3577,24 @@
     },
     {
       "repo": "coah80/framecorder",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "60252fad8a8f2752afcbc86becf8e6ddc6a1ce37"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "a2c0bd18bcd459e15985e1485b7dc3a6ded0eac9"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "b2d9d1dda1d1d3429885cee1c884f3fde8b48b5b"
+        }
+      ],
       "name": "Framecorder",
       "stars": 69,
       "downloads": 2216,
@@ -2729,6 +3624,11 @@
     {
       "repo": "ShadowBrian/FrameRecorder",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "FrameRecorder",
       "stars": 1,
       "downloads": 10,
@@ -2782,6 +3682,19 @@
     },
     {
       "repo": "MWGIH/SFRecorder",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "949feb27758e8b504f85cf28f6b63551b5726d87"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "b2456c957691d051d96ff6c5d16699a8dad213ac"
+        }
+      ],
       "name": "SFRecorder",
       "stars": 0,
       "downloads": 94,
@@ -2811,6 +3724,14 @@
     },
     {
       "repo": "DeeJanuz/vr-recorder",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "78ab97e0700b6668978722111770b4657ec2ec92"
+        }
+      ],
       "name": "VR Recorder",
       "stars": 0,
       "downloads": 0,
@@ -2838,6 +3759,14 @@
     },
     {
       "repo": "SaberMage/parsec-on-frame",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "75f007a6dd5da7000d3f6bdc41f9f24ef162c5cf"
+        }
+      ],
       "name": "Parsec на Frame",
       "stars": 0,
       "downloads": 0,
@@ -2893,6 +3822,12 @@
     {
       "repo": "frame-commons/xr-tweak",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        }
+      ],
       "name": "XR Tweak",
       "stars": 0,
       "downloads": 0,
@@ -2903,6 +3838,12 @@
     {
       "repo": "beko-kerbecotton/framecolor",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "OpenAI Codex"
+        }
+      ],
       "name": "FrameColor",
       "stars": 23,
       "downloads": 286,
@@ -2959,6 +3900,14 @@
     },
     {
       "repo": "omuomu0909/betterframe-xp",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Code",
+          "commit": "2264944f87843c5246513022bcb928e4e007ae67"
+        }
+      ],
       "name": "BetterFrame XP",
       "stars": 6,
       "downloads": 41,
@@ -3053,6 +4002,14 @@
     },
     {
       "repo": "Cogential/frametanium",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "1e1564df6801077967565efbf899c68753daa34e"
+        }
+      ],
       "name": "Frametanium",
       "stars": 41,
       "downloads": 611,
@@ -3086,6 +4043,12 @@
     {
       "repo": "simplysanatori/FrametaniumPlus",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        }
+      ],
       "name": "Frametanium Plus",
       "stars": 3,
       "downloads": 122,
@@ -3114,6 +4077,14 @@
     },
     {
       "repo": "saphid/chromium-webxr-steam-frame",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "ec770bb5205ae85e2a115f2202600eeb59dab222"
+        }
+      ],
       "name": "Chromium WebXR",
       "stars": 44,
       "downloads": 412,
@@ -3124,6 +4095,12 @@
     {
       "repo": "simplysanatori/AzaharVR",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude Opus 5.5"
+        }
+      ],
       "name": "Azahar VR",
       "stars": 25,
       "downloads": 1002,
@@ -3151,6 +4128,17 @@
     {
       "repo": "SPD13/CitraVR-steam-frame",
       "aiAssisted": true,
+      "aiFork": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "d31d4351fe6519c58aa7db810c4e2ca705b12560"
+        }
+      ],
       "name": "CitraVR",
       "stars": 29,
       "downloads": 1352,
@@ -3177,6 +4165,20 @@
     },
     {
       "repo": "thejerf/baijiSteamVR",
+      "aiAssisted": true,
+      "aiFork": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5",
+          "commit": "05d91da8bf49b574fb7582955c75ed6b8d95316c"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 4.6",
+          "commit": "dc45c3331848a227f43d5f2c76292c6aa1a6b740"
+        }
+      ],
       "name": "Baiji SteamVR",
       "stars": 31,
       "downloads": 421,
@@ -3201,6 +4203,19 @@
     },
     {
       "repo": "tpmullan/steam-frame-android",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "0fbd70cb1c26e3d03bc0eb81e89261f9b5c24017"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "b4188a7225f370d18d9190af540c55a7324b14e2"
+        }
+      ],
       "name": "Android на Steam Frame",
       "stars": 15,
       "downloads": 0,
@@ -3211,6 +4226,21 @@
     {
       "repo": "TheMysticle/bs-manager-steam-frame",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 4.6",
+          "commit": "69ee471b5ff93639b18e373517eb82f28da54c43"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Hermes Agent",
+          "commit": "e20d5a33e8100e93b494e486d4c2e2a39ea81b7f"
+        }
+      ],
       "name": "BSManager для Frame",
       "stars": 13,
       "downloads": 631,
@@ -3239,6 +4269,14 @@
     },
     {
       "repo": "HynoR/frame-vrc",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "f1b10d40ead3831258bdea638366ac3afcb10069"
+        }
+      ],
       "name": "Frame VRC",
       "stars": 10,
       "downloads": 688,
@@ -3274,6 +4312,14 @@
     },
     {
       "repo": "Blackskydk/steam-frame-notify",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Sonnet 5.5",
+          "commit": "129a9ca4cbd592eb3606d2a9866e51c040cf55f3"
+        }
+      ],
       "name": "Steam Frame Notify",
       "stars": 1,
       "downloads": 20,
@@ -3307,6 +4353,11 @@
     {
       "repo": "AstronautCheetah/frame-tweaks",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Frame Tweaks",
       "stars": 6,
       "downloads": 83,
@@ -3360,6 +4411,14 @@
     },
     {
       "repo": "curiousjtuber/curiousj-framekit",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Fable 5.2",
+          "commit": "3f8547092d3f888237d426de11c978a73eb5c282"
+        }
+      ],
       "name": "FrameKit",
       "stars": 6,
       "downloads": 4,
@@ -3388,6 +4447,14 @@
     },
     {
       "repo": "konsti219/frame-monado",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "c8519275112682a07f045eef96fc31b8d86630a8"
+        }
+      ],
       "name": "Frame Monado",
       "stars": 25,
       "downloads": 0
@@ -3487,6 +4554,14 @@
     },
     {
       "repo": "SaberMage/tailscale-on-frame",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "0983aca4320c7b51bc210e727df4d2f6dc91cfbd"
+        }
+      ],
       "name": "Tailscale на Frame",
       "stars": 1,
       "downloads": 0,
@@ -3598,6 +4673,11 @@
     {
       "repo": "eNotchy/aururaam",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "Aururaam",
       "package": {
         "tag": "v0.1.0",
@@ -3621,6 +4701,19 @@
     },
     {
       "repo": "owca6666/wifi-congestion-vr",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "396aa02576ffc7afeb668937dc5a7c6f5866d2a9"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "e5cc0adb18c971f3c3500b511f9618a639c0087a"
+        }
+      ],
       "name": "Wi-Fi Congestion VR",
       "package": {
         "tag": "v1.14",
@@ -3648,6 +4741,14 @@
     },
     {
       "repo": "asktoby/steamframe-charge-notify",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "GitHub Copilot",
+          "commit": "f54f92d6d664192cac0e9ba6f096099ce4ecff99"
+        }
+      ],
       "name": "Steam Frame Charge Notify",
       "package": {
         "tag": "058c3c53bf",
@@ -3706,6 +4807,18 @@
     {
       "repo": "CyberPhoenix90/steam-frame-itch-launcher",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "GPT-6.3-Astra",
+          "artwork": true
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "87805f8b2b74752a4755f66fe6fb0647c7ff16c0"
+        }
+      ],
       "name": "itch.io Launcher",
       "package": {
         "tag": "v0.2.6",
@@ -3729,6 +4842,24 @@
     },
     {
       "repo": "HresTonoseZ/software-vr-frame-fx",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "5a5c646de3a6275fb113dba0404fd0bf1689ba01"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "d5045f9482a8ef8d31e95b8b4d7b9201e3637ee3"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "881d13444261f81dad14eb40e9402468ede3037f"
+        }
+      ],
       "name": "FrameFX",
       "package": {
         "tag": "v1.2.1",
@@ -3756,6 +4887,14 @@
     },
     {
       "repo": "HresTonoseZ/software-vr-frame-fan",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "d079b8f9c3569501253627627483f6fe36777c8e"
+        }
+      ],
       "name": "FrameFan",
       "package": {
         "tag": "v1.0.1",
@@ -3785,6 +4924,16 @@
     {
       "repo": "bod09/frame-autopass",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "85c733eb29fcd12e24e2883b161e40a09a104449"
+        }
+      ],
       "name": "Frame Autopass",
       "package": {
         "tag": "v0.2.0",
@@ -3812,6 +4961,14 @@
     },
     {
       "repo": "superpaiku/plusmenu-settings",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "22f8f7b5de2bc6deac193233bbad3f0be7c1bae9"
+        }
+      ],
       "name": "Plusmenu Settings",
       "package": {
         "tag": "v1.1.0",
@@ -3877,6 +5034,27 @@
     {
       "repo": "Minty245/UmeFrame",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "author",
+          "tool": "Claude",
+          "commit": "622600e0eaac58442793bc451a52db519e30b9c7"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "6d716227cabdd997c0dbdfe074827272cd97391d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "43296a25657be5839541ff59a0d5f8ffa78bff8d"
+        }
+      ],
       "name": "UmeFrame",
       "stars": 127,
       "downloads": 2322
@@ -3889,6 +5067,14 @@
     },
     {
       "repo": "ppeau/vrboot",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "0605a9e744ffa15dddeb2ca1246ad4ba16880057"
+        }
+      ],
       "name": "vrboot",
       "detect": [
         ".local/share/vrboot/bin/vrboot-panel"
@@ -3899,6 +5085,17 @@
     {
       "repo": "ClericC/frame-column-correction",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude",
+          "commit": "3cb68e526a517890fa2ce2adcf4ba88e8152000e"
+        }
+      ],
       "name": "Frame Column Correction",
       "stars": 2,
       "downloads": 29
@@ -3918,6 +5115,12 @@
     {
       "repo": "arealjim/heatlayer",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        }
+      ],
       "name": "Heatlayer",
       "detect": [
         ".local/bin/heatlayer"
@@ -3934,12 +5137,23 @@
     {
       "repo": "Dri0m/beatframer",
       "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "BeatFramer",
       "stars": 0,
       "downloads": 4
     },
     {
       "repo": "alferiko/FrameORec",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
       "name": "FrameORec",
       "stars": 0,
       "downloads": 0,
@@ -3959,8 +5173,7 @@
           "services": []
         },
         "helperSha256": "e801eea2ccbd0c02cd0dbe74a644058c1a044201bd50d0f34de5de1e7ab9b6bb"
-      },
-      "aiAssisted": true
+      }
     }
   ]
 }

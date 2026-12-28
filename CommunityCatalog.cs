@@ -17,10 +17,11 @@ internal sealed partial class CommunityCatalog : IDisposable
         string? Build = null, string? Source = null, string? Interpreter = null,
         Removal? Uninstall = null, string? Launcher = null, bool RemovalOnly = false, string? HelperSha256 = null);
     internal sealed record QuickGuide(string[] Steps, string Note, string Document = "README.md");
+    internal sealed record AiSource(string Source, string? Tool = null, string? Commit = null, bool Artwork = false);
     internal sealed record Module(string Repo, string Name, string Summary, string Category,
         int Stars, long? Downloads, bool Approximate = false, PackageInfo? Package = null,
         DateTimeOffset? Checked = null, string? Manual = null, string[]? Detect = null, QuickGuide? Guide = null,
-        bool? AiAssisted = null);
+        bool? AiAssisted = null, AiSource[]? AiSources = null, bool AiFork = false);
     internal sealed record Snapshot(DateTimeOffset Updated, Module[] Items);
     sealed record Counters(int Stars, long Downloads, DateTimeOffset Checked);
     sealed record Cache(DateTimeOffset Updated, Dictionary<string,int> Stars,

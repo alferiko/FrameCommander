@@ -2,7 +2,7 @@
 
 [English](./MODULES.md) · [Русский](./MODULES.ru.md) · [Frame Commander](./README.md)
 
-**[🔎 Search the catalog ↗](https://alferiko.github.io/FrameCommander/modules/)** · [Modules with disclosed AI use](https://alferiko.github.io/FrameCommander/modules/?ai=used)
+**[🔎 Search the catalog ↗](https://alferiko.github.io/FrameCommander/modules/)** · [AI used in development (106)](https://alferiko.github.io/FrameCommander/modules/?ai=used)
 
 Find a name, author or feature on this page with **Ctrl+F** or **⌘F**. The website also filters by category, installation method and availability.
 

@@ -26,6 +26,38 @@ const moduleFilter={query:'',mode:'all',category:'',ai:'',sort:'stars',reverse:f
 const moduleNumbers=new Intl.NumberFormat(uiLocale)
 const moduleOrder=new Intl.Collator(uiLocale,{numeric:true,sensitivity:'base'})
 const moduleLink=(repo,caption,suffix='')=>`<a target="_blank" rel="noopener noreferrer" title="${tr('community.openOnGithub')}" href="https://github.com/`+esc(repo+suffix)+'">'+esc(caption)+' '+icon('external')+'</a>'
+function moduleAiTool({tool,artwork}){
+  return tool&&artwork?tool+' ('+tr('community.aiArtwork')+')':tool
+}
+function moduleAiBadge(m){
+  if(m.aiAssisted!==true)return ''
+  const tools=[...new Set(m.aiSources?.map(moduleAiTool).filter(Boolean))]
+  const label=tr('community.aiUsed')
+  const caption=tools.length?tr('community.aiShort')+' · '+tools[0]+(tools.length>1?' +'+(tools.length-1):''):label
+  const hint=[label,...tools,tr('community.aiSources')].join(' · ')
+  return `<button type="button" data-module-ai aria-haspopup="dialog" aria-label="${esc(hint)}" title="${esc(hint)}">${esc(caption)} ${icon('info')}</button>`
+}
+function showModuleAi(m){
+  if(!m.aiAssisted||$('dialog').open)return
+  const groups=new Map()
+  const sources=m.aiSources??[{source:'readme'}]
+  for(const entry of sources){
+    const {source,commit}=entry
+    let link
+    if(source==='readme')link=moduleLink(m.repo,'README','#readme')
+    else if((source==='author'||source==='coauthor')&&/^[0-9a-f]{40}$/i.test(commit)){
+      const role=source==='author'?tr('community.aiAuthor'):tr('community.aiCoauthor')
+      link=moduleLink(m.repo,role+' · '+commit.slice(0,7),'/commit/'+commit)
+    }else continue
+    const name=moduleAiTool(entry)||(sources.length===1?tr('community.aiUnnamed'):'')
+    if(!groups.has(name))groups.set(name,[])
+    groups.get(name).push(link)
+  }
+  const lines=[...groups].map(([name,links])=>`<li>${name?'<b>'+esc(name)+'</b>':''}<div>${links.join('')}</div></li>`).join('')
+  dialog(tr('community.aiUsed')+' · '+m.name,`<div class="modulePrompt moduleAiDetails">
+    <ul>${lines}</ul>
+    ${m.aiFork?'<div class="moduleAiFork">'+esc(tr('community.aiFork'))+'</div>':''}</div>`)
+}
 function moduleMode(m){
   return !m.package||m.package.removalOnly?'manual':m.package.kind?.startsWith('wizard')?'wizard':'auto'
 }
@@ -36,7 +68,7 @@ function filteredModules(items,filter,managed=new Set()){
     if(mode==='installed'?!managed.has(m.repo):mode!=='all'&&mode!==moduleMode(m))return false
     if(category&&m.category!==category)return false
     if(filter.ai && (m.aiAssisted===true)!==(filter.ai==='used'))return false
-    const text=[m.name,m.repo,m.summary,m.category,m.package?.file].join(' ').toLowerCase()
+    const text=[m.name,m.repo,m.summary,m.category,m.package?.file,m.aiSources?.map(s=>s.tool).join(' ')].join(' ').toLowerCase()
     return words.every(w=>text.includes(w))
   }).sort((a,b)=>{
     const compare=moduleOrder.compare(a.name,b.name)||moduleOrder.compare(a.repo,b.repo)
@@ -180,7 +212,7 @@ async function communityPage(ctx){
       return `<article data-module="${repo}" class="moduleItem ${wizard?'wizard':pkg?'supported':''}">
         <div class="moduleSymbol">${icon(groups[m.category]||'grid')}</div>
         <div class="moduleMain">
-          <div class="moduleTitle"><b>${title}</b>${m.aiAssisted===true?moduleLink(m.repo,tr('community.aiUsed'),'#readme'):''}${pkg||state?'<span>'+badge+'</span>':''}</div>
+          <div class="moduleTitle"><b>${title}</b>${moduleAiBadge(m)}${pkg||state?'<span>'+badge+'</span>':''}</div>
           ${hint?'<div class="moduleDetected">'+esc(hint)+'</div>':''}
           <div class="moduleSummary">${esc(m.summary)}</div>
           ${m.manual?'<div class="moduleReason">'+esc(m.manual)+'</div>':''}
@@ -331,6 +363,7 @@ async function communityPage(ctx){
     if(!repo)return
     const selected=catalog.items.find(m=>m.repo===repo)
     if(e.target.closest('[data-module-repair-steam]'))repairSteamShortcut(selected).catch(report)
+    if(e.target.closest('[data-module-ai]'))showModuleAi(selected)
     if(e.target.closest('[data-module-guide]'))showModuleGuide(selected)
     if(e.target.closest('[data-module-reload]'))refresh(selected)
     if(e.target.closest('[data-module-install],[data-module-remove],[data-module-upgrade]'))

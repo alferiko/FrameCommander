@@ -45,6 +45,29 @@ def method(item):
     return 'wizard' if package.get('kind', 'steam').startswith('wizard') else 'auto'
 
 
+def check_ai(row):
+    repo = row['repo']
+    if type(row.get('aiFork', False)) is not bool or type(row.get('aiAssisted', False)) is not bool:
+        raise ValueError(f'Invalid AI flags for {repo}')
+    sources = row.get('aiSources', [])
+    if not isinstance(sources, list) or (sources and not row.get('aiAssisted')):
+        raise ValueError(f'Invalid AI sources for {repo}')
+    for entry in sources:
+        if not isinstance(entry, dict) or entry.get('source') not in ('readme', 'author', 'coauthor'):
+            raise ValueError(f'Invalid AI attribution for {repo}')
+        tool = entry.get('tool')
+        if tool is not None and (not isinstance(tool, str) or not tool.strip() or not tool.isprintable()):
+            raise ValueError(f'Invalid AI tool for {repo}')
+        if type(entry.get('artwork', False)) is not bool or (entry.get('artwork') and entry['source'] != 'readme'):
+            raise ValueError(f'Invalid artwork attribution for {repo}')
+        if entry['source'] == 'readme':
+            if entry.get('commit') is not None:
+                raise ValueError(f'Unexpected README commit for {repo}')
+        elif (not tool or not isinstance(entry.get('commit'), str)
+              or not re.fullmatch('[a-fA-F0-9]{40}', entry['commit'])):
+            raise ValueError(f'Invalid AI attribution commit for {repo}')
+
+
 def load_data(tag):
     if not re.fullmatch('v' + VERSION, tag):
         raise ValueError('Expected a stable vX.Y.Z release')
@@ -72,13 +95,15 @@ def load_data(tag):
         stars, downloads, approx = stats.get('counts', {}).get(
             name, [entry['stars'], entry['downloads'], entry.get('approximate', False)])
         rows.append(dict(repo=name, method=method(entry), stars=stars, downloads=downloads,
-                         approximate=approx, aiAssisted=entry.get('aiAssisted') is True,
+                         approximate=approx, aiAssisted=entry.get('aiAssisted', False),
+                         aiSources=entry.get('aiSources', []), aiFork=entry.get('aiFork', False),
                          en=labels['en'], ru=labels['ru']))
     rows.extend(dict(values, repo=name) for name, values in pending.items())
     if len({checked_repo(row['repo']) for row in rows}) != len(rows):
         raise ValueError('Duplicate announced project')
     for row in rows:
         key = checked_repo(row['repo'])
+        check_ai(row)
         row['stage'] = 'released' if key in release else 'preview'
         if row['method'] not in METHODS or not all(type(row[k]) is int and row[k] >= 0 for k in ('stars','downloads')):
             raise ValueError(f'Invalid counters or installation method for {key}')
@@ -154,6 +179,41 @@ def render(lang, rows, automatic, version, site):
     def count(n):
         return str(n) + ' ' + t('module' if n == 1 else 'modules', plural(n, 'модуль', 'модуля', 'модулей'))
 
+    def ai_badge(row):
+        # Older catalogs only marked README disclosures. Newer ones also cite Git authorship.
+        sources = row.get('aiSources') or [{'source': 'readme'}]
+        labels = {'readme': 'README', 'author': t('Commit author', 'Автор коммита'),
+                  'coauthor': t('Co-author', 'Соавтор коммита')}
+        repo = row['repo']
+        tools = {}
+        for entry in sources:
+            kind = entry['source']
+            path = '#readme' if kind == 'readme' else '/commit/' + entry['commit']
+            text = labels[kind] + (t(' · artwork', ' · графика') if entry.get('artwork') else '')
+            tools.setdefault(entry.get('tool'), {})[(path, kind)] = text
+        named = [name for name in tools if name]
+        label = t('AI-assisted', 'С помощью ИИ')
+        if named:
+            label = t('AI', 'ИИ') + ' · ' + escape(named[0])
+            if all(link.get('artwork') for link in sources if link.get('tool') == named[0]):
+                label += t(' (artwork)', ' (графика)')
+            if len(named) > 1:
+                label += f' +{len(named) - 1}'
+        hint = t('AI tools and sources', 'Инструменты ИИ и источники')
+        rows = []
+        for tool, links in tools.items():
+            fallback = t('Author disclosure', 'Сообщение автора') if named else t('Tool not specified', 'Инструмент не указан')
+            caption = escape(tool) if tool else fallback
+            refs = ''.join(f'<a href="https://github.com/{repo}{path}" class="aiSource" data-source="{kind}" target="_blank" '
+                           f'rel="noopener noreferrer">{text}{icon("external")}</a>' for (path, kind), text in links.items())
+            rows.append(f'<div class="aiLine"><bdi class="aiTool">{caption}</bdi>{refs}</div>')
+        if row.get('aiFork'):
+            note = t('This fork can include commits from its parent project.',
+                     'В историю этого форка могут входить коммиты исходного проекта.')
+            rows.append(f'<p class="aiFork">{note}</p>')
+        return (f'<details class="aiInfo"><summary class="aiTag" title="{hint}">{label}</summary>'
+                f'<div class="aiEvidence">{"".join(rows)}</div></details>')
+
     def archived(row):
         return t('Archived', 'В архиве') if row['repo'].lower() in ARCHIVED else ''
 
@@ -177,10 +237,8 @@ def render(lang, rows, automatic, version, site):
     guide = t('README.md', 'README.ru.md')
     title = t('Steam Frame modules', 'Модули для Steam Frame')
     search = t('Search the catalog', 'Поиск по каталогу')
-    ai_link = t('Modules with disclosed AI use', 'Модули, авторы которых сообщили об использовании ИИ')
-    ai_label = t('AI-assisted', 'С помощью ИИ')
-    ai_hint = t('The authors report using AI in development or design. Read their README.',
-                'Авторы сообщили об использовании ИИ при разработке или оформлении. Открыть README.')
+    assisted = sum(bool(row.get('aiAssisted')) for row in rows)
+    ai_link = t(f'AI used in development ({assisted})', f'В разработке использован ИИ ({assisted})')
     summary = t(f'Frame Commander {version} lists {available} of these {total} projects.',
                 f'В каталоге Frame Commander {version} — {count(available)}.' if not planned else
                 f'В Frame Commander {version} доступно {available} из {total} ' + plural(total, 'проекта', 'проектов', 'проектов') + '.')
@@ -286,8 +344,7 @@ def render(lang, rows, automatic, version, site):
         note = f'<small class="archived">{archived(row)}</small>' if archived(row) else ''
         ai = 'used' if row.get('aiAssisted') is True else 'unknown'
         if ai == 'used':
-            note += (f'<a class="aiTag" href="https://github.com/{repo}#readme" title="{ai_hint}" '
-                     f'target="_blank" rel="noopener noreferrer">{ai_label}</a>')
+            note += ai_badge(row)
         star_label, load_label = t('GitHub stars','Звёзды GitHub'), t('Downloads','Загрузки')
         stars = number(row['stars'])
         dl = ('≈' if row.get('approximate') else '') + number(row['downloads'])
