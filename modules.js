@@ -7,7 +7,6 @@ const query = byId('q')
 const category = byId('category')
 const method = byId('method')
 const sort = byId('sort')
-const tabs = [...document.querySelectorAll('[data-view]')]
 const languages = [...document.querySelectorAll('[data-lang]')]
 const collator = new Intl.Collator(locale, {numeric:true, sensitivity:'base'})
 const normalize = text => text.toLowerCase().replace(/ё/g,'е').normalize('NFKD')
@@ -23,12 +22,10 @@ const entries = [...results.children].map(element => {
 const ai = entries.some(item=>item.ai) ? byId('ai') : null
 if(ai)ai.hidden=false
 const fields = [category,method,ai,sort].filter(Boolean)
-let view = 'all'
 let orderedBy = ''
 
 function render(){
   const words = normalize(query.value).split(' ')
-  for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.view===view))
   if(orderedBy!==sort.value){
     orderedBy=sort.value
     entries.sort((a,b)=>{
@@ -39,7 +36,7 @@ function render(){
   }
   let count=0
   for(const item of entries){
-    const show = (view==='all'||item.stage===view) && (!category.value||category.value===item.cat) &&
+    const show = (!category.value||category.value===item.cat) &&
       (!method.value||method.value===item.method) && (!ai?.value||ai.value===item.ai) &&
       words.every(word=>item.text.includes(word)||item.compact.includes(word))
     item.element.hidden=!show
@@ -49,7 +46,6 @@ function render(){
   byId('empty').hidden=count>0
   const params=new URLSearchParams()
   if(query.value.trim())params.set('q',query.value.trim())
-  if(view!=='all')params.set('view',view)
   if(category.value)params.set('category',category.value)
   if(method.value)params.set('method',method.value)
   if(ai?.value)params.set('ai',ai.value)
@@ -65,7 +61,6 @@ function render(){
 function restore(){
   const params=new URLSearchParams(location.search)
   query.value=(params.get('q')||'').slice(0,query.maxLength)
-  view=tabs.find(tab=>tab.dataset.view===params.get('view'))?.dataset.view||'all'
   for(const field of fields){
     field.value=params.get(field.id)||''
     if(field.selectedIndex<0)field.selectedIndex=0
@@ -73,12 +68,10 @@ function restore(){
   render()
 }
 
-for(const tab of tabs)tab.onclick=()=>{view=tab.dataset.view;render()}
 for(const field of fields)field.onchange=render
 query.oninput=render
 byId('reset').onclick=()=>{
   query.value=''
-  view='all'
   for(const field of fields)field.selectedIndex=0
   render()
   query.focus()

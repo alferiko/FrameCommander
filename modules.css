@@ -13,15 +13,8 @@ nav a[aria-current]::after{content:"";display:block;width:100%;height:2px;backgr
 .layers i:last-child:before,.layers i:last-child:after{content:"";position:absolute;inset:23% 45%;background:#e8f7ff;border-radius:3px}
 .layers i:last-child:after{transform:rotate(45deg)}
 .layers i:last-child:before{transform:rotate(-45deg)}
-.views,.toolbar,.summary,.bottom,.heading,.numbers,.numbers>span,.source,.bottom a,#reset,.method,.search{display:flex;align-items:center}
-.views{gap:30px}
-.views button{display:flex;align-items:center;gap:8px;position:relative;padding:0 0 13px;color:#b2c7dc;font-size:16px;font-weight:600}
-.views button b{font-size:13px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:4px;background:#a4caf418;color:#c1d5e8}
-.views button:hover{color:#fff}
-.views button[aria-pressed=true]{color:#79d3ff}
-.views button[aria-pressed=true] b{color:#9fe0ff;background:#1686df40}
-.views button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:#35baff;box-shadow:0 0 10px #18b0ff50}
-.toolbar{flex-wrap:wrap;gap:10px;background:linear-gradient(115deg,#254460,#20364e);border-top:1px solid #92c1f03b;padding:14px;border-radius:0 0 4px 4px;box-shadow:0 6px 20px #0001}
+.toolbar,.summary,.bottom,.heading,.numbers,.numbers>span,.source,.bottom a,#reset,.method,.search{display:flex;align-items:center}
+.toolbar{flex-wrap:wrap;gap:10px;background:linear-gradient(115deg,#254460,#20364e);border-top:1px solid #92c1f03b;padding:14px;border-radius:4px;box-shadow:0 6px 20px #0001}
 .search,select{height:45px;padding:0 12px;border:1px solid #a2d0ff2b;border-radius:3px;background:#122335;color:#eef6ff;font:15px "Segoe UI",Roboto,Arial,sans-serif}
 select{flex:1;min-width:0;padding-right:7px;cursor:pointer;background:#192e44}
 select option{background:#192d42;color:#eef7ff}
@@ -96,14 +89,10 @@ input::placeholder{color:#95aac1}
   .layers{display:none}
   .catalogIntro p{max-width:none}
   .catalogIntro{padding:34px 0 24px}
-  .views{gap:18px}
-  .views button{font-size:14px}
   select{padding:0 8px;font-size:14px}
 }
 @media(max-width:700px){
   .catalogIntro p{font-size:15px}
-  .views{gap:10px;justify-content:space-between}
-  .views button{flex-direction:column-reverse;font-size:13px;gap:3px;white-space:nowrap}
   .toolbar{padding:10px;gap:8px}
   .toolbar select{font-size:14px}
   .search{gap:6px;padding:0 8px;font-size:14px}
@@ -122,8 +111,6 @@ input::placeholder{color:#95aac1}
   .toolbar select{flex-basis:100%}
 }
 @media(max-width:510px){
-  .views button{font-size:clamp(10px,3.2vw,14px)}
-  .views{gap:5px}
   .summary{justify-content:space-between;gap:3px;font-size:13px}
   .search{font-size:clamp(12px,3.4vw,15px)}
 }
