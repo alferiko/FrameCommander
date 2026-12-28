@@ -31,6 +31,7 @@
 <li><a href="https://github.com/dotnet/runtime" target="_blank" rel="noopener noreferrer">.NET и Microsoft.Extensions</a> — среда выполнения, журналирование и внедрение зависимостей.</li>
 <li><a href="https://github.com/dotnet/winforms" target="_blank" rel="noopener noreferrer">Windows Forms</a>, <a href="https://github.com/dotnet/aspnetcore" target="_blank" rel="noopener noreferrer">ASP.NET Core и Kestrel</a> — окно приложения и локальный сервер для просмотра с телефона.</li>
 <li><a href="https://github.com/sshnet/SSH.NET" target="_blank" rel="noopener noreferrer">SSH.NET</a>, <a href="https://github.com/bcgit/bc-csharp" target="_blank" rel="noopener noreferrer">Bouncy Castle C#</a> — передача команд и файлов, криптографические операции транспорта.</li>
+<li><a href="https://github.com/lobehub/lobe-icons" target="_blank" rel="noopener noreferrer">Lobe Icons</a> — значки ИИ в каталоге модулей.</li>
 <li><a href="https://github.com/xtermjs/xterm.js" target="_blank" rel="noopener noreferrer">xterm.js 6.0.0 + FitAddon 0.11.0</a> — интерактивная консоль SSH и подстройка терминала под размер окна.</li>
 <li><a href="https://github.com/jdomnitz/net-dns" target="_blank" rel="noopener noreferrer">Makaretu.Dns.New</a> — поиск гарнитуры по имени через mDNS.</li>
 <li><a href="https://github.com/YamlDotNet/YamlDotNet" target="_blank" rel="noopener noreferrer">YamlDotNet</a> — чтение обновлений базы совместимости.</li>
@@ -215,7 +216,7 @@ Commander запускает через SSH временный обработч�
 
 В списке для каждого проекта указаны назначение, способ установки и ссылка на репозиторий автора. На сайте можно искать по названию, описанию или автору и выбирать категорию.
 
-Фильтр [«В разработке использован ИИ»](https://alferiko.github.io/FrameCommander/ru/modules/?ai=used) учитывает сообщения в README и подписи авторов и соавторов коммитов. Нажмите метку ИИ на карточке, чтобы увидеть названия инструментов и открыть источники. Поиск по названию инструмента, например [Claude](https://alferiko.github.io/FrameCommander/ru/modules/?ai=used&q=Claude), работает вместе с фильтрами категории и способа установки.
+Фильтр [«В разработке использован ИИ»](https://alferiko.github.io/FrameCommander/ru/modules/?ai=used) учитывает сообщения в README и подписи авторов и соавторов коммитов. В Commander наведите указатель на значок, чтобы увидеть названия инструментов и моделей. На сайте нажмите метку ИИ, чтобы открыть ссылки на источники. Поиск по названию инструмента, например [Claude](https://alferiko.github.io/FrameCommander/ru/modules/?ai=used&q=Claude), работает вместе с фильтрами категории и способа установки.
 
 «Инструмент не указан» означает, что автор упомянул ИИ без названия. Под фильтром «Не указано» собраны проекты, для которых в каталоге нет сведений об использовании ИИ. Форки могут включать коммиты исходного проекта.
 

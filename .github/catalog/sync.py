@@ -256,8 +256,8 @@ def render(lang, rows, automatic, version, site):
         f'# {title}', '',
         f'[English](./MODULES.md) · [Русский](./MODULES.ru.md) · [Frame Commander](./{guide})', '',
         f'**[🔎 {search} ↗]({url})** · [{ai_link}]({url}?ai=used)', '',
-        t('Find a name, author or feature on this page with **Ctrl+F** or **⌘F**. The website also filters by category, installation method and availability.',
-          'Для поиска по названию, автору или описанию на этой странице нажмите **Ctrl+F** или **⌘F**. На сайте можно также выбрать категорию, способ установки и доступность.'), '',
+        t('Find a name, author or feature on this page with **Ctrl+F** or **⌘F**. The website also filters by category, installation method and AI use.',
+          'Для поиска по названию, автору или описанию на этой странице нажмите **Ctrl+F** или **⌘F**. На сайте можно выбрать категорию и способ установки, а также отфильтровать модули по использованию ИИ.'), '',
         summary, '',
         t('Installation in two clicks means selecting **Install** and confirming in Commander. Check the author’s GitHub page for prerequisites and updates.',
           'Установка в два клика означает, что достаточно нажать **Установить** и подтвердить выбор в Commander. Требования и обновления смотрите на GitHub у автора.'), '',
@@ -292,16 +292,11 @@ def render(lang, rows, automatic, version, site):
     landing = version_links(home.read_text('utf-8'), version)
     hero = t(f'''      <h2>{total} modules for Steam Frame</h2>
       <p><strong>Install {automatic} in two clicks.</strong> In Commander, select Install and confirm. A short setup guide opens automatically.</p>
-      <p>Find a VR keyboard, video player or monitoring tool. Search by author or feature and open the original GitHub repository. Version {version} lists {available} projects.''' +
-             (f' Support for {planned} more is in development.' if planned else '') +
-             f'''</p>
+      <p>Find a VR keyboard, video player or monitoring tool. Search by author or feature and open the original GitHub repository.</p>
       <a class="guide" href="modules/"><span>Search all {total} modules</span> <svg><use href="#arrow"/></svg></a>''',
              f'''      <h2>{count(total)} для Steam Frame</h2>
       <p><strong>В два клика можно установить {count(automatic)}.</strong> В Commander нажмите «Установить» и подтвердите выбор. Затем откроется краткая инструкция.</p>
-      <p>Найдите VR-клавиатуру, видеоплеер или датчик и откройте GitHub автора. В каталоге версии {version} есть {available} ''' +
-             plural(available, 'проект', 'проекта', 'проектов') + '.' +
-             (f' Ещё для {planned} готовится поддержка.' if planned else '') +
-             '''</p>
+      <p>Найдите VR-клавиатуру, видеоплеер или датчик и откройте GitHub автора.</p>
       <a class="guide" href="modules/"><span>Открыть каталог и поиск</span> <svg><use href="#arrow"/></svg></a>''')
     landing = replace_one(landing, r'(?<=<div class="moduleCopy">)\s*<div class="kicker">.*?(?=\n    </div>)',
                           '\n      <div class="kicker">' + t('Community catalog','Каталог сообщества') + '</div>\n' + hero)
@@ -320,13 +315,6 @@ def render(lang, rows, automatic, version, site):
     page = re.sub(r'Browse \d+ community projects', f'Browse {total} community projects', page)
     page = re.sub(r'В каталоге \d+ (?:проект|проекта|проектов) сообщества',
                   f'В каталоге {total} ' + plural(total, 'проект', 'проекта', 'проектов') + ' сообщества', page)
-    totals = [(t('All modules','Все модули'), total, 'all'), (t('In','В версии') + ' ' + version, available, 'released')]
-    if planned:
-        totals.append((preview, planned, 'preview'))
-    tabs = ''.join(f'<button type="button" data-view="{key}" aria-pressed="{str(key=="all").lower()}">{name} <b>{n}</b></button>'
-                   for name, n, key in totals)
-    views = f'<div class="views" role="group" aria-label="{t("Availability","Доступность")}">{tabs}</div>'
-    page = replace_one(page, r'<div class="views".*?</div>', views)
     options = option('', t('All categories','Все категории')) + ''.join(option(slug(c), categories[c]) for c in cats)
     page = replace_one(page, r'<select id="category"[^>]*>.*?</select>',
                        f'<select id="category" aria-label="{t("Category","Категория")}">{options}</select>')
@@ -348,7 +336,7 @@ def render(lang, rows, automatic, version, site):
         star_label, load_label = t('GitHub stars','Звёзды GitHub'), t('Downloads','Загрузки')
         stars = number(row['stars'])
         dl = ('≈' if row.get('approximate') else '') + number(row['downloads'])
-        entries.append(f'''    <li data-cat="{tag}" data-method="{status}" data-stage="{stage}" data-ai="{ai}" data-stars="{row['stars']}" data-loads="{row['downloads']}" data-alias="{extras}">
+        entries.append(f'''    <li data-cat="{tag}" data-method="{status}" data-ai="{ai}" data-stars="{row['stars']}" data-loads="{row['downloads']}" data-alias="{extras}">
       <div class="tile">{icon(symbol)}</div>
       <div class="about"><div class="heading"><h2>{name}</h2><span class="category">{escape(info(row)['category'])}</span>{badge}{note}</div>
         <p>{desc}</p>
