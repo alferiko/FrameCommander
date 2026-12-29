@@ -8,9 +8,9 @@ if ($Repository -and $Repository -notmatch '\A[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A
 $root = $PSScriptRoot
 $project = Join-Path $PSScriptRoot 'FrameControlCenter.csproj'
 $name = 'FrameCommander'
+$version = ([xml](Get-Content -LiteralPath $project -Raw)).Project.PropertyGroup.Version
+if ($version -notmatch '\A[0-9]+\.[0-9]+\.[0-9]+\z') { throw 'Expected a three-part release version' }
 if ($Versioned) {
-    $version = ([xml](Get-Content -LiteralPath $project -Raw)).Project.PropertyGroup.Version
-    if ($version -notmatch '\A[0-9]+\.[0-9]+\.[0-9]+\z') { throw 'Expected a three-part release version' }
     $name += "-$version"
 }
 if ($Portable) { $name += '-Portable' }
@@ -27,8 +27,24 @@ try {
         '-p:SatelliteResourceLanguages=en%3Bru', '-p:UseSharedModel=true'
     )
     if ($Repository) { $buildOptions += "-p:CommanderRepository=$Repository" }
+    # The helper and Commander use one set of runtime files, including in portable builds.
+    $helper = Join-Path $root 'CompanionPC/CompanionPC.csproj'
+    dotnet publish $helper -c Release -r win-x64 --self-contained $Portable.IsPresent.ToString().ToLowerInvariant() -o $resources "-p:Version=$version" @buildOptions
+    if ($LASTEXITCODE -ne 0) { throw 'CompanionPC publish failed' }
     dotnet publish $project -c Release -r win-x64 --self-contained $Portable.IsPresent.ToString().ToLowerInvariant() -o $resources @buildOptions
     if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed' }
+    foreach ($part in 'CompanionPC.exe','CompanionPC.dll','CompanionPC.deps.json','CompanionPC.runtimeconfig.json') {
+        if (!(Test-Path -LiteralPath (Join-Path $resources $part) -PathType Leaf)) { throw "Missing $part" }
+    }
+    $native = @{
+        'CompanionSensors.dll' = '0892CA02CAFF953F2685498FFBBC2DB076555BF95EDA05E91F7B1C018E006E05'
+        'openvr_api.dll' = 'BAB8AC6EF64E68A9CA53315B0014D131088584B2EFDFA6DB511D67EC03CFCB4A'
+    }
+    foreach ($part in $native.Keys) {
+        if ((Get-FileHash -LiteralPath (Join-Path $resources $part) -Algorithm SHA256).Hash -ne $native[$part]) {
+            throw "Unexpected CompanionPC native dependency: $part"
+        }
+    }
     Move-Item -LiteralPath (Join-Path $resources 'Frame Commander.exe') -Destination $stage
     New-Item -ItemType Directory -Force $notices | Out-Null
     $assets = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'obj\project.assets.json') -Raw | ConvertFrom-Json

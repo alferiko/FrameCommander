@@ -170,7 +170,8 @@ def media_id(p,stat):
 def media():
     result={}
     locations=[(STEAM/"userdata","*/760/remote/*/screenshots/*"),(STEAM/"userdata","*/gamerecordings/clips/**/*"),
-               (STEAM/"userdata","*/gamerecordings/video/**/*"),(HOME/"Videos","SteamFrame/*"),(HOME/"Pictures","SteamFrame/*")]
+               (STEAM/"userdata","*/gamerecordings/video/**/*"),(HOME/"Videos","SteamFrame/*"),(HOME/"Pictures","SteamFrame/*"),
+               (HOME/"Videos","FrameCommanderRecords/FCVID_*.mp4"),(HOME/"Videos","FrameCommanderRecords/FCVID_*.mkv")]
     for root,pattern in locations:
         for p in root.glob(pattern):
             ext=p.suffix.lower()

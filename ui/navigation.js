@@ -88,6 +88,181 @@ function readShortcuts(ids){
   return ids.length&&!valid.length?defaultShortcuts:valid
 }
 
+// A language change reloads this document but keeps the same window and SSH connection.
+let companionSession=0, companionPending=null, refreshCompanionSettings=null
+let companionAutoStart=true,companionSharing=true,companionLink='off'
+function showCompanionLink(state){
+  companionLink=state||'off'
+  const hint=$('companionLinkStatus')
+  if(hint){
+    hint.hidden=companionLink==='off'
+    hint.textContent=hint.hidden?'':tr('companion.link.'+companionLink)
+  }
+}
+const companionHandled=key=>'companionHandled.'+key
+const companionSeen=key=>'companionOffered.'+key
+function companionConnectionChanged(){
+  const session=++companionSession
+  // Only a new SSH connection or transport switch clears a finished attempt.
+  if(!online||connecting)sessionStorage.removeItem('companionUpdateAttempt')
+  if($('dialog').open&&$('companionOffer'))$('dialog').close('no')
+  if($('dialog').open)refreshCompanionSettings?.()
+  if(online)offerCompanion(session).catch(error=>{
+    if(session===companionSession)logEvent(error.message,true)
+  })
+}
+async function changeCompanion(op,key){
+  if(!online||connecting||disconnecting||busy||powerPending)throw new Error(tr('settings.busy'))
+  if(op!=='companionAutoStart'&&op!=='companionAutoUpdate')sessionStorage.setItem(companionHandled(key),'1')
+  busy=true
+  sync()
+  try{
+    companionPending=call(op,{key})
+    return await companionPending
+  }finally{
+    companionPending=null
+    busy=false
+    sync()
+  }
+}
+// A manual exit, a language reload or a change of transport must not relaunch the panel.
+async function startInstalledCompanion(state,current,blocked){
+  const key=state.key,handled=companionHandled(key)
+  if(state.running){sessionStorage.setItem(handled,'1');return}
+  if(state.declined||state.updateAvailable||state.headsetAutostart||state.autostartDisabled)return
+  // Only retry while SteamVR itself is still starting. Never loop on a failed overlay.
+  for(const delay of [0,3000,6000,10000,15000,20000]){
+    if(delay)await new Promise(resolve=>setTimeout(resolve,delay))
+    if(!current()||!companionAutoStart||sessionStorage.getItem(handled))return
+    while(current()&&blocked())await new Promise(resolve=>setTimeout(resolve,500))
+    if(!current()||!companionAutoStart||sessionStorage.getItem(handled))return
+    const result=await changeCompanion('companionAutoStart',key)
+    if(result.running||result.skipped||!result.waitingForVR){
+      sessionStorage.setItem(handled,'1')
+      if(current()&&!result.running&&!result.skipped)logEvent(tr('companion.startFailed'),true)
+      return
+    }
+  }
+  if(current())logEvent(tr('companion.installedHint'),true)
+}
+async function offerCompanion(session){
+  const current=()=>session===companionSession&&online&&!disconnecting
+  const blocked=()=>connecting||busy||inspecting||powerPending||releasePending||releaseQuery||
+    !$('menu').hidden||document.querySelector('dialog[open]')
+  let retryKey
+  while(current()){
+    if(blocked()){
+      await new Promise(resolve=>setTimeout(resolve,500))
+      continue
+    }
+    let state=await call('companionStatus')
+    if(!current()||!state.key||!state.available)return
+    if(retryKey&&(state.key!==retryKey||state.installed!==true))return
+    if(state.installed===true){
+      if(!state.declined&&state.autoUpdateAvailable){
+        if(blocked())continue
+        const key=state.key
+        if(sessionStorage.getItem('companionUpdateAttempt')===key)return
+        if(state.running)sessionStorage.setItem(companionHandled(key),'1')
+        sessionStorage.setItem('companionUpdateAttempt',key)
+        try{
+          state=await changeCompanion('companionAutoUpdate',key)
+        }catch(error){
+          if(current())notify(error.message,true)
+          return
+        }
+        if(!current()||state.key!==key||!state.available||!state.installed||state.declined)return
+        if(state.deferred){
+          // Release the UI and recheck the device, installation and user choice before retrying.
+          sessionStorage.removeItem('companionUpdateAttempt')
+          retryKey=key
+          await new Promise(resolve=>setTimeout(resolve,30000))
+          continue
+        }
+        if(state.rolledBack){notify(tr('companion.rolledBack'),true);return}
+        if(state.pendingRestart){notify(tr('companion.pendingRestart'));return}
+        if(state.updated)notify(tr('companion.autoUpdated'))
+      }
+      return startInstalledCompanion(state,current,blocked)
+    }
+    if(state.installed!==false||state.declined||sessionStorage.getItem(companionSeen(state.key)))return
+    while(current()&&document.hidden)await new Promise(resolve=>setTimeout(resolve,500))
+    if(!current())return
+    // A settings or update dialog can open while the headset is responding.
+    if(blocked())continue
+    const box=$('dialog')
+    const closed=dialog(tr('companion.offer'),
+      '<div id="companionOffer"><p>'+esc(tr('companion.features'))+'</p><p>'+esc(tr('companion.helper'))+
+      '</p><p>'+esc(tr('companion.launch'))+'</p><small>'+esc(tr('companion.choices'))+'</small></div>',tr('index.install'))
+    sessionStorage.setItem(companionSeen(state.key),'1')
+    const later=box.querySelector('[value=no]'),decline=document.createElement('button')
+    later.textContent=tr('companion.later')
+    later.focus({preventScroll:true})
+    decline.className='gray'
+    decline.textContent=tr('companion.decline')
+    decline.onclick=()=>box.close('decline')
+    box.querySelector('.dialogbar').append(decline)
+    const install=await closed
+    if(!current()||(!install&&box.returnValue!=='decline'))return
+    try{
+      if(install)notify(tr('companion.installing'))
+      const result=await changeCompanion(install?'companionInstall':'companionDecline',state.key)
+      if(install&&current())notify(tr(result.running?'companion.running':
+        result.headsetAutostart?'companion.startsWithVR':'companion.installedHint'))
+    }catch(error){if(current())report(error)}
+    return
+  }
+}
+function bindCompanionSettings(markChanges){
+  const status=$('companionStatus'),button=$('companionAction'),upgrade=$('companionUpdate')
+  const pcOption=$('companionAutoStart').parentElement,headsetHint=$('companionAutostartInfo')
+  async function update(op,key){
+    const session=companionSession
+    const current=()=>session===companionSession&&$('dialog').open&&status.isConnected
+    button.hidden=upgrade.hidden=headsetHint.hidden=true
+    pcOption.hidden=online
+    if(!online){status.textContent=tr('controls.connectYourHeadset');return}
+    status.textContent=tr(!op?'app.checking':op==='companionInstall'?'companion.installing':
+      op==='companionUpdate'?'companion.updating':'app.launching')
+    try{
+      if(op)sessionStorage.setItem(companionSeen(key),'1')
+      const request=op?changeCompanion(op,key):companionPending??call('companionStatus')
+      if(companionPending)markChanges()
+      const state=await request
+      if(!current())return
+      showCompanionLink(state.linkStatus)
+      pcOption.hidden=!!(state.headsetAutostart||state.autostartDisabled)
+      headsetHint.hidden=!pcOption.hidden
+      if(!headsetHint.hidden)headsetHint.textContent=tr(state.autostartDisabled?
+        'companion.autostartDisabled':'companion.headsetAutostart')
+      const canInstall=state.available&&state.installed===false
+      const canStart=state.available&&state.installed&&!state.running
+      status.textContent=tr(state.running?'companion.running':!state.available?'companion.unavailable':
+        op==='companionStart'?'companion.startFailed':op==='companionUpdate'?'companion.updated':
+        state.installed?'companion.installed':'companion.missing')
+      if(!state.key)return
+      if(state.pendingRestart)status.textContent=tr('companion.pendingRestart')
+      if(state.available&&state.installed&&state.updateAvailable){
+        status.textContent=tr(state.running?'companion.exitToUpdate':'companion.different')
+        if(op==='companionStart'&&!state.running)status.textContent+=' '+tr('companion.startFailed')
+        upgrade.textContent=tr(state.running?'companion.recheck':'companion.update')
+        upgrade.onclick=state.running?()=>update():()=>update('companionUpdate',state.key)
+        upgrade.hidden=false
+      }
+      if(!(canInstall||canStart))return
+      button.textContent=tr(canInstall?'index.install':'companion.start')
+      button.onclick=()=>update(canInstall?'companionInstall':'companionStart',state.key)
+    }catch(error){
+      if(!current()){if(op)report(error);return}
+      status.textContent=error.message
+      button.textContent=tr(op==='companionUpdate'?'companion.recheck':'steam.retry')
+      button.onclick=()=>update()
+    }finally{if(current())markChanges()}
+    button.hidden=false
+  }
+  return update
+}
+
 async function commanderSettings(){
   const lang=document.documentElement.lang
   const done=dialog(tr('settings.title'),
@@ -95,7 +270,17 @@ async function commanderSettings(){
     '<select id="commanderLanguage"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select>'+
     '<p>'+esc(tr('settings.hint'))+'</p>'+
     '<label class="check monitorOption"><input type="checkbox" id="lightMonitoring" aria-describedby="monitorHint">'+
-    esc(tr('settings.lightMonitoring'))+'</label><p id="monitorHint">'+esc(tr('settings.lightMonitoringHint'))+'</p></div>'+
+    esc(tr('settings.lightMonitoring'))+'</label><p id="monitorHint">'+esc(tr('settings.lightMonitoringHint'))+'</p>'+
+    '<div class="companionSetting"><div><b>Frame Commander Companion</b><p id="companionStatus" role="status"></p></div>'+
+    '<button type="button" class="gray" id="companionAction" aria-describedby="companionStatus" hidden></button>'+
+    '<button type="button" class="blue" id="companionUpdate" aria-describedby="companionStatus" hidden></button></div>'+
+    '<p class="monitorOption" id="companionAutostartInfo" hidden></p>'+
+    '<label class="check monitorOption"><input type="checkbox" id="companionAutoStart">'+
+    esc(tr('companion.autoStart'))+'</label>'+
+    (linuxDesktop?'<p class="monitorOption">'+esc(tr('companion.helper'))+'</p>':
+      '<label class="check monitorOption"><input type="checkbox" id="companionSharing" aria-describedby="companionSharingHint">'+
+      esc(tr('companion.sharing'))+'</label><p class="monitorOption" id="companionSharingHint">'+esc(tr('companion.sharingHint'))+
+      '</p><p class="monitorOption" id="companionLinkStatus" role="status" hidden></p>')+'</div>'+
     '<div id="sidebarEditor"><div class="shortcutTitle"><h2>'+esc(tr('settings.sidebar'))+'</h2>'+
     '<button id="resetMenu" class="text-btn">'+icon('refresh')+esc(tr('settings.defaultMenu'))+'</button></div>'+
     '<p>'+esc(tr('settings.sidebarHint'))+'</p><div class="shortcutColumns">'+
@@ -110,15 +295,21 @@ async function commanderSettings(){
   select.value=lang
   const light=$('lightMonitoring')
   light.checked=lightMonitoring
+  const autoStart=$('companionAutoStart')
+  autoStart.checked=companionAutoStart
+  const sharing=$('companionSharing')
+  if(sharing)sharing.checked=companionSharing
+  showCompanionLink(companionLink)
   const editor=$('sidebarEditor'),left=$('activeLinks'),right=$('availableLinks'),search=$('findLink')
   let draft=[...shortcutIds],languageTouched=false
   const sameAs=ids=>draft.length===ids.length&&draft.every((id,i)=>id===ids[i])
   function markChanges(){
-    apply.disabled=languageSelected&&select.value===lang&&light.checked===lightMonitoring&&sameAs(shortcutIds)
+    apply.disabled=!!companionPending||languageSelected&&select.value===lang&&light.checked===lightMonitoring&&autoStart.checked===companionAutoStart&&(!sharing||sharing.checked===companionSharing)&&sameAs(shortcutIds)
     $('resetMenu').disabled=sameAs(defaultShortcuts)
   }
   select.onchange=()=>{languageTouched=true;markChanges()}
-  light.onchange=markChanges
+  light.onchange=autoStart.onchange=markChanges
+  if(sharing)sharing.onchange=markChanges
   function row(id,i){
     const [img,name]=quickLinks.get(id),active=i!=null
     const action=(key,symbol,disabled=false)=>{
@@ -143,7 +334,7 @@ async function commanderSettings(){
     available()
     markChanges()
   }
-  // All changes stay in this dialog until Apply. Null removes an item.
+  // Shortcut changes stay in this dialog until Apply. Null removes an item.
   function move(id,index,focus){
     draft=draft.filter(item=>item!==id)
     if(index!=null)draft.splice(index,0,id)
@@ -173,16 +364,24 @@ async function commanderSettings(){
   }
   bindShortcutDrag(editor,left,right,move)
   render()
+  refreshCompanionSettings=bindCompanionSettings(markChanges)
+  refreshCompanionSettings()
   select.focus()
-  if(!await done)return
+  const accepted=await done
+  refreshCompanionSettings=null
+  if(!accepted)return
   if(busy||running||connecting||inspecting||powerRun?.running||opening)throw new Error(tr('settings.busy'))
   const changes={}
   if(!sameAs(shortcutIds))changes.shortcuts=draft
   if(light.checked!==lightMonitoring)changes.lightMonitoring=light.checked
+  if(sharing&&sharing.checked!==companionSharing)changes.companionSharing=sharing.checked
+  if(autoStart.checked!==companionAutoStart)changes.companionAutoStart=autoStart.checked
   if(select.value!==lang||languageTouched||!Object.keys(changes).length)changes.language=select.value
   if(select.value!==lang && !await sshTerminal.confirmClose())return
   await call('commanderSettings',changes)
   lightMonitoring=light.checked
+  companionAutoStart=autoStart.checked
+  if(sharing)companionSharing=sharing.checked
   if(changes.language)languageSelected=true
   if(changes.shortcuts){shortcutIds=draft;sidebar()}
   if(select.value===lang)return

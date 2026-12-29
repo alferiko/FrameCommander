@@ -13,6 +13,8 @@ TestResults/
 *.pdb
 *.exe
 *.dll
+!CompanionPC/native/CompanionSensors.dll
+!CompanionPC/native/openvr_api.dll
 FrameCommander*.zip
 __pycache__/
 *.pyc

@@ -14,6 +14,10 @@
 | Мастер установки | `pwsh -File ./build-setup.ps1` |
 | Все четыре пакета и контрольные суммы | `pwsh -File ./release.ps1` |
 
+Скрипт `build.ps1` собирает Commander и помощник Windows из `CompanionPC/CompanionPC.csproj`. В папку `resources` попадают `CompanionPC.exe`, его сборка и конфигурация .NET, а также готовые библиотеки датчиков и OpenVR из `CompanionPC/native`. Помощник запускает сам Commander. Отдельная команда `dotnet publish FrameControlCenter.csproj` не создаёт полный комплект.
+
+Оба проекта Commander встраивают готовый пакет для гарнитуры из `vendor/frame-companion.tgz`. Он содержит панель SteamVR для ARM64, встроенный каталог с автоустановкой и лицензии. При изменении состава модулей сверьте этот каталог с `catalog/community.json` перед выпуском.
+
 Мастер использует Inno Setup 7. Скрипт проверяет SHA-256 дистрибутива и компилятора, а также подпись дистрибутива. Параметр `-Compiler 'D:\Tools\Inno Setup 7\ISCC.exe'` позволяет указать собственный доверенный компилятор. Подробности в [руководстве по установщику](setup/README.md). Пакет Setup не включает .NET и WebView2.
 
 ## Linux x86-64
@@ -24,8 +28,8 @@
 
 1. Установите одинаковую трёхчастную версию в `FrameControlCenter.csproj` и `linux/FrameCommander.Linux.csproj`. Обновите [историю изменений](CHANGELOG.md). Проверьте происхождение материалов и права на распространение, включая музыку, изображения и модель.
 2. Просмотрите `git diff --cached` и зафиксируйте изменения. Перед сборкой убедитесь, что `git status --short` пуст.
-3. Выполните `pwsh -File ./release.ps1 -Tag v0.6.1`, заменив номер на текущий. Скрипт проверит версии в обоих проектах и контрольные суммы пакетов. Папка результата — `out/release/v0.6.1`. Одноимённые пакеты предыдущей сборки будут заменены. Параметр `-AllowDirty` разрешает локальную сборку с незакоммиченными изменениями.
-4. Создайте локальный тег `git tag -a v0.6.1 -m "Frame Commander 0.6.1"`, если он ещё не существует. Локальная сборка и создание тега ничего не публикуют.
+3. Выполните `pwsh -File ./release.ps1 -Tag v0.6.8`, заменив номер на текущий. Скрипт проверит версии в обоих проектах и контрольные суммы пакетов. Папка результата — `out/release/v0.6.8`. Одноимённые пакеты предыдущей сборки будут заменены. Параметр `-AllowDirty` разрешает локальную сборку с незакоммиченными изменениями.
+4. Создайте локальный тег `git tag -a v0.6.8 -m "Frame Commander 0.6.8"`, если он ещё не существует. Локальная сборка и создание тега ничего не публикуют.
 5. Публикация начинается только после отправки тега вида `vX.Y.Z` в GitHub при включённых Actions. [Сценарий релиза](.github/workflows/release.yml) проверяет совпадение версии с тегом, собирает зафиксированный исходный код и загружает пакеты в черновик. Отдельная задача проверяет SHA-256 загруженных файлов и привязку тега к коммиту перед публикацией. При сбое проверьте оставшийся черновик. Не меняйте уже опубликованные теги.
 
 Для распакованного архива исходников без папки `.git` выполните `pwsh -File ./release.ps1 -SourceArchive`. Используйте свежую распаковку. Проверка состояния Git в этом режиме недоступна.
@@ -39,5 +43,7 @@
 ## English
 
 Use a clean checkout. Windows x64 packaging needs PowerShell 7 x64, the .NET SDK with support for .NET 8 and the Windows .NET Framework compiler. Run `pwsh -File ./build.ps1` for a folder, `pwsh -File ./build-setup.ps1` for the bilingual installer or `pwsh -File ./release.ps1` for all packages and checksums. The full release also needs Python 3.9+ for the Linux package. If you downloaded a source archive without Git metadata, use `pwsh -File ./release.ps1 -SourceArchive`. On Linux x86-64 run `python3 linux/build.py`. See the [Linux guide](linux/README.md) for runtime dependencies.
+
+Use `build.ps1` to package the Windows helper with Commander. Publishing the main project alone omits the helper. The prebuilt Windows sensor and OpenVR libraries live in `CompanionPC/native`. Both desktop projects embed the ARM64 headset package from `vendor/frame-companion.tgz`.
 
 Local builds never publish. A pushed `vX.Y.Z` tag triggers the GitHub release workflow. Both project versions must match the tag. Forks should pass `-Repository owner/repo` or `--repository owner/repo` to point local builds at their own release feed. Check the [third-party notices](THIRD_PARTY_NOTICES.md) before redistribution.

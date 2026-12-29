@@ -9,7 +9,7 @@
     <AssemblyName>Frame Commander</AssemblyName>
     <ApplicationIcon>frame.ico</ApplicationIcon>
     <Product>Frame Commander</Product>
-    <Version>0.6.7</Version>
+    <Version>0.6.8</Version>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <RootNamespace>FrameControlCenter</RootNamespace>
@@ -21,6 +21,7 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
     <EmbeddedResource Include="ui/*.html;ui/*.js;ui/*.css;ui/headset.svg;ui/frame.png;remote/*.py;vendor/*-LICENSE.txt;vendor/FramePort-Catalog.zip;vendor/steam-client-create-shortcut;vendor/devkit_utils.py;vendor/xterm.js;vendor/xterm.css;vendor/addon-fit.js" LogicalName="%(Filename)%(Extension)" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="vendor/frame-companion.tgz" LogicalName="frame-companion.tgz" />
     <EmbeddedResource Include="catalog/fdroid.en.gz" LogicalName="fdroid.en.gz" WithCulture="false" />
     <EmbeddedResource Include="catalog/fdroid.gz" LogicalName="fdroid.gz" />
     <EmbeddedResource Include="catalog/community.json" LogicalName="community.json" />
@@ -32,7 +33,7 @@
     <Content Include="Languages/*.json;Modules/community.json;ui/about.png;ui/frame-arcturus.png;ui/triage.mp3" CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <EmbeddedResource Include="README.md" LogicalName="README.md" />
-    <Compile Remove="setup/**/*.cs;linux/**/*.cs" />
+    <Compile Remove="setup/**/*.cs;linux/**/*.cs;CompanionPC/**/*.cs" />
   </ItemGroup>
   <!-- Release packages have one native launcher. Its managed entry point is
        relative to the EXE, even when started from a shortcut in another folder. -->

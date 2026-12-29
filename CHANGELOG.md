@@ -1,5 +1,27 @@
 # Изменения
 
+## 0.6.8
+
+### Что нового
+
+- Установите компаньон при подключении гарнитуры или позже в настройках Commander. В шлеме откройте **Steam → Frame Commander**. Панель поддерживает русский, английский и немецкий языки.
+- При подключении гарнитуры Commander автоматически обновляет установленный компаньон. Запись, передача файлов и установка модулей продолжаются без прерываний.
+- На правом запястье видны нагрузка, температуры и FPS игры. Включите «Запись на запястье», чтобы записывать видео и управлять микрофоном. По умолчанию ролики сохраняются в MP4.
+- В гарнитуре доступны 94 модуля с автоустановкой из 171 проекта. Ищите их по названию, автору или описанию, выбирайте категорию и удаляйте установленные модули.
+- Commander для Windows передаёт показатели ПК и позволяет копировать файлы в обе стороны из шлема. Помощник входит в комплект. Для установки панели из Linux, записи и работы с модулями Windows не нужна.
+- В каталоге на ПК значки показывают, какие инструменты ИИ использовали разработчики. Фильтр учитывает сведения из README и подписи авторов и соавторов коммитов.
+- У приложения и компаньона новая иконка. В окне обновления теперь видно, что изменилось в выпуске.
+
+### What's new
+
+- Install the companion when you connect your headset or later in Commander settings. Open **Steam → Frame Commander** in VR. The dashboard supports English, Russian and German.
+- Commander updates the installed companion automatically when you connect your headset. It waits for recordings, file transfers and module installations to finish.
+- Check load, temperatures and game FPS on your right wrist. Enable **Wrist recording** to start a capture and control the microphone. Videos are saved as MP4 by default.
+- Find 94 automatically installable modules from the 171-project catalog in VR. Search by name, author or description, browse categories and remove installed modules.
+- Commander for Windows now includes the helper for PC metrics and two-way file transfers from VR. You can also install the dashboard from Linux and use headset metrics, recording and modules without a PC.
+- Hover over AI icons in the desktop catalog to see which tools a project used. The filter now covers README disclosures and commit author and co-author credits.
+- Commander and its companion share a new icon. The update dialog now shows the release notes.
+
 ## 0.6.7
 
 - Добавлен [FrameORec](https://github.com/alferiko/FrameORec) 0.3.5 для записи игр на Steam Frame в H.264 или HEVC. Установите модуль из Commander, перезапустите SteamVR и откройте **Steam → FrameORec**. Начать запись и включить микрофон можно с запястья.

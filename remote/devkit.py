@@ -67,7 +67,7 @@ def run(request, helper, shortcut):
         program.chmod(program.stat().st_mode | stat.S_IXUSR)
         companion = request.get("helper")
         if companion:
-            if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_-]*", companion):
+            if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*", companion):
                 raise ValueError("Недопустимое имя вспомогательного файла.")
             extra = target / companion
             if not extra.is_file() or extra.resolve() != base.resolve() / name / companion:

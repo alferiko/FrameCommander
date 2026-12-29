@@ -6,6 +6,7 @@
   <a href="./README.md">English</a> · <strong>Русский</strong><br>
   <a href="https://alferiko.github.io/FrameCommander/ru/"><strong>Сайт Frame Commander</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/alferiko/FrameCommander/releases/latest"><strong>Последний выпуск</strong></a> &nbsp;·&nbsp;
+  <a href="#компаньон-для-steam-frame">Компаньон в VR</a> &nbsp;·&nbsp;
   <a href="#установка-игр-из-библиотеки-meta-quest">Игры Meta Quest</a> &nbsp;·&nbsp;
   <a href="../README.md">Руководство</a> &nbsp;·&nbsp;
   <a href="../BUILD.md">Сборка из исходников</a> &nbsp;·&nbsp;
@@ -15,19 +16,35 @@
 **Frame Commander** позволяет управлять **Steam Frame** с компьютера. Запустите игру, перенесите запись на ПК или проверьте, почему трансляция идёт с задержкой. Программа использует SSH и SFTP через Wi-Fi, беспроводной адаптер Valve или кабель USB-C.
 
 <!-- modules:intro -->
-**[171 модуль для Steam Frame](./MODULES.ru.md)** · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/) · В версии 0.6.7 можно установить 94 модуля в два клика.
+**[171 модуль для Steam Frame](./MODULES.ru.md)** · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/) · В версии 0.6.8 можно установить 94 модуля в два клика.
 <!-- /modules -->
 
-## Скачать 0.6.7
+## Скачать 0.6.8
 
 | Сборка | Когда выбрать |
 | --- | --- |
-| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
-| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
-| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
-| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
+| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
+| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
+| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
+| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
 
-Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.7) · [Установка в Windows](../setup/README.md)
+Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.8) · [Установка в Windows](../setup/README.md)
+
+## Компаньон для Steam Frame
+
+**Поверните правое запястье, чтобы увидеть FPS игры, нагрузку и графики температур за последние 30 секунд.** Из этой же панели можно начать запись и включить микрофон, не выходя из игры.
+
+При первом подключении гарнитуры выберите **Установить**. Если отложили установку, откройте настройки Commander на ПК. В шлеме выберите **Steam → Frame Commander**. Компаньон запускается вместе со SteamVR и поддерживает русский, английский и немецкий языки.
+
+![Настройки компаньона с предпросмотром панели на правом запястье и примером показаний](./screenshots/companion-ru.png)
+
+- **Запись без ПК.** В настройках компаньона включите **Панель на руке** и **Запись на запястье**. Ролики по умолчанию сохраняются на гарнитуре в `~/Videos/FrameCommanderRecords/FCVID_…mp4`.
+- **Модули в VR.** В каталоге 94 модуля с автоустановкой. Найдите нужный по названию, автору или описанию, проверьте требования и подтвердите установку. Для загрузки нужен интернет. Чтобы удалить модуль, закройте его и откройте **Модули → Установленные**.
+- **Связь с Windows.** Когда Commander подключён, можно копировать файлы в обе стороны из шлема и видеть показатели ПК во время VR-игры на компьютере. По умолчанию доступна папка `steam_frame` в «Загрузках». Другую папку выбираете на ПК. Отключить обмен можно в настройках Commander, сняв флажок **Данные ПК и обмен файлами**.
+
+Установить компаньон можно из Windows и Linux Preview. Для работы датчиков гарнитуры, записи и управления модулями подключение к ПК не требуется. **При подключении Commander обновляет компаньон автоматически.** Если идёт запись, передача файлов или установка модуля, обновление дождётся её завершения.
+
+[Как пользоваться компаньоном](../README.md#компаньон-для-steam-frame)
 
 ## Установка игр из библиотеки Meta Quest
 
@@ -46,7 +63,7 @@
 **[Все модули на GitHub](./MODULES.ru.md)** · **[Поиск и фильтры на сайте](https://alferiko.github.io/FrameCommander/ru/modules/)**
 
 <!-- modules:details -->
-В каталоге Frame Commander 0.6.7 — 171 модуль. В версии 0.6.7 можно установить 94 модуля в два клика.
+В каталоге Frame Commander 0.6.8 — 171 модуль. В версии 0.6.8 можно установить 94 модуля в два клика.
 <!-- /modules -->
 
 Подключите гарнитуру и откройте **Модули → Автоустановка**. Найдите, например, **Full Keyboard** или **FramePlayerX**.
@@ -55,6 +72,8 @@
 2. Проверьте источник и список изменений, затем подтвердите установку.
 
 После установки откроется краткая инструкция. Повторно её можно открыть по ссылке **Как включить**. Для каждого проекта в каталоге есть ссылка на GitHub автора.
+
+Наведите указатель на значки ИИ в карточке модуля, чтобы узнать названия инструментов. [Фильтр ИИ](https://alferiko.github.io/FrameCommander/ru/modules/?ai=used) учитывает сведения из README и подписи авторов и соавторов коммитов.
 
 [![Каталог модулей Steam Frame с кнопками установки, звёздами GitHub и числом загрузок](./screenshots/modules-ru.png)](./screenshots/modules-ru.png)
 
@@ -93,7 +112,7 @@
 
 ## Обновления и проект
 
-Откройте **Справка → Обновления Frame Commander**. Программа подберёт пакет для вашей установки, сверит размер и SHA-256 и запросит подтверждение перед установкой.
+Откройте **Справка → Обновления Frame Commander**, чтобы проверить версию и прочитать описание изменений. Программа подберёт пакет для вашей установки, сверит размер и SHA-256 и запросит подтверждение перед установкой.
 
 Откройте **Справка → Сообщить об ошибке**. Проверьте содержимое отчёта, сохраните ZIP и прикрепите его к обращению на GitHub. Вложения в этом репозитории общедоступны.
 

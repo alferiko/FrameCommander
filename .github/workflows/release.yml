@@ -88,7 +88,15 @@ jobs:
             throw 'SHA-256 verification failed'
           }
           Assert-ReleaseTag
-          gh release create $tag @upload --repo $repo --verify-tag --draft --title "Frame Commander $tag" --generate-notes
+          # Read only the changelog at the verified commit. Never run source code with the write token.
+          $encoded = gh api "repos/$repo/contents/CHANGELOG.md?ref=$env:GITHUB_SHA" --jq '.content'
+          $log = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($encoded -join '')))
+          $version = [regex]::Escape($tag.Substring(1))
+          $section = [regex]::Match($log, "(?ms)^## $version[ \t]*\r?\n(.+?)(?=^## |\z)")
+          if (!$section.Success) { throw "Missing changelog for $tag" }
+          $notes = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          [IO.File]::WriteAllText($notes, $section.Groups[1].Value.Trim())
+          gh release create $tag @upload --repo $repo --verify-tag --draft --title "Frame Commander $tag" --notes-file $notes
           $draft = gh release view $tag --repo $repo --json isDraft,databaseId | ConvertFrom-Json
           if (!$draft.isDraft) { throw 'Expected an unpublished draft' }
           $assets = gh api "repos/$repo/releases/$($draft.databaseId)/assets" | ConvertFrom-Json

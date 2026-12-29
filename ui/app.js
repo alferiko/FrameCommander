@@ -85,6 +85,7 @@ bridge?.addEventListener('message', ({data:m}) => {
       break
     case 'monitorError': monitorError = m.data; updateBattery(); notify(m.data, true); paintStats(); break
     case 'progress': progress(m.data); break
+    case 'companionLink': showCompanionLink(m.data); break
     case 'mediaProgress': mediaProgress(m.data); break
     case 'copyProgress': showCopyProgress(m.data); break
     case 'speedProgress': speedTest.progress(m.data); break
@@ -127,22 +128,23 @@ function notify(text, error = false, media = null, action = null) {
 }
 const report = e => notify(e.message || String(e), true)
 // Backdrop clicks target the dialog itself, just like clicks on its padding.
-function onAboutBackdrop(e) {
+function onDismissibleBackdrop(e) {
   const box=$('dialog')
-  if(e.target!==box || $('aboutBanner').hidden || e.button!==0)return false
+  if(e.target!==box || e.button!==0 || ($('aboutBanner').hidden&&!$('companionOffer')))return false
   const r=box.getBoundingClientRect()
   return e.clientX<r.left || e.clientX>=r.right || e.clientY<r.top || e.clientY>=r.bottom
 }
 let pressedBackdrop=false
-$('dialog').addEventListener('pointerdown',e=>{pressedBackdrop=onAboutBackdrop(e)})
+$('dialog').addEventListener('pointerdown',e=>{pressedBackdrop=onDismissibleBackdrop(e)})
 $('dialog').addEventListener('click',e=>{
-  if(pressedBackdrop && onAboutBackdrop(e))$('dialog').close('no')
+  if(pressedBackdrop && onDismissibleBackdrop(e))$('dialog').close('no')
   pressedBackdrop=false
 })
 
 function dialog(title, html, ok = '', input = false, destructive = false, banner = false) {
   hideDescription()
   const box = $('dialog')
+  if(box.open&&$('companionOffer'))box.close('no')
   // The browser queues the native close event. Finish a closed dialog before reusing its DOM.
   if(!box.open)box.onclose?.()
   if(banner && !$('aboutBanner').hasAttribute('src'))$('aboutBanner').src='about.png'
@@ -420,6 +422,7 @@ async function connect(automatic = false, byName = false) {
     const device = getDevice()
     notify((automatic?`${tr('app.autoConnect')} `:`${tr('app.sshAndSftpConnected')} `)+device.host+(device.addressHint?' · '+device.addressHint:''))
     go(history[position]||active,false)
+    companionConnectionChanged()
   } catch(e) {
     $('routeStatus').className = 'error'
     $('routeStatus').textContent = e.message
@@ -433,6 +436,7 @@ async function disconnect() {
   try{await call('disconnect')}finally{disconnecting=false}
   mediaProgress(null)
   online = false
+  companionConnectionChanged()
   resetControls()
   monitorError = ''
   samples.clear()
@@ -2008,6 +2012,9 @@ setProfile(0)
 call('init').then(async data=>{
   languageSelected=data.languageSelected
   lightMonitoring=data.lightMonitoring
+  companionAutoStart=data.companionAutoStart!==false
+  companionSharing=data.companionSharing!==false
+  showCompanionLink(data.linkStatus)
   if(data.streaming)streamQuality=data.streaming
   updateMonitorContext()
   shortcutIds=readShortcuts(data.shortcuts)
@@ -2025,6 +2032,7 @@ call('init').then(async data=>{
     if(data.mediaProgress)mediaProgress(data.mediaProgress)
     auth()
     sync()
+    companionConnectionChanged()
   }
   if(section){
     const [page,tool]=section.split(':')

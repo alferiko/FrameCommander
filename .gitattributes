@@ -6,4 +6,5 @@ ui/headset.svg text eol=crlf
 *.mp3 binary
 *.glb binary
 *.gz binary
+*.tgz binary
 *.zip binary

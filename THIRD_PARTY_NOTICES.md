@@ -27,6 +27,20 @@ NuGet. В готовой сборке ищите их в `resources/licenses/`. 
 `linux/FrameCommander.Linux.csproj`. Точный список после восстановления зависимостей
 для конкретной платформы находится в её `obj/project.assets.json`.
 
+## Компаньон для Steam Frame
+
+В Windows помощник `CompanionPC.exe` использует [OpenVR](https://github.com/ValveSoftware/openvr)
+(`openvr_api.dll`, BSD-3-Clause, `OpenVR-LICENSE.txt`) для получения частоты кадров игры и задержки передачи.
+Библиотека `CompanionSensors.dll` поставляется в готовом виде. Для части показателей
+она может читать данные установленного драйвера NVIDIA или HWiNFO. Эти программы
+в состав Commander не входят.
+
+В пакет `vendor/frame-companion.tgz` входят библиотека [OpenVR](https://github.com/ValveSoftware/openvr)
+(BSD-3-Clause), шрифт [Inter](https://github.com/rsms/inter) (OFL-1.1) и компоненты
+[FrameORec](https://github.com/alferiko/FrameORec) 0.3.5 для записи, настройки видео и калибровки запястья. Тексты лицензий OpenVR, Inter и встроенного кода захвата Frame Commander находятся в
+каталоге `licenses` установленного компаньона. Сами модули из его каталога загружаются
+отдельно только по запросу пользователя.
+
 ## Каталоги и источники данных
 
 - **[FramePort](https://github.com/spoopyghosty0/frameport)** — спасибо spoopyghosty0 и

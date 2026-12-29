@@ -11,7 +11,7 @@ internal static class CommanderUpdates
 {
     internal enum Package { Setup, Windows, Portable, Linux }
     internal sealed record Release(string Version, string File, long Size, string Digest, Package Kind);
-    internal sealed record Result(string Page, string? Version, bool Newer, Release? Asset, bool Installer);
+    internal sealed record Result(string Page, string? Version, bool Newer, Release? Asset, bool Installer, string? Notes=null);
 
     internal static readonly string Repository = typeof(Program).Assembly
         .GetCustomAttributes<AssemblyMetadataAttribute>().Single(x=>x.Key=="CommanderRepository").Value!;
@@ -49,7 +49,11 @@ internal static class CommanderUpdates
             "v"+ver!=tag) throw new InvalidDataException();
         var version=ver.ToString();
         var page=Page+"/tag/"+tag;
-        if(ver<=current)return new(page,version,false,null,false);
+        // Release notes are optional and have no bearing on the verified package.
+        var notes=data.TryGetProperty("body",out var body) && body.ValueKind==JsonValueKind.String
+            ? body.GetString()?.Trim() : null;
+        if(notes is { Length: >65536 })notes=notes[..65536]+"…";
+        if(ver<=current)return new(page,version,false,null,false,notes);
         string name=Name(version,kind);
         var assets=data.GetProperty("assets").EnumerateArray().Where(a=>a.GetProperty("name").GetString()==name).ToArray();
         if(assets.Length==1 &&
@@ -57,8 +61,8 @@ internal static class CommanderUpdates
             assets[0].GetProperty("size").TryGetInt64(out long size) && size is >0 and <=536870912 &&
             assets[0].TryGetProperty("digest",out var field) && field.GetString() is string hash &&
             Regex.IsMatch(hash,@"\Asha256:[a-f0-9]{64}\z"))
-            return new(page,version,true,new(version,name,size,hash[7..],kind),kind==Package.Setup);
-        return new(page,version,true,null,false);
+            return new(page,version,true,new(version,name,size,hash[7..],kind),kind==Package.Setup,notes);
+        return new(page,version,true,null,false,notes);
     }
 
     internal static async Task<Result> Check(CancellationToken cancel=default)
@@ -125,7 +129,7 @@ internal static class CommanderUpdates
 internal sealed partial class MainForm
 {
     CancellationTokenSource? updateDownload;
-    bool CanUpdate => customRoot==null && !shuttingDown && job==null && pendingCopy==null && !editingFiles &&
+    bool CanUpdate => customRoot==null && !LinkBusy && !shuttingDown && job==null && pendingCopy==null && !editingFiles &&
         !backingUp && !removingGame && !repairingGame && !inspecting && !connecting && consoleCommand==null;
 
     async Task<object?> InstallRelease(string version,string digest)

@@ -37,6 +37,8 @@ internal sealed class CommanderLanguage
     public static bool HasPreference { get; private set; }
     public static string[]? Shortcuts { get; private set; }
     public static bool LightMonitoring { get; private set; }
+    public static bool CompanionSharing { get; private set; } = true;
+    public static bool CompanionAutoStart { get; private set; } = true;
     public static StreamQuality Streaming { get; private set; }=new();
     public string Code { get; }
     public string Steam => Code == "en" ? "english" : "russian";
@@ -170,11 +172,17 @@ internal sealed class CommanderLanguage
         string? code=null;
         Shortcuts=null;
         LightMonitoring=false;
+        CompanionAutoStart=true;
+        CompanionSharing=true;
         Streaming=new();
         try
         {
             var data=ReadSettings(Path.Combine(folder,"commander.json"));
             LightMonitoring=data["lightMonitoring"] is JsonValue flag && flag.TryGetValue<bool>(out var enabled) && enabled;
+            if(data["companionAutoStart"] is JsonValue auto && auto.TryGetValue<bool>(out var launch))
+                CompanionAutoStart=launch;
+            if(data["companionSharing"] is JsonValue sharing && sharing.TryGetValue<bool>(out var allow))
+                CompanionSharing=allow;
             if(data["language"] is JsonValue language)language.TryGetValue<string>(out code);
             if(data["shortcuts"] is JsonArray links)Shortcuts=links.Deserialize<string[]>();
             if(data["streaming"] is JsonObject quality)Streaming=StreamQuality.Read(JsonSerializer.SerializeToElement(quality));
@@ -184,7 +192,7 @@ internal sealed class CommanderLanguage
         Current=new(HasPreference ? code! : SystemLanguage);
     }
 
-    public static void Save(string folder,string? code,string[]? shortcuts=null,bool? lightMonitoring=null,StreamQuality? streaming=null)
+    public static void Save(string folder,string? code,string[]? shortcuts=null,bool? lightMonitoring=null,StreamQuality? streaming=null,bool? companionAutoStart=null,bool? companionSharing=null)
     {
         if(code!=null && code is not ("ru" or "en"))throw new IOException(Current.Text("settings.unsupported"));
         var next=code==null?Current:new CommanderLanguage(code);
@@ -197,6 +205,8 @@ internal sealed class CommanderLanguage
             if(code!=null)data["language"]=code;
             if(shortcuts!=null)data["shortcuts"]=JsonSerializer.SerializeToNode(shortcuts);
             if(lightMonitoring.HasValue)data["lightMonitoring"]=lightMonitoring.Value;
+            if(companionSharing.HasValue)data["companionSharing"]=companionSharing.Value;
+            if(companionAutoStart.HasValue)data["companionAutoStart"]=companionAutoStart.Value;
             if(streaming!=null)data["streaming"]=JsonSerializer.SerializeToNode(streaming,new JsonSerializerOptions(JsonSerializerDefaults.Web));
             Directory.CreateDirectory(folder);
             File.WriteAllText(tmp,data.ToJsonString(new JsonSerializerOptions{WriteIndented=true}));
@@ -205,6 +215,8 @@ internal sealed class CommanderLanguage
             if(code!=null)HasPreference=true;
             if(shortcuts!=null)Shortcuts=shortcuts;
             if(lightMonitoring.HasValue)LightMonitoring=lightMonitoring.Value;
+            if(companionSharing.HasValue)CompanionSharing=companionSharing.Value;
+            if(companionAutoStart.HasValue)CompanionAutoStart=companionAutoStart.Value;
             if(streaming!=null)Streaming=streaming;
         }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or JsonException)

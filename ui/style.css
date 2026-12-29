@@ -14,8 +14,8 @@ header button{app-region:no-drag;-webkit-app-region:no-drag}
 .titlebar{height:34px;padding-left:9px;color:#99a1aa;font-size:13px;gap:2px}
 .titlebar>button{padding:4px 7px}
 .titlebar .brand{gap:7px;padding-left:0;font-weight:600;color:#bec4cd}
-.brand-mark{display:grid;place-items:center;flex:none;width:22px;height:22px;margin:0 .5px;padding-top:1px;border-radius:50%;background:#c6d4df;color:#171d25}
-.brand-mark .headset{width:17px;height:17px}
+.brand-mark{display:grid;place-items:center;flex:none;width:22px;height:22px;margin:0 .5px}
+.brand-mark svg{display:block;width:16.5px;height:16.5px}
 .headset{display:inline-block;width:21px;height:21px;flex-shrink:0;vertical-align:middle;background:currentColor;mask:url(headset.svg) center/contain no-repeat}
 .titlebar .headbtn,.titlebar .profile{height:24px;padding:0 10px;background:#282e37;border-radius:2px;margin-right:5px;color:#adb6bf}
 .profile span{max-width:160px;overflow:hidden;text-overflow:ellipsis}
@@ -425,6 +425,15 @@ dialog::backdrop{background:#050a12b8}
 dialog h1{font-size:23px;margin-bottom:16px;overflow-wrap:anywhere}
 #body{color:#bcc8d6;user-select:text;white-space:pre-line;overflow-wrap:anywhere}
 #body p{margin-bottom:12px}
+#dialog:has(.releaseChanges){width:min(660px,92vw);max-height:92vh}
+#dialog:has(.releaseChanges) .dialogbar{flex-wrap:wrap}
+.releaseChanges{margin:16px 0;white-space:normal}
+.releaseChanges h2{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--text);text-transform:none;letter-spacing:normal}
+.releaseNotes{max-height:clamp(96px,92vh - 350px,340px);overflow:auto;background:var(--ui-row);padding:12px 15px;border-radius:var(--ui-radius)}
+.releaseNotes:focus-visible{outline:2px solid var(--light)}
+.releaseNotes>div+div{margin-top:8px}
+.releaseItem{padding-left:16px;position:relative}
+.releaseItem:before{content:"•";position:absolute;left:0;color:var(--light)}
 #dialog[open]:has(#sidebarEditor){display:flex;flex-direction:column;width:min(840px,94vw);height:min(675px,94vh);max-height:94vh}
 #body:has(#sidebarEditor),#sidebarEditor,.shortcutColumns>div{display:flex;flex:1;min-height:0;flex-direction:column}
 #dialog:has(#sidebarEditor) :is(h1,.dialogbar,.commanderSettings,.shortcutHeading){flex:none}
@@ -436,7 +445,15 @@ dialog h1{font-size:23px;margin-bottom:16px;overflow-wrap:anywhere}
 #body .monitorOption input{width:16px;height:16px;margin:0;box-shadow:none;padding:0;cursor:pointer}
 #body .commanderSettings #monitorHint{padding-left:24px}
 #body .commanderSettings p,#body #sidebarEditor p{color:var(--dim);font-size:13px;margin:0;line-height:1.4}
+.companionSetting{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:8px;padding-top:10px;border-top:1px solid var(--stroke)}
+.companionSetting b{color:#e4e8ef;font-size:15px;font-weight:600}
+.companionSetting>div{flex:1}
+.companionSetting button{flex:none}
+#companionOffer small{display:block;color:var(--dim);font-size:13px;border-top:1px solid var(--stroke);padding-top:12px}
+#dialog:has(#companionOffer) .dialogbar{flex-wrap:wrap}
+#body:has(#sidebarEditor){overflow-y:auto;margin:-3px;padding:3px}
 #sidebarEditor{border-top:1px solid var(--stroke);margin-top:17px;padding-top:13px;user-select:none;white-space:normal}
+#body #sidebarEditor{min-height:208px}
 .shortcutTitle,.shortcutHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .shortcutTitle h2{color:#e4e8ef;font-size:17px;letter-spacing:normal;text-transform:none;margin:0}
 #resetMenu{gap:6px;color:var(--light);font-size:13px}

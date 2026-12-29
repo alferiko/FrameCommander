@@ -117,6 +117,11 @@ internal sealed partial class MainForm
     bool TryClose()
     {
         updateDownload?.Cancel();
+        if (LinkBusy)
+        {
+            Event("notice", L10n.T("native.cancelTheTransferFirst"));
+            return false;
+        }
         if (editingFiles || removingGame || backingUp || repairingGame)
         {
             Event("notice", L10n.T(editingFiles ? "native.waitForFileOperationsToFinish" :
@@ -144,6 +149,7 @@ internal sealed partial class MainForm
         CloseTerminals();
         utilities?.Dispose();
         if(!inspecting) archive.Dispose();
+        BindLink(null);
         session?.Dispose();
         session = null;
         return true;
@@ -446,10 +452,17 @@ internal sealed partial class MainForm
                 if(connecting || job!=null || editingFiles || consoleCommand!=null || removingGame || repairingGame ||
                     inspecting || backingUp || adapterBusy || shuttingDown)
                     throw new IOException(CommanderLanguage.Current.Text("settings.busy"));
+                bool? sharing=a.TryGetProperty("companionSharing",out var share)?share.GetBoolean():null;
+                if (sharing == false && LinkBusy) throw new IOException(L10n.T("native.cancelTheTransferFirst"));
                 CommanderLanguage.Save(customRoot ?? Profiles.Folder,
                     a.TryGetProperty("language",out var language)?language.GetString():null,
                     a.TryGetProperty("shortcuts",out var shortcuts)?shortcuts.Deserialize<string[]>():null,
-                    a.TryGetProperty("lightMonitoring",out var light)?light.GetBoolean():null);
+                    a.TryGetProperty("lightMonitoring",out var light)?light.GetBoolean():null,
+                    companionAutoStart:a.TryGetProperty("companionAutoStart",out var autoStart)?autoStart.GetBoolean():null,
+                    companionSharing:sharing);
+#if !LINUX_DESKTOP
+                if(sharing.HasValue)RefreshLink();
+#endif
                 UpdateMonitoring();
                 return null;
             case "monitorContext":
@@ -461,6 +474,8 @@ internal sealed partial class MainForm
                 var resumed=session is {Connected:true} ? session : null;
                 return new { profiles = profiles.ForUi(), languageSelected=CommanderLanguage.HasPreference,
                     lightMonitoring=CommanderLanguage.LightMonitoring,
+                    companionAutoStart=CommanderLanguage.CompanionAutoStart,
+                    companionSharing=CommanderLanguage.CompanionSharing, linkStatus,
                     streaming=CommanderLanguage.Streaming,
                     shortcuts=CommanderLanguage.Shortcuts, autoConnect = startup!=null && resumed==null, matchGames = profiles.MatchGames,
                     home=resumed?.Home,layout=resumed==null?null:DisplayPreferences.Read(customRoot,resumed.Device),
@@ -606,12 +621,13 @@ internal sealed partial class MainForm
             case "valve":return await AdapterAction(S("action"),S("id"),S("endpoint"),S("secret"));
             case "disconnect":
                 if(connecting)throw new IOException(L10n.T("native.waitForTheConnection"));
-                if (job != null) throw new InvalidOperationException(L10n.T("native.cancelTheTransferFirst"));
+                if (job != null || (LinkBusy && session?.Connected == true)) throw new InvalidOperationException(L10n.T("native.cancelTheTransferFirst"));
 
                 await remoteGate.WaitAsync();
                 try
                 {
                     var old = session;
+                    BindLink(null);
                     CloseTerminals();
                     pendingLaunch=null;
                     utilities?.Dispose();
@@ -736,6 +752,14 @@ internal sealed partial class MainForm
         try
         {
             if (session != device || !device.Connected) throw new IOException(L10n.T("native.headsetDisconnected"));
+            if (op is "companionStatus" or "companionDecline" or "companionInstall" or "companionUpdate" or "companionStart" or "companionAutoStart" or "companionAutoUpdate")
+            {
+                if (op is not ("companionInstall" or "companionUpdate" or "companionAutoUpdate")) return await Companion(device, op, S("key"));
+                if (editingFiles || job != null) throw new IOException(L10n.T("native.finishTheCurrentFileOperationFirst"));
+                editingFiles = true;
+                try { return await Companion(device, op, S("key")); }
+                finally { editingFiles = false; }
+            }
             if (op=="speedTest")
             {
                 var modes=a.GetProperty("modes").Deserialize<string[]>()??[];

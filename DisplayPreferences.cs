@@ -9,9 +9,17 @@ internal sealed record DisplayPreferences(string[]? Pins, Dictionary<string,bool
     public sealed record PlayedGame(string Id,long At);
     public PlayedGame? LastGame { get; init; }
 
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool CompanionDeclined { get; init; }
+
+    internal static string DeviceKey(Profile device) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(device.User+"|"+device.Fingerprint)))[..16];
+
     internal static string PathFor(string? root,Profile device) =>
-        Path.Combine(root??Profiles.Folder,"display-"+Convert.ToHexString(SHA256.HashData(
-            Encoding.UTF8.GetBytes(device.User+"|"+device.Fingerprint)))[..16]+".json");
+        Path.Combine(root??Profiles.Folder,"display-"+DeviceKey(device)+".json");
+
+    internal static DisplayPreferences SetCompanionDeclined(string? root,Profile device,bool value) =>
+        Write(root,device,Read(root,device) with {CompanionDeclined=value});
 
     public static DisplayPreferences Read(string? root,Profile device)
     {

@@ -7,7 +7,7 @@
     <AssemblyName>frame-commander</AssemblyName>
     <RootNamespace>FrameControlCenter</RootNamespace>
     <Product>Frame Commander</Product>
-    <Version>0.6.7</Version>
+    <Version>0.6.8</Version>
     <DefineConstants>$(DefineConstants);LINUX_DESKTOP</DefineConstants>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
@@ -19,6 +19,7 @@
     <PackageReference Include="Makaretu.Dns.New" Version="3.1.2" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <EmbeddedResource Include="../ui/*.html;../ui/*.js;../ui/*.css;../ui/headset.svg;../ui/frame.png;../remote/*.py;../vendor/*-LICENSE.txt;../vendor/FramePort-Catalog.zip;../vendor/steam-client-create-shortcut;../vendor/devkit_utils.py;../vendor/xterm.js;../vendor/xterm.css;../vendor/addon-fit.js" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../vendor/frame-companion.tgz" LogicalName="frame-companion.tgz" />
     <EmbeddedResource Include="../catalog/fdroid.en.gz" LogicalName="fdroid.en.gz" WithCulture="false" />
     <EmbeddedResource Include="../catalog/fdroid.gz" LogicalName="fdroid.gz" />
     <EmbeddedResource Include="../catalog/community.json" LogicalName="community.json" />

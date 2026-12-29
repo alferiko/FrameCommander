@@ -86,10 +86,12 @@ try {
         ($frameworks.name -notcontains 'Microsoft.AspNetCore.App')) {
         throw 'Review the installer prerequisites for the new target runtimes'
     }
+    $helper = Get-Item -LiteralPath (Join-Path $payload 'resources/CompanionPC.exe')
+    if ($helper.VersionInfo.ProductVersion -ne $version -or $helper.Length -gt 1MB) { throw 'Unexpected CompanionPC host' }
     $bad = Get-ChildItem -LiteralPath $payload -Recurse -Force | Where-Object {
         $_.Name -in @('Settings','Cache','Backups','Pictures','Videos','devices.json','meta.protected','coreclr.dll',
             'System.Private.CoreLib.dll','hostfxr.dll','hostpolicy.dll','msedgewebview2.exe') -or
-            ($_.Extension -eq '.exe' -and $_.FullName -ne $exe.FullName) -or
+            ($_.Extension -eq '.exe' -and $_.FullName -notin @($exe.FullName, $helper.FullName)) -or
             $_.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)
     }
     if ($bad) { throw 'Unexpected user data, runtime or external content in installer payload' }

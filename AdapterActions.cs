@@ -12,6 +12,7 @@ internal sealed partial class MainForm
         var tools=utilities;
         CloseTerminals();
         pendingLaunch=null;
+        BindLink(null);
         session=next;
         UpdateMonitoring();
         latestSample=null;
@@ -50,6 +51,9 @@ internal sealed partial class MainForm
             error=>{
                 if(next!=session)return;
                 var connected=next.Connected;
+                if(!connected && !shuttingDown && !IsDisposed) BeginInvoke(()=>{
+                    if(next==session)BindLink(null);
+                });
                 diagnostics.Background(connected?"monitor":"lost");
                 Event(connected?"monitorError":"lost",error);
             }));
@@ -70,7 +74,7 @@ internal sealed partial class MainForm
             var list=await detected;
             return new{adapters=list,usb=await cable,radios=rf,connected,region=ValveRadio.Region()};
         }
-        if(adapterBusy||connecting||job!=null||pendingCopy!=null||editingFiles||removingGame||repairingGame||backingUp||consoleCommand!=null)
+        if(adapterBusy||connecting||LinkBusy||job!=null||pendingCopy!=null||editingFiles||removingGame||repairingGame||backingUp||consoleCommand!=null)
             throw new IOException(L10n.T("settings.busy"));
         adapterBusy=true;
         try{

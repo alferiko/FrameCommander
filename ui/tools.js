@@ -389,6 +389,7 @@ async function switchRoute(action,id,live){
     auth()
     if(active==='home'){updateControllers();homeLauncher.enter()}
     notify(`${tr('tools.connected')} `+(profile.addressHint||profile.host))
+    companionConnectionChanged()
   }finally{busy=false;connecting=false;sync()}
 }
 function adapterStatus(a,showAddress=false){

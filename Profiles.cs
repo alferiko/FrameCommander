@@ -226,6 +226,9 @@ internal sealed class Profiles
             // Only persist after both SSH and SFTP accepted the credentials.
             if (!keyAuth && !useSaved)
                 saved = remember ? SavedPassword.Seal(session.Device, password, localKey) : null;
+#if !LINUX_DESKTOP
+            session.PrepareLinkLogin(password, keyAuth ? input : null, saved);
+#endif
             var next = devices.Where(p => p.Endpoint != login.Endpoint).ToList();
             next.Insert(0, session.Device with { EncryptedPassword = saved });
             if (!devices.SequenceEqual(next)) Write(next);
