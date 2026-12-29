@@ -408,7 +408,7 @@ def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
             helper = local_path(home, "Applications/VideoFrameVR/helper.pyz")
             with helper.open("rb") as stream:
                 digest = hashlib.sha256(stream.read(1024 * 1024)).hexdigest()
-            if digest != pkg.get("helperSha256"):
+            if digest != pkg.get("helperSha256") and digest not in (pkg.get("previousHelperSha256") or []):
                 return {"source": source, "version": version, "paths": paths,
                         "selfUpdating": True, "helperMismatch": True,
                         "canRemove": False, "canRepairSteam": False, "canUpdate": False}
@@ -459,6 +459,18 @@ def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
     if saved:
         identity["receipt"] = file_key(rec)
         version = version or version_text(saved.get("tag")) or (pkg["tag"] if saved["sha256"] == pkg["sha256"] else "")
+    overlay = folder in ("FrameComfort", "Fratio")
+    if overlay or folder in ("FramecastGo", "ThreeT"):
+        # Standalone copies may share paths but have their own launchers, updates or data.
+        trusted = bool(saved)
+        if overlay and saved:
+            helper = local_path(home, "fratio/app/fratio" if folder == "Fratio" else
+                                ".local/share/vrw-comfort/frame-comfortctl")
+            trusted = (saved["sha256"] == pkg["sha256"] and not helper.is_symlink() and helper.is_file()
+                       and helper.stat().st_size <= 16 << 20
+                       and hashlib.sha256(helper.read_bytes()).hexdigest() == pkg.get("helperSha256"))
+        if not trusted:
+            return {"source": "detected", "version": version, "paths": paths, "canUpdate": False, "canRemove": False}
     if pkg.get("legacy"):
         mode = "legacy"
     elif pkg["kind"].startswith("wizard"):
@@ -467,9 +479,9 @@ def scan_module(home, pkg, flatpaks, signals=None, siblings=None):
     stamp = hashlib.sha256(json.dumps([folder, source, version, mode, identity],
                                      sort_keys=True, ensure_ascii=True).encode()).hexdigest()
     return {"source": source, "version": version, "paths": paths, "stamp": stamp, "state": mode,
-            "canRemove": True, "canUpdate": not (official_player or recorder) and mode in ("available", "unknown"),
+            "canRemove": True, "canUpdate": not (official_player or recorder or overlay) and mode in ("available", "unknown"),
             "canRepairSteam": official_player,
-            "found": extra, "selfUpdating": official_player or recorder, "shortcut": plan.get("shortcut"), "alternate": pkg.get("alternate")}
+            "found": extra, "selfUpdating": official_player or recorder or overlay, "shortcut": plan.get("shortcut"), "alternate": pkg.get("alternate")}
 
 
 def inventory(home, packed):

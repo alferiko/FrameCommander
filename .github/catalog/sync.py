@@ -16,8 +16,6 @@ METHODS = {
     'manual': ('Manual', 'Вручную'),
     'unavailable': ('Unavailable', 'Недоступно'),
 }
-# Repository availability can change independently of the bundled installation method.
-ARCHIVED = {'simplysanatori/moonlight-xr-lepton'}
 UNAVAILABLE = {'sippbox/frame-passthrough-pip'}
 VERSION = r'\d{1,5}\.\d{1,5}\.\d{1,5}'
 
@@ -95,16 +93,22 @@ def load_data(tag):
         stars, downloads, approx = stats.get('counts', {}).get(
             name, [entry['stars'], entry['downloads'], entry.get('approximate', False)])
         rows.append(dict(repo=name, method=method(entry), stars=stars, downloads=downloads,
+                         archived=entry.get('archived', False),
                          approximate=approx, aiAssisted=entry.get('aiAssisted', False),
                          aiSources=entry.get('aiSources', []), aiFork=entry.get('aiFork', False),
                          en=labels['en'], ru=labels['ru']))
     rows.extend(dict(values, repo=name) for name, values in pending.items())
     if len({checked_repo(row['repo']) for row in rows}) != len(rows):
         raise ValueError('Duplicate announced project')
+    # A GitHub move does not turn a shipped module into a new one.
+    def released_key(key):
+        previous = current.get(key, {}).get('previousRepo')
+        return checked_repo(previous) if previous and key not in release else key
+
     for row in rows:
         key = checked_repo(row['repo'])
         check_ai(row)
-        row['stage'] = 'released' if key in release else 'preview'
+        row['stage'] = 'released' if released_key(key) in release else 'preview'
         if row['method'] not in METHODS or not all(type(row[k]) is int and row[k] >= 0 for k in ('stars','downloads')):
             raise ValueError(f'Invalid counters or installation method for {key}')
         for lang in ('en', 'ru'):
@@ -112,8 +116,8 @@ def load_data(tag):
                 value = row[lang][field]
                 if not isinstance(value, str) or not value.strip() or any(ord(c) < 32 for c in value):
                     raise ValueError(f'Invalid {lang} {field} for {key}')
-    automatic = sum(method(release[key]) == 'auto' and method(item) == 'auto'
-                    for key, item in current.items() if key in release)
+    automatic = sum(method(release[released_key(key)]) == 'auto' and method(item) == 'auto'
+                    for key, item in current.items() if released_key(key) in release)
     return rows, automatic, {announcements: json.dumps(remaining, ensure_ascii=False, indent=2)}
 
 
@@ -215,7 +219,7 @@ def render(lang, rows, automatic, version, site):
                 f'<div class="aiEvidence">{"".join(rows)}</div></details>')
 
     def archived(row):
-        return t('Archived', 'В архиве') if row['repo'].lower() in ARCHIVED else ''
+        return t('Archived', 'В архиве') if row.get('archived') else ''
 
     categories = {}
     for row in rows:

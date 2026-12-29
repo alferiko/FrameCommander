@@ -15,13 +15,14 @@ internal sealed partial class CommunityCatalog : IDisposable
         string Folder, string Entry, string Notice, string? Helper = null,
         string Kind = "steam", string[]? Args = null, string? Keep = null, string? Check = null,
         string? Build = null, string? Source = null, string? Interpreter = null,
-        Removal? Uninstall = null, string? Launcher = null, bool RemovalOnly = false, string? HelperSha256 = null);
+        Removal? Uninstall = null, string? Launcher = null, bool RemovalOnly = false, string? HelperSha256 = null,
+        string[]? PreviousHelperSha256 = null);
     internal sealed record QuickGuide(string[] Steps, string Note, string Document = "README.md");
     internal sealed record AiSource(string? Tool = null, bool Artwork = false);
     internal sealed record Module(string Repo, string Name, string Summary, string Category,
         int Stars, long? Downloads, bool Approximate = false, PackageInfo? Package = null,
         DateTimeOffset? Checked = null, string? Manual = null, string[]? Detect = null, QuickGuide? Guide = null,
-        bool? AiAssisted = null, AiSource[]? AiSources = null);
+        bool? AiAssisted = null, AiSource[]? AiSources = null, string? PreviousRepo = null);
     internal sealed record Snapshot(DateTimeOffset Updated, Module[] Items);
     sealed record Counters(int Stars, long Downloads, DateTimeOffset Checked);
     sealed record Cache(DateTimeOffset Updated, Dictionary<string,int> Stars,
@@ -33,6 +34,7 @@ internal sealed partial class CommunityCatalog : IDisposable
     static readonly Regex Repository = new(@"\A[a-zA-Z0-9][a-zA-Z0-9-]{0,38}/[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}\z");
     const string Index = "https://raw.githubusercontent.com/frame-commons/catalog/main/catalog.json";
     readonly Dictionary<string,Module> bundled;
+    readonly HashSet<string> previousRepos;
     readonly HttpClient client;
     readonly string file;
     readonly SemaphoreSlim gate = new(1,1);
@@ -43,6 +45,7 @@ internal sealed partial class CommunityCatalog : IDisposable
     {
         edits = ReadDescriptions(resourceDirectory ?? AppContext.BaseDirectory);
         bundled = Seed.Value.Items.ToDictionary(x=>x.Repo,StringComparer.OrdinalIgnoreCase);
+        previousRepos = bundled.Values.Select(m=>m.PreviousRepo).OfType<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
         file = Path.Combine(folder,"Community","statistics.json");
         client = new HttpClient(transport ?? new HttpClientHandler {
             AllowAutoRedirect=false, UseCookies=false, AutomaticDecompression=DecompressionMethods.All
@@ -65,7 +68,7 @@ internal sealed partial class CommunityCatalog : IDisposable
     {
         var saved=cache;
         var extra=saved.Discovered.Where(Valid).Distinct(StringComparer.OrdinalIgnoreCase)
-            .Where(repo=>!bundled.ContainsKey(repo)).Take(500)
+            .Where(repo=>!bundled.ContainsKey(repo) && !previousRepos.Contains(repo)).Take(500)
             .Select(repo=>new Module(repo,repo.Split('/')[1],language.Text("community.external"),
                 language.Text("community.discovered"),0,null));
         var items=bundled.Values.Select(m=>Describe(m,language.Code)).Concat(extra).Select(item=>{
@@ -125,7 +128,7 @@ internal sealed partial class CommunityCatalog : IDisposable
                 var stars=new Dictionary<string,int>();
                 var extra=new List<string>();
                 foreach(var row in index.Projects){
-                    if(row==null||!Valid(row.Repo)||row.Archived||row.Stars<0)continue;
+                    if(row==null||!Valid(row.Repo)||row.Archived||row.Stars<0||previousRepos.Contains(row.Repo))continue;
                     if(bundled.TryGetValue(row.Repo,out var known))stars[known.Repo]=row.Stars;
                     else if(row.RunsOn is "headset" or "both" && row.Repo!="frame-commons/frame-starter"){
                         extra.Add(row.Repo);

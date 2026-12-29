@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T10:39:33+00:00",
+  "updated": "2026-12-29T22:31:23+00:00",
   "items": [
     {
       "repo": "chaosfox26/framey",
@@ -10,7 +10,7 @@
         }
       ],
       "name": "Framey",
-      "stars": 13,
+      "stars": 14,
       "downloads": 0,
       "package": {
         "tag": "bf80954c90",
@@ -44,7 +44,7 @@
         }
       ],
       "name": "Framey · Fan Control",
-      "stars": 3,
+      "stars": 4,
       "downloads": 0,
       "detect": [
         "framey/plugins/fan/plugin.json"
@@ -54,7 +54,7 @@
       "repo": "SgZincanya/SteamFrame-ChargeProtocol",
       "name": "Framey · Charge Protocol",
       "stars": 2,
-      "downloads": 58,
+      "downloads": 61,
       "package": {
         "tag": "v0.9.3",
         "file": "SteamFrame-ChargeProtocol-v0.9.3.zip",
@@ -84,7 +84,7 @@
       ],
       "name": "Framey · Lights Out",
       "stars": 0,
-      "downloads": 15,
+      "downloads": 18,
       "package": {
         "tag": "v1.0.1",
         "file": "frame-lights-out.zip",
@@ -106,7 +106,7 @@
       "repo": "Inazumanotenshi/Framey-Plugins",
       "name": "Framey Plugins",
       "stars": 2,
-      "downloads": 82,
+      "downloads": 89,
       "package": {
         "tag": "cdfd598a5b",
         "file": "FrameyPlugins-cdfd598a5b.zip",
@@ -165,7 +165,7 @@
       "repo": "SteamFramelyHomebrew/framely",
       "name": "Framely",
       "stars": 5,
-      "downloads": 4053,
+      "downloads": 4201,
       "package": {
         "tag": "v0.8.4",
         "file": "framely-0.8.4-83fa68d2e1cc-linux-arm64.tar.gz",
@@ -194,7 +194,7 @@
       "repo": "dhies23/framely-plugin-frame-fan-panel",
       "name": "Framely · Fan Panel",
       "stars": 0,
-      "downloads": 28
+      "downloads": 29
     },
     {
       "repo": "ZoliSoft/FrameWork",
@@ -218,7 +218,7 @@
       ],
       "name": "FrameWork",
       "stars": 15,
-      "downloads": 2032,
+      "downloads": 2146,
       "package": {
         "tag": "v1.3.1",
         "file": "FrameWork-Frame-v1.3.1.tar.gz",
@@ -273,8 +273,8 @@
         }
       ],
       "name": "Frametop",
-      "stars": 479,
-      "downloads": 13712,
+      "stars": 486,
+      "downloads": 14896,
       "package": {
         "tag": "v0.4.3",
         "file": "FrametopInstaller.flatpak",
@@ -320,8 +320,8 @@
         }
       ],
       "name": "FrameHands",
-      "stars": 108,
-      "downloads": 6521,
+      "stars": 109,
+      "downloads": 6767,
       "package": {
         "tag": "v1.2.0",
         "file": "framehands-aarch64.tar.gz",
@@ -388,8 +388,8 @@
     {
       "repo": "wayvr-org/wayvr",
       "name": "WayVR",
-      "stars": 1571,
-      "downloads": 67825,
+      "stars": 1580,
+      "downloads": 69524,
       "package": {
         "tag": "v26.12.0",
         "file": "WayVR-v26.12.0-frame-desktop.AppImage",
@@ -435,7 +435,7 @@
       ],
       "name": "FrameDock",
       "stars": 18,
-      "downloads": 309,
+      "downloads": 361,
       "package": {
         "tag": "v0.1.3",
         "file": "framedock-0.1.3-steamframe-aarch64.tar.gz",
@@ -471,12 +471,12 @@
       "repo": "EncidXVII/WristXR",
       "name": "WristXR",
       "stars": 5,
-      "downloads": 343,
+      "downloads": 388,
       "package": {
-        "tag": "v0.9.3",
-        "file": "WristXR-0.9.3-linux-arm64.tar.gz",
-        "bytes": 7725689,
-        "sha256": "b227c5a78579a14b3b431c82c4e1655a82fe72dbb83d152b1743c6232a5955de",
+        "tag": "v0.9.5",
+        "file": "WristXR-0.9.5-linux-arm64.tar.gz",
+        "bytes": 7763385,
+        "sha256": "7c8f6a8dba1416a74021354e8b42f3fbb0fbe47a56e8e0cd9be201b567aeef89",
         "folder": "WristXR",
         "entry": "install.sh",
         "kind": "script",
@@ -497,7 +497,7 @@
       "repo": "Brobert-in-aus/cuff",
       "name": "Cuff",
       "stars": 20,
-      "downloads": 54,
+      "downloads": 58,
       "detect": [
         ".local/share/cuff/app/install.sh"
       ]
@@ -523,8 +523,8 @@
         }
       ],
       "name": "FrameStudio",
-      "stars": 36,
-      "downloads": 1080,
+      "stars": 37,
+      "downloads": 1337,
       "package": {
         "tag": "v0.3.0",
         "file": "FrameHome-installer.zip",
@@ -557,7 +557,7 @@
       ],
       "name": "SteamVR Home для Frame",
       "stars": 3,
-      "downloads": 56,
+      "downloads": 61,
       "package": {
         "tag": "v0.1.0",
         "file": "SteamVR-Home-Frame-Install.run",
@@ -595,8 +595,8 @@
     {
       "repo": "breferrari/frame-webapps",
       "name": "Frame Web Apps",
-      "stars": 34,
-      "downloads": 72,
+      "stars": 37,
+      "downloads": 75,
       "package": {
         "tag": "v0.2.2",
         "file": "frame-webapps-v0.2.2-steamos-arm64.tar.gz",
@@ -645,8 +645,8 @@
         }
       ],
       "name": "Frame Perf Overlay",
-      "stars": 67,
-      "downloads": 8800,
+      "stars": 68,
+      "downloads": 9031,
       "package": {
         "tag": "v0.4.0",
         "file": "frame-perf-overlay-0.4.0.tar.gz",
@@ -677,8 +677,8 @@
     {
       "repo": "EncidXVII/SweatXR",
       "name": "SweatXR",
-      "stars": 3,
-      "downloads": 437,
+      "stars": 5,
+      "downloads": 455,
       "package": {
         "tag": "v0.8.5",
         "file": "sweatxr-linux-arm64.AppImage",
@@ -937,16 +937,16 @@
         }
       ],
       "name": "Charge Watch",
-      "stars": 14,
+      "stars": 15,
       "downloads": 0,
       "package": {
-        "tag": "849106b469",
-        "file": "ChargeWatch-849106b469.zip",
-        "bytes": 2030041,
-        "sha256": "6252995cef5af78779c7b3c99c7c6410d39dade65c8fbbcdd0fd4293374b4696",
+        "tag": "0ff474814b",
+        "file": "ChargeWatch-0ff474814b.zip",
+        "bytes": 2033759,
+        "sha256": "ea0dc08cb92e0cbfc993515418b9894c30e419833dfa7a24abe43fff398a9dbd",
         "folder": "ChargeWatch",
         "entry": "install.sh",
-        "source": "849106b4692885d82f54c86c88742ce724c95335",
+        "source": "0ff474814bf4c9d562d3d9bcf9e39bfb807fb85c",
         "kind": "script",
         "check": ".config/systemd/user/charge-watch.service",
         "interpreter": "bash",
@@ -966,18 +966,19 @@
     {
       "repo": "kekkodance/frame-rechargeables",
       "name": "Frame Rechargeables",
-      "stars": 32,
-      "downloads": 1044,
+      "stars": 36,
+      "downloads": 1322,
       "detect": [
         ".config/systemd/user/steamvr.service.d/zz-frame-rechargeables.conf",
         ".local/share/frame-rechargeables/uninstall.sh"
-      ]
+      ],
+      "archived": true
     },
     {
       "repo": "royal32/Frame-HEV-Power-Level-SFX",
       "name": "HEV Power Level",
-      "stars": 27,
-      "downloads": 1014,
+      "stars": 28,
+      "downloads": 1042,
       "package": {
         "tag": "v0.1.2",
         "file": "frame-hev-0.1.2-linux-arm64.zip",
@@ -1012,7 +1013,7 @@
       "repo": "KrazenLabs/power-bank-meter",
       "name": "Power Bank Meter",
       "stars": 2,
-      "downloads": 125,
+      "downloads": 131,
       "package": {
         "tag": "v0.2.0",
         "file": "power-bank-meter-0.2.0-aarch64.tar.gz",
@@ -1101,7 +1102,7 @@
       ],
       "name": "Frame Awake",
       "stars": 0,
-      "downloads": 66,
+      "downloads": 67,
       "package": {
         "tag": "v1.1.3",
         "file": "frameawake-aarch64.tar.gz",
@@ -1141,13 +1142,13 @@
         }
       ],
       "name": "Full Keyboard",
-      "stars": 156,
-      "downloads": 13588,
+      "stars": 158,
+      "downloads": 14866,
       "package": {
-        "tag": "0.22.0",
-        "file": "framekeyboard-0.22.0-aarch64.tar.gz",
-        "bytes": 70028354,
-        "sha256": "51150f4bd11b015fca9075c589b7a42f9b858e1847800b6f4bc64181538a5e65",
+        "tag": "0.22.1",
+        "file": "framekeyboard-0.22.1-aarch64.tar.gz",
+        "bytes": 70035364,
+        "sha256": "bfdd8610d194c08e0afe52c5ef5786b7e19af916f5195dc2dfc2a563760da2aa",
         "folder": "FullKeyboard",
         "entry": "install.sh",
         "kind": "script",
@@ -1170,7 +1171,7 @@
       "repo": "hardwaresteam/BetterFrameKeyboard",
       "name": "BetterFrame Keyboard",
       "stars": 77,
-      "downloads": 907,
+      "downloads": 940,
       "package": {
         "tag": "v1.1.3",
         "file": "betterframe-keyboard-1.1.3.zip",
@@ -1212,7 +1213,7 @@
       ],
       "name": "Frame JP Keyboard",
       "stars": 7,
-      "downloads": 5269,
+      "downloads": 5379,
       "package": {
         "tag": "v0.10.1",
         "file": "frame-jp-keyboard-0.10.1.tar.gz",
@@ -1332,8 +1333,8 @@
         }
       ],
       "name": "Frame AUX Shortcuts",
-      "stars": 15,
-      "downloads": 5509,
+      "stars": 16,
+      "downloads": 5706,
       "package": {
         "tag": "v0.5.1",
         "file": "frame-aux-shortcuts-0.5.1.tar.gz",
@@ -1390,19 +1391,19 @@
       ],
       "name": "UTMTFTM",
       "stars": 18,
-      "downloads": 1152,
+      "downloads": 1249,
       "package": {
-        "tag": "v0.6.8",
-        "file": "UTMTFTM-0.6.8-linux-arm64.tar.gz",
-        "bytes": 1907018,
-        "sha256": "8db52e69f0106db164cb2cdb881ea8a89e87319a64f0668d91602967f235f7f3",
+        "tag": "v0.6.10",
+        "file": "UTMTFTM-0.6.10-linux-arm64.tar.gz",
+        "bytes": 1918625,
+        "sha256": "937a8c2f0df7766225e046d9c5c363381ed1ce5269f104c7ab58db28c37d5ea4",
         "folder": "UTMTFTM",
         "entry": "install.sh",
         "kind": "script",
         "args": [
-          "--no-restart"
+          "--update"
         ],
-        "check": ".local/share/UTMTFTM/app",
+        "check": ".local/share/UTMTFTM/app/utmtftm",
         "interpreter": "bash",
         "uninstall": {
           "method": "files",
@@ -1410,7 +1411,8 @@
             ".local/share/UTMTFTM/app",
             ".local/share/applications/utmtftm.desktop"
           ],
-          "services": []
+          "services": [],
+          "driver": ".local/share/UTMTFTM/app/driver"
         }
       }
     },
@@ -1425,8 +1427,8 @@
         }
       ],
       "name": "FrameMover",
-      "stars": 51,
-      "downloads": 1214,
+      "stars": 52,
+      "downloads": 1245,
       "package": {
         "tag": "v1.3.1",
         "file": "FrameMover-installer-aarch64.AppImage",
@@ -1471,7 +1473,7 @@
       ],
       "name": "Recline VR",
       "stars": 29,
-      "downloads": 184,
+      "downloads": 196,
       "package": {
         "tag": "v1.5.0",
         "file": "recline-vr-v1.5.0.zip",
@@ -1666,7 +1668,7 @@
       "repo": "KrazenLabs/base-station-control",
       "name": "Base Station Control",
       "stars": 0,
-      "downloads": 247,
+      "downloads": 272,
       "package": {
         "tag": "v0.4.1",
         "file": "base-station-control-0.4.1-aarch64.tar.gz",
@@ -1707,7 +1709,7 @@
       ],
       "name": "lhctl",
       "stars": 1,
-      "downloads": 107,
+      "downloads": 109,
       "package": {
         "tag": "v0.1.5-build.11",
         "file": "lhctl.flatpak",
@@ -1759,8 +1761,8 @@
         }
       ],
       "name": "FrameEyeOSC",
-      "stars": 170,
-      "downloads": 47294,
+      "stars": 174,
+      "downloads": 47931,
       "package": {
         "tag": "v0.10.4",
         "file": "frameeyeosc-0.10.4-steamframe-aarch64.tar.gz",
@@ -1797,8 +1799,8 @@
     {
       "repo": "Project-Babble/Babble-Frame-Runtime",
       "name": "Babble Frame Runtime",
-      "stars": 99,
-      "downloads": 25063,
+      "stars": 104,
+      "downloads": 25788,
       "package": {
         "tag": "V1.4-Release-2",
         "file": "babble-frame-runtime.linuxarm64.V1.4-Release-2.tar.xz",
@@ -1826,7 +1828,7 @@
       "repo": "finaea/Babble-Frame-Runtime",
       "name": "Babble · сглаживание",
       "stars": 9,
-      "downloads": 411,
+      "downloads": 423,
       "package": {
         "tag": "V1.4-Release-102",
         "file": "babble-frame-runtime.linuxarm64.V1.4-Release-102.tar.xz",
@@ -1868,7 +1870,7 @@
       ],
       "name": "Babble · VIVE",
       "stars": 2,
-      "downloads": 177,
+      "downloads": 183,
       "package": {
         "tag": "V1.3-Release-107",
         "file": "babble-frame-runtime.linuxarm64.V1.3-Release-107.tar.xz",
@@ -1911,8 +1913,8 @@
         }
       ],
       "name": "Frame EyeCal",
-      "stars": 41,
-      "downloads": 954,
+      "stars": 42,
+      "downloads": 1035,
       "package": {
         "tag": "v2.1.0",
         "file": "frame-eyecal.tar.gz",
@@ -1942,7 +1944,7 @@
       ],
       "name": "Frame Eye Camera Feed",
       "stars": 19,
-      "downloads": 1563
+      "downloads": 1583
     },
     {
       "repo": "spyjacob/steam-frame-hand-tracking",
@@ -1965,7 +1967,7 @@
       "repo": "ZzzDevXR/Steam-Frame-Hand-Tracking",
       "name": "Hand Tracking · ZzzDevXR",
       "stars": 18,
-      "downloads": 642
+      "downloads": 655
     },
     {
       "repo": "sframelab/frame-hands",
@@ -1984,7 +1986,7 @@
       ],
       "name": "Finger Correction",
       "stars": 14,
-      "downloads": 535,
+      "downloads": 551,
       "package": {
         "tag": "app-v0.3.1",
         "file": "frame-finger-correction-v0.3.1-arm64.tar.gz",
@@ -2020,7 +2022,7 @@
       ],
       "name": "ROY Finger Smoother",
       "stars": 10,
-      "downloads": 149
+      "downloads": 151
     },
     {
       "repo": "SteffanDonal/SRanipatch",
@@ -2032,7 +2034,7 @@
       ],
       "name": "SRanipatch",
       "stars": 7,
-      "downloads": 397,
+      "downloads": 427,
       "package": {
         "tag": "0.1.0",
         "file": "SRanipatch-Runtime.linux-arm64.tar.gz",
@@ -2070,12 +2072,12 @@
       ],
       "name": "Nice Touch",
       "stars": 6,
-      "downloads": 74,
+      "downloads": 84,
       "package": {
-        "tag": "1.1.3",
+        "tag": "1.2.0",
         "file": "nice-touch-linux-arm64.tar.gz",
-        "bytes": 10368685,
-        "sha256": "80fc52a19b03f4bd436e3ee0c68f2269134a00db3fe74822856df3ccf7c6a68f",
+        "bytes": 13906422,
+        "sha256": "06b3df8ac5df49cb4a1569c462979e1067e8313d5fd820190554f563cab62c2f",
         "folder": "NiceTouch",
         "entry": "steamvr/install.sh",
         "kind": "script",
@@ -2088,13 +2090,17 @@
           "method": "files",
           "paths": [
             ".config/systemd/user/nice-touch.service",
-            ".local/share/nice-touch"
+            ".local/share/nice-touch",
+            ".config/systemd/user/nice-touch-evpr.service",
+            ".local/share/applications/nice-touch.desktop"
           ],
           "services": [
-            "nice-touch.service"
+            "nice-touch.service",
+            "nice-touch-evpr.service"
           ],
           "driver": ".local/share/nice-touch/steamvr/nice_touch"
-        }
+        },
+        "check": ".local/share/nice-touch/build/nice-touch"
       }
     },
     {
@@ -2114,7 +2120,7 @@
       ],
       "name": "JoyConFrame",
       "stars": 3,
-      "downloads": 9
+      "downloads": 10
     },
     {
       "repo": "cympfh/frame-gaze-gestures",
@@ -2153,8 +2159,8 @@
         }
       ],
       "name": "KnockThru",
-      "stars": 43,
-      "downloads": 8254,
+      "stars": 44,
+      "downloads": 8737,
       "package": {
         "tag": "v1.4.1",
         "file": "knockthru-1.4.1-linux-arm64.zip",
@@ -2185,8 +2191,8 @@
         }
       ],
       "name": "Frame Passthrough Shortcuts",
-      "stars": 31,
-      "downloads": 901,
+      "stars": 32,
+      "downloads": 909,
       "package": {
         "tag": "v0.1.1",
         "file": "frame-passthrough-shortcuts-0.1.1-linux-arm64.zip",
@@ -2254,7 +2260,7 @@
       "repo": "ZzzDevXR/Steam-Frame-Camera-Access",
       "name": "Steam Frame Camera Access",
       "stars": 4,
-      "downloads": 509,
+      "downloads": 518,
       "detect": [
         "/etc/systemd/system/frame-camera-access.service"
       ]
@@ -2275,8 +2281,8 @@
         }
       ],
       "name": "HandPeek",
-      "stars": 6,
-      "downloads": 52,
+      "stars": 7,
+      "downloads": 67,
       "detect": [
         ".local/share/handpeek/handpeek",
         ".local/bin/handpeek"
@@ -2293,7 +2299,7 @@
         }
       ],
       "name": "Frame Tint",
-      "stars": 5,
+      "stars": 9,
       "downloads": 0,
       "detect": [
         ".local/bin/frametint-stop"
@@ -2314,7 +2320,7 @@
       "downloads": 4
     },
     {
-      "repo": "philippeschots-cloud/keysight",
+      "repo": "philippeschots-cloud/seemajor",
       "aiAssisted": true,
       "aiSources": [
         {
@@ -2332,12 +2338,14 @@
           "commit": "29bc889afd04f08bffaa1aab29772b91a73fdeec"
         }
       ],
-      "name": "KeySight",
+      "name": "SeeMajor",
       "stars": 8,
       "downloads": 0,
       "detect": [
+        "seemajor/SeeMajor.arm64",
         "keysight/KeySight.arm64"
-      ]
+      ],
+      "previousRepo": "philippeschots-cloud/keysight"
     },
     {
       "repo": "sasaken1102r/frame-mic-tuner",
@@ -2355,7 +2363,7 @@
       ],
       "name": "Frame Mic Tuner",
       "stars": 71,
-      "downloads": 16679,
+      "downloads": 17001,
       "package": {
         "tag": "v0.4.1",
         "file": "frame-mic-tuner-0.4.1.tar.gz",
@@ -2399,7 +2407,7 @@
       ],
       "name": "Frame Yap",
       "stars": 35,
-      "downloads": 917,
+      "downloads": 929,
       "package": {
         "tag": "v0.1.202611032013",
         "file": "frameyap-0.1.202611032013-linux-aarch64.tar.gz",
@@ -2435,7 +2443,7 @@
       "repo": "khvn26/steam-frame-dictation",
       "name": "Steam Frame Dictation",
       "stars": 28,
-      "downloads": 434,
+      "downloads": 438,
       "package": {
         "tag": "v0.1.2",
         "file": "steam-frame-dictation-aarch64-steamos-v0.1.2.tar.gz",
@@ -2565,7 +2573,7 @@
       ],
       "name": "Frame Audio Mixer",
       "stars": 6,
-      "downloads": 251,
+      "downloads": 257,
       "package": {
         "tag": "v2.3.2",
         "file": "frame-audio-mixer-2.3.2.tar.gz",
@@ -2758,13 +2766,13 @@
         }
       ],
       "name": "FramePlayerX",
-      "stars": 194,
-      "downloads": 95974,
+      "stars": 223,
+      "downloads": 105868,
       "package": {
-        "tag": "v0.25.0",
-        "file": "frameplayerx-0.25.0-aarch64.zip",
-        "bytes": 53924216,
-        "sha256": "49ce1c1054e51239ba8b7acf65edae490f56ee023fe4b20e7e163160826f049f",
+        "tag": "v1.0.0",
+        "file": "frameplayerx-1.0.0-aarch64.zip",
+        "bytes": 67534341,
+        "sha256": "c8be197f13db3079796be43ee7e694c2612387400a23e3ca65d259a420a1021c",
         "folder": "FramePlayerX",
         "entry": "frameplayerx.sh",
         "kind": "desktop",
@@ -2795,15 +2803,15 @@
         }
       ],
       "name": "VideoFrameVR",
-      "stars": 75,
-      "downloads": 4045,
+      "stars": 80,
+      "downloads": 4410,
       "package": {
-        "tag": "v1.0.1",
-        "file": "Install-VideoFrameVR-v1.0.1-aarch64.desktop",
-        "bytes": 258946837,
-        "sha256": "c3fd05b92dbcf5f37200d161632bcad9e9c2351bd532cba7b2af1dab48d060c8",
+        "tag": "v1.1.0",
+        "file": "Install-VideoFrameVR-v1.1.0-aarch64.desktop",
+        "bytes": 276362003,
+        "sha256": "fd0a587b180101ddf3c221c05a5f35e131771d83628bbea6fb24743e779f100d",
         "folder": "VideoFrameVRPlayer",
-        "entry": "Install-VideoFrameVR-v1.0.1-aarch64.desktop",
+        "entry": "Install-VideoFrameVR-v1.1.0-aarch64.desktop",
         "kind": "videoframevr",
         "uninstall": {
           "method": "files",
@@ -2813,7 +2821,10 @@
           ],
           "services": []
         },
-        "helperSha256": "6c80ce1c8eff683859101fdc1e5a7f3f05b5e90ec86f20a9fa2afa8d9b723a87"
+        "helperSha256": "037773174e1818f55d65e1f877b8baceedc18dbe235780de865a5ebdd46be980",
+        "previousHelperSha256": [
+          "6c80ce1c8eff683859101fdc1e5a7f3f05b5e90ec86f20a9fa2afa8d9b723a87"
+        ]
       },
       "detect": [
         "Applications/VideoFrameVR/videoframevr.sh",
@@ -2830,7 +2841,7 @@
       ],
       "name": "jellyXR",
       "stars": 16,
-      "downloads": 362,
+      "downloads": 394,
       "package": {
         "tag": "v0.4.0",
         "file": "JellyXR-linux-arm64.AppImage",
@@ -2897,13 +2908,13 @@
         }
       ],
       "name": "Pixel VR Player",
-      "stars": 12,
-      "downloads": 1462,
+      "stars": 15,
+      "downloads": 1520,
       "package": {
-        "tag": "v1.24.0",
-        "file": "pixelvr-linux-arm64-v1.24.0.tar.gz",
-        "bytes": 38691561,
-        "sha256": "a1d501bc0ef387e08ab58b4faa92fe5900f44b599fee23322342ae3451789b3e",
+        "tag": "v1.30.0",
+        "file": "pixelvr-linux-arm64-v1.30.0.tar.gz",
+        "bytes": 64825260,
+        "sha256": "25620dcbfcc7417b0edfc120dd01f9f6117bda9ab81a358d758a3037aff99489",
         "folder": "PixelVR",
         "entry": "install.sh",
         "kind": "script",
@@ -2917,7 +2928,8 @@
           "method": "files",
           "paths": [
             ".local/share/applications/fc-PixelVR.desktop",
-            "PixelVRPlayer"
+            "PixelVRPlayer",
+            "Desktop/Update Pixel VR Player.desktop"
           ],
           "services": []
         }
@@ -2927,7 +2939,7 @@
       "repo": "guix8/framedepth",
       "name": "FrameDepth",
       "stars": 24,
-      "downloads": 495,
+      "downloads": 516,
       "package": {
         "tag": "v0.6.39",
         "file": "framedepth-0.6.39-steamos-arm64.tar.gz",
@@ -2978,7 +2990,7 @@
       ],
       "name": "FramePlayer",
       "stars": 16,
-      "downloads": 22890,
+      "downloads": 23370,
       "package": {
         "tag": "v0.3.0-alpha.22",
         "file": "frameplayer-0.3.0-alpha.22-aarch64.zip",
@@ -3003,7 +3015,7 @@
       "repo": "coah80/frametube",
       "name": "FrameTube",
       "stars": 14,
-      "downloads": 140,
+      "downloads": 142,
       "package": {
         "tag": "v0.1.2",
         "file": "FrameTube-linux-arm64.tar.gz",
@@ -3027,7 +3039,7 @@
       "repo": "sframelab/frame-cinema",
       "name": "Frame Cinema",
       "stars": 12,
-      "downloads": 257,
+      "downloads": 283,
       "package": {
         "tag": "v0.5.21",
         "file": "FrameCinema-0.5.21-installer.sh",
@@ -3111,7 +3123,7 @@
       ],
       "name": "Steam Frame Ambilight",
       "stars": 7,
-      "downloads": 15,
+      "downloads": 16,
       "package": {
         "tag": "v1.0.0",
         "file": "oal-frame-aarch64.tar.gz",
@@ -3139,7 +3151,7 @@
     {
       "repo": "MichaelScottsman/frame-sbs-toggle",
       "name": "Frame SBS Toggle",
-      "stars": 5,
+      "stars": 6,
       "downloads": 0,
       "package": {
         "tag": "4d443aa91e",
@@ -3233,7 +3245,7 @@
       ],
       "name": "VRWatch",
       "stars": 1,
-      "downloads": 15,
+      "downloads": 16,
       "package": {
         "tag": "v0.1.2",
         "file": "VRWatch-0.1.2-Steam-Frame.tar.xz",
@@ -3258,8 +3270,8 @@
     {
       "repo": "WiVRn/WiVRn",
       "name": "WiVRn",
-      "stars": 1958,
-      "downloads": 64349
+      "stars": 1970,
+      "downloads": 65059
     },
     {
       "repo": "simplysanatori/moonlight-xr-steam-frame",
@@ -3305,8 +3317,8 @@
         }
       ],
       "name": "Moonlight XR · ARM64",
-      "stars": 53,
-      "downloads": 2029,
+      "stars": 55,
+      "downloads": 2104,
       "package": {
         "tag": "v1.5.0",
         "file": "moonlight-xr-steam-frame-1.5.0-framedrop-linux-arm64.zip",
@@ -3354,7 +3366,7 @@
       ],
       "name": "Moonlight XR · Lepton",
       "stars": 11,
-      "downloads": 131,
+      "downloads": 132,
       "package": {
         "tag": "v0.4",
         "file": "MoonlightXR-steam-frame-v0.4.apk",
@@ -3373,7 +3385,8 @@
           "services": [],
           "shortcut": "MoonlightXR_Lepton"
         }
-      }
+      },
+      "archived": true
     },
     {
       "repo": "bangfireball/Phonecast_VR",
@@ -3385,7 +3398,7 @@
       ],
       "name": "Phonecast VR",
       "stars": 53,
-      "downloads": 714,
+      "downloads": 722,
       "package": {
         "tag": "v0.9",
         "file": "phonecast-vr-v0.9.0-steam-frame-arm64.tar.gz",
@@ -3420,8 +3433,8 @@
         }
       ],
       "name": "scrcpy4Frame",
-      "stars": 29,
-      "downloads": 475,
+      "stars": 30,
+      "downloads": 481,
       "package": {
         "tag": "v1.0.4",
         "file": "scrcpy4frame-aarch64.flatpak",
@@ -3457,7 +3470,7 @@
       ],
       "name": "FrameCast",
       "stars": 3,
-      "downloads": 37,
+      "downloads": 48,
       "package": {
         "tag": "19d6129513",
         "file": "FrameCast-19d6129513.zip",
@@ -3491,8 +3504,8 @@
         }
       ],
       "name": "Frame Stream",
-      "stars": 14,
-      "downloads": 22
+      "stars": 15,
+      "downloads": 30
     },
     {
       "repo": "Wurby/sideframe",
@@ -3511,7 +3524,7 @@
       ],
       "name": "Sideframe",
       "stars": 9,
-      "downloads": 90,
+      "downloads": 91,
       "package": {
         "tag": "v0.1.1",
         "file": "sideframe-frame-0.1.1-aarch64.tar.gz",
@@ -3550,8 +3563,8 @@
         }
       ],
       "name": "FrameGrab",
-      "stars": 8,
-      "downloads": 45,
+      "stars": 9,
+      "downloads": 48,
       "package": {
         "tag": "v0.2.0",
         "file": "FrameGrab-0.2.0-linux-arm64.tar.gz",
@@ -3596,8 +3609,8 @@
         }
       ],
       "name": "Framecorder",
-      "stars": 69,
-      "downloads": 2216,
+      "stars": 70,
+      "downloads": 2241,
       "package": {
         "tag": "v0.2.1",
         "file": "framecorder-arm64.tar.gz",
@@ -3697,7 +3710,7 @@
       ],
       "name": "SFRecorder",
       "stars": 0,
-      "downloads": 94,
+      "downloads": 97,
       "package": {
         "tag": "949feb2775",
         "file": "SFRecorder-949feb2775.zip",
@@ -3846,7 +3859,7 @@
       ],
       "name": "FrameColor",
       "stars": 23,
-      "downloads": 286,
+      "downloads": 293,
       "package": {
         "tag": "v0.1.0",
         "file": "framecolor-0.1.0-steamframe-aarch64.tar.gz",
@@ -3910,7 +3923,7 @@
       ],
       "name": "BetterFrame XP",
       "stars": 6,
-      "downloads": 41,
+      "downloads": 42,
       "package": {
         "tag": "v0.2.0",
         "file": "betterframe-xp-0.2.0.tar.gz",
@@ -3942,8 +3955,8 @@
     {
       "repo": "SylanaZero/steam-frame-lsfg",
       "name": "LSFG для Frame",
-      "stars": 3,
-      "downloads": 8,
+      "stars": 4,
+      "downloads": 9,
       "package": {
         "tag": "v1.0.0",
         "file": "steam-frame-lsfg-installer.zip",
@@ -4011,8 +4024,8 @@
         }
       ],
       "name": "Frametanium",
-      "stars": 41,
-      "downloads": 611,
+      "stars": 42,
+      "downloads": 640,
       "package": {
         "tag": "v2.3.0",
         "file": "frametanium-steam-frame-arm64.tar.gz",
@@ -4051,7 +4064,7 @@
       ],
       "name": "Frametanium Plus",
       "stars": 3,
-      "downloads": 122,
+      "downloads": 140,
       "package": {
         "tag": "v0.2.0",
         "file": "frametanium-plus-0.2.0-linux-arm64.tar.gz",
@@ -4087,7 +4100,7 @@
       ],
       "name": "Chromium WebXR",
       "stars": 44,
-      "downloads": 412,
+      "downloads": 423,
       "detect": [
         ".local/share/chromium-xr/uninstall.sh"
       ]
@@ -4103,7 +4116,7 @@
       ],
       "name": "Azahar VR",
       "stars": 25,
-      "downloads": 1002,
+      "downloads": 1103,
       "package": {
         "tag": "v1.5.2",
         "file": "azaharframe-1.5.2-framedrop-linux-arm64.zip",
@@ -4140,8 +4153,8 @@
         }
       ],
       "name": "CitraVR",
-      "stars": 29,
-      "downloads": 1352,
+      "stars": 31,
+      "downloads": 1392,
       "package": {
         "tag": "v1.1.1",
         "file": "CitraVR-Frame-Installer-Linux-arm64.tar.gz",
@@ -4181,7 +4194,7 @@
       ],
       "name": "Baiji SteamVR",
       "stars": 31,
-      "downloads": 421,
+      "downloads": 433,
       "package": {
         "tag": "baiji-v0.2-alpha",
         "file": "baiji-v0.2-alpha.tar.bz2",
@@ -4217,7 +4230,7 @@
         }
       ],
       "name": "Android на Steam Frame",
-      "stars": 15,
+      "stars": 16,
       "downloads": 0,
       "detect": [
         ".local/share/waydroid-gapps/bin/wgapps"
@@ -4243,7 +4256,7 @@
       ],
       "name": "BSManager для Frame",
       "stars": 13,
-      "downloads": 631,
+      "downloads": 658,
       "package": {
         "tag": "frame-v1.6.0-experimental-1.45.2",
         "file": "bs-manager-frame-aarch64.tar.gz",
@@ -4279,7 +4292,7 @@
       ],
       "name": "Frame VRC",
       "stars": 10,
-      "downloads": 688,
+      "downloads": 760,
       "package": {
         "tag": "v0.8.1",
         "file": "frame-vrc-0.8.1.tar.gz",
@@ -4462,8 +4475,8 @@
     {
       "repo": "konsti219/frame-shell",
       "name": "Frame Shell",
-      "stars": 68,
-      "downloads": 447,
+      "stars": 75,
+      "downloads": 472,
       "detect": [
         ".local/share/frame-shell/install.sh"
       ]
@@ -4668,7 +4681,7 @@
         "interpreter": "python3"
       },
       "stars": 1,
-      "downloads": 24
+      "downloads": 31
     },
     {
       "repo": "eNotchy/aururaam",
@@ -4697,7 +4710,7 @@
         }
       },
       "stars": 1,
-      "downloads": 12
+      "downloads": 13
     },
     {
       "repo": "owca6666/wifi-congestion-vr",
@@ -4716,10 +4729,10 @@
       ],
       "name": "Wi-Fi Congestion VR",
       "package": {
-        "tag": "v1.14",
+        "tag": "v1.17.1",
         "file": "install-wifi-congestion-vr.sh",
-        "bytes": 145020,
-        "sha256": "cc00728b82eae6761187a242284a75593d85cb191253bda8eb5b70ceb2a9ceff",
+        "bytes": 178516,
+        "sha256": "a91ed5b3385b24eb18d4a8da6a7f87e4fabfd73522e564e9a8e8b513fcf83c0d",
         "folder": "WiFiCongestionVR",
         "entry": "install-wifi-congestion-vr.sh",
         "kind": "wizard",
@@ -4736,8 +4749,8 @@
       "detect": [
         ".local/share/wifi-congestion-vr/server.py"
       ],
-      "stars": 3,
-      "downloads": 11
+      "stars": 4,
+      "downloads": 44
     },
     {
       "repo": "asktoby/steamframe-charge-notify",
@@ -4782,7 +4795,7 @@
       "repo": "nyrda/helium-steam-frame",
       "name": "Helium Frame",
       "package": {
-        "tag": "0.23.4.1-20261222T0132Z",
+        "tag": "0.23.4.1-20261227T0000Z",
         "file": "Install-Helium-Frame.desktop",
         "bytes": 13023,
         "sha256": "5c30211d087450a0cb2bc6a54d9bcaeca554971e2a493518b11f770220a84d74",
@@ -4801,8 +4814,8 @@
       "detect": [
         ".local/share/helium-frame/switch.sh"
       ],
-      "stars": 0,
-      "downloads": 58
+      "stars": 1,
+      "downloads": 108
     },
     {
       "repo": "CyberPhoenix90/steam-frame-itch-launcher",
@@ -4838,7 +4851,7 @@
         }
       },
       "stars": 1,
-      "downloads": 16
+      "downloads": 17
     },
     {
       "repo": "HresTonoseZ/software-vr-frame-fx",
@@ -4882,8 +4895,8 @@
       "detect": [
         ".local/bin/framefx"
       ],
-      "stars": 0,
-      "downloads": 83
+      "stars": 1,
+      "downloads": 86
     },
     {
       "repo": "HresTonoseZ/software-vr-frame-fan",
@@ -4919,7 +4932,7 @@
         "/etc/framefan/framefand.py"
       ],
       "stars": 0,
-      "downloads": 18
+      "downloads": 23
     },
     {
       "repo": "bod09/frame-autopass",
@@ -4956,8 +4969,8 @@
       "detect": [
         ".local/share/frame-autopass/autopass"
       ],
-      "stars": 32,
-      "downloads": 1048
+      "stars": 33,
+      "downloads": 1067
     },
     {
       "repo": "superpaiku/plusmenu-settings",
@@ -5002,7 +5015,7 @@
         ".local/bin/plusmenu-settings"
       ],
       "stars": 1,
-      "downloads": 47
+      "downloads": 48
     },
     {
       "repo": "ALXGtech/FrameGyroSteer",
@@ -5029,7 +5042,7 @@
         ".local/share/FrameGyroSteer/Remove.sh"
       ],
       "stars": 8,
-      "downloads": 72
+      "downloads": 77
     },
     {
       "repo": "Minty245/UmeFrame",
@@ -5056,14 +5069,14 @@
         }
       ],
       "name": "UmeFrame",
-      "stars": 127,
-      "downloads": 2322
+      "stars": 143,
+      "downloads": 2934
     },
     {
       "repo": "kallupx/controller-utils",
       "name": "Controller Utils",
-      "stars": 44,
-      "downloads": 11356
+      "stars": 59,
+      "downloads": 12347
     },
     {
       "repo": "ppeau/vrboot",
@@ -5080,7 +5093,7 @@
         ".local/share/vrboot/bin/vrboot-panel"
       ],
       "stars": 1,
-      "downloads": 19
+      "downloads": 22
     },
     {
       "repo": "ClericC/frame-column-correction",
@@ -5098,19 +5111,21 @@
       ],
       "name": "Frame Column Correction",
       "stars": 2,
-      "downloads": 29
+      "downloads": 30
     },
     {
       "repo": "kekkodance/frame-SLO",
       "name": "Frame SLO",
       "stars": 3,
-      "downloads": 0
+      "downloads": 0,
+      "archived": true
     },
     {
       "repo": "kekkodance/frame-fixDACsleep",
       "name": "Frame DAC Sleep Fix",
       "stars": 1,
-      "downloads": 0
+      "downloads": 0,
+      "archived": true
     },
     {
       "repo": "arealjim/heatlayer",
@@ -5129,10 +5144,11 @@
       "downloads": 0
     },
     {
-      "repo": "purnell-dev/keep-awake-frame",
+      "repo": "branpurn/keep-awake-frame",
       "name": "Keep Awake Frame",
       "stars": 0,
-      "downloads": 0
+      "downloads": 0,
+      "previousRepo": "purnell-dev/keep-awake-frame"
     },
     {
       "repo": "Dri0m/beatframer",
@@ -5156,7 +5172,7 @@
       ],
       "name": "FrameORec",
       "stars": 0,
-      "downloads": 0,
+      "downloads": 24,
       "package": {
         "tag": "v0.3.5",
         "file": "FrameORec-SteamFrame-arm64.pyz",
@@ -5174,6 +5190,369 @@
         },
         "helperSha256": "e801eea2ccbd0c02cd0dbe74a644058c1a044201bd50d0f34de5de1e7ab9b6bb"
       }
+    },
+    {
+      "repo": "kekkodance/cornice",
+      "name": "Cornice",
+      "stars": 15,
+      "downloads": 1110,
+      "package": {
+        "tag": "v0.2.4",
+        "file": "install.sh",
+        "bytes": 49734,
+        "sha256": "55babe72810b331fe6adddfe79fe12d3664b3634d232ecb2f62ea23b6f2f44e0",
+        "folder": "Cornice",
+        "entry": "install.sh",
+        "kind": "wizard",
+        "keep": "Downloads/FrameCommander/Cornice",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/Cornice"
+          ],
+          "services": []
+        },
+        "args": [
+          "--no-restart"
+        ]
+      },
+      "detect": [
+        ".local/share/cornice/uninstall.sh",
+        ".local/bin/cornice",
+        "/etc/systemd/system/corniced.socket"
+      ]
+    },
+    {
+      "repo": "RxVreality/fratio",
+      "name": "Fratio",
+      "stars": 11,
+      "downloads": 120,
+      "package": {
+        "tag": "v0.7.0",
+        "file": "Fratio-0.7.0-linux-arm64.tar.gz",
+        "bytes": 3136581,
+        "sha256": "b63a7fc1d3cab12d7fd00cd61adbc3c642da96d436f93af54afda6bd87abe149",
+        "folder": "Fratio",
+        "entry": "setup.sh",
+        "kind": "script",
+        "interpreter": "sh",
+        "keep": "fratio",
+        "check": "fratio/app/fratio",
+        "helperSha256": "ca36b3165a2c0829f9a7c9803b466f48797339a2f77e3916050d7cac300b1432",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            "fratio",
+            ".local/share/applications/fratio.desktop"
+          ],
+          "services": []
+        }
+      },
+      "aiSources": [
+        {
+          "source": "readme",
+          "tool": "Claude"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "421bee5a3ceda71c955e65fb177ab79825f8804d"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "fcf3a59c1e3f04f3c5dab6296dbdfd2555102c7e"
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "repo": "SolacianAllie/SplinterFrame",
+      "name": "SplinterFrame",
+      "stars": 2,
+      "downloads": 0,
+      "package": {
+        "tag": "7509d242be",
+        "file": "SplinterFrame-7509d242be.zip",
+        "bytes": 284101,
+        "sha256": "f17c9440dc77f836fe15f5b1f3c9da40d96cc69ef6cc843fa266c99d6649e734",
+        "folder": "SplinterFrame",
+        "entry": "install.sh",
+        "kind": "wizard",
+        "source": "7509d242bec868da6778c5da106c9e1dc9ce2a6f",
+        "keep": "Downloads/FrameCommander/SplinterFrame",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/SplinterFrame"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/frame-nightvision",
+        ".local/lib/frame-nightvision-app/frame-nightvision-panel"
+      ],
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "repo": "alexandresanchograca/steam-frame-comfort",
+      "name": "Frame Comfort",
+      "stars": 5,
+      "downloads": 62,
+      "package": {
+        "tag": "v0.2.0",
+        "file": "frame-comfort-0.2.0-linux-aarch64.tar.gz",
+        "bytes": 2204663,
+        "sha256": "d04fe14c002add73fa9b3f5acad82d7b6fba631bb9b6d6a2add943491ce4ff7d",
+        "folder": "FrameComfort",
+        "entry": "frame-comfortctl",
+        "kind": "script",
+        "args": [
+          "install",
+          "--build",
+          "."
+        ],
+        "check": ".local/share/vrw-comfort/vrw-comfort",
+        "helperSha256": "cfda6b2d7c38801d7a0f42abc78d3f3ffba968f398d7a85e920bfe6e52dadfda",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            ".local/share/vrw-comfort",
+            ".config/systemd/user/vrw-comfort.service",
+            ".local/share/applications/vrw-comfort.desktop"
+          ],
+          "services": [
+            "vrw-comfort.service"
+          ]
+        }
+      },
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "a83a036703bcd1371d8db698b94be6a1becf5906"
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "repo": "Mass1milian0/FrameSync",
+      "name": "FrameSync",
+      "stars": 1,
+      "downloads": 0,
+      "detect": [
+        ".config/systemd/user/framesync.service",
+        ".local/share/framesync/uninstall.sh"
+      ],
+      "aiSources": [
+        {
+          "source": "readme"
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "repo": "C0ldbloodthe0ry/frame-usb-link",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.5",
+          "commit": "2fa3c5520ddaf198cfb1f6f131c539bd47454a1b"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "9558bac92829cbf7c049212c7f7cb6cb5ddbfd72"
+        }
+      ],
+      "name": "Frame USB Link",
+      "stars": 0,
+      "downloads": 42,
+      "package": {
+        "tag": "v1.1.2",
+        "file": "frame-usb-link-1.1.2.tar.gz",
+        "bytes": 55841,
+        "sha256": "6df69d12d99507ec5824d34bbc12ed6b59d78ddffaee74cb97fc7606d52c2c02",
+        "folder": "FrameUSBLink",
+        "entry": "frame/install.sh",
+        "kind": "wizard",
+        "interpreter": "bash",
+        "keep": "Downloads/FrameCommander/FrameUSBLink",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameUSBLink"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/bin/frame-usb-link"
+      ]
+    },
+    {
+      "repo": "Ultraman287/3t",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "ddb3569d36789ea8512b75bd97757b7723b17302"
+        }
+      ],
+      "name": "3T",
+      "stars": 0,
+      "downloads": 9,
+      "package": {
+        "tag": "v0.1.0",
+        "file": "3t-0.1.0-linux-arm64.tar.xz",
+        "bytes": 30861220,
+        "sha256": "ebda8023184f8d276f1586b66789c213b0bba5ba74386c0aef9f6ab8b66940d2",
+        "folder": "ThreeT",
+        "entry": "install.sh",
+        "kind": "script",
+        "interpreter": "bash",
+        "check": "3t/current/threet",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            "3t/versions",
+            "3t/current",
+            "3t/run.sh",
+            "3t/install.sh",
+            "3t/steam",
+            ".local/share/applications/3t.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "khmyznikov/steamframe-super-resolution",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "GitHub Copilot",
+          "commit": "5bd21fa9d2daddf0a8acadf48ce044a3b357db66"
+        }
+      ],
+      "name": "Steam Frame Super Resolution",
+      "stars": 10,
+      "downloads": 71,
+      "package": {
+        "tag": "v0.0.3",
+        "file": "steamframe-super-resolution-v0.0.3-linux-arm64.tar.gz",
+        "bytes": 783251,
+        "sha256": "7d8aeea06a2cf02ffa99271617ea95213b5668f46f33553c91b82e895de63f86",
+        "folder": "SteamFrameSRL",
+        "entry": "install.sh",
+        "kind": "wizard",
+        "interpreter": "bash",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/SteamFrameSRL"
+          ],
+          "services": []
+        },
+        "keep": "Downloads/FrameCommander/SteamFrameSRL"
+      },
+      "detect": [
+        ".local/share/sf-vr-hud/bin/sf_vr_hud",
+        ".config/systemd/user/sf-vr-hud.service"
+      ]
+    },
+    {
+      "repo": "pconda83-personal/framecast-go",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "readme"
+        },
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "6a038f959de5fb605c5ce29058d7cd64a8ed51eb"
+        }
+      ],
+      "name": "Framecast Go",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "6a038f959d",
+        "file": "FramecastGo-6a038f959d.zip",
+        "bytes": 45573332,
+        "sha256": "fa155332735282a825afe9b9ce8f372b1d67b4c7920925f7164805e18cf0c1c6",
+        "folder": "FramecastGo",
+        "entry": "headset/framecast-go.sh",
+        "source": "6a038f959de5fb605c5ce29058d7cd64a8ed51eb",
+        "kind": "script",
+        "interpreter": "bash",
+        "check": "framecast-go/framecast-go.sh",
+        "uninstall": {
+          "method": "files",
+          "paths": [
+            "framecast-go",
+            ".local/share/applications/framecast-go-open.desktop"
+          ],
+          "services": []
+        }
+      }
+    },
+    {
+      "repo": "IxxyXR/frame-unity",
+      "name": "Unity Editor for Steam Frame",
+      "stars": 0,
+      "downloads": 0,
+      "package": {
+        "tag": "d3d24735c9",
+        "file": "FrameUnity-d3d24735c9.zip",
+        "bytes": 36531,
+        "sha256": "9c1dfe09bb31e4dcdb343f6d59f814a7f40a1e355d3fd7db8462e6158d4f9cd0",
+        "folder": "FrameUnity",
+        "entry": "install.sh",
+        "source": "d3d24735c9e14c7e27787e995fcee815ebba54cb",
+        "kind": "wizard",
+        "interpreter": "bash",
+        "keep": "Downloads/FrameCommander/FrameUnity",
+        "uninstall": {
+          "method": "wizard",
+          "paths": [
+            "Downloads/FrameCommander/FrameUnity"
+          ],
+          "services": []
+        }
+      },
+      "detect": [
+        ".local/share/frame-unity/app/app.py"
+      ]
+    },
+    {
+      "repo": "fr34kyn01535/pianoframe-camera-service",
+      "aiAssisted": true,
+      "aiSources": [
+        {
+          "source": "coauthor",
+          "tool": "Claude Opus 5.6",
+          "commit": "ab31ab08cab45a549e51ac64572567d26156076d"
+        }
+      ],
+      "name": "PianoFrame Camera Service",
+      "stars": 0,
+      "downloads": 0,
+      "detect": [
+        ".local/share/pianoframe-camera-service/pianoframe-camera-service"
+      ]
     }
   ]
 }

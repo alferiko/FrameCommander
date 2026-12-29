@@ -751,14 +751,14 @@
     "ru": {
       "name": "Frame Rechargeables",
       "category": "Питание",
-      "summary": "Корректирует оценку заряда контроллеров с аккумуляторами Ni-MH типа AA.",
-      "manual": "Установщик загружает отдельные файлы и подключает библиотеку к процессу SteamVR. Нужна проверка установленной версии SteamVR и предыдущих изменений."
+      "summary": "Корректирует оценку заряда контроллеров с аккумуляторами Ni-MH типа AA. Разработка продолжена в Cornice.",
+      "manual": "Для новых установок откройте Cornice и включите Rechargeables. Перед переходом проверьте настройки старой версии по инструкции автора."
     },
     "en": {
       "name": "Frame Rechargeables",
       "category": "Power",
-      "summary": "Adjusts controller charge estimates for rechargeable Ni-MH AA batteries.",
-      "manual": "The installer downloads separate files and loads a library into SteamVR. Check your SteamVR version and previous changes."
+      "summary": "Adjusts controller charge estimates for rechargeable Ni-MH AA batteries. Development continues in Cornice.",
+      "manual": "For a new installation, open Cornice and enable Rechargeables. If you already use the standalone version, check the author’s migration notes first."
     }
   },
   "royal32/Frame-HEV-Power-Level-SFX": {
@@ -1787,18 +1787,18 @@
       "manual": "The CockpitPortal wizard runs on Windows and configures capture and the headset shader patch."
     }
   },
-  "philippeschots-cloud/keysight": {
+  "philippeschots-cloud/seemajor": {
     "ru": {
-      "name": "KeySight",
+      "name": "SeeMajor",
       "category": "Смешанная реальность",
-      "summary": "Подсказки для игры на настоящем фортепиано в смешанной реальности.",
-      "manual": "Требуется экспорт проекта в KeySight.arm64 и перенос подготовленных ресурсов. Готовой ARM64-сборки в релизах нет."
+      "summary": "Подсказки для игры на фортепиано в смешанной реальности. Прежнее название — KeySight.",
+      "manual": "Соберите SeeMajor.arm64 в Godot с шаблоном экспорта Linux ARM64. Скопируйте файл в ~/seemajor/ и разрешите его запуск. Готовой ARM64-сборки в релизах нет."
     },
     "en": {
-      "name": "KeySight",
+      "name": "SeeMajor",
       "category": "Mixed reality",
-      "summary": "Mixed reality guidance for playing a real piano.",
-      "manual": "Export the project as KeySight.arm64 and transfer the prepared assets. No ARM64 binaries in releases."
+      "summary": "Mixed reality piano lessons on a real keyboard. Formerly KeySight.",
+      "manual": "Export SeeMajor.arm64 in Godot with the Linux ARM64 template. Copy it to ~/seemajor/ and make it executable. The author does not provide ARM64 binaries yet."
     }
   },
   "sasaken1102r/frame-mic-tuner": {
@@ -3725,28 +3725,28 @@
     "ru": {
       "name": "Frame SLO",
       "category": "Система",
-      "summary": "Настройка совместной работы Wi-Fi и адаптера Valve на радиомодуле WCN7850.",
-      "manual": "Меняет системные настройки сети. Проверьте совместимость и способ отката до установки. Соединение может прерваться."
+      "summary": "Настройка совместной работы Wi-Fi и адаптера Valve на радиомодуле WCN7850. Разработка продолжена в Cornice.",
+      "manual": "Для новых установок откройте Cornice и включите Single-Link Operation. Перед переходом проверьте настройки старой версии по инструкции автора."
     },
     "en": {
       "name": "Frame SLO",
       "category": "System",
-      "summary": "Configures Wi-Fi and the Valve adapter on the shared WCN7850 radio.",
-      "manual": "Changes system network settings. Check compatibility and rollback instructions first. The connection may drop."
+      "summary": "Configures Wi-Fi and the Valve adapter on the shared WCN7850 radio. Development continues in Cornice.",
+      "manual": "For a new installation, open Cornice and enable Single-Link Operation. If you already use the standalone version, check the author’s migration notes first."
     }
   },
   "kekkodance/frame-fixDACsleep": {
     "ru": {
       "name": "Frame DAC Sleep Fix",
       "category": "Звук и речь",
-      "summary": "Временное решение проблемы сна при использовании внешнего ЦАП USB-C.",
-      "manual": "Сверьте версию ядра и SteamOS с описанием автора. Для исправленной прошивки обходной путь может быть не нужен."
+      "summary": "Временное решение проблемы сна при использовании внешнего ЦАП USB-C. Разработка продолжена в Cornice.",
+      "manual": "Для новых установок откройте Cornice и включите Fix DAC Sleep. Перед переходом проверьте настройки старой версии по инструкции автора."
     },
     "en": {
       "name": "Frame DAC Sleep Fix",
       "category": "Audio and voice",
-      "summary": "Workaround for sleep issues with external USB-C audio converters.",
-      "manual": "Check your kernel and SteamOS version against the author’s notes. Updated firmware may not need this workaround."
+      "summary": "Workaround for sleep issues with external USB-C audio converters. Development continues in Cornice.",
+      "manual": "For a new installation, open Cornice and enable Fix DAC Sleep. If you already use the standalone version, check the author’s migration notes first."
     }
   },
   "arealjim/heatlayer": {
@@ -3763,7 +3763,7 @@
       "manual": "Requires a separate thermal camera and manual alignment following the project guide."
     }
   },
-  "purnell-dev/keep-awake-frame": {
+  "branpurn/keep-awake-frame": {
     "ru": {
       "name": "Keep Awake Frame",
       "category": "Питание",
@@ -3819,6 +3819,222 @@
         "note": "If the panel is missing, start SteamVR, run `~/.local/share/FrameORec/frameorec --autostart on` in the terminal and restart SteamVR. Before removal, run `~/.local/share/FrameORec/frameorec --autostart off` and restart SteamVR."
       },
       "notice": "Stop recording and leave SteamVR running. The FrameORec installer enables overlay autostart and update checks. Restart SteamVR yourself after installation."
+    }
+  },
+  "kekkodance/cornice": {
+    "ru": {
+      "name": "Cornice",
+      "category": "Система",
+      "summary": "Добавляет в настройки SteamOS раздел Cornice для управления модификациями питания, сети, звука, камер и интерфейса.",
+      "notice": "Мастер запросит sudo на гарнитуре и установит системную службу. Переносит Frame Rechargeables, Frame SLO, Frame DAC Sleep Fix и Frame PassTrue. После установки откройте «Настройки» → Cornice. Для удаления запустите ~/.local/share/cornice/uninstall.sh в Konsole."
+    },
+    "en": {
+      "name": "Cornice",
+      "category": "System",
+      "summary": "Manage power, network, audio, camera and interface tweaks from a Cornice section in SteamOS Settings.",
+      "notice": "The wizard requests sudo on the headset, installs a system service and migrates Frame Rechargeables, Frame SLO, Frame DAC Sleep Fix and Frame PassTrue. Open Settings → Cornice after installation. To remove it, run ~/.local/share/cornice/uninstall.sh in Konsole."
+    }
+  },
+  "RxVreality/fratio": {
+    "ru": {
+      "name": "Fratio",
+      "category": "Графика",
+      "summary": "Настройка пропорций экрана для каждой плоской игры в театре SteamVR. Доступны форматы 16:10, 21:9 и 32:9.",
+      "notice": "Закройте игры и оставьте SteamVR включённым. Установщик регистрирует панель с автозапуском. Выбор формата в Fratio может изменять файлы игры и параметры запуска.",
+      "guide": {
+        "steps": [
+          "В меню SteamVR откройте «+» → Fratio. Переключатель «Start with SteamVR» управляет автозапуском.",
+          "Выберите игру и формат экрана, затем запустите игру. Чтобы вернуть исходные настройки одной игры, выберите 16:9.",
+          "Перед удалением закройте игры и выключите Fratio переключателем справа вверху. Дождитесь восстановления настроек всех игр."
+        ],
+        "note": "Установка сохраняет файлы игр без изменений. Для некоторых форматов Fratio предлагает загрузить дополнительные исправления. Обновляйте модуль на вкладке Fratio."
+      }
+    },
+    "en": {
+      "name": "Fratio",
+      "category": "Graphics",
+      "summary": "Choose a 16:10, 21:9 or 32:9 theater screen for each flat game in SteamVR.",
+      "notice": "Close games and keep SteamVR running. The installer registers a dashboard tab with autostart. Choosing a format in Fratio may change game files and launch options.",
+      "guide": {
+        "steps": [
+          "Open + → Fratio in SteamVR. Use Start with SteamVR to control autostart.",
+          "Choose a game and an aspect ratio, then launch it. Select 16:9 to restore a single game.",
+          "Before removing Fratio, close games and turn it off using the upper right switch. Wait until it has restored every game."
+        ],
+        "note": "Installation leaves games untouched. Some aspect ratios require extra fixes downloaded by Fratio. Update it from the Fratio tab."
+      }
+    }
+  },
+  "SolacianAllie/SplinterFrame": {
+    "ru": {
+      "name": "SplinterFrame",
+      "category": "Смешанная реальность",
+      "summary": "Управление ночным видением в Room View, ИК-подсветкой и изображениями с боковых камер в SteamVR.",
+      "notice": "Мастер собирает модуль на гарнитуре. Нужны GCC, G++, Make, pkg-config, FreeType, zlib и OpenVR. Меняет загрузку SteamVR через LD_PRELOAD. Перезапустите SteamVR вручную после установки. Перед удалением папки мастера запустите в ней bash uninstall.sh --keep-config."
+    },
+    "en": {
+      "name": "SplinterFrame",
+      "category": "Mixed reality",
+      "summary": "Control Room View night vision, infrared illumination and side-camera mirrors in SteamVR.",
+      "notice": "The wizard builds on the headset and requires GCC, G++, Make, pkg-config, FreeType, zlib and OpenVR. Alters SteamVR startup via LD_PRELOAD. Restart SteamVR manually after setup. Run bash uninstall.sh --keep-config in the wizard folder before removing it."
+    }
+  },
+  "alexandresanchograca/steam-frame-comfort": {
+    "ru": {
+      "name": "Frame Comfort",
+      "category": "Графика",
+      "summary": "Во время движения показывает по краям поля зрения неподвижный снимок сцены. Работает в локальных играх и при трансляции.",
+      "notice": "Устанавливает пользовательскую службу и ярлык Frame Comfort. При первом запуске запросит перезапуск SteamVR для подключения слоя Vulkan. Это прервёт трансляцию.",
+      "guide": {
+        "steps": [
+          "До запуска игры или трансляции откройте Frame Comfort через «+» в SteamVR. Для добавления в библиотеку выберите ярлык Frame Comfort в меню приложений рабочего стола и нажмите «Добавить в Steam».",
+          "Если появится запрос, нажмите «Restart SteamVR» и подтвердите перезапуск. Затем откройте Frame Comfort снова.",
+          "Выберите режим, стик и размер видимой области. Нажмите «Quit Comfort» перед удалением."
+        ],
+        "note": "После удаления перезапустите SteamVR самостоятельно, чтобы выгрузить активный слой. Настройки остаются в ~/.config/vrw-comfort/."
+      }
+    },
+    "en": {
+      "name": "Frame Comfort",
+      "category": "Graphics",
+      "summary": "Show a still image around the edge of your view while moving in local and streamed games.",
+      "notice": "Installs a user service and a Frame Comfort launcher. The first launch may request a SteamVR restart to load a Vulkan layer. Restarting ends active streams.",
+      "guide": {
+        "steps": [
+          "Before starting a game or stream, open Frame Comfort via + in SteamVR. To add it to your library, right-click Frame Comfort in the desktop app menu and select Add to Steam.",
+          "If prompted, choose Restart SteamVR and confirm the restart. Open Frame Comfort again afterwards.",
+          "Select a mode, stick and opening size. Choose Quit Comfort before removal."
+        ],
+        "note": "Restart SteamVR manually after removal to unload the active layer. Preferences stay in ~/.config/vrw-comfort/."
+      }
+    }
+  },
+  "Mass1milian0/FrameSync": {
+    "ru": {
+      "name": "FrameSync",
+      "category": "Рабочий стол",
+      "summary": "Двусторонняя синхронизация текста из буфера обмена Windows и Steam Frame.",
+      "manual": "Установите Python 3.11+ на обоих устройствах и настройте OpenSSH. Проверьте зависимости в README. Запустите windows\\install.ps1 с параметром -Target на ПК. Сценарий связывает оба устройства, создаёт секретный токен и настраивает автозапуск. Удалять нужно с обеих сторон. Используйте только на доверенных устройствах."
+    },
+    "en": {
+      "name": "FrameSync",
+      "category": "Desktop",
+      "summary": "Sync clipboard text both ways between Windows and Steam Frame.",
+      "manual": "Set up Python 3.11+ on both devices and configure OpenSSH. Check dependencies in the README. Run windows\\install.ps1 with -Target on the PC. This pairs both devices, creates a secret token and enables autostart. Uninstall on both devices. Only use on trusted devices."
+    }
+  },
+  "C0ldbloodthe0ry/frame-usb-link": {
+    "ru": {
+      "name": "Frame USB Link",
+      "category": "Система",
+      "summary": "Включает и отключает сеть по USB-C между гарнитурой и Steam Deck или ПК с Linux. Поддерживает передачу файлов и SSH.",
+      "notice": "Включите режим разработчика. Откройте FrameCommander.desktop в ~/Downloads/FrameCommander/FrameUSBLink. Мастер запросит пароль для установки системного помощника и правила sudo. Настройте ПК отдельно по инструкции автора. Для удаления из этой папки выполните bash frame/install.sh --uninstall."
+    },
+    "en": {
+      "name": "Frame USB Link",
+      "category": "System",
+      "summary": "Switch the USB-C network between your headset and a Steam Deck or Linux PC on and off for SSH and file transfers.",
+      "notice": "Enable Developer Mode. Open FrameCommander.desktop in ~/Downloads/FrameCommander/FrameUSBLink. The wizard asks for a password to install a system helper and a sudo rule. Follow the author’s host setup separately. To remove the module, run bash frame/install.sh --uninstall in this folder."
+    }
+  },
+  "Ultraman287/3t": {
+    "ru": {
+      "name": "3T",
+      "category": "Приложения",
+      "summary": "Неофициальный клиент T3 Code с выбором диалогов взглядом и курком контроллера.",
+      "notice": "Добавит 3T в меню приложений SteamOS. По умолчанию доступно только чтение. Нужен компьютер с T3 Code в той же сети.",
+      "guide": {
+        "steps": [
+          "В меню приложений SteamOS нажмите правой кнопкой на 3T и выберите «Добавить в Steam». Откройте 3T.",
+          "На ПК выполните t3 pair. В гарнитуре выберите Pair a machine → Scan the code.",
+          "Посмотрите на QR-код, проверьте адрес ПК и нажмите Pair."
+        ],
+        "note": "После удаления 3T завершите сеанс в T3 Code → Settings → Clients. Добавленный вручную ярлык Steam и данные сеанса сохраняются."
+      }
+    },
+    "en": {
+      "name": "3T",
+      "category": "Apps",
+      "summary": "Unofficial T3 Code client. Look at a conversation and pull the trigger to open it.",
+      "notice": "Adds 3T to the SteamOS application menu in read-only mode. Requires T3 Code on a computer on the same network.",
+      "guide": {
+        "steps": [
+          "Right-click 3T in the SteamOS application menu, choose Add to Steam, then launch 3T.",
+          "Run t3 pair on your computer. In 3T, select Pair a machine → Scan the code.",
+          "Look at the QR code, verify the computer address and choose Pair."
+        ],
+        "note": "After removal, revoke the session in T3 Code → Settings → Clients. Session data and manually added Steam shortcuts remain."
+      }
+    }
+  },
+  "khmyznikov/steamframe-super-resolution": {
+    "ru": {
+      "name": "Steam Frame Super Resolution",
+      "category": "Графика",
+      "summary": "Экспериментальная панель SteamVR для масштабирования изображения и настройки профилей локальных VR-игр.",
+      "notice": "Закройте игры и запустите FrameCommander.desktop в ~/Downloads/FrameCommander/SteamFrameSRL. Мастер установит графические слои и службу Upscaler. Чтобы вернуть исходные настройки игр и удалить SRL, откройте Uninstall SRL в меню приложений SteamOS. Commander удаляет только файлы мастера."
+    },
+    "en": {
+      "name": "Steam Frame Super Resolution",
+      "category": "Graphics",
+      "summary": "Experimental SteamVR dashboard for upscaling and tuning local VR game profiles.",
+      "notice": "Close games and open FrameCommander.desktop in ~/Downloads/FrameCommander/SteamFrameSRL. Setup installs graphics layers and the Upscaler service. To restore game settings and remove SRL, choose Uninstall SRL in the SteamOS application menu. Commander removes only the setup files."
+    }
+  },
+  "pconda83-personal/framecast-go": {
+    "ru": {
+      "name": "Framecast Go",
+      "category": "Мультимедиа",
+      "summary": "Просмотр VR-видео с сайтов в гарнитуре без ПК через отдельный профиль Chromium.",
+      "notice": "Требуется Chromium 157 или новее из Discover. Расширение получает доступ к веб-страницам и отладке в отдельном профиле.",
+      "guide": {
+        "steps": [
+          "В меню приложений SteamOS нажмите правой кнопкой на Framecast Go и выберите «Добавить в Steam».",
+          "Откройте Framecast Go из библиотеки и выберите видео на поддерживаемом сайте."
+        ],
+        "note": "При удалении сохраняются Chromium, данные профиля браузера и добавленный вручную ярлык в Steam."
+      }
+    },
+    "en": {
+      "name": "Framecast Go",
+      "category": "Media",
+      "summary": "Watch VR videos from websites directly on the headset using a separate Chromium profile.",
+      "notice": "Requires Chromium 157 or newer from Discover. The extension gets webpage and debugger access in a separate profile.",
+      "guide": {
+        "steps": [
+          "Right-click Framecast Go in the SteamOS application menu and choose Add to Steam.",
+          "Open Framecast Go from your library and pick a video from a supported website."
+        ],
+        "note": "Removing the module keeps Chromium, browser profile data and the Steam shortcut you added."
+      }
+    }
+  },
+  "IxxyXR/frame-unity": {
+    "ru": {
+      "name": "Unity Editor for Steam Frame",
+      "category": "Приложения",
+      "summary": "Экспериментальный мастер установки Linux-версии Unity Editor на гарнитуру через FEX и Vulkan.",
+      "notice": "В Steam установите FEX и Steam Linux Runtime 3 (sniper). Запустите FrameCommander.desktop в ~/Downloads/FrameCommander/FrameUnity. Для загрузки редактора нужно около 20 ГиБ и лицензия Unity. Для удаления выберите Uninstall в настройках редактора."
+    },
+    "en": {
+      "name": "Unity Editor for Steam Frame",
+      "category": "Apps",
+      "summary": "Experimental setup wizard for running the Linux Unity Editor on the headset via FEX and Vulkan.",
+      "notice": "Install FEX and Steam Linux Runtime 3 (sniper) in Steam. Open FrameCommander.desktop in ~/Downloads/FrameCommander/FrameUnity. Downloading the Editor requires about 20 GiB and a Unity license. Use Uninstall in Unity Editor Setup to remove it."
+    }
+  },
+  "fr34kyn01535/pianoframe-camera-service": {
+    "ru": {
+      "name": "PianoFrame Camera Service",
+      "category": "Трекинг",
+      "summary": "Дополнение PianoFrame для автоматического поиска клавиш пианино с помощью камер трекинга.",
+      "manual": "Требуются права администратора и доступ к камерам. После установки другие приложения тоже смогут запросить изображение. Проверьте разделы установки и удаления в README автора."
+    },
+    "en": {
+      "name": "PianoFrame Camera Service",
+      "category": "Tracking",
+      "summary": "Optional PianoFrame add-on that locates piano keys using the tracking cameras.",
+      "manual": "Requires administrator privileges and camera access. Other applications can also request images after installation. Review the installation and removal instructions in the author’s README."
     }
   }
 }

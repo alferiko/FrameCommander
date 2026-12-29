@@ -150,26 +150,35 @@ internal sealed partial class Session : IDisposable
 
     // Only Base64 tokens follow the fixed interpreter expression for embedded scripts.
     static string Encode(string data) => Convert.ToBase64String(Encoding.UTF8.GetBytes(data));
+    static string CompressScript(string source)
+    {
+        using var buffer=new MemoryStream();
+        using(var z=new ZLibStream(buffer,CompressionLevel.SmallestSize,true))z.Write(Encoding.UTF8.GetBytes(source));
+        return Convert.ToBase64String(buffer.ToArray());
+    }
+
+    // Only the embedded worker is compiled. It reads the request and helpers from line two.
+    const string CommunityCommand = "python3 -I -u -c 'import sys,base64,zlib;exec(compile(zlib.decompress(base64.b64decode(sys.stdin.readline())),\"fcc\",\"exec\"))'";
+    static readonly Lazy<string> CommunityWorker = new(() =>
+        CompressScript(Resources.Read("community_inventory.py")+"\n"+Resources.Read("community.py")));
+
     static string Python(string file, params string[] args)
     {
         var source=Resources.Read(file);
         if(file is "input.py" or "screen.py") source=Resources.Read("display_targets.py")+"\n"+source;
         if(file=="monitor.py") source=Resources.Read("wifi.py")+"\n"+source;
-        if(file is "community.py" or "fp_install.py" or "screen.py" or "quest_shortcut.py" or "monitor.py" or "companion.py"){
+        if(file is "fp_install.py" or "screen.py" or "quest_shortcut.py" or "monitor.py" or "companion.py"){
             // The SSH exec request must fit one SSH.NET packet, including the inventory and helpers.
             if(file=="quest_shortcut.py"){
                 source="SHORTCUT_SOURCES="+JsonSerializer.Serialize(args.Select(Encode))+"\nimport sys\nsys.argv[1:]=SHORTCUT_SOURCES\n"+source;
                 args=[];
             }else if(file is not ("monitor.py" or "companion.py")) source=file=="screen.py"?"MIRROR_SOURCE="+JsonSerializer.Serialize(Resources.Read("mirror.py"))+"\n"+
                     Resources.Read("iris.py")+"\n"+source:
-                file=="community.py"?Resources.Read("community_inventory.py")+"\n"+source:
                 "ASSET_SOURCE="+JsonSerializer.Serialize(Resources.Read("fp_assets.py"))+"\n"+
                 "DEVKIT_SOURCES="+JsonSerializer.Serialize(new[]{Resources.Read("devkit.py"),
                     Resources.Read("devkit_utils.py"),Resources.Read("steam-client-create-shortcut")})+"\n"+source;
-            using var buffer=new MemoryStream();
-            using(var z=new ZLibStream(buffer,CompressionLevel.SmallestSize,true))z.Write(Encoding.UTF8.GetBytes(source));
             return "python3 -I -u -c 'import sys,base64,zlib;exec(compile(zlib.decompress(base64.b64decode(sys.argv.pop(1))),\"fcc\",\"exec\"))' " +
-                Convert.ToBase64String(buffer.ToArray())+" "+string.Join(" ",args.Select(Encode));
+                CompressScript(source)+" "+string.Join(" ",args.Select(Encode));
         }
         return "python3 -I -u -c 'import sys,base64;exec(compile(base64.b64decode(sys.argv.pop(1)),\"fcc\",\"exec\"))' " +
             string.Join(" ", new[] { source }.Concat(args).Select(Encode));
@@ -223,15 +232,15 @@ internal sealed partial class Session : IDisposable
     public JsonElement Utility(object request,string module="utilities.py",int timeout=40,params string[] helpers)
     {
         string payload=JsonSerializer.Serialize(request);
-        // SSH exec must fit one packet. Stream the growing catalog and removal helpers separately.
+        // SSH exec must fit one packet. Stream both the module worker and its arguments.
         bool streamArgs=module=="community.py";
         if(payload.Length>(streamArgs?524288:60000))throw new IOException(L10n.T("native.requestTooLarge"));
         string[] args=[payload, .. helpers.Select(Resources.Read)];
-        using var cmd=ssh.CreateCommand(streamArgs?Python(module):Python(module,args));
+        using var cmd=ssh.CreateCommand(streamArgs?CommunityCommand:Python(module,args));
         cmd.CommandTimeout=TimeSpan.FromSeconds(timeout);
         string result;
         if(streamArgs){
-            var input=Encoding.ASCII.GetBytes(string.Join(" ",args.Select(Encode)));
+            var input=Encoding.ASCII.GetBytes(CommunityWorker.Value+"\n"+string.Join(" ",args.Select(Encode)));
             ExecuteWithInput(cmd,input,timeout).GetAwaiter().GetResult();
             result=cmd.Result;
         }else result=cmd.Execute();

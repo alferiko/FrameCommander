@@ -177,7 +177,7 @@ def preflight(home, pkg, replacing=False):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", pkg["folder"]):
         raise ValueError("Недопустимое имя модуля.")
     kind = pkg["kind"]
-    if kind in ("flatpak", "wizard-flatpak") and not shutil.which("flatpak"):
+    if (kind in ("flatpak", "wizard-flatpak") or pkg["folder"] == "FramecastGo") and not shutil.which("flatpak"):
         raise ValueError("Не найден Flatpak.")
     if kind == "plugin" and not within(home, "framey/framey.py").is_file():
         raise ValueError("Сначала установите Framey. Для плагинов нужен ~/framey/framey.py.")
@@ -185,6 +185,8 @@ def preflight(home, pkg, replacing=False):
         for tool in ("cmake", "ninja", "c++"):
             if not shutil.which(tool):
                 raise ValueError("Для сборки на гарнитуре требуется " + tool + ".")
+    if pkg["folder"] == "ThreeT" and os.path.lexists(home / "t3xr"):
+        raise ValueError("Найдена другая установка. Нажмите «Проверить гарнитуру».")
     if pkg["folder"] == "Frametanium" and any((home / path).exists() for path in
             ("devkit-game/Port_Manager", ".config/systemd/user/frame-port-manager.service")):
         raise ValueError("Обнаружен Port Manager. Используйте инструкцию по переходу на новую версию.")
@@ -275,6 +277,63 @@ def command(pkg, root, upload):
         str(entry), *(tokens.get(arg, arg) for arg in pkg.get("args") or [])]
 
 
+def install_three_t(home, root, title, pkg):
+    # Stage only the pinned package files. Never adopt or run a legacy t3xr
+    # installation, read old credentials, or change another app's Steam shortcut.
+    version = pkg["tag"].removeprefix("v")
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}", version) or (root / "VERSION").read_text().strip() != version:
+        raise ValueError("3T: неверная версия пакета.")
+    if os.path.lexists(home / "t3xr"):
+        raise ValueError("Найдена другая установка. Нажмите «Проверить гарнитуру».")
+    app = within(home, "3t")
+    app.mkdir(mode=0o700, exist_ok=True)
+    for name in ("threet", "core/node", "core/run", "steam/tools/run.sh", "install.sh"):
+        within(root, name).chmod(0o755)
+    versions = within(app, "versions")
+    versions.mkdir(mode=0o700)
+    release = move_new(root, versions / version)
+    (app / "current").symlink_to("versions/" + version)
+    shutil.copytree(release / "steam", app / "steam")
+    for name in ("steam/tools/run.sh", "install.sh"):
+        with (release / name).open("rb") as src, (app / Path(name).name).open("xb") as dst:
+            shutil.copyfileobj(src, dst)
+        (app / Path(name).name).chmod(0o755)
+    launcher(within(home, ".local/share/applications/3t.desktop"), title,
+             [str(app / "run.sh"), "-f", "live"], app, False)
+
+
+def install_framecast_go(home, root, title, pkg):
+    # Recreate the release layout from the pinned GitHub source without npm,
+    # network updates or the upstream installer's name-based Steam shortcut sweep.
+    info = subprocess.run(["flatpak", "info", "org.chromium.Chromium"], stdin=subprocess.DEVNULL,
+                          capture_output=True, text=True, timeout=15, env=environment() | {"LC_ALL": "C"})
+    match = re.search(r"(?m)^\s*Version:\s*(\d+)", info.stdout)
+    if info.returncode or not match or int(match[1]) < 157:
+        raise ValueError("Framecast Go: Chromium 157+ (Discover)")
+    stage = root / "player"
+    stage.mkdir(mode=0o700)
+    for name in ("framecast-go.sh", "while-in-vr.sh", "close.sh", "update.sh", "steam.py",
+                 "openvr.py", "buttons.py", "safe-area.py", "allow-room.py",
+                 "framecast-go.vrmanifest", "start.html", "vrpreferences.json"):
+        shutil.copy2(root / "headset" / name, stage / name)
+    shutil.copytree(root / "art/steam", stage / "steam")
+    ext = stage / "extension"
+    shutil.copytree(root / "extension", ext, ignore=shutil.ignore_patterns("speed", "speed.html", "speed.js"))
+    shutil.copy2(ext / "shared/logo.svg", stage / "logo.svg")
+    manifest = ext / "manifest.json"
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    worker = "background-" + pkg["source"][:10] + ".js"
+    (ext / "background.js").rename(ext / worker)
+    data["background"]["service_worker"] = worker
+    data["version"] += "." + str(int(pkg["source"][:4], 16))
+    manifest.write_text(json.dumps(data), encoding="utf-8")
+    (stage / "framecast-go.sh").chmod(0o755)
+    put_text(stage / "open", '#!/bin/bash\nexec "$HOME/framecast-go/framecast-go.sh"\n', True)
+    app = move_new(stage, within(home, "framecast-go"))
+    launcher(within(home, ".local/share/applications/framecast-go-open.desktop"), title,
+             [str(app / "open")], app, False)
+
+
 def deploy(pkg, title, root, home, upload):
     kind = pkg["kind"]
     if kind in ("wizard", "desktop") and pkg.get("file", "").endswith(".desktop"):
@@ -296,6 +355,11 @@ def deploy(pkg, title, root, home, upload):
         run(["flatpak", "install", "--user", "--noninteractive", "-y", *flags, "--bundle", str(bundle)], root)
         run(["flatpak", "info", "--user", app], root)
         return ("Откройте мастер в меню приложений гарнитуры. " if kind == "wizard-flatpak" else "Flatpak · ") + app
+    if pkg["folder"] == "Fratio":
+        # Match install-frame.sh. No running game may depend on the old theater settings.
+        if subprocess.run(["pgrep", "-f", "[S]teamLaunch AppId="], stdout=subprocess.DEVNULL,
+                          stderr=subprocess.DEVNULL, timeout=5).returncode != 1:
+            raise ValueError("Закройте игры перед установкой Fratio.")
     if pkg.get("build") == "cmake":
         run(["cmake", "-S", ".", "-B", "build", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release"], root)
         run(["cmake", "--build", "build", "-j2"], root)
@@ -337,8 +401,15 @@ def deploy(pkg, title, root, home, upload):
             args = command(pkg, root, upload)
         launcher(start, title, args, root, kind == "terminal")
         return "В меню приложений гарнитуры · " + title
+    elif kind == "script" and pkg["folder"] == "ThreeT":
+        install_three_t(home, root, title, pkg)
+    elif kind == "script" and pkg["folder"] == "FramecastGo":
+        install_framecast_go(home, root, title, pkg)
     elif kind == "script":
-        options = {"FrameWork": {"FRAMEWORK_COOLING": "skip"},
+        # Register Fratio without setup.sh closing processes by name. The user opens it from +.
+        options = {"Fratio": {"FRATIO_PREBUILT": "1", "FRATIO_UPDATE": "1"},
+                   "FrameComfort": {"XDG_DATA_HOME": str(home / ".local/share")},
+                   "FrameWork": {"FRAMEWORK_COOLING": "skip"},
                    "AzaharFrame": {"AZAHARFRAME_SKIP_STEAM": "1"}}
         argv = command(pkg, root, upload)
         if shutil.which("setpriv"):
@@ -1119,6 +1190,8 @@ def close_player(home, request, app):
 
 def player_helper(home, pkg, upload=None):
     """Use only the pinned helper, never the desktop Exec line or an unverified local program."""
+    trusted = {pkg["helperSha256"]}
+    # Old receipts and installed copies can still manage Steam shortcuts. New uploads need the current pin.
     if upload is not None:
         blocks = []
         for line in upload:
@@ -1128,15 +1201,16 @@ def player_helper(home, pkg, upload=None):
                 blocks.append(base64.b64decode(line[2:]))
         data = b"".join(blocks)
     else:
+        trusted.update(pkg.get("previousHelperSha256") or [])
         # Keep the Steam integration working even when the player's updater replaces helper.pyz.
         rec = receipt(home, pkg)
         cached = read_record(rec).get("steamHelper") if rec.exists() else None
         data = base64.b64decode(cached, validate=True) if cached else b""
-        if hashlib.sha256(data).hexdigest() != pkg["helperSha256"]:
+        if hashlib.sha256(data).hexdigest() not in trusted:
             helper = within(home, "Applications/VideoFrameVR/helper.pyz")
             with helper.open("rb") as stream:
                 data = stream.read(1024 * 1024)
-    if not data or hashlib.sha256(data).hexdigest() != pkg["helperSha256"]:
+    if not data or hashlib.sha256(data).hexdigest() not in trusted:
         raise ValueError("Не удалось проверить помощник VideoFrameVR. Обновите Frame Commander.")
     return data
 
@@ -1239,7 +1313,44 @@ def uninstall_recorder(home, pkg):
     return "Удаление завершено."
 
 
+def prepare_overlay_removal(home, pkg, state):
+    # The manifests can outlive the installed files. Never execute an external
+    # installation, or restart SteamVR to unload a layer on the user's behalf.
+    if state["source"] != "managed":
+        raise ValueError("Удалите модуль по инструкции автора.")
+    if pkg["folder"] == "Fratio":
+        app = within(home, "fratio/app")
+        settings = within(home, "fratio/app/data/settings.json")
+        if settings.exists() or within(home, "fratio/app/data/state").exists():
+            try:
+                restored = json.loads(settings.read_text("utf-8")).get("master") is False
+            except (OSError, ValueError, AttributeError):
+                restored = False
+            if not restored:
+                raise ValueError("Выключите Fratio переключателем справа вверху, чтобы восстановить настройки игр.")
+        binary = within(home, "fratio/app/fratio")
+        if not matches(binary, pkg["helperSha256"]):
+            raise ValueError("Версия Fratio изменилась. Удалите модуль по инструкции автора.")
+        run([str(binary), "--uninstall"], app)
+    else:
+        # Comfort creates this file only on first launch, after the install receipt.
+        dropin = within(home, ".config/systemd/user/steamvr.service.d/99-vrw-comfort-source.conf")
+        if dropin.exists():
+            expected = b"[Service]\nEnvironmentFile=%h/.local/share/vrw-comfort/source.env\n"
+            helper = within(home, ".local/share/vrw-comfort/frame-comfortctl")
+            if not matches(helper, pkg["helperSha256"]) or not matches(dropin, hashlib.sha256(expected).hexdigest()):
+                raise ValueError("Изменилась конфигурация Frame Comfort. Удалите модуль по инструкции автора.")
+            trash_item(home, dropin, dropin)
+            run(["systemctl", "--user", "daemon-reload"], home)
+
+
 def uninstall_detected(home, pkg, state, request=None):
+    if pkg["folder"] in ("Fratio", "FrameComfort"):
+        prepare_overlay_removal(home, pkg, state)
+    if pkg["folder"] in ("Fratio", "FramecastGo") and state["source"] == "managed":
+        # These apps create files inside the application folder at runtime.
+        # Move the installation to Trash so that reinstall works and user edits can be recovered.
+        return change_files(home, pkg, state)
     if pkg["kind"] == "frameorec":
         return uninstall_recorder(home, pkg)
     if pkg["kind"] == "videoframevr":
