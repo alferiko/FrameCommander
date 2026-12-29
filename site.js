@@ -49,10 +49,11 @@ select(0)
 features.forEach((button,i)=>button.onclick=()=>select(i))
 for(const btn of all('[data-step]'))btn.onclick=()=>select(index+Number(btn.dataset.step))
 $('#zoom').onclick=()=>{viewer.dataset.single='';viewer.showModal();select(index)}
-$('#moduleZoom').onclick=()=>{
+for(const button of all('#moduleZoom, #companionZoom'))button.onclick=()=>{
+  const shot=button.querySelector('img')
   viewer.dataset.single='yes'
-  $('#large').src=$('#moduleImage').src
-  $('#large').alt=$('#moduleImage').alt
+  $('#large').src=shot.src
+  $('#large').alt=shot.alt
   viewer.showModal()
 }
 $('#closeViewer').onclick=()=>viewer.close()

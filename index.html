@@ -7,13 +7,13 @@
   <title>Frame Commander — Steam Frame Manager for Windows and Linux</title>
   <meta name="application-name" content="Frame Commander">
   <meta name="author" content="alferiko">
-  <meta name="description" content="Explore 171 Steam Frame modules, install games from your Meta Quest library, transfer files and stream headset video on Windows and Linux.">
+  <meta name="description" content="Explore 171 Steam Frame modules, install Meta Quest games from your PC, and check FPS or record video from your wrist in SteamVR.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Frame Commander">
   <meta property="og:url" content="https://alferiko.github.io/FrameCommander/">
   <meta property="og:title" content="Frame Commander — Steam Frame Manager for Windows and Linux">
-  <meta property="og:description" content="Explore 171 Steam Frame modules, install games from your Meta Quest library, transfer files and stream headset video on Windows and Linux.">
+  <meta property="og:description" content="Explore 171 Steam Frame modules, install Meta Quest games from your PC, and check FPS or record video from your wrist in SteamVR.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:image" content="https://alferiko.github.io/FrameCommander/assets/about.png?v=hc3">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Frame Commander artwork featuring a headcrab wearing a Steam Frame headset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Frame Commander — Steam Frame Manager for Windows and Linux">
-  <meta name="twitter:description" content="Explore 171 Steam Frame modules, install games from your Meta Quest library, transfer files and stream headset video on Windows and Linux.">
+  <meta name="twitter:description" content="Explore 171 Steam Frame modules, install Meta Quest games from your PC, and check FPS or record video from your wrist in SteamVR.">
   <meta name="twitter:image" content="https://alferiko.github.io/FrameCommander/assets/about.png?v=hc3">
   <meta name="twitter:image:alt" content="Frame Commander artwork featuring a headcrab wearing a Steam Frame headset">
   <link rel="canonical" href="https://alferiko.github.io/FrameCommander/">
@@ -38,7 +38,7 @@
     "name": "Frame Commander",
     "alternateName": "FrameCommander",
     "url": "https://alferiko.github.io/FrameCommander/",
-    "description": "Explore 171 Steam Frame modules, install games from your Meta Quest library, transfer files and stream headset video on Windows and Linux.",
+    "description": "Explore 171 Steam Frame modules, install Meta Quest games from your PC, and check FPS or record video from your wrist in SteamVR.",
     "image": "https://alferiko.github.io/FrameCommander/assets/about.png?v=hc3",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": [
@@ -57,7 +57,7 @@
     "sameAs": "https://github.com/alferiko/FrameCommander",
     "downloadUrl": "https://alferiko.github.io/FrameCommander/#download",
     "releaseNotes": "https://github.com/alferiko/FrameCommander/releases/latest",
-    "softwareVersion": "0.6.7",
+    "softwareVersion": "0.6.8",
     "offers": {
       "@type": "Offer",
       "price": 0,
@@ -75,6 +75,7 @@
       "Install compatible games from your Meta Quest library on Steam Frame",
       "Search 171 Steam Frame community projects",
       "Two-click installation for 94 modules",
+      "SteamVR companion with wrist metrics and video capture",
       "SFTP file transfers",
       "Headset monitoring",
       "Streaming with audio"
@@ -97,8 +98,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/frame.ico?v=gear">
   <link rel="apple-touch-icon" href="assets/app-icon.png?v=gear">
-  <link rel="stylesheet" href="site.css?v=quest3">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=companion068">
+  <script defer src="site.js?v=companion068"></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -137,11 +138,11 @@
       <img src="assets/commander.gif?v=hc3" alt="" width="1516" height="1037" fetchpriority="high">
     </picture>
     <div class="wrap intro">
-      <a class="version" data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><i></i><span>Latest release</span><b data-version>v0.6.7</b><svg><use href="#next"/></svg></a>
+      <a class="version" data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><i></i><span>Latest release</span><b data-version>v0.6.8</b><svg><use href="#next"/></svg></a>
       <h1>Frame <br><span>Commander</span></h1>
-      <p>Manage Steam Frame from your desktop. Install games from your <a href="#quest">Meta Quest library</a>, move files and monitor your headset.</p>
+      <p>Install games from your <a href="#quest">Meta Quest library</a>, move files and manage Steam Frame from your PC or <a href="#companion">inside VR</a>.</p>
       <div class="ctas">
-        <a class="primary" id="primary" data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-Setup-x64.exe"><svg><use href="#windows"/></svg><span>Download for Windows</span></a>
+        <a class="primary" id="primary" data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Setup-x64.exe"><svg><use href="#windows"/></svg><span>Download for Windows</span></a>
         <a class="secondary" href="#download"><span>All downloads</span><svg><use href="#arrow"/></svg></a>
       </div>
       <a class="watchTour" id="watchTour" href="assets/frame-commander-en.mp4" aria-haspopup="dialog" aria-controls="tour">
@@ -160,6 +161,32 @@
       <a class="guide" href="modules/"><span>Search all 171 modules</span> <svg><use href="#arrow"/></svg></a>
     </div>
     <button type="button" class="shot" id="moduleZoom" aria-label="Enlarge module catalog screenshot"><img src="assets/modules-en.png" alt="Steam Frame community modules with Install buttons and GitHub star counts" width="1513" height="1045" id="moduleImage"><span><svg><use href="#expand"/></svg></span></button>
+  </section>
+  <section class="wrap companion" id="companion" aria-labelledby="companion-title">
+    <div class="kicker">SteamVR companion · EN / RU / DE</div>
+    <div class="line"><h2 id="companion-title">Frame Commander in VR</h2><span></span></div>
+    <p>Choose <strong>Install</strong> when you connect your headset to Commander on Windows or Linux. Then open <strong>Steam → Frame Commander</strong> in VR.</p>
+    <div class="companionBody">
+      <button type="button" class="shot" id="companionZoom" aria-label="Enlarge companion settings screenshot"><img src="assets/companion-en.png" alt="SteamVR companion settings and a preview of the right wrist panel with sample readings" loading="lazy" width="960" height="640"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+      <div class="companionTools">
+        <div>
+          <h3><svg aria-hidden="true"><use href="#pulse"/></svg>Wrist panel and recording</h3>
+          <p>Check game FPS, load and temperatures on your right wrist. Enable Wrist recording to capture MP4 video and toggle your mic as you play. No PC required.</p>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#pad"/></svg>Modules in VR</h3>
+          <p>Search by name, author or description. Install and remove supported modules directly on the headset. Downloads need an internet connection.</p>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#folder"/></svg>Connected to Windows</h3>
+          <p>Transfer files in either direction from VR. During a PC VR game, check your frame rate and see stream latency on your wrist when SteamVR reports it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="companionNote">
+      <p>The companion updates automatically when you reconnect. Updates wait for recordings, file transfers and module installations to finish.</p>
+      <a class="guide" href="https://github.com/alferiko/FrameCommander/blob/main/.github/README.md#steam-frame-companion">Set up the companion <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
   </section>
   <section class="wrap quest" id="quest" aria-labelledby="quest-title">
     <div class="questCopy">
@@ -191,14 +218,14 @@
   </section>
   <section id="download">
     <div class="wrap">
-      <div class="line"><h2>Download</h2><span></span><a data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><b data-version>v0.6.7</b> <svg><use href="#arrow"/></svg></a></div>
+      <div class="line"><h2>Download</h2><span></span><a data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><b data-version>v0.6.8</b> <svg><use href="#arrow"/></svg></a></div>
       <div class="builds">
-        <a data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-Setup-x64.exe"><span><b>Windows installer</b> <em>Recommended</em><small>Checks dependencies and offers to install them.</small></span><code>EXE</code><svg><use href="#downloadIcon"/></svg></a>
-        <a data-file="portable" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-Portable-win-x64.zip"><span><b>Windows Portable</b><small>Includes .NET 8. Requires WebView2.</small></span><code>ZIP</code><svg><use href="#downloadIcon"/></svg></a>
-        <a data-file="compact" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-win-x64.zip"><span><b>Windows compact</b><small>Requires .NET Desktop 8, ASP.NET Core 8 and WebView2.</small></span><code>ZIP</code><svg><use href="#downloadIcon"/></svg></a>
-        <a data-file="linux" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/FrameCommander-0.6.7-linux-x64-preview.tar.gz"><span><b>Linux x86-64</b> <em class="preview">Preview</em><small>Includes .NET. Requires GTK 3 and WebKitGTK 4.1.</small></span><code>TAR.GZ</code><svg><use href="#downloadIcon"/></svg></a>
+        <a data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Setup-x64.exe"><span><b>Windows installer</b> <em>Recommended</em><small>Checks dependencies and offers to install them.</small></span><code>EXE</code><svg><use href="#downloadIcon"/></svg></a>
+        <a data-file="portable" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Portable-win-x64.zip"><span><b>Windows Portable</b><small>Includes .NET 8. Requires WebView2.</small></span><code>ZIP</code><svg><use href="#downloadIcon"/></svg></a>
+        <a data-file="compact" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-win-x64.zip"><span><b>Windows compact</b><small>Requires .NET Desktop 8, ASP.NET Core 8 and WebView2.</small></span><code>ZIP</code><svg><use href="#downloadIcon"/></svg></a>
+        <a data-file="linux" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-linux-x64-preview.tar.gz"><span><b>Linux x86-64</b> <em class="preview">Preview</em><small>Includes .NET. Requires GTK 3 and WebKitGTK 4.1.</small></span><code>TAR.GZ</code><svg><use href="#downloadIcon"/></svg></a>
       </div>
-      <div class="more"><a data-file="sums" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.7/SHA256SUMS.txt">SHA-256 checksums</a><a href="https://github.com/alferiko/FrameCommander/blob/main/BUILD.md">Build from source</a></div>
+      <div class="more"><a data-file="sums" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/SHA256SUMS.txt">SHA-256 checksums</a><a href="https://github.com/alferiko/FrameCommander/blob/main/BUILD.md">Build from source</a></div>
     </div>
   </section>
   <section id="start" class="wrap">
