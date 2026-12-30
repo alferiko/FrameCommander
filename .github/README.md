@@ -39,7 +39,7 @@ Choose **Install** when you first connect the headset, or install later from Com
 ![Companion settings with a preview of the right wrist panel and sample readings](./screenshots/companion-en.png)
 
 - **Record without a PC.** In companion settings, enable **Wrist panel** and **Wrist recording**. Videos default to `~/Videos/FrameCommanderRecords/FCVID_…mp4` on your headset.
-- **Manage modules in VR.** Search 94 installable modules by name, author or description. Review the requirements and confirm the installation. Downloads need internet access. To remove a module, close it and open **Modules → Installed**.
+- **Manage modules in VR.** Search the [catalog](#community-modules) by name, author or description. The headset lists modules that support automatic installation. Review the requirements and confirm the installation. Downloads need internet access. To remove a module, close it and open **Modules → Installed**.
 - **Connect Commander for Windows.** Transfer files in either direction from VR and see PC metrics during a PC VR game. Commander shares `Downloads/steam_frame` by default. Choose a different folder on the PC or turn off **PC metrics and file sharing** in Commander settings.
 
 Windows and Linux Preview can both install the companion. Headset metrics, recording and module management work with the PC disconnected. **Commander updates the companion automatically when you reconnect.** Updates wait for recordings, file transfers and module installations to finish.
@@ -72,6 +72,12 @@ A short setup guide opens when installation finishes. Select **How to enable** t
 [![Steam Frame module catalog with Install buttons, GitHub stars and downloads](./screenshots/modules-en.png)](./screenshots/modules-en.png)
 
 Sort by stars or downloads and check the author’s repository. Hover over the AI icons on a module card to see the tools used. The [AI filter](https://alferiko.github.io/FrameCommander/modules/?ai=used) includes README disclosures and commit author and co-author credits.
+
+### Catalog updates
+
+Commander checks GitHub at startup and verifies the catalog’s digital signature before applying an update. It syncs the catalog with the companion when your headset is connected. New listings and setup guides can arrive between app releases. Your installed modules stay unchanged.
+
+In **Modules**, click the catalog date to see what changed and check the sync status. The date uses UTC. A second release on the same day gets **(2)**. Choose **Restore catalog** with the previous date to roll back and pause automatic catalog updates. Select **Resume updates** in the same window when you’re ready.
 
 ## First connection
 

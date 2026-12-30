@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - catalog/community.json
+      - catalog/channel.json
       - Modules/community.json
       - .github/catalog/announced.json
       - .github/catalog/sync.py

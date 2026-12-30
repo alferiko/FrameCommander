@@ -1,10 +1,13 @@
 """Build the English and Russian module listings. Only reviewed Git data is input."""
 import argparse
+import base64
 import hashlib
 import json
 import re
 import subprocess
+import tempfile
 from collections import Counter
+from datetime import datetime
 from html import escape
 from pathlib import Path
 
@@ -26,8 +29,8 @@ def checked_repo(name):
     return name.lower()
 
 
-def catalog(raw):
-    entries = json.loads(raw)['items']
+def catalog(data):
+    entries = data['items']
     result = {checked_repo(item['repo']): item for item in entries}
     if not entries or len(entries) != len(result):
         raise ValueError('Empty catalog or duplicate repository')
@@ -66,14 +69,61 @@ def check_ai(row):
             raise ValueError(f'Invalid AI attribution commit for {repo}')
 
 
+def signed_catalog(tag, baseline):
+    # The latest release defines the trust anchor and the installer protocol.
+    # An unshipped key or engine in main must not promote preview entries.
+    channel = ROOT / 'catalog/channel.json'
+    if tuple(map(int, tag[1:].split('.'))) < (0, 6, 9) or not channel.is_file():
+        return None
+
+    def tagged(path):
+        return subprocess.check_output(['git', 'show', f'refs/tags/{tag}:{path}'],
+                                       cwd=ROOT, stderr=subprocess.DEVNULL)
+
+    try:
+        if channel.is_symlink() or not 0 < channel.stat().st_size <= 4 << 20:
+            raise ValueError('invalid channel size or path')
+        engine = re.search(rb'^\s*internal const int CatalogEngine = ([0-9]+);', tagged('CommunityFeed.cs'), re.M)
+        if not engine:
+            raise ValueError('unknown installer protocol')
+        packet = json.loads(channel.read_bytes())
+        if set(packet) != {'payload', 'signature'}:
+            raise ValueError('invalid envelope')
+        data = base64.b64decode(packet['payload'], validate=True)
+        with tempfile.TemporaryDirectory() as directory:
+            key, signature = Path(directory) / 'key.pem', Path(directory) / 'signature'
+            key.write_bytes(tagged('catalog/signing.pub'))
+            signature.write_bytes(base64.b64decode(packet['signature'], validate=True))
+            subprocess.run(['openssl', 'dgst', '-sha256', '-verify', str(key), '-signature', str(signature)],
+                           input=data, capture_output=True, check=True, timeout=15)
+        body = json.loads(data)
+        revision = body['revision']
+        published = body['published']
+        if (type(body['schema']) is not int or body['schema'] != 1
+                or type(body['engine']) is not int or body['engine'] != int(engine[1])
+                or type(revision) is not int or not 1000010101 <= revision <= 9999123199
+                or type(body['catalog']['revision']) is not int or body['catalog']['revision'] != revision
+                or revision <= baseline or revision % 100 == 0
+                or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,7})?(?:Z|\+00:00)', published)):
+            raise ValueError('incompatible catalog or revision')
+        day = datetime.fromisoformat(published.replace('Z', '+00:00'))
+        if revision // 100 != day.year * 10000 + day.month * 100 + day.day:
+            raise ValueError('catalog date mismatch')
+        return catalog(body['catalog'])
+    except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, RecursionError):
+        print(f'No compatible verified module update for {tag}. Using the bundled catalog.')
+        return None
+
+
 def load_data(tag):
     if not re.fullmatch('v' + VERSION, tag):
         raise ValueError('Expected a stable vX.Y.Z release')
     # Never run code from the release tag. Only read its bundled catalog.
-    release = catalog(subprocess.check_output(
+    bundled = json.loads(subprocess.check_output(
         ['git', 'show', f'refs/tags/{tag}:catalog/community.json'], cwd=ROOT))
     raw = (ROOT / 'catalog/community.json').read_bytes().replace(b'\r\n', b'\n')
-    current = catalog(raw)
+    release = signed_catalog(tag, bundled.get('revision', 0)) or catalog(bundled)
+    current = catalog(json.loads(raw))
     translations = json.loads((ROOT / 'Modules/community.json').read_text('utf-8'))
     # The website announced some projects before their recipes shipped. Retire
     # these rows when they enter main so a later removal cannot bring them back.

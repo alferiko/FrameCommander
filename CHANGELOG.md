@@ -1,5 +1,21 @@
 # Изменения
 
+## 0.6.9
+
+### Что нового
+
+- База модулей теперь обновляется отдельно от Commander и компаньона. При запуске Commander проверяет обновления на GitHub, сверяет цифровую подпись базы и синхронизирует её с подключённой гарнитурой. Если нет сети, доступна последняя проверенная база.
+- В разделе **Модули** нажмите на дату базы, чтобы посмотреть изменения и статус синхронизации. Дата выпуска указана по UTC. У второго выпуска за день рядом с датой появится **(2)**.
+- Можно вернуть предыдущую базу. После отката автоматическое обновление базы приостанавливается, пока вы не нажмёте **Возобновить обновления**. Установленные модули остаются без изменений.
+- В [каталоге](https://alferiko.github.io/FrameCommander/ru/modules/) теперь **182 проекта**, из них **98** можно установить в два клика на ПК или прямо в VR. Добавили 11 проектов и обновили данные 10 пакетов. Автоустановка доступна для Fratio, Frame Comfort, 3T и Framecast Go.
+
+### What's new
+
+- The module catalog now updates independently of Commander and its companion. At startup, Commander checks GitHub, verifies the catalog’s digital signature and syncs it to the connected headset. The last verified catalog stays available offline.
+- In **Modules**, click the catalog date to see what changed and check the sync status. Catalog dates use UTC. A second release on the same day gets **(2)**.
+- Restore the previous catalog to pause automatic catalog updates until you select **Resume updates**. Installed modules stay unchanged.
+- The [catalog](https://alferiko.github.io/FrameCommander/modules/) now lists **182 projects**. Install **98** in two clicks on your PC or directly in VR. We added 11 projects and updated 10 package entries. Fratio, Frame Comfort, 3T and Framecast Go now support automatic installation.
+
 ## 0.6.8
 
 ### Что нового
