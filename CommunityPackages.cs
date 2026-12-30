@@ -126,7 +126,7 @@ internal sealed partial class CommunityCatalog
         }
     }
 
-    // Send only definitions from the executable. The statistics cache cannot add a path or a command.
+    // Send only definitions from the verified snapshot. The statistics cache cannot add a path or a command.
     string[] Siblings(PackageInfo? pin) => pin?.Uninstall?.Driver is not string driver ? [] :
         bundled.Values.Where(m=>m.Package?.Uninstall?.Driver==driver && m.Package.Folder!=pin.Folder)
             .Select(m=>m.Package!.Folder).ToArray();

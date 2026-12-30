@@ -13,6 +13,7 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../catalog/signing.pub" LogicalName="catalog.signing.pub" />
     <Compile Include="../*.cs" Exclude="../ValveRadio.cs;../ValveTelemetry.cs" />
     <PackageReference Include="SSH.NET" Version="2026.0.1" />
     <PackageReference Include="YamlDotNet" Version="18.1.2" />

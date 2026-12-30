@@ -31,6 +31,7 @@ internal sealed partial class MainForm
         if (installed && op == "companionInstall" && preferences.CompanionDeclined)
             preferences = DisplayPreferences.SetCompanionDeclined(customRoot, profile, false);
         BindLink(installed && !preferences.CompanionDeclined ? device : null);
+        OnCompanionState(device,state,installed && !preferences.CompanionDeclined);
         bool Flag(string name) => state.TryGetProperty(name, out var value) && value.GetBoolean();
         return new {
             key, installed, linkStatus,

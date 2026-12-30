@@ -403,6 +403,8 @@ internal sealed partial class MainForm
                 }
                 return null;
             case "catalogue":return await Task.Run(DeviceTools.Catalog);
+            case "moduleFeedCheck" or "moduleFeedStatus" or "moduleFeedRollback" or "moduleFeedResume":
+                return await ModuleFeed(op,a);
             case "community":return await Task.Run(()=>community.View());
             case "communityUpdate":return await Task.Run(()=>community.Update(S("repo")));
             case "androidReports":return DeviceTools.AndroidReports(customRoot,a);
@@ -481,7 +483,8 @@ internal sealed partial class MainForm
                     home=resumed?.Home,layout=resumed==null?null:DisplayPreferences.Read(customRoot,resumed.Device),
                     sample=resumed==null?null:latestSample,
                     mediaProgress=resumed==null?null:utilities?.CurrentMediaProgress,
-                    checkUpdates=customRoot==null };
+                    checkModuleUpdates=customRoot==null,
+                    checkUpdates=customRoot==null && !CommunityCatalog.LocalFeedMode };
             case "matchGames": profiles.MatchGames=B("enabled"); return null;
             case "steamLink":
 #if LINUX_DESKTOP
@@ -863,9 +866,14 @@ internal sealed partial class MainForm
                 finally { removingGame = false; }
             }
             if (op == "steamInstall") { await Task.Run(() => device.RequestSteamGame(S("appId"))); return null; }
-            if(op=="communityInstalled")return await Task.Run(()=>community.Installed(device));
+            if(op=="communityInstalled"){
+                using var snapshot=community.BeginModuleOperation(null);
+                return await Task.Run(()=>community.Installed(device));
+            }
             if(op is "communityInstall" or "communityUninstall" or "communityUpgrade" or "communityRepairSteam"){
                 if(!B("confirmed"))throw new IOException(L10n.T("native.confirmModuleAction"));
+                using var snapshot=community.BeginModuleOperation(
+                    a.TryGetProperty("revision",out var rev) && rev.TryGetInt64(out long version)?version:-1);
                 job=CancellationTokenSource.CreateLinkedTokenSource(device.Lifetime);
                 var operationToken=job.Token;
                 void AskClose(string name, bool resume, string[] services) => AskModuleClose(name,resume,services,op,operationToken);

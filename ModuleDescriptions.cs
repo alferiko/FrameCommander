@@ -40,12 +40,13 @@ internal sealed partial class CommunityCatalog
             .All(pair=>Snippets(pair.First).SequenceEqual(Snippets(pair.Second)));
     }
 
-    Module Describe(Module module,string language)
+    Module Describe(Module module,string language,Table snapshot)
     {
-        if(!Descriptions.Value.TryGetValue(module.Repo,out var builtIn))return module;
+        if(!snapshot.Labels.TryGetValue(module.Repo,out var builtIn))return module;
         Copy Select(Translations item)=>language=="en"?item.En:item.Ru;
         var original=Select(builtIn);
-        var text=edits.GetValueOrDefault(module.Repo) is {} local && ValidCopy(Select(local),original)
+        // The loose translation file ships with the binary and can predate downloaded instructions.
+        var text=snapshot.Bytes==null && edits.GetValueOrDefault(module.Repo) is {} local && ValidCopy(Select(local),original)
             ? Select(local) : original;
         return module with {
             Name=text.Name, Category=text.Category, Summary=text.Summary, Manual=text.Manual, Guide=text.Guide,

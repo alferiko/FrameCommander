@@ -6,8 +6,8 @@ using System.Text.RegularExpressions;
 
 namespace FrameControlCenter;
 
-// Only the embedded catalog can grant install support. Network data and the
-// portable cache supply public statistics and links, never executable content.
+// Only embedded or signed releases authorize installs. The discovery index
+// and statistics cache can supply counters and links only.
 internal sealed partial class CommunityCatalog : IDisposable
 {
     internal sealed record Removal(string Method, string[] Paths, string[] Services, string? Driver = null, string? Shortcut = null);
@@ -23,7 +23,7 @@ internal sealed partial class CommunityCatalog : IDisposable
         int Stars, long? Downloads, bool Approximate = false, PackageInfo? Package = null,
         DateTimeOffset? Checked = null, string? Manual = null, string[]? Detect = null, QuickGuide? Guide = null,
         bool? AiAssisted = null, AiSource[]? AiSources = null, string? PreviousRepo = null);
-    internal sealed record Snapshot(DateTimeOffset Updated, Module[] Items);
+    internal sealed record Snapshot(DateTimeOffset Updated, Module[] Items, long Revision);
     sealed record Counters(int Stars, long Downloads, DateTimeOffset Checked);
     sealed record Cache(DateTimeOffset Updated, Dictionary<string,int> Stars,
         Dictionary<string,Counters> Counts, string[] Discovered);
@@ -33,20 +33,19 @@ internal sealed partial class CommunityCatalog : IDisposable
         JsonSerializer.Deserialize<Snapshot>(Resources.Read("community.json"),Json)!);
     static readonly Regex Repository = new(@"\A[a-zA-Z0-9][a-zA-Z0-9-]{0,38}/[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}\z");
     const string Index = "https://raw.githubusercontent.com/frame-commons/catalog/main/catalog.json";
-    readonly Dictionary<string,Module> bundled;
-    readonly HashSet<string> previousRepos;
+    Dictionary<string,Module> bundled => feed.Active.Rows;
     readonly HttpClient client;
     readonly string file;
     readonly SemaphoreSlim gate = new(1,1);
     readonly CancellationTokenSource stop = new();
     Cache cache;
 
-    public CommunityCatalog(string folder, HttpMessageHandler? transport = null, string? resourceDirectory = null)
+    public CommunityCatalog(string folder, HttpMessageHandler? transport = null, string? resourceDirectory = null, string? signingKey = null)
     {
         edits = ReadDescriptions(resourceDirectory ?? AppContext.BaseDirectory);
-        bundled = Seed.Value.Items.ToDictionary(x=>x.Repo,StringComparer.OrdinalIgnoreCase);
-        previousRepos = bundled.Values.Select(m=>m.PreviousRepo).OfType<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
+        this.signingKey = signingKey ?? Resources.Read("catalog.signing.pub");
         file = Path.Combine(folder,"Community","statistics.json");
+        feed=LoadFeed();
         client = new HttpClient(transport ?? new HttpClientHandler {
             AllowAutoRedirect=false, UseCookies=false, AutomaticDecompression=DecompressionMethods.All
         }) { Timeout=TimeSpan.FromSeconds(30) };
@@ -66,21 +65,24 @@ internal sealed partial class CommunityCatalog : IDisposable
     public Snapshot View() => View(CommanderLanguage.Current);
     internal Snapshot View(CommanderLanguage language)
     {
+        var snapshot=feed.Active;
+        var bundled=snapshot.Rows;
+        var previousRepos=snapshot.Aliases;
         var saved=cache;
         var extra=saved.Discovered.Where(Valid).Distinct(StringComparer.OrdinalIgnoreCase)
             .Where(repo=>!bundled.ContainsKey(repo) && !previousRepos.Contains(repo)).Take(500)
             .Select(repo=>new Module(repo,repo.Split('/')[1],language.Text("community.external"),
                 language.Text("community.discovered"),0,null));
-        var items=bundled.Values.Select(m=>Describe(m,language.Code)).Concat(extra).Select(item=>{
-            var updated=saved.Updated>Seed.Value.Updated || !bundled.ContainsKey(item.Repo);
+        var items=bundled.Values.Select(m=>Describe(m,language.Code,snapshot)).Concat(extra).Select(item=>{
+            var updated=saved.Updated>snapshot.Source.Updated || !bundled.ContainsKey(item.Repo);
             var stars=updated ? saved.Stars.GetValueOrDefault(item.Repo,item.Stars) : item.Stars;
             if(saved.Counts.GetValueOrDefault(item.Repo) is {Stars:>=0,Downloads:>=0} stats &&
-                (stats.Checked>=Seed.Value.Updated || !bundled.ContainsKey(item.Repo)))
+                (stats.Checked>=snapshot.Source.Updated || !bundled.ContainsKey(item.Repo)))
                 return item with { Stars=stats.Checked>=saved.Updated || !saved.Stars.ContainsKey(item.Repo) ? stats.Stars : stars,
                     Downloads=stats.Downloads, Approximate=false, Checked=stats.Checked };
             return item with {Stars=stars};
         }).ToArray();
-        return new(Seed.Value.Updated,items);
+        return new(snapshot.Source.Updated,items,snapshot.Revision);
     }
 
     void Save(Cache next)
@@ -127,6 +129,9 @@ internal sealed partial class CommunityCatalog : IDisposable
                 if(index.Projects is not {Length:>0} || index.Generated==default)throw new JsonException();
                 var stars=new Dictionary<string,int>();
                 var extra=new List<string>();
+                var snapshot=feed.Active;
+                var bundled=snapshot.Rows;
+                var previousRepos=snapshot.Aliases;
                 foreach(var row in index.Projects){
                     if(row==null||!Valid(row.Repo)||row.Archived||row.Stars<0||previousRepos.Contains(row.Repo))continue;
                     if(bundled.TryGetValue(row.Repo,out var known))stars[known.Repo]=row.Stars;

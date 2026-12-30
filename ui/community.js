@@ -81,7 +81,7 @@ function filteredModules(items,filter,managed=new Set()){
   })
 }
 
-// Guides are text from the embedded catalog. Backticks mark copyable snippets.
+// Guides are text from the active catalog. Backticks mark copyable snippets.
 function guideText(text){
   return esc(text).replace(/«[^»]+»|\x60([^\x60]+)\x60/g,(token,snippet)=>snippet?
     `<button type="button" class="moduleCopy" title="${tr('community.copy')}" aria-label="${tr('community.copy')} ${snippet}"><code>${snippet.replace(/\S+/g,'<span>$&</span>')}</code>${icon('copy')}</button>`:
@@ -124,8 +124,105 @@ function showModuleGuide(m){
   box.querySelectorAll('.moduleCopy').forEach(button=>button.onclick=()=>copyGuideSnippet(button))
 }
 
+// Coalesce a startup check and a manual refresh. The service validates the
+// signature and installs only a catalog compatible with this Commander build.
+let moduleFeedPending=null,moduleFeedLast=null
+// The revision encodes a UTC calendar day (YYYYMMDD) and its publication
+// number. Keep the original integer on the wire and the same day in every zone.
+function moduleFeedDate(revision){
+  const parts=/^(\d{4})(\d{2})(\d{2})(\d{2})$/.exec(revision)
+  if(!parts||parts[4]==='00')return '—'
+  const [,year,month,day,number]=parts
+  const date=uiLocale.startsWith('ru')?day+'.'+month+'.'+year:year+'-'+month+'-'+day
+  return number==='01'?date:date+' ('+Number(number)+')'
+}
+function moduleFeedLabel(revision){
+  return tr('moduleFeed.revision').replace('{0}',moduleFeedDate(revision))
+}
+function moduleFeedNotice(state){
+  return tr('moduleFeed.'+state.status)+(state.status==='updated'||state.status==='rollback'?' · '+moduleFeedLabel(state.revision):'')
+}
+function moduleFeedRequest(op='moduleFeedCheck',args={}){
+  if(moduleFeedPending)return moduleFeedPending
+  moduleFeedPending=call(op,args).then(state=>{
+    moduleFeedLast=state
+    window.dispatchEvent(new CustomEvent('moduleFeedChange',{detail:state}))
+    if(state.status==='updated'||state.status==='rollback')
+      notify(moduleFeedNotice(state),false,null,{label:tr('moduleFeed.changes'),run:()=>showModuleFeed().catch(report)})
+    return state
+  }).finally(()=>{moduleFeedPending=null})
+  return moduleFeedPending
+}
+function scheduleModuleFeedCheck(){
+  function check(){
+    if(moduleFeedLast||moduleFeedPending)return
+    if(busy||document.querySelector('dialog[open]:not(:has(.moduleFeedInfo))')){setTimeout(check,2000);return}
+    moduleFeedRequest().catch(()=>{}) // Offline startup keeps the last verified copy.
+  }
+  setTimeout(check,6500)
+}
+function moduleFeedBody(state){
+  const counts=tr('moduleFeed.counts').replace('{0}',state.total).replace('{1}',state.automatic)
+  const checked=state.checked?tr('moduleFeed.checked')+' '+new Date(state.checked).toLocaleString(uiLocale):''
+  const changes=(state.changes||[]).map(line=>'<li>'+esc(line)+'</li>').join('')
+  const status='<p>'+esc(tr('moduleFeed.'+state.status))+'</p>'
+  const sync=state.sync&&state.sync!=='idle'?'<p>'+esc(tr('moduleFeed.sync.'+state.sync))+'</p>':''
+  return '<b>'+esc(moduleFeedLabel(state.revision))+'</b>'+
+    '<p>'+esc(counts)+'</p><div role="status">'+status+sync+
+    (checked?'<small>'+esc(checked)+'</small>':'')+'</div>'+
+    (changes?'<b>'+esc(tr('moduleFeed.changes'))+'</b><ul>'+changes+'</ul>':'')+
+    (state.paused&&state.status!=='paused'?'<p>'+esc(tr('moduleFeed.paused'))+'</p>':'')
+}
+async function showModuleFeed(){
+  const box=$('dialog')
+  if(box.open||busy)return
+  let state=await (moduleFeedPending??call('moduleFeedStatus'))
+  if(box.open||busy)return
+  const answer=dialog(tr('moduleFeed.title'),'<div class="modulePrompt moduleFeedInfo"></div>',tr('moduleFeed.resume'))
+  const body=box.querySelector('.moduleFeedInfo'),action=box.querySelector('[value=yes]'),cancel=box.querySelector('[value=no]')
+  const route=history[position]
+  let timer
+  function render(info){
+    state=info
+    body.innerHTML=moduleFeedBody(info)
+    action.hidden=!info.paused&&info.previousRevision==null
+    action.textContent=info.paused?tr('moduleFeed.resume'):tr('moduleFeed.revert').replace('{0}',moduleFeedDate(info.previousRevision))
+    cancel.textContent=tr(action.hidden?'index.close':'index.cancelDialog')
+    clearTimeout(timer)
+    if(info.sync==='pending'&&online)timer=setTimeout(poll,2000)
+  }
+  // Reading local progress never starts another headset transfer or network check.
+  async function poll(){
+    const visible=()=>box.open&&body.isConnected&&online&&history[position]===route
+    if(!visible())return
+    const info=await call('moduleFeedStatus').catch(()=>null)
+    if(!visible()||!info||info.revision!==state.revision)return
+    if(info.sync==='pending')timer=setTimeout(poll,2000)
+    else render(info)
+  }
+  const changed=event=>render(event.detail)
+  window.addEventListener('moduleFeedChange',changed)
+  render(state)
+  cancel.focus({preventScroll:true})
+  const accepted=await answer
+  clearTimeout(timer)
+  window.removeEventListener('moduleFeedChange',changed)
+  if(!accepted||busy||moduleFeedPending||action.hidden)return
+  const {revision,previousRevision,paused}=state
+  if(!paused&&!await dialog(action.textContent+'?',esc(tr('moduleFeed.confirm')),tr('moduleFeed.confirmAction'),false,true))return
+  if(busy||moduleFeedPending)return
+  const result=await (paused?moduleFeedRequest('moduleFeedResume',{revision}):
+    moduleFeedRequest('moduleFeedRollback',{revision,previousRevision}))
+  if(!['updated','rollback'].includes(result.status))notify(moduleFeedNotice(result))
+}
+
 async function communityPage(ctx){
-  let catalog=await call('community')
+  let catalog,refreshing=false
+  ctx.listen(window,'moduleFeedChange',({detail})=>{
+    if(!refreshing&&detail.revision!==catalog?.revision)renderTool('community')
+    else if(catalog)feedLabel()
+  })
+  catalog=await call('community')
   if(!ctx.live())return
   const f=moduleFilter
   const groups={[tr('community.plugins')]:'plug',[tr('community.desktop')]:'pc',[tr('community.monitoring')]:'stats',[tr('community.power')]:'battery',
@@ -150,11 +247,23 @@ async function communityPage(ctx){
     </div>
     <div class="moduleInfo"><span id="moduleCount"></span>
       <button class="text-btn" id="moduleScan" ${online?'':'hidden'}>${icon('refresh')} ${tr('community.scanHeadset')}</button>
+      <button class="text-btn" id="moduleFeed" aria-haspopup="dialog"></button>
       <button class="text-btn" id="moduleHelp">${icon('info')} ${tr('community.aboutTheCatalog')}</button></div>
     <div id="moduleStatus" role="status" hidden></div>
     <div id="moduleRows"></div>
   </div>`)
-  let refreshing=false,stop=false,managed=new Map(),scanning=false
+  let stop=false,managed=new Map(),scanning=false
+  const feed=$('moduleFeed')
+  function feedLabel(){
+    const state=moduleFeedLast
+    const warn=state&&['offline','invalid','incompatible','busy'].includes(state.status)
+    const suffix=state?.paused?tr('moduleFeed.pausedLabel'):warn?tr('moduleFeed.issue'):tr('moduleFeed.changes')
+    feed.textContent=moduleFeedLabel(catalog.revision)+' · '+suffix
+    feed.classList.toggle('feedWarning',!!warn)
+    feed.title=state?moduleFeedNotice(state):tr('moduleFeed.title')
+  }
+  feedLabel()
+  feed.onclick=()=>showModuleFeed().catch(report)
   const scan=$('moduleScan')
   const query=$('moduleQuery'),categories=$('moduleCategory'),sort=$('moduleSort'),direction=$('moduleDirection')
   const update=$('moduleUpdate'),status=$('moduleStatus'),rows=$('moduleRows'),modes=$('moduleModes')
@@ -245,10 +354,26 @@ async function communityPage(ctx){
     let count=0,skipped=0,limited=false
     try{
       if(!selected){
+        message(tr('moduleFeed.checking'))
+        const result=await moduleFeedRequest().catch(report)
+        if(!ctx.live()||stop){message('');return}
+        if(result&&!['updated','current','bundled'].includes(result.status))notify(moduleFeedNotice(result))
+        const refreshed=result&&catalog.revision!==result.revision
+        if(refreshed){
+          catalog=await call('community')
+          if(!ctx.live())return
+          feedLabel()
+          await readInstalled()
+          if(!ctx.live())return
+          tabs()
+          draw()
+          if(stop)return
+        }
+        if(result?.localOnly){message(moduleFeedNotice(result));return}
         message(tr('community.checkingFrameCommonsCatalog'))
         catalog=await call('communityUpdate')
         if(!ctx.live())return
-        await readInstalled()
+        if(!refreshed)await readInstalled()
         if(!ctx.live())return
         tabs()
       }
@@ -272,7 +397,8 @@ async function communityPage(ctx){
       refreshing=false
       if(ctx.live()){
         update.innerHTML=icon('refresh')+` ${tr('community.refreshCatalog')}`
-        draw()
+        if(moduleFeedLast&&catalog.revision!==moduleFeedLast.revision)renderTool('community')
+        else{feedLabel();draw()}
       }
     }
   }
@@ -295,10 +421,10 @@ async function communityPage(ctx){
   async function repairSteamShortcut(m){
     const state=managed.get(m.repo)
     if(!online||busy||scanning||!state?.canRepairSteam)return
-    const action=tr('community.videoAdd')
+    const action=tr('community.videoAdd'),revision=catalog.revision
     if(!await dialog(action+' · '+m.name+'?',`<p>${tr('community.videoRepair')}</p>`,action))return
-    if(!ctx.live()||!online||busy)return
-    await toolJob('communityRepairSteam',{repo:m.repo,sha256:m.package.sha256,stamp:state.stamp,confirmed:true},
+    if(!ctx.live()||!online||busy||revision!==catalog.revision)return
+    await toolJob('communityRepairSteam',{revision,repo:m.repo,sha256:m.package.sha256,stamp:state.stamp,confirmed:true},
       tr('community.videoAdded')+' · '+m.name)
     if(ctx.live())await readInstalled()
     if(ctx.live()){tabs();draw()}
@@ -339,11 +465,12 @@ async function communityPage(ctx){
       `<p>${esc(pkg.file)} · ${size(pkg.bytes)}</p>
       <p>${tr('community.thePackageSha256WillBe')} ${esc(upgrade&&(state.alternate||kind==='steam')?tr('community.thisReplacesThePackageAtIts'):launch)}</p><p>${esc(pkg.notice)}</p>
       ${details}<p>${tr('community.continueOnlyIfYouTrustThe')}</p>`
+    const revision=catalog.revision
     const yes=await dialog(button+' · '+m.name+'?',`<div class="modulePrompt"><p>${moduleLink(m.repo,m.repo)}</p>${manualClose}${body}</div>`,button,false,remove||upgrade)
-    if(!yes||!ctx.live()||!online||busy)return
+    if(!yes||!ctx.live()||!online||busy||revision!==catalog.revision)return
     const result=remove?(wizard?tr('community.wizardRemoved'):tr('community.moduleRemoved')):upgrade?tr('community.moduleUpdated'):wizard?tr('community.wizardPrepared'):tr('community.moduleInstalled')
     const success=await toolJob(remove?'communityUninstall':upgrade?'communityUpgrade':'communityInstall',
-      {repo:m.repo,sha256:pkg.sha256,stamp:state?.stamp,confirmed:true},result+' · '+m.name)
+      {revision,repo:m.repo,sha256:pkg.sha256,stamp:state?.stamp,confirmed:true},result+' · '+m.name)
     if(success&&!remove&&!upgrade&&m.guide)showModuleGuide(m)
     if(!ctx.live())return
     await readInstalled()
@@ -374,7 +501,7 @@ async function communityPage(ctx){
   scan.onclick=async()=>{if(busy||scanning)return;await readInstalled();if(ctx.live()){tabs();draw()}}
   update.onclick=()=>refresh(null)
   $('moduleHelp').onclick=()=>dialog(tr('app.communityModules'),`<div class="modulePrompt">
-    <p>${tr('community.builtInCatalogDated')} ${date(catalog.updated)} ${tr('community.isAvailableOfflineSourcesIncludeGithub')}, ${moduleLink('frame-commons/catalog','Frame Commons')} ${tr('community.and')} ${moduleLink('kosantosbik/awesome-steam-frame','Awesome Steam Frame')}.</p>
+    <p>${tr('community.catalogDated')} ${moduleFeedDate(catalog.revision)} ${tr('community.isAvailableOfflineSourcesIncludeGithub')}, ${moduleLink('frame-commons/catalog','Frame Commons')} ${tr('community.and')} ${moduleLink('kosantosbik/awesome-steam-frame','Awesome Steam Frame')}.</p>
     <p>${tr('community.starsShowGithubPopularityDownloadsCount')} ≈ ${tr('community.meansARoundedEstimateADash')}</p>
     <p>${tr('community.aiHelp')}</p>
     <p>${tr('community.refreshCatalogFindsNewModulesIn')}</p>

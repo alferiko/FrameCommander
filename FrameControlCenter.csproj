@@ -25,6 +25,7 @@
     <EmbeddedResource Include="catalog/fdroid.en.gz" LogicalName="fdroid.en.gz" WithCulture="false" />
     <EmbeddedResource Include="catalog/fdroid.gz" LogicalName="fdroid.gz" />
     <EmbeddedResource Include="catalog/community.json" LogicalName="community.json" />
+    <EmbeddedResource Include="catalog/signing.pub" LogicalName="catalog.signing.pub" />
     <EmbeddedResource Include="Languages/*.json" LogicalName="language.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Modules/community.json" LogicalName="modules.json" />
     <Content Include="ui/companion_cube.glb" CopyToOutputDirectory="PreserveNewest">

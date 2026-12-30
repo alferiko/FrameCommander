@@ -2038,6 +2038,7 @@ call('init').then(async data=>{
     const [page,tool]=section.split(':')
     if(Object.hasOwn(tabs,page)||page==='tool'&&toolPages.has(tool))go(section)
   } else if(data.home)go('home',false)
+  if((data.checkModuleUpdates??data.checkUpdates)&&!section)scheduleModuleFeedCheck()
   if(data.checkUpdates&&!section)setTimeout(async()=>{
     checkCommanderUpdates(true).catch(()=>{})
     try {

@@ -170,6 +170,177 @@ def managed(root, current):
                 and re.fullmatch(r"[a-f0-9]{64}(?:-[a-f0-9]{32})?", current.name))
 
 
+# BEGIN shared signed catalog reader (also built into the panel's module worker).
+CATALOG_LIMIT = 4 << 20
+
+
+def dated_revision(body):
+    from datetime import datetime
+
+    revision = body["revision"]
+    published = body["published"]
+    if (type(revision) is not int or not 1000010101 <= revision <= 9999123199 or revision % 100 == 0
+            or type(body["catalog"]["revision"]) is not int or body["catalog"]["revision"] != revision
+            or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,7})?(?:Z|\+00:00)", published)):
+        raise ValueError("catalog date")
+    day = datetime.fromisoformat(published.replace("Z", "+00:00")).date()
+    if revision // 100 != day.year * 10000 + day.month * 100 + day.day:
+        raise ValueError("catalog date")
+    return revision
+
+
+def read_catalog_file(path):
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1:
+            raise ValueError("catalog file")
+        data = stream.read(CATALOG_LIMIT + 1)
+    if not 0 < len(data) <= CATALOG_LIMIT:
+        raise ValueError("catalog size")
+    return data
+
+
+def verify_catalog(data, release):
+    # The public key and the compatible engine come from the deployment, never the download.
+    engine, minimum, key = release
+    packet = json.loads(data.decode("utf-8"))
+    if not isinstance(packet, dict) or packet.keys() != {"payload", "signature"}:
+        raise ValueError("catalog envelope")
+    payload = base64.b64decode(packet["payload"], validate=True)
+    signature = base64.b64decode(packet["signature"], validate=True)
+    with tempfile.TemporaryDirectory(prefix="fc-verify-") as work:
+        pub, sig = Path(work) / "key", Path(work) / "sig"
+        pub.write_bytes(base64.b64decode(key, validate=True))
+        sig.write_bytes(signature)
+        result = subprocess.run(
+            ["/usr/bin/openssl", "dgst", "-sha256", "-verify", str(pub), "-signature", str(sig)],
+            input=payload, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5,
+            env={"LC_ALL": "C", "OPENSSL_CONF": "/dev/null"})
+    if result.returncode:
+        raise ValueError("catalog signature")
+    body = json.loads(payload.decode("utf-8"))
+    revision = dated_revision(body)
+    if (type(body["schema"]) is not int or body["schema"] != 1
+            or type(body["engine"]) is not int or body["engine"] != engine
+            or revision <= minimum):
+        raise ValueError("catalog version")
+    entries = body["companion"]
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("companion catalog")
+    folders, repos = set(), set()
+    for entry in entries:
+        pkg = entry["package"]
+        repo, folder = entry["repo"], pkg["folder"]
+        if (not re.fullmatch(r"[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+", repo)
+                or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._+-]*", folder)
+                or folder.lower() in folders or repo.lower() in repos or pkg.get("removalOnly")
+                or not isinstance(pkg["kind"], str) or pkg["kind"].startswith("wizard")
+                or not re.fullmatch("[0-9a-f]{64}", pkg["sha256"])
+                or type(pkg["bytes"]) is not int or not 0 < pkg["bytes"] <= 300 << 20
+                or not isinstance(pkg["uninstall"], dict)):
+            raise ValueError("module package")
+        folders.add(folder.lower())
+        repos.add(repo.lower())
+        for labels in (entry, entry["en"], entry["de"]):
+            if any(not isinstance(labels[field], str) for field in
+                   ("name", "summary", "guide", "category", "notice")):
+                raise ValueError("module labels")
+    return revision, entries
+
+
+CATALOG_ERRORS = (KeyError, TypeError, ValueError, RecursionError, OSError, subprocess.SubprocessError)
+# END shared signed catalog reader.
+
+
+def catalog_support(root, current):
+    if not managed(root, current) or not os.access("/usr/bin/openssl", os.X_OK):
+        return None
+    # Inspect the inert marker only. Never import or execute the installed worker over SSH.
+    try:
+        check(current / "modules")
+        worker = current / "modules/service.py"
+        check(worker, directory=False)
+        with worker.open("rb") as stream:
+            marker = re.search(rb'^CATALOG_RELEASE = \(1, ([1-9][0-9]{0,15}), "([A-Za-z0-9+/=]{64,4096})"\)$',
+                               stream.read(8192), re.M)
+        if marker:
+            return 1, int(marker[1]), marker[2].decode("ascii")
+    except (Failure, OSError):
+        pass
+    return None
+
+
+def catalog_state(root, release):
+    if not release:
+        return {}
+    engine, minimum, _ = release
+    try:
+        data = read_catalog_file(root / "catalog.json")
+        revision, _ = verify_catalog(data, release)
+        digest = hashlib.sha256(data).hexdigest()
+    except CATALOG_ERRORS:
+        revision, digest = minimum, ""
+    return dict(catalogEngine=engine, catalogBase=minimum, catalogRevision=revision, catalogDigest=digest)
+
+
+def sync_catalog(home, root, current, request):
+    release = catalog_support(root, current)
+    if not release:
+        raise Failure("unsupported")
+    target, rollback = request.get("expectedRevision"), request.get("rollback")
+    token, digest = request.get("token"), request.get("sha256")
+    if type(target) is not int or type(rollback) is not bool or target < release[1]:
+        raise Failure("invalid")
+    if target == release[1]:
+        if not rollback or token or digest:
+            raise Failure("invalid")
+        data = None
+    else:
+        if not (isinstance(token, str) and re.fullmatch("[0-9a-f]{32}", token)
+                and isinstance(digest, str) and re.fullmatch("[0-9a-fA-F]{64}", digest)):
+            raise Failure("invalid")
+        try:
+            data = read_catalog_file(home / (".fc-catalog-" + token + ".json"))
+            if hashlib.sha256(data).hexdigest() != digest.lower() or verify_catalog(data, release)[0] != target:
+                raise Failure("package")
+        except CATALOG_ERRORS:
+            raise Failure("package") from None
+
+    # Serialize with deployment swaps, installations and other PCs. A rollback is only
+    # valid for the exact revision the sender observed, never an intervening update.
+    fd = os.open(root, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        exclusive(fd)
+        if deployment(root) != current or current.name != request.get("previous"):
+            raise Failure("conflict")
+        state = catalog_state(root, release)
+        previous = state["catalogRevision"]
+        if (previous != request.get("previousRevision") or state["catalogDigest"] != request.get("previousDigest")
+                or target == previous or (target < previous) != rollback):
+            raise Failure("conflict")
+        lock = os.open(home, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+        try:
+            exclusive(lock)
+            path = root / "catalog.json"
+            check(path, directory=False, optional=True)
+            if data is None:
+                path.unlink()
+            else:
+                with tempfile.TemporaryDirectory(dir=root, prefix=".catalog-") as work:
+                    staged = Path(work) / "catalog.json"
+                    with staged.open("xb") as stream:
+                        staged.chmod(0o600)
+                        stream.write(data)
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    staged.replace(path)
+        finally:
+            os.close(lock)
+        return dict(state, catalogRevision=target, catalogDigest=digest.lower() if data else "")
+    finally:
+        os.close(fd)
+
+
 def idle_panel(root):
     # The panel writes this every four seconds. Never infer idle from silence.
     path = root / "session.status"
@@ -433,7 +604,7 @@ def start(root, current, show_dashboard=False):
 
 
 def handle(request):
-    if not isinstance(request, dict) or request.get("action") not in ("status", "install", "update", "autoupdate", "start", "autostart"):
+    if not isinstance(request, dict) or request.get("action") not in ("status", "install", "update", "autoupdate", "start", "autostart", "catalog"):
         raise Failure("invalid")
     action = request["action"]
     home = Path(os.environ.get("HOME", ""))
@@ -447,8 +618,10 @@ def handle(request):
     running = state == 0
     if running and not current:
         raise Failure("conflict")
-    if action in ("start", "update", "autoupdate", "autostart") and not current:
+    if action in ("start", "update", "autoupdate", "autostart", "catalog") and not current:
         raise Failure("missing")
+    if action == "catalog":
+        return sync_catalog(home, root, current, request)
     if action == "autostart":
         # A concurrent update must not turn a background check into a launch of another build.
         digest = request.get("sha256")
@@ -487,7 +660,8 @@ def handle(request):
                 autostartDisabled=disabled, skipped=skip,
                 managed=managed(root, current), release=installed_release(current),
                 updated=updated, pendingRestart=pending, deferred=deferred, rolledBack=rolled_back,
-                version=current.name if current else "")
+                version=current.name if current else "",
+                **catalog_state(root, catalog_support(root, current)))
 
 
 if __name__ == "__main__":
