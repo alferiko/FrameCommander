@@ -293,14 +293,15 @@ def render(lang, rows, automatic, version, site):
     search = t('Search the catalog', 'Поиск по каталогу')
     assisted = sum(bool(row.get('aiAssisted')) for row in rows)
     ai_link = t(f'AI used in development ({assisted})', f'В разработке использован ИИ ({assisted})')
-    summary = t(f'Frame Commander {version} lists {available} of these {total} projects.',
+    summary = t(f'Frame Commander {version} includes all {total} projects in this directory.' if not planned else
+                f'Frame Commander {version} lists {available} of these {total} projects.',
                 f'В каталоге Frame Commander {version} — {count(available)}.' if not planned else
                 f'В Frame Commander {version} доступно {available} из {total} ' + plural(total, 'проекта', 'проектов', 'проектов') + '.')
     if planned:
         summary += t(f' Projects marked **{preview}** are planned for a future catalog update ({planned}).',
                      f' Ещё {planned} ' + plural(planned, 'проект отмечен', 'проекта отмечены', 'проектов отмечены') +
                      f' как **{preview}**.')
-    quick = t(f'Install {automatic} in two clicks with version {version}.',
+    quick = t(f'Install {automatic} modules in two clicks.',
               f'В версии {version} можно установить {count(automatic)} в два клика.')
     changes = {}
 
