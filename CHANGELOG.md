@@ -1,5 +1,19 @@
 # Изменения
 
+## 0.6.10
+
+### Что нового
+
+- Исправили завышенные показания FPS на правом запястье для игр, запущенных на ПК с Windows и на самой гарнитуре Steam Frame. Панель считает кадры, которые игра передаёт в SteamVR, за фактически прошедшее время.
+- При смене игры или сбросе счётчика панель скрывает прежнее значение до нового замера. На гарнитуре расчёт работает при всех интервалах обновления — 1, 2 и 5 секунд.
+- После обновления Commander подключите гарнитуру. Установленный через Commander компаньон обновится автоматически, когда завершатся запись, передача файлов и установка модулей.
+
+### What's new
+
+- Fixed inflated FPS readings on the right wrist for games running on a Windows PC or directly on Steam Frame. The panel now counts frames the game submits to SteamVR over the elapsed time.
+- When you switch games or the frame counter resets, the panel hides the previous reading until the next measurement. All three headset refresh intervals work — 1, 2 and 5 seconds.
+- Connect your headset after updating Commander. If you installed the companion through Commander, it updates automatically once recordings, file transfers and module installations finish.
+
 ## 0.6.9
 
 ### Что нового

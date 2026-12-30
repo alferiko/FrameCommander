@@ -37,7 +37,7 @@ try {
         if (!(Test-Path -LiteralPath (Join-Path $resources $part) -PathType Leaf)) { throw "Missing $part" }
     }
     $native = @{
-        'CompanionSensors.dll' = '0892CA02CAFF953F2685498FFBBC2DB076555BF95EDA05E91F7B1C018E006E05'
+        'CompanionSensors.dll' = 'B5814A678BE03AB52342947ABDB1B83A62D126C927521E9047FEA5289A0C2AD2'
         'openvr_api.dll' = 'BAB8AC6EF64E68A9CA53315B0014D131088584B2EFDFA6DB511D67EC03CFCB4A'
     }
     foreach ($part in $native.Keys) {
