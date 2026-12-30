@@ -16,19 +16,19 @@
 **Frame Commander** is an independent desktop app for **Steam Frame**. Start a game from your PC, copy a recording off the headset or check why a stream is stuttering. Connect over Wi-Fi, a Valve wireless adapter or a USB-C data cable using SSH and SFTP.
 
 <!-- modules:intro -->
-**[182 Steam Frame modules](./MODULES.md)** · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/) · Install 94 in two clicks with version 0.6.8.
+**[182 Steam Frame modules](./MODULES.md)** · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/) · Install 98 in two clicks with version 0.6.9.
 <!-- /modules -->
 
-## Download 0.6.8
+## Download 0.6.9
 
 | Package | When to choose it |
 | --- | --- |
-| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
-| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
-| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
-| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
+| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
+| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
+| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
+| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
 
-All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.8) · [Windows setup](../setup/README.md)
+All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.9) · [Windows setup](../setup/README.md)
 
 ## Steam Frame companion
 
@@ -59,7 +59,7 @@ Quest library access is experimental. License checks still apply. Some titles re
 **[Full module list on GitHub](./MODULES.md)** · **[Search and filter modules](https://alferiko.github.io/FrameCommander/modules/)**
 
 <!-- modules:details -->
-Frame Commander 0.6.8 lists 171 of these 182 projects. Projects marked **In development** are planned for a future catalog update (11). Install 94 in two clicks with version 0.6.8.
+Frame Commander 0.6.9 lists 182 of these 182 projects. Install 98 in two clicks with version 0.6.9.
 <!-- /modules -->
 
 Connect your headset and open **Modules → Automatic install**. Try **Full Keyboard** for typing in VR or **FramePlayerX** for watching videos.

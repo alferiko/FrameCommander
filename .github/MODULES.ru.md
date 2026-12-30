@@ -6,7 +6,7 @@
 
 Для поиска по названию, автору или описанию на этой странице нажмите **Ctrl+F** или **⌘F**. На сайте можно выбрать категорию и способ установки, а также отфильтровать модули по использованию ИИ.
 
-В Frame Commander 0.6.8 доступно 171 из 182 проектов. Ещё 11 проектов отмечены как **В разработке**.
+В каталоге Frame Commander 0.6.9 — 182 модуля.
 
 Установка в два клика означает, что достаточно нажать **Установить** и подтвердить выбор в Commander. Требования и обновления смотрите на GitHub у автора.
 
@@ -46,12 +46,12 @@
 | **BeatFramer**<br>[Dri0m/beatframer](https://github.com/Dri0m/beatframer) | Оптимизация рендеринга для автономной версии Beat Saber 1.44.1. | Вручную |
 | **BetterFrame XP**<br>[omuomu0909/betterframe-xp](https://github.com/omuomu0909/betterframe-xp) | Повышение резкости с помощью AMD CAS и панель управления в SteamVR. | В два клика |
 | **Frame Column Correction**<br>[ClericC/frame-column-correction](https://github.com/ClericC/frame-column-correction) | Экспериментальная коррекция вертикальных полос на дисплеях через VCOM. | Вручную |
-| **Frame Comfort**<br>[alexandresanchograca/steam-frame-comfort](https://github.com/alexandresanchograca/steam-frame-comfort) | Во время движения показывает по краям поля зрения неподвижный снимок сцены. Работает в локальных играх и при трансляции. | **В разработке**<br>В два клика |
+| **Frame Comfort**<br>[alexandresanchograca/steam-frame-comfort](https://github.com/alexandresanchograca/steam-frame-comfort) | Во время движения показывает по краям поля зрения неподвижный снимок сцены. Работает в локальных играх и при трансляции. | В два клика |
 | **FrameColor**<br>[beko-kerbecotton/framecolor](https://github.com/beko-kerbecotton/framecolor) | Настройка цветов изображения внутри гарнитуры. | В два клика |
 | **FrameFX**<br>[HresTonoseZ/software-vr-frame-fx](https://github.com/HresTonoseZ/software-vr-frame-fx) | Настройка резкости, цвета и уровней изображения для игр и интерфейса SteamVR. | Мастер установки |
-| **Fratio**<br>[RxVreality/fratio](https://github.com/RxVreality/fratio) | Настройка пропорций экрана для каждой плоской игры в театре SteamVR. Доступны форматы 16:10, 21:9 и 32:9. | **В разработке**<br>В два клика |
+| **Fratio**<br>[RxVreality/fratio](https://github.com/RxVreality/fratio) | Настройка пропорций экрана для каждой плоской игры в театре SteamVR. Доступны форматы 16:10, 21:9 и 32:9. | В два клика |
 | **LSFG для Frame**<br>[SylanaZero/steam-frame-lsfg](https://github.com/SylanaZero/steam-frame-lsfg) | Настройка генерации промежуточных кадров на Steam Frame. | Мастер установки |
-| **Steam Frame Super Resolution**<br>[khmyznikov/steamframe-super-resolution](https://github.com/khmyznikov/steamframe-super-resolution) | Экспериментальная панель SteamVR для масштабирования изображения и настройки профилей локальных VR-игр. | **В разработке**<br>Мастер установки |
+| **Steam Frame Super Resolution**<br>[khmyznikov/steamframe-super-resolution](https://github.com/khmyznikov/steamframe-super-resolution) | Экспериментальная панель SteamVR для масштабирования изображения и настройки профилей локальных VR-игр. | Мастер установки |
 | **VR Pixel Refresher**<br>[breferrari/vr-pixel-refresher](https://github.com/breferrari/vr-pixel-refresher) | Проверка экрана и режимы смены цветов. Прочитайте предупреждения автора перед запуском. | В два клика |
 | **VRS FOV**<br>[wakira/vrsfov](https://github.com/wakira/vrsfov) | Изменяемая частота затенения с учётом направления взгляда в Linux. | В два клика |
 | **XR Tweak**<br>[frame-commons/xr-tweak](https://github.com/frame-commons/xr-tweak) | Разрешение, резкость и фовеальный рендеринг для отдельных приложений OpenXR. | Вручную |
@@ -101,7 +101,7 @@
 | --- | --- | --- |
 | **Frame Cinema**<br>[sframelab/frame-cinema](https://github.com/sframelab/frame-cinema) | Виртуальный кинотеатр для просмотра собственных фильмов. | Мастер установки |
 | **Frame SBS Toggle**<br>[MichaelScottsman/frame-sbs-toggle](https://github.com/MichaelScottsman/frame-sbs-toggle) | Переключение между полноразмерным и сжатым стереоизображением в режиме театра. | В два клика |
-| **Framecast Go**<br>[pconda83-personal/framecast-go](https://github.com/pconda83-personal/framecast-go) | Просмотр VR-видео с сайтов в гарнитуре без ПК через отдельный профиль Chromium. | **В разработке**<br>В два клика |
+| **Framecast Go**<br>[pconda83-personal/framecast-go](https://github.com/pconda83-personal/framecast-go) | Просмотр VR-видео с сайтов в гарнитуре без ПК через отдельный профиль Chromium. | В два клика |
 | **FrameDepth**<br>[guix8/framedepth](https://github.com/guix8/framedepth) | Преобразование фото и видео из 2D в 3D в Chrome на гарнитуре. | В два клика |
 | **FramePlayer**<br>[yellkell/frameplayer](https://github.com/yellkell/frameplayer) | Нативный проигрыватель, на базе которого создан FramePlayerX. | В два клика |
 | **FramePlayerX**<br>[remotesojourner/frameplayerx](https://github.com/remotesojourner/frameplayerx) | Нативный VR-плеер с аппаратным декодированием, локальными файлами и медиасерверами. | В два клика |
@@ -181,7 +181,7 @@
 
 | Модуль и GitHub | Описание | Установка |
 | --- | --- | --- |
-| **3T**<br>[Ultraman287/3t](https://github.com/Ultraman287/3t) | Неофициальный клиент T3 Code с выбором диалогов взглядом и курком контроллера. | **В разработке**<br>В два клика |
+| **3T**<br>[Ultraman287/3t](https://github.com/Ultraman287/3t) | Неофициальный клиент T3 Code с выбором диалогов взглядом и курком контроллера. | В два клика |
 | **Android на Steam Frame**<br>[tpmullan/steam-frame-android](https://github.com/tpmullan/steam-frame-android) | Альтернативная среда Android на основе Waydroid. | Вручную |
 | **Azahar VR**<br>[simplysanatori/AzaharVR](https://github.com/simplysanatori/AzaharVR) | Эмулятор Nintendo 3DS с поддержкой VR. Для Frame предназначена сборка AzaharFrame. | В два клика |
 | **Baiji SteamVR**<br>[thejerf/baijiSteamVR](https://github.com/thejerf/baijiSteamVR) | Вариант DolphinXR для запуска приложений GameCube и Wii в VR на Frame. | В два клика |
@@ -194,7 +194,7 @@
 | **Helium Frame**<br>[nyrda/helium-steam-frame](https://github.com/nyrda/helium-steam-frame) | Браузер Helium для ARM64 с аппаратным декодированием видео. | Мастер установки |
 | **itch.io Launcher**<br>[CyberPhoenix90/steam-frame-itch-launcher](https://github.com/CyberPhoenix90/steam-frame-itch-launcher) | Поиск и установка игр itch.io на гарнитуре. | Мастер установки |
 | **Steam Frame Notify**<br>[Blackskydk/steam-frame-notify](https://github.com/Blackskydk/steam-frame-notify) | Уведомления с iPhone на панели SteamVR. | В два клика |
-| **Unity Editor for Steam Frame**<br>[IxxyXR/frame-unity](https://github.com/IxxyXR/frame-unity) | Экспериментальный мастер установки Linux-версии Unity Editor на гарнитуру через FEX и Vulkan. | **В разработке**<br>Мастер установки |
+| **Unity Editor for Steam Frame**<br>[IxxyXR/frame-unity](https://github.com/IxxyXR/frame-unity) | Экспериментальный мастер установки Linux-версии Unity Editor на гарнитуру через FEX и Vulkan. | Мастер установки |
 | **VRC Wrist Notifier**<br>[cympfh/vrc-wrist-notifier](https://github.com/cympfh/vrc-wrist-notifier) | Передача уведомлений на запястье в VRChat. С версии 0.6 работает на ПК. | Вручную |
 
 [↑ Категории](#категории) · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/?category=apps)
@@ -212,7 +212,7 @@
 | **FrameDock**<br>[guix8/framedock](https://github.com/guix8/framedock) | Панель на запястье с браузером, регулировкой цвета и показателями производительности. | В два клика |
 | **FrameHands**<br>[AlistairBishop06/frametop-hands-only](https://github.com/AlistairBishop06/frametop-hands-only) | Управление рабочим столом Frametop жестами рук без контроллеров. | В два клика |
 | **FrameStudio**<br>[Toastconcern/FrameStudio](https://github.com/Toastconcern/FrameStudio) | Настройка домашнего окружения Frame. Выбирайте сборку для Linux ARM64. | Мастер установки |
-| **FrameSync**<br>[Mass1milian0/FrameSync](https://github.com/Mass1milian0/FrameSync) | Двусторонняя синхронизация текста из буфера обмена Windows и Steam Frame. | **В разработке**<br>Вручную |
+| **FrameSync**<br>[Mass1milian0/FrameSync](https://github.com/Mass1milian0/FrameSync) | Двусторонняя синхронизация текста из буфера обмена Windows и Steam Frame. | Вручную |
 | **Frametop**<br>[Frametop/frametop](https://github.com/Frametop/frametop) | Несколько виртуальных экранов KDE Plasma, управление мышью и взглядом в SteamVR. | Мастер установки |
 | **Frametop · плагины**<br>[tovakai/frametop](https://github.com/tovakai/frametop) | Ветка Frametop с поддержкой подключаемых расширений. | Вручную |
 | **Plusmenu Settings**<br>[superpaiku/plusmenu-settings](https://github.com/superpaiku/plusmenu-settings) | Скрывает и возвращает приложения в меню «+» без удаления. | В два клика |
@@ -226,7 +226,7 @@
 
 | Модуль и GitHub | Описание | Установка |
 | --- | --- | --- |
-| **Cornice**<br>[kekkodance/cornice](https://github.com/kekkodance/cornice) | Добавляет в настройки SteamOS раздел Cornice для управления модификациями питания, сети, звука, камер и интерфейса. | **В разработке**<br>Мастер установки |
+| **Cornice**<br>[kekkodance/cornice](https://github.com/kekkodance/cornice) | Добавляет в настройки SteamOS раздел Cornice для управления модификациями питания, сети, звука, камер и интерфейса. | Мастер установки |
 | **Flatpak Permission Manager**<br>[WooTHaX/steam-frame-flatpak-perm-manager](https://github.com/WooTHaX/steam-frame-flatpak-perm-manager) | Просмотр и изменение разрешений приложений Flatpak на гарнитуре. | В два клика |
 | **Frame Monado**<br>[konsti219/frame-monado](https://github.com/konsti219/frame-monado) | Экспериментальная среда OpenXR Monado на самой гарнитуре. | Вручную |
 | **Frame Shell**<br>[konsti219/frame-shell](https://github.com/konsti219/frame-shell) | Экспериментальная оболочка на Monado. Меняет привычный способ запуска VR. | Вручную |
@@ -234,7 +234,7 @@
 | **Frame Toolbox**<br>[SeanKuipers/frametoolbox](https://github.com/SeanKuipers/frametoolbox) | Системные утилиты для гарнитуры с интерфейсом Qt Quick. | В два клика |
 | **Frame Tune**<br>[wakira/Frame-Tune](https://github.com/wakira/Frame-Tune) | Настройка предельной частоты CPU в панели SteamVR. Влияет на нагрев и расход батареи. | Мастер установки |
 | **Frame Tweaks**<br>[AstronautCheetah/frame-tweaks](https://github.com/AstronautCheetah/frame-tweaks) | Набор настроек Steam Frame с выборочной установкой изменений. | Мастер установки |
-| **Frame USB Link**<br>[C0ldbloodthe0ry/frame-usb-link](https://github.com/C0ldbloodthe0ry/frame-usb-link) | Включает и отключает сеть по USB-C между гарнитурой и Steam Deck или ПК с Linux. Поддерживает передачу файлов и SSH. | **В разработке**<br>Мастер установки |
+| **Frame USB Link**<br>[C0ldbloodthe0ry/frame-usb-link](https://github.com/C0ldbloodthe0ry/frame-usb-link) | Включает и отключает сеть по USB-C между гарнитурой и Steam Deck или ПК с Linux. Поддерживает передачу файлов и SSH. | Мастер установки |
 | **FrameKit**<br>[curiousjtuber/curiousj-framekit](https://github.com/curiousjtuber/curiousj-framekit) | Сценарии настройки рабочего стола, Tailscale и Distrobox. | Мастер установки |
 | **Steam Frame Nix**<br>[lhns/steam-frame-nix](https://github.com/lhns/steam-frame-nix) | Модули Nix Home Manager с настройками и исправлениями для SteamOS. | Мастер установки |
 | **Tailscale на Frame**<br>[SaberMage/tailscale-on-frame](https://github.com/SaberMage/tailscale-on-frame) | Настройка Tailscale с сохранением после обновлений SteamOS. | Мастер установки |
@@ -257,7 +257,7 @@
 | **KnockThru**<br>[VioletTides/KnockThru](https://github.com/VioletTides/KnockThru) | Включает обзор комнаты по постукиванию контроллером. Настройка при первом запуске. | В два клика |
 | **Passthrough PiP**<br>[Sippbox/frame-passthrough-pip](https://github.com/Sippbox/frame-passthrough-pip) | Окно камеры поверх VR. Установка драйвера требует перезапуска SteamVR. | Недоступно |
 | **SeeMajor**<br>[philippeschots-cloud/seemajor](https://github.com/philippeschots-cloud/seemajor) | Подсказки для игры на фортепиано в смешанной реальности. Прежнее название — KeySight. | Вручную |
-| **SplinterFrame**<br>[SolacianAllie/SplinterFrame](https://github.com/SolacianAllie/SplinterFrame) | Управление ночным видением в Room View, ИК-подсветкой и изображениями с боковых камер в SteamVR. | **В разработке**<br>Мастер установки |
+| **SplinterFrame**<br>[SolacianAllie/SplinterFrame](https://github.com/SolacianAllie/SplinterFrame) | Управление ночным видением в Room View, ИК-подсветкой и изображениями с боковых камер в SteamVR. | Мастер установки |
 | **Steam Frame Camera Access**<br>[ZzzDevXR/Steam-Frame-Camera-Access](https://github.com/ZzzDevXR/Steam-Frame-Camera-Access) | Служба доступа приложений к камерам. Требует прав администратора и настройки автозапуска. | Вручную |
 
 [↑ Категории](#категории) · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/?category=mixed-reality)
@@ -279,7 +279,7 @@
 | **Hand Tracking · ZzzDevXR**<br>[ZzzDevXR/Steam-Frame-Hand-Tracking](https://github.com/ZzzDevXR/Steam-Frame-Hand-Tracking) | Альтернативное отслеживание рук, включая вариант UmeTrack. | Вручную |
 | **JoyConFrame**<br>[nautymac/JoyConFrame](https://github.com/nautymac/JoyConFrame) | Объединяет трекинг рук с кнопками Nintendo Joy-Con. | Вручную |
 | **Nice Touch**<br>[Futuremappermydud/nice-touch](https://github.com/Futuremappermydud/nice-touch) | Поддержка контроллеров Quest Touch Plus в Steam Frame. | В два клика |
-| **PianoFrame Camera Service**<br>[fr34kyn01535/pianoframe-camera-service](https://github.com/fr34kyn01535/pianoframe-camera-service) | Дополнение PianoFrame для автоматического поиска клавиш пианино с помощью камер трекинга. | **В разработке**<br>Вручную |
+| **PianoFrame Camera Service**<br>[fr34kyn01535/pianoframe-camera-service](https://github.com/fr34kyn01535/pianoframe-camera-service) | Дополнение PianoFrame для автоматического поиска клавиш пианино с помощью камер трекинга. | Вручную |
 | **ROY Finger Smoother**<br>[ShigemoriYuuya/roy-controller-finger-smoother](https://github.com/ShigemoriYuuya/roy-controller-finger-smoother) | Сглаживание дрожания пальцев при отслеживании контроллерами ROY. | Вручную |
 | **SRanipatch**<br>[SteffanDonal/SRanipatch](https://github.com/SteffanDonal/SRanipatch) | Подключение VIVE Facial Tracker на гарнитуре для работы с VRCFaceTracking. | Мастер установки |
 | **Steam Frame Hand Tracking**<br>[spyjacob/steam-frame-hand-tracking](https://github.com/spyjacob/steam-frame-hand-tracking) | Экспериментальное отслеживание рук без контроллеров. | Вручную |
