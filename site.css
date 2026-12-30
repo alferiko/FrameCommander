@@ -185,6 +185,14 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1020px){nav{display:none}}
 @media(max-width:880px){.spotlight{grid-template-columns:1fr;gap:22px;padding-bottom:54px}.moduleCopy strong{display:block}.moduleCopy h2{font-size:30px}}
 @media(max-width:600px){.spotlight{padding-top:0;padding-bottom:42px}.moduleCopy h2{font-size:27px}.kicker{font-size:12px;margin-bottom:8px}}
+#modules{row-gap:30px}
+.catalogNote{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:24px 28px;background:linear-gradient(110deg,#203e5b,#192d43);border-top:1px solid #65c8ff55;border-radius:3px}
+.catalogNote h3{display:flex;align-items:center;gap:12px;line-height:1.3;margin:0 0 8px}
+.catalogNote svg{color:var(--sky)}
+.catalogNote p{font-size:15px;line-height:1.55;color:#bed1e4;text-wrap:pretty;margin:0 0 0 33px}
+.catalogNote strong{color:#edf6ff;font-weight:600}
+@media(max-width:880px){#modules{row-gap:22px}.catalogNote{grid-template-columns:1fr;gap:20px;padding:22px}}
+@media(max-width:530px){.catalogNote{padding:18px}.catalogNote h3{font-size:17px}.catalogNote p{margin:0}}
 @media(max-width:400px){.bar{gap:5px}}
 
 /* The tour stays on the artwork and does not displace the download links. */

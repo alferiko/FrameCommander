@@ -57,7 +57,7 @@
     "sameAs": "https://github.com/alferiko/FrameCommander",
     "downloadUrl": "https://alferiko.github.io/FrameCommander/#download",
     "releaseNotes": "https://github.com/alferiko/FrameCommander/releases/latest",
-    "softwareVersion": "0.6.8",
+    "softwareVersion": "0.6.9",
     "offers": {
       "@type": "Offer",
       "price": 0,
@@ -74,7 +74,8 @@
     "featureList": [
       "Install compatible games from your Meta Quest library on Steam Frame",
       "Search 182 Steam Frame community projects",
-      "Two-click installation for 94 modules",
+      "Two-click installation for 98 modules",
+      "Signed catalog updates, SteamVR companion sync and rollback by date",
       "SteamVR companion with wrist metrics and video capture",
       "SFTP file transfers",
       "Headset monitoring",
@@ -98,8 +99,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/frame.ico?v=gear">
   <link rel="apple-touch-icon" href="assets/app-icon.png?v=gear">
-  <link rel="stylesheet" href="site.css?v=companion068">
-  <script defer src="site.js?v=companion068"></script>
+  <link rel="stylesheet" href="site.css?v=catalog069">
+  <script defer src="site.js?v=catalog069"></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -138,11 +139,11 @@
       <img src="assets/commander.gif?v=hc3" alt="" width="1516" height="1037" fetchpriority="high">
     </picture>
     <div class="wrap intro">
-      <a class="version" data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><i></i><span>Latest release</span><b data-version>v0.6.8</b><svg><use href="#next"/></svg></a>
+      <a class="version" data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><i></i><span>Latest release</span><b data-version>v0.6.9</b><svg><use href="#next"/></svg></a>
       <h1>Frame <br><span>Commander</span></h1>
       <p>Install games from your <a href="#quest">Meta Quest library</a>, move files and manage Steam Frame from your PC or <a href="#companion">inside VR</a>.</p>
       <div class="ctas">
-        <a class="primary" id="primary" data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Setup-x64.exe"><svg><use href="#windows"/></svg><span>Download for Windows</span></a>
+        <a class="primary" id="primary" data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-Setup-x64.exe"><svg><use href="#windows"/></svg><span>Download for Windows</span></a>
         <a class="secondary" href="#download"><span>All downloads</span><svg><use href="#arrow"/></svg></a>
       </div>
       <a class="watchTour" id="watchTour" href="assets/frame-commander-en.mp4" aria-haspopup="dialog" aria-controls="tour">
@@ -156,11 +157,21 @@
     <div class="moduleCopy">
       <div class="kicker">Community catalog</div>
       <h2>182 modules for Steam Frame</h2>
-      <p><strong>Install 94 in two clicks.</strong> In Commander, select Install and confirm. A short setup guide opens automatically.</p>
+      <p><strong>Install 98 in two clicks.</strong> In Commander, select Install and confirm. A short setup guide opens automatically.</p>
       <p>Find a VR keyboard, video player or monitoring tool. Search by author or feature and open the original GitHub repository.</p>
       <a class="guide" href="modules/"><span>Search all 182 modules</span> <svg><use href="#arrow"/></svg></a>
     </div>
     <button type="button" class="shot" id="moduleZoom" aria-label="Enlarge module catalog screenshot"><img src="assets/modules-en.png" alt="Steam Frame community modules with Install buttons and GitHub star counts" width="1513" height="1045" id="moduleImage"><span><svg><use href="#expand"/></svg></span></button>
+    <div class="catalogNote" id="catalog-updates">
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15.4-5.4L21 8m0-5v5h-5M21 13a9 9 0 0 1-15.4 5.4L3 16m0 5v-5h5"/></svg>Automatic catalog updates</h3>
+        <p>New modules arrive between app releases. At startup, Commander checks GitHub, verifies the catalog signature and syncs the list of supported modules with the companion when your headset connects.</p>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v5h5M3 9a9 9 0 1 1 1 8m8-10v5l3 2"/></svg>Restore a previous catalog</h3>
+        <p>In <strong>Modules</strong>, select the catalog date to see what changed or restore the previous version. This pauses catalog updates until you choose <strong>Resume updates</strong>. Your installed modules stay in place.</p>
+      </div>
+    </div>
   </section>
   <section class="wrap companion" id="companion" aria-labelledby="companion-title">
     <div class="kicker">SteamVR companion · EN / RU / DE</div>
@@ -218,14 +229,14 @@
   </section>
   <section id="download">
     <div class="wrap">
-      <div class="line"><h2>Download</h2><span></span><a data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><b data-version>v0.6.8</b> <svg><use href="#arrow"/></svg></a></div>
+      <div class="line"><h2>Download</h2><span></span><a data-page="release" href="https://github.com/alferiko/FrameCommander/releases/latest"><b data-version>v0.6.9</b> <svg><use href="#arrow"/></svg></a></div>
       <div class="builds">
-        <a data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Setup-x64.exe"><span><b>Windows installer</b> <em>Recommended</em><small>Checks dependencies and offers to install them.</small></span><code>EXE</code><svg><use href="#downloadIcon"/></svg></a>
-        <a data-file="portable" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-Portable-win-x64.zip"><span><b>Windows Portable</b><small>Includes .NET 8. Requires WebView2.</small></span><code>ZIP</code><svg><use href="#downloadIcon"/></svg></a>
-        <a data-file="compact" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-win-x64.zip"><span><b>Windows compact</b><small>Requires .NET Desktop 8, ASP.NET Core 8 and WebView2.</small></span><code>ZIP</code><svg><use href="#downloadIcon"/></svg></a>
-        <a data-file="linux" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/FrameCommander-0.6.8-linux-x64-preview.tar.gz"><span><b>Linux x86-64</b> <em class="preview">Preview</em><small>Includes .NET. Requires GTK 3 and WebKitGTK 4.1.</small></span><code>TAR.GZ</code><svg><use href="#downloadIcon"/></svg></a>
+        <a data-file="setup" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-Setup-x64.exe"><span><b>Windows installer</b> <em>Recommended</em><small>Checks dependencies and offers to install them.</small></span><code>EXE</code><svg><use href="#downloadIcon"/></svg></a>
+        <a data-file="portable" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-Portable-win-x64.zip"><span><b>Windows Portable</b><small>Includes .NET 8. Requires WebView2.</small></span><code>ZIP</code><svg><use href="#downloadIcon"/></svg></a>
+        <a data-file="compact" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-win-x64.zip"><span><b>Windows compact</b><small>Requires .NET Desktop 8, ASP.NET Core 8 and WebView2.</small></span><code>ZIP</code><svg><use href="#downloadIcon"/></svg></a>
+        <a data-file="linux" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/FrameCommander-0.6.9-linux-x64-preview.tar.gz"><span><b>Linux x86-64</b> <em class="preview">Preview</em><small>Includes .NET. Requires GTK 3 and WebKitGTK 4.1.</small></span><code>TAR.GZ</code><svg><use href="#downloadIcon"/></svg></a>
       </div>
-      <div class="more"><a data-file="sums" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.8/SHA256SUMS.txt">SHA-256 checksums</a><a href="https://github.com/alferiko/FrameCommander/blob/main/BUILD.md">Build from source</a></div>
+      <div class="more"><a data-file="sums" href="https://github.com/alferiko/FrameCommander/releases/download/v0.6.9/SHA256SUMS.txt">SHA-256 checksums</a><a href="https://github.com/alferiko/FrameCommander/blob/main/BUILD.md">Build from source</a></div>
     </div>
   </section>
   <section id="start" class="wrap">
