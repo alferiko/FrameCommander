@@ -7,7 +7,7 @@ internal sealed partial class MainForm
 {
     // Called with remoteGate held. Bind the decision to the verified SSH user
     // and host key, even if the headset has switched transport or IP.
-    async Task<object> Companion(Session device, string op, string expectedKey)
+    async Task<object> Companion(Session device, string op, string expectedKey, string previous = "")
     {
         var profile = device.Device;
         var key = DisplayPreferences.DeviceKey(profile);
@@ -23,18 +23,25 @@ internal sealed partial class MainForm
         bool postpone = automatic && (LinkBusy || pendingCopy != null || backingUp || repairingGame || removingGame);
         if (skipAutoStart || (automatic && (declined || postpone))) op = "companionStatus";
 
-        var state = await Task.Run(() => CompanionInstaller.Request(device, op));
+        if (op == "companionUninstall" && (LinkBusy || pendingCopy != null || backingUp || repairingGame || removingGame))
+            throw new IOException(L10n.T("native.companionBusy"));
+        var state = await Task.Run(() => CompanionInstaller.Request(device, op, previous));
         if (session != device || !device.Connected)
             throw new IOException(L10n.T("native.headsetDisconnected"));
         var preferences = DisplayPreferences.Read(customRoot, profile);
         var installed = state.GetProperty("installed").GetBoolean();
         if (installed && op == "companionInstall" && preferences.CompanionDeclined)
             preferences = DisplayPreferences.SetCompanionDeclined(customRoot, profile, false);
-        BindLink(installed && !preferences.CompanionDeclined ? device : null);
-        OnCompanionState(device,state,installed && !preferences.CompanionDeclined);
+        bool enabled = installed && !preferences.CompanionDeclined;
+        BindLink(enabled ? device : null);
+        OnCompanionState(device, state, enabled);
+        if (!installed && op == "companionUninstall")
+            preferences = DisplayPreferences.SetCompanionDeclined(customRoot, profile, true);
         bool Flag(string name) => state.TryGetProperty(name, out var value) && value.GetBoolean();
         return new {
             key, installed, linkStatus,
+            managed = Flag("managed"),
+            version = state.TryGetProperty("version", out var version) ? version.GetString() : null,
             updateAvailable = CompanionInstaller.UpdateAvailable(state),
             autoUpdateAvailable = !preferences.CompanionDeclined && CompanionInstaller.AutoUpdateAvailable(state),
             deferred = automatic && (postpone || Flag("deferred")),
@@ -73,7 +80,7 @@ internal static class CompanionInstaller
         !string.Equals(state.GetProperty("version").GetString()?.Split('-', 2)[0], PackageDigest.Value,
             StringComparison.OrdinalIgnoreCase);
 
-    internal static JsonElement Request(Session device, string op)
+    internal static JsonElement Request(Session device, string op, string expectedVersion = "")
     {
         JsonElement Run(string action, string? token = null, string? sha256 = null, string? previous = null)
         {
@@ -88,6 +95,8 @@ internal static class CompanionInstaller
                     "companion.unsupported" => "native.companionUnsupported",
                     "companion.conflict" => "native.companionConflict",
                     "companion.package" => "native.companionPackage",
+                    "companion.busy" when op == "companionUninstall" => "native.companionBusy",
+                    "companion.exit" => "native.companionExit",
                     "companion.busy" => "companion.exitToUpdate",
                     "companion.missing" => "native.companionMissing",
                     _ => "native.companionFailure"
@@ -95,6 +104,7 @@ internal static class CompanionInstaller
             }
         }
 
+        if (op == "companionUninstall") return Run("uninstall", previous: expectedVersion);
         if (op == "companionStart") return Run("start");
         if (op == "companionAutoStart") return Run("autostart", sha256: PackageDigest.Value);
         var state = Run("status");

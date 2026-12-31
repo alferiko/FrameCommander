@@ -111,13 +111,13 @@ function companionConnectionChanged(){
     if(session===companionSession)logEvent(error.message,true)
   })
 }
-async function changeCompanion(op,key){
+async function changeCompanion(op,key,previous){
   if(!online||connecting||disconnecting||busy||powerPending)throw new Error(tr('settings.busy'))
   if(op!=='companionAutoStart'&&op!=='companionAutoUpdate')sessionStorage.setItem(companionHandled(key),'1')
   busy=true
   sync()
   try{
-    companionPending=call(op,{key})
+    companionPending=call(op,op==='companionUninstall'?{key,previous}:{key})
     return await companionPending
   }finally{
     companionPending=null
@@ -216,30 +216,42 @@ async function offerCompanion(session){
 function bindCompanionSettings(markChanges){
   const status=$('companionStatus'),button=$('companionAction'),upgrade=$('companionUpdate')
   const pcOption=$('companionAutoStart').parentElement,headsetHint=$('companionAutostartInfo')
-  async function update(op,key){
+  const remove=$('companionUninstall'),confirm=$('companionConfirm'),cancel=$('companionCancel')
+  function confirming(active){
+    confirm.hidden=!active
+    remove.parentElement.hidden=active
+    remove.setAttribute('aria-expanded',String(active))
+  }
+  cancel.onclick=()=>{
+    confirming(false)
+    remove.focus({preventScroll:true})
+  }
+  async function update(op,key,previous){
     const session=companionSession
     const current=()=>session===companionSession&&$('dialog').open&&status.isConnected
-    button.hidden=upgrade.hidden=headsetHint.hidden=true
+    confirming(false)
+    button.hidden=upgrade.hidden=headsetHint.hidden=remove.hidden=true
     pcOption.hidden=online
     if(!online){status.textContent=tr('controls.connectYourHeadset');return}
     status.textContent=tr(!op?'app.checking':op==='companionInstall'?'companion.installing':
-      op==='companionUpdate'?'companion.updating':'app.launching')
+      op==='companionUninstall'?'companion.uninstalling':op==='companionUpdate'?'companion.updating':'app.launching')
     try{
       if(op)sessionStorage.setItem(companionSeen(key),'1')
-      const request=op?changeCompanion(op,key):companionPending??call('companionStatus')
+      const request=op?changeCompanion(op,key,previous):companionPending??call('companionStatus')
       if(companionPending)markChanges()
       const state=await request
       if(!current())return
       showCompanionLink(state.linkStatus)
-      pcOption.hidden=!!(state.headsetAutostart||state.autostartDisabled)
-      headsetHint.hidden=!pcOption.hidden
+      const headsetLaunch=state.installed&&(state.headsetAutostart||state.autostartDisabled)
+      pcOption.hidden=!state.installed||!!headsetLaunch
+      headsetHint.hidden=!headsetLaunch
       if(!headsetHint.hidden)headsetHint.textContent=tr(state.autostartDisabled?
         'companion.autostartDisabled':'companion.headsetAutostart')
       const canInstall=state.available&&state.installed===false
       const canStart=state.available&&state.installed&&!state.running
       status.textContent=tr(state.running?'companion.running':!state.available?'companion.unavailable':
         op==='companionStart'?'companion.startFailed':op==='companionUpdate'?'companion.updated':
-        state.installed?'companion.installed':'companion.missing')
+        op==='companionUninstall'?'companion.uninstalled':state.installed?'companion.installed':'companion.missing')
       if(!state.key)return
       if(state.pendingRestart)status.textContent=tr('companion.pendingRestart')
       if(state.available&&state.installed&&state.updateAvailable){
@@ -249,13 +261,24 @@ function bindCompanionSettings(markChanges){
         upgrade.onclick=state.running?()=>update():()=>update('companionUpdate',state.key)
         upgrade.hidden=false
       }
+      if(state.available&&state.installed&&state.managed&&state.version){
+        remove.hidden=false
+        remove.onclick=()=>{
+          if(!current())return
+          confirming(true)
+          cancel.focus()
+          $('companionConfirmRemove').onclick=()=>{
+            if(current()&&!confirm.hidden)update('companionUninstall',state.key,state.version)
+          }
+        }
+      }
       if(!(canInstall||canStart))return
       button.textContent=tr(canInstall?'index.install':'companion.start')
       button.onclick=()=>update(canInstall?'companionInstall':'companionStart',state.key)
     }catch(error){
       if(!current()){if(op)report(error);return}
       status.textContent=error.message
-      button.textContent=tr(op==='companionUpdate'?'companion.recheck':'steam.retry')
+      button.textContent=tr(op==='companionUpdate'||op==='companionUninstall'?'companion.recheck':'steam.retry')
       button.onclick=()=>update()
     }finally{if(current())markChanges()}
     button.hidden=false
@@ -266,14 +289,23 @@ function bindCompanionSettings(markChanges){
 async function commanderSettings(){
   const lang=document.documentElement.lang
   const done=dialog(tr('settings.title'),
-    '<div class="commanderSettings"><label for="commanderLanguage">'+esc(tr('settings.language'))+'</label>'+
+    '<div class="sectionTabs" role="tablist" aria-label="'+esc(tr('settings.title'))+'">'+
+    '<button type="button" role="tab" id="generalTab" aria-controls="generalSettings" aria-selected="true">'+esc(tr('settings.general'))+'</button>'+
+    '<button type="button" role="tab" id="sidebarTab" aria-controls="sidebarEditor" aria-selected="false" tabindex="-1">'+esc(tr('settings.sidebar'))+'</button></div>'+
+    '<div id="generalSettings" class="commanderSettings" role="tabpanel" aria-labelledby="generalTab">'+
+    '<label for="commanderLanguage">'+esc(tr('settings.language'))+'</label>'+
     '<select id="commanderLanguage"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select>'+
     '<p>'+esc(tr('settings.hint'))+'</p>'+
     '<label class="check monitorOption"><input type="checkbox" id="lightMonitoring" aria-describedby="monitorHint">'+
     esc(tr('settings.lightMonitoring'))+'</label><p id="monitorHint">'+esc(tr('settings.lightMonitoringHint'))+'</p>'+
     '<div class="companionSetting"><div><b>Frame Commander Companion</b><p id="companionStatus" role="status"></p></div>'+
-    '<button type="button" class="gray" id="companionAction" aria-describedby="companionStatus" hidden></button>'+
-    '<button type="button" class="blue" id="companionUpdate" aria-describedby="companionStatus" hidden></button></div>'+
+    '<div class="companionActions"><button type="button" class="gray" id="companionAction" aria-describedby="companionStatus" hidden></button>'+
+    '<button type="button" class="blue" id="companionUpdate" aria-describedby="companionStatus" hidden></button>'+
+    '<button type="button" class="gray" id="companionUninstall" aria-expanded="false" aria-controls="companionConfirm" hidden>'+esc(tr('companion.uninstall'))+'</button></div></div>'+
+    '<div id="companionConfirm" role="group" aria-labelledby="companionConfirmTitle" hidden>'+
+    '<b id="companionConfirmTitle">'+esc(tr('companion.uninstallTitle'))+'</b><p id="companionKeep">'+esc(tr('companion.uninstallHint'))+'</p>'+
+    '<div class="companionActions"><button type="button" class="gray" id="companionCancel">'+esc(tr('index.cancelDialog'))+'</button>'+
+    '<button type="button" class="danger" id="companionConfirmRemove" aria-describedby="companionKeep">'+esc(tr('companion.uninstall'))+'</button></div></div>'+
     '<p class="monitorOption" id="companionAutostartInfo" hidden></p>'+
     '<label class="check monitorOption"><input type="checkbox" id="companionAutoStart">'+
     esc(tr('companion.autoStart'))+'</label>'+
@@ -281,16 +313,38 @@ async function commanderSettings(){
       '<label class="check monitorOption"><input type="checkbox" id="companionSharing" aria-describedby="companionSharingHint">'+
       esc(tr('companion.sharing'))+'</label><p class="monitorOption" id="companionSharingHint">'+esc(tr('companion.sharingHint'))+
       '</p><p class="monitorOption" id="companionLinkStatus" role="status" hidden></p>')+'</div>'+
-    '<div id="sidebarEditor"><div class="shortcutTitle"><h2>'+esc(tr('settings.sidebar'))+'</h2>'+
+    '<div id="sidebarEditor" role="tabpanel" aria-labelledby="sidebarTab" hidden>'+
+    '<div class="shortcutTitle"><p>'+esc(tr('settings.sidebarHint'))+'</p>'+
     '<button id="resetMenu" class="text-btn">'+icon('refresh')+esc(tr('settings.defaultMenu'))+'</button></div>'+
-    '<p>'+esc(tr('settings.sidebarHint'))+'</p><div class="shortcutColumns">'+
-    '<div><div class="shortcutHeading">'+esc(tr('app.quickAccess'))+'<span id="linkCount"></span></div>'+
-    '<div class="shortcutList" id="activeLinks"></div></div>'+
-    '<div><div class="shortcutHeading"><label for="findLink">'+esc(tr('settings.available'))+'</label>'+
+    '<div class="shortcutColumns">'+
+    '<div><div class="shortcutHeading" id="activeHeading">'+esc(tr('app.quickAccess'))+'<span id="linkCount"></span></div>'+
+    '<div class="shortcutList" id="activeLinks" tabindex="0" role="group" aria-labelledby="activeHeading"></div></div>'+
+    '<div><div class="shortcutHeading"><label id="availableHeading" for="findLink">'+esc(tr('settings.available'))+'</label>'+
     '<div class="search">'+icon('search')+'<input id="findLink" type="search" autocomplete="off" placeholder="'+esc(tr('settings.searchSections'))+'"></div></div>'+
-    '<div class="shortcutList" id="availableLinks"></div></div>'+
+    '<div class="shortcutList" id="availableLinks" tabindex="0" role="group" aria-labelledby="availableHeading"></div></div>'+
     '</div></div>',tr('controls.apply'))
 
+  // Keep the draft, search and list positions intact when switching panels.
+  const settingsTabs=[$('generalTab'),$('sidebarTab')]
+  function showTab(activeTab){
+    for(const tab of settingsTabs){
+      const selected=tab===activeTab
+      tab.setAttribute('aria-selected',String(selected))
+      tab.tabIndex=selected?0:-1
+      $(tab.getAttribute('aria-controls')).hidden=!selected
+    }
+    activeTab.focus({preventScroll:true})
+  }
+  for(const tab of settingsTabs){
+    tab.onclick=()=>showTab(tab)
+    tab.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+      e.preventDefault()
+      if(e.key==='Home')showTab(settingsTabs[0])
+      else if(e.key==='End')showTab(settingsTabs[1])
+      else showTab(settingsTabs.find(other=>other!==tab))
+    }
+  }
   const select=$('commanderLanguage'),apply=$('dialog').querySelector('[value=yes]')
   select.value=lang
   const light=$('lightMonitoring')
@@ -366,7 +420,6 @@ async function commanderSettings(){
   render()
   refreshCompanionSettings=bindCompanionSettings(markChanges)
   refreshCompanionSettings()
-  select.focus()
   const accepted=await done
   refreshCompanionSettings=null
   if(!accepted)return

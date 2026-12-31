@@ -6,7 +6,7 @@
 
 Find a name, author or feature on this page with **Ctrl+F** or **⌘F**. The website also filters by category, installation method and AI use.
 
-Frame Commander 0.6.10 includes all 182 projects in this directory.
+Frame Commander 0.6.11 includes all 182 projects in this directory.
 
 Installation in two clicks means selecting **Install** and confirming in Commander. Check the author’s GitHub page for prerequisites and updates.
 

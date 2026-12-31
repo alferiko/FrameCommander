@@ -1,5 +1,7 @@
-"""Probe, install, update or start the bundled Steam Frame overlay for the SSH user."""
+"""Manage the bundled Steam Frame overlay for the SSH user."""
 import base64
+from contextlib import contextmanager
+import errno
 import gzip
 import hashlib
 import io
@@ -17,6 +19,7 @@ import time
 import zlib
 
 UNIT = "frame-commander-companion"
+VERSION_NAME = r"[a-f0-9]{64}(?:-[a-f0-9]{32})?"
 FILES = {
     "companion", "companion.vrmanifest", "libopenvr_api.so", "run-test",
     "licenses/Inter.txt", "licenses/OpenVR.txt", "ui/icon.png", "ui/type.bin",
@@ -75,6 +78,8 @@ def deployment(root):
         if not check(folder, optional=True):
             return None
     current = root / "current"
+    if not os.path.lexists(current) and check(root / "uninstalled", directory=False, optional=True):
+        return None
     if current.is_symlink():
         check(root / "versions")
         current = root / current.readlink()
@@ -134,6 +139,42 @@ def unpack(home, request, stage):
     (stage / "current").symlink_to(version.relative_to(stage))
 
 
+def select_fresh_version(root, stage, token):
+    # A previous update or a folder with user data may occupy the desired name.
+    link = stage / "current"
+    relative = link.readlink()
+    if os.path.lexists(root / relative):
+        fresh = relative.with_name(relative.name + "-" + token)
+        if os.path.lexists(root / fresh):
+            raise Failure("conflict")
+        link.unlink()
+        link.symlink_to(fresh)
+        (stage / relative).rename(stage / fresh)
+
+
+@contextmanager
+def locked_directory(path):
+    fd = os.open(path, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        exclusive(fd)
+        yield
+    finally:
+        os.close(fd)
+
+
+def reinstall(root, stage, token):
+    # Only reuse a data directory explicitly left by our uninstaller.
+    with locked_directory(root):
+        if deployment(root) is not None or os.path.lexists(root / "run-test"):
+            raise Failure("conflict")
+        check(root / "versions")
+        check(root / "link", optional=True)
+        select_fresh_version(root, stage, token)
+        publish(root, None, stage, False)
+        (stage / "run-test").rename(root / "run-test")
+        (root / "uninstalled").unlink()
+
+
 def install(home, request, root, inbox):
     root.parent.mkdir(parents=True, exist_ok=True)
     # Publish the entire directory at once, leaving existing installations alone.
@@ -142,8 +183,9 @@ def install(home, request, root, inbox):
         unpack(home, request, stage)
         inbox.mkdir(parents=True, exist_ok=True)
         if os.path.lexists(root):
-            raise Failure("conflict")
-        stage.rename(root)
+            reinstall(root, stage, request["token"])
+        else:
+            stage.rename(root)
 
 
 def release_tuple(value):
@@ -167,7 +209,7 @@ def installed_release(current):
 
 def managed(root, current):
     return bool(current and (root / "current").is_symlink()
-                and re.fullmatch(r"[a-f0-9]{64}(?:-[a-f0-9]{32})?", current.name))
+                and re.fullmatch(VERSION_NAME, current.name))
 
 
 # BEGIN shared signed catalog reader (also built into the panel's module worker).
@@ -452,15 +494,7 @@ def update(home, request, root, current, running):
             relative = link.readlink()
             if current == root / relative:
                 return current, running, False, False
-            if os.path.lexists(root / relative):
-                # Never reuse a pre-existing, potentially modified binary.
-                old = relative
-                relative = old.with_name(old.name + "-" + request["token"])
-                if os.path.lexists(root / relative):
-                    raise Failure("conflict")
-                link.unlink()
-                link.symlink_to(relative)
-                (stage / old).rename(stage / relative)
+            select_fresh_version(root, stage, request["token"])
             resume = None
             if running:
                 pid = idle_panel(root)
@@ -554,6 +588,136 @@ def enable_watcher(home, current):
         return
 
 
+def watcher_files(home):
+    # The watcher is optional. Do not stop a different unit with the same name.
+    folder = home
+    for name in (".config", "systemd", "user"):
+        folder /= name
+        if not check(folder, optional=True):
+            return None, None
+    path = folder / WATCHER
+    enabled = folder / "default.target.wants" / WATCHER
+    has_unit = check(path, directory=False, optional=True)
+    if has_unit and (path.stat().st_size != len(WATCH_UNIT) or path.read_bytes() != WATCH_UNIT.encode()):
+        raise Failure("conflict")
+    if check(enabled.parent, optional=True) and os.path.lexists(enabled):
+        if not has_unit or not enabled.is_symlink() or enabled.readlink() not in (path, Path("..") / WATCHER):
+            raise Failure("conflict")
+    else:
+        enabled = None
+    return path if has_unit else None, enabled
+
+
+# Early previews installed one shared shell launcher in the root. Recognize
+# only the original bytes, never execute a script found at this path.
+LEGACY_LAUNCHER = "daaa55b229ae4f14271b5df1db00ace95debf0f46270f12d33a52788352bdb4e"
+LEGACY_MANIFEST = "cd7f82a264a03fe242a0cfa6d07d02827741a2ad42ca322b24690f04444b8bdc"
+
+
+def check_launcher(path):
+    if path.is_symlink():
+        if path.readlink() == Path("current/run-test"):
+            return
+    elif (check(path, directory=False) and path.stat().st_size == 525
+          and hashlib.sha256(path.read_bytes()).hexdigest() == LEGACY_LAUNCHER):
+        return
+    raise Failure("conflict")
+
+
+def package_present(version):
+    manifest = version / "companion.vrmanifest"
+    if not (check(version / "companion", directory=False, optional=True)
+            and check(manifest, directory=False, optional=True)):
+        return False
+    if check(version / "run-test", directory=False, optional=True):
+        return True
+    # The first packages predate per-version launchers.
+    return (manifest.stat().st_size == 253
+            and hashlib.sha256(manifest.read_bytes()).hexdigest() == LEGACY_MANIFEST
+            and check(version / "libopenvr_api.so", directory=False, optional=True))
+
+
+def removal_files(root, current):
+    # Only named package files. Never recursively remove a tree that may also
+    # contain custom recording folders, incomplete captures, settings or mods.
+    files, folders = [], []
+    for version in (root / "versions").iterdir():
+        if not re.fullmatch(VERSION_NAME, version.name):
+            continue
+        check(version)
+        if not package_present(version):
+            if version == current:
+                raise Failure("conflict")
+            continue
+        for name in ("engine", "fit", "licenses", "modules", "ui"):
+            if check(version / name, optional=True):
+                folders.append(version / name)
+        for name in sorted(FILES | {"commander.version"}):
+            if check(version / name, directory=False, optional=True):
+                files.append(version / name)
+        folders.append(version)
+    for name in ("session.status", "autostart.session", "list.result", "install.result",
+                 "remove.result", "update.request", "update.accepted", "catalog.json"):
+        if check(root / name, directory=False, optional=True):
+            files.append(root / name)
+    return files, folders
+
+
+def uninstall(home, request, root, current, running):
+    with locked_directory(root):
+        launcher = root / "run-test"
+        if (not managed(root, current) or current.name != request.get("previous")
+                or deployment(root) != current):
+            raise Failure("conflict")
+        check_launcher(launcher)
+        unit, enabled = watcher_files(home)
+        marker = root / "uninstalled"
+        check(marker, directory=False, optional=True)
+        lock = root / "overlay.lock"
+        check(lock, directory=False, optional=True)
+        if running:
+            pid = idle_panel(root)
+            if pid is None:
+                raise Failure("busy")
+            if not pid:
+                raise Failure("exit")
+            if not handoff(root, pid, os.urandom(16).hex()):
+                raise Failure("busy")
+        # No other PC may publish a build or change the catalog while the
+        # overlay is closed. Also exclude native startups and module installs.
+        fd = os.open(lock, os.O_CREAT | os.O_WRONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+        with os.fdopen(fd, "wb") as stream, locked_directory(home):
+            exclusive(stream)
+            if service() not in (3, 4):
+                raise Failure("busy")
+            files, folders = removal_files(root, current)
+            if unit:
+                active = command("systemctl", "--user", "is-active", "--quiet", WATCHER)
+                if active not in (0, 3, 4) or (active == 0 and command("systemctl", "--user", "stop", WATCHER)):
+                    raise Failure("busy")
+            if service() not in (3, 4):
+                raise Failure("busy")
+            if deployment(root) != current or watcher_files(home) != (unit, enabled):
+                raise Failure("conflict")
+            check_launcher(launcher)
+            marker.touch(mode=0o600, exist_ok=True)
+            if enabled:
+                enabled.unlink()
+            if unit:
+                unit.unlink()
+                command("systemctl", "--user", "daemon-reload")
+            (root / "current").unlink()
+            launcher.unlink()
+            for path in files:
+                path.unlink(missing_ok=True)
+            for path in folders:
+                try:
+                    path.rmdir()
+                except OSError as err:
+                    if err.errno not in (errno.ENOTEMPTY, errno.EEXIST):
+                        raise
+
+
 def vr_session():
     # Keep the token identical to current/run-test. A PC launch just before
     # the watcher starts must also count, even if the user immediately quits.
@@ -604,7 +768,7 @@ def start(root, current, show_dashboard=False):
 
 
 def handle(request):
-    if not isinstance(request, dict) or request.get("action") not in ("status", "install", "update", "autoupdate", "start", "autostart", "catalog"):
+    if not isinstance(request, dict) or request.get("action") not in ("status", "install", "update", "autoupdate", "start", "autostart", "catalog", "uninstall"):
         raise Failure("invalid")
     action = request["action"]
     home = Path(os.environ.get("HOME", ""))
@@ -618,8 +782,11 @@ def handle(request):
     running = state == 0
     if running and not current:
         raise Failure("conflict")
-    if action in ("start", "update", "autoupdate", "autostart", "catalog") and not current:
+    if action in ("start", "update", "autoupdate", "autostart", "catalog", "uninstall") and not current:
         raise Failure("missing")
+    if action == "uninstall":
+        uninstall(home, request, root, current, running)
+        return dict(installed=False, running=False, managed=False, supported=True, version="")
     if action == "catalog":
         return sync_catalog(home, root, current, request)
     if action == "autostart":
@@ -651,6 +818,8 @@ def handle(request):
         if not current:
             install(home, request, root, inbox)
             current = deployment(root)
+            # Uninstall preserves the user's headset autostart preference.
+            disabled = os.path.lexists(root / "autostart.disabled")
         running = start(root, current, show_dashboard=action == "start")
     if configure:
         enable_watcher(home, current)

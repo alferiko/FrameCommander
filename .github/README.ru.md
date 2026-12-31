@@ -16,30 +16,32 @@
 **Frame Commander** позволяет управлять **Steam Frame** с компьютера. Запустите игру, перенесите запись на ПК или проверьте, почему трансляция идёт с задержкой. Программа использует SSH и SFTP через Wi-Fi, беспроводной адаптер Valve или кабель USB-C.
 
 <!-- modules:intro -->
-**[182 модуля для Steam Frame](./MODULES.ru.md)** · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/) · В версии 0.6.10 можно установить 98 модулей в два клика.
+**[182 модуля для Steam Frame](./MODULES.ru.md)** · [Поиск по каталогу](https://alferiko.github.io/FrameCommander/ru/modules/) · В версии 0.6.11 можно установить 98 модулей в два клика.
 <!-- /modules -->
 
-## Скачать 0.6.10
+## Скачать 0.6.11
 
 | Сборка | Когда выбрать |
 | --- | --- |
-| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/FrameCommander-0.6.10-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
-| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/FrameCommander-0.6.10-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
-| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/FrameCommander-0.6.10-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
-| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/FrameCommander-0.6.10-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
+| **[Установщик Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/FrameCommander-0.6.11-Setup-x64.exe)** | **Для первой установки.** Мастер на русском и английском проверит компоненты и предложит установить недостающие. |
+| [Windows Portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/FrameCommander-0.6.11-Portable-win-x64.zip) | Распакуйте и запустите программу. Обе среды .NET уже в комплекте. Нужен WebView2. |
+| [Компактный ZIP для Windows](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/FrameCommander-0.6.11-win-x64.zip) | Самый маленький архив. Подойдёт, если уже установлены .NET Desktop Runtime 8, ASP.NET Core Runtime 8 и WebView2. |
+| [Linux Preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/FrameCommander-0.6.11-linux-x64-preview.tar.gz) | Распакуйте архив и запустите `./FrameCommander`. Среда .NET в комплекте. Проверьте [требования к GTK и WebKitGTK](../linux/README.md). |
 
-Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.10) · [Установка в Windows](../setup/README.md)
+Все сборки предназначены для x86-64. [Контрольные суммы SHA-256](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/SHA256SUMS.txt) · [Описание выпуска](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.11) · [Установка в Windows](../setup/README.md)
 
 ## Компаньон для Steam Frame
 
-**Поверните правое запястье, чтобы увидеть FPS игры, нагрузку и графики температур за последние 30 секунд.** Из этой же панели можно начать запись и включить микрофон, не выходя из игры.
+**Закрепите панель на удобном запястье, чтобы видеть FPS игры, нагрузку и графики температур за последние 30 секунд.** Из этой же панели можно начать запись и включить микрофон, не выходя из игры.
 
 При первом подключении гарнитуры выберите **Установить**. Если отложили установку, откройте настройки Commander на ПК. В шлеме выберите **Steam → Frame Commander**. Компаньон запускается вместе со SteamVR и поддерживает русский, английский и немецкий языки.
 
 ![Настройки компаньона с предпросмотром панели на правом запястье и примером показаний](./screenshots/companion-ru.png)
 
-- **Запись без ПК.** В настройках компаньона включите **Панель на руке** и **Запись на запястье**. Ролики по умолчанию сохраняются на гарнитуре в `~/Videos/FrameCommanderRecords/FCVID_…mp4`.
+- **Положение панели.** Откройте **Настройки → Положение панели** и выберите правую или левую руку, **Перед глазами** или **В комнате**. Наведите луч на панель и удерживайте курок, чтобы переместить её. Стрелками настройте положение и поворот, выберите ширину и нажмите **Сохранить**. У каждой привязки свои настройки.
+- **Запись без ПК.** В настройках компаньона включите **Показывать панель** и **Вкладка записи**. Ролики по умолчанию сохраняются на гарнитуре в `~/Videos/FrameCommanderRecords/FCVID_…mp4`. При синхронизации звука с видео учитывается задержка аппаратного кодировщика.
 - **Модули в VR.** В гарнитуре доступны модули с автоустановкой из [каталога Commander](#модули-сообщества). Найдите нужный по названию, автору или описанию, проверьте требования и подтвердите установку. Для загрузки нужен интернет. Чтобы удалить модуль, закройте его и откройте **Модули → Установленные**.
+- **Удаление.** В настройках Commander на ПК выберите **Frame Commander Companion → Удалить**. Записи, настройки и установленные модули останутся на гарнитуре.
 - **Связь с Windows.** Когда Commander подключён, можно копировать файлы в обе стороны из шлема и видеть показатели ПК во время VR-игры на компьютере. По умолчанию доступна папка `steam_frame` в «Загрузках». Другую папку выбираете на ПК. Отключить обмен можно в настройках Commander, сняв флажок **Данные ПК и обмен файлами**.
 
 Установить компаньон можно из Windows и Linux Preview. Для работы датчиков гарнитуры, записи и управления модулями подключение к ПК не требуется. **При подключении Commander обновляет компаньон автоматически.** Если идёт запись, передача файлов или установка модуля, обновление дождётся её завершения.
@@ -63,7 +65,7 @@
 **[Все модули на GitHub](./MODULES.ru.md)** · **[Поиск и фильтры на сайте](https://alferiko.github.io/FrameCommander/ru/modules/)**
 
 <!-- modules:details -->
-В каталоге Frame Commander 0.6.10 — 182 модуля. В версии 0.6.10 можно установить 98 модулей в два клика.
+В каталоге Frame Commander 0.6.11 — 182 модуля. В версии 0.6.11 можно установить 98 модулей в два клика.
 <!-- /modules -->
 
 Подключите гарнитуру и откройте **Модули → Автоустановка**. Найдите, например, **Full Keyboard** или **FramePlayerX**.

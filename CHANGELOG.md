@@ -1,5 +1,25 @@
 # Изменения
 
+## 0.6.11
+
+### Что нового
+
+- Исправили отставание звука в новых записях компаньона. Рекордер учитывает разницу во времени запуска аудио и видео и задержку аппаратного кодировщика. Сохранённые ролики не меняются.
+- Панель можно закрепить на любом запястье, перед глазами или в комнате. Откройте **Настройки → Положение панели**, переместите её курком и нажмите **Сохранить**. Для каждого положения отдельно запоминаются угол, ширина и смещение.
+- Компаньон можно удалить из настроек Commander на ПК. Записи, настройки и установленные модули останутся на гарнитуре.
+- В настройках Commander появились вкладки **Общие** и **Боковое меню**. Оба списка прокручиваются до последнего пункта, кнопки подтверждения и отмены всегда видны.
+
+После обновления Commander подключите гарнитуру. Программа автоматически обновит установленный через неё компаньон, когда закончатся запись, передача файлов и установка модулей.
+
+### What's new
+
+- Fixed audio lag in new companion recordings. The recorder now accounts for the different start times of audio and video and for hardware encoder latency. Existing videos are unchanged.
+- Pin the panel to either wrist, your headset or a spot in the room. Open **Settings → Panel position**, hold the trigger to move the panel and select **Save**. Each anchor remembers its own angle, width and offset.
+- You can uninstall the companion from Commander settings on your PC. Your recordings, preferences and installed modules stay on the headset.
+- Commander settings now have **General** and **Sidebar** tabs. Both lists scroll to the last item, and Apply and Cancel stay visible.
+
+Connect your headset after updating Commander. If you installed the companion through Commander, it updates automatically once recordings, file transfers and module installations finish.
+
 ## 0.6.10
 
 ### Что нового

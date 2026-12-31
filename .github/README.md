@@ -19,27 +19,29 @@
 **[182 Steam Frame modules](./MODULES.md)** · [Search the catalog](https://alferiko.github.io/FrameCommander/modules/) · Install 98 modules in two clicks.
 <!-- /modules -->
 
-## Download 0.6.10
+## Download 0.6.11
 
 | Package | When to choose it |
 | --- | --- |
-| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/FrameCommander-0.6.10-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
-| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/FrameCommander-0.6.10-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
-| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/FrameCommander-0.6.10-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
-| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/FrameCommander-0.6.10-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
+| **[Windows installer](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/FrameCommander-0.6.11-Setup-x64.exe)** | **Start here on Windows.** The English and Russian setup wizard checks for missing components and offers to install them. |
+| [Windows portable](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/FrameCommander-0.6.11-Portable-win-x64.zip) | Extract and run. Includes both .NET runtimes. Requires WebView2. |
+| [Windows compact](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/FrameCommander-0.6.11-win-x64.zip) | Smallest download. Requires .NET 8 Desktop Runtime, ASP.NET Core Runtime 8 and WebView2. |
+| [Linux preview](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/FrameCommander-0.6.11-linux-x64-preview.tar.gz) | Extract and run `./FrameCommander`. Includes .NET. See the [GTK and WebKitGTK requirements](../linux/README.md). |
 
-All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.10/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.10) · [Windows setup](../setup/README.md)
+All builds target x86-64. [SHA-256 checksums](https://github.com/alferiko/FrameCommander/releases/download/v0.6.11/SHA256SUMS.txt) · [Release notes](https://github.com/alferiko/FrameCommander/releases/tag/v0.6.11) · [Windows setup](../setup/README.md)
 
 ## Steam Frame companion
 
-**Turn your right wrist to check game FPS, CPU and GPU load, and the last 30 seconds of temperature readings.** Start recording or toggle your microphone from the same panel without leaving the game.
+**Pin the panel to your preferred wrist to check game FPS, CPU and GPU load, and the last 30 seconds of temperature readings.** Start recording or toggle your microphone from the same panel without leaving the game.
 
 Choose **Install** when you first connect the headset, or install later from Commander settings on your PC. Open **Steam → Frame Commander** in VR. The companion starts with SteamVR by default and supports English, Russian and German.
 
 ![Companion settings with a preview of the right wrist panel and sample readings](./screenshots/companion-en.png)
 
-- **Record without a PC.** In companion settings, enable **Wrist panel** and **Wrist recording**. Videos default to `~/Videos/FrameCommanderRecords/FCVID_…mp4` on your headset.
+- **Position the panel.** Open **Settings → Panel position** and choose either wrist, **Headset** or **In room**. Point at the panel and hold the trigger to move it. Use the arrows for precise adjustments, set the width and select **Save**. Each anchor remembers its own position, angle and width.
+- **Record without a PC.** In companion settings, enable **Show panel** and **Recording tab**. Videos default to `~/Videos/FrameCommanderRecords/FCVID_…mp4` on your headset. The recorder compensates for hardware encoder latency to keep audio in sync.
 - **Manage modules in VR.** Search the [catalog](#community-modules) by name, author or description. The headset lists modules that support automatic installation. Review the requirements and confirm the installation. Downloads need internet access. To remove a module, close it and open **Modules → Installed**.
+- **Uninstall Companion.** In Commander settings on your PC, select **Frame Commander Companion → Uninstall**. Your recordings, settings and installed modules stay on the headset.
 - **Connect Commander for Windows.** Transfer files in either direction from VR and see PC metrics during a PC VR game. Commander shares `Downloads/steam_frame` by default. Choose a different folder on the PC or turn off **PC metrics and file sharing** in Commander settings.
 
 Windows and Linux Preview can both install the companion. Headset metrics, recording and module management work with the PC disconnected. **Commander updates the companion automatically when you reconnect.** Updates wait for recordings, file transfers and module installations to finish.
@@ -59,7 +61,7 @@ Quest library access is experimental. License checks still apply. Some titles re
 **[Full module list on GitHub](./MODULES.md)** · **[Search and filter modules](https://alferiko.github.io/FrameCommander/modules/)**
 
 <!-- modules:details -->
-Frame Commander 0.6.10 includes all 182 projects in this directory. Install 98 modules in two clicks.
+Frame Commander 0.6.11 includes all 182 projects in this directory. Install 98 modules in two clicks.
 <!-- /modules -->
 
 Connect your headset and open **Modules → Automatic install**. Try **Full Keyboard** for typing in VR or **FramePlayerX** for watching videos.

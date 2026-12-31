@@ -434,10 +434,11 @@ dialog h1{font-size:23px;margin-bottom:16px;overflow-wrap:anywhere}
 .releaseNotes>div+div{margin-top:8px}
 .releaseItem{padding-left:16px;position:relative}
 .releaseItem:before{content:"•";position:absolute;left:0;color:var(--light)}
-#dialog[open]:has(#sidebarEditor){display:flex;flex-direction:column;width:min(840px,94vw);height:min(675px,94vh);max-height:94vh}
+#dialog[open]:has(#sidebarEditor){display:flex;flex-direction:column;width:min(840px,94vw);height:min(620px,94vh);max-height:94vh;overflow:hidden}
 #body:has(#sidebarEditor),#sidebarEditor,.shortcutColumns>div{display:flex;flex:1;min-height:0;flex-direction:column}
-#dialog:has(#sidebarEditor) :is(h1,.dialogbar,.commanderSettings,.shortcutHeading){flex:none}
-.commanderSettings{display:grid;grid-template-columns:1fr minmax(160px,26%);align-items:center;gap:5px 24px}
+#dialog:has(#sidebarEditor) :is(h1,.dialogbar,.sectionTabs,.shortcutTitle,.shortcutHeading){flex:none}
+#body:has(#sidebarEditor){overflow:hidden;margin:-3px;padding:3px}
+.commanderSettings{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;margin:-3px;padding:3px;display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,26%);align-items:center;align-content:start;gap:5px 24px}
 .commanderSettings label{color:#e4e8ef;font-size:15px;font-weight:600}
 .commanderSettings select{grid-column:2;grid-row:1/3;width:100%}
 .commanderSettings .monitorOption,#body .commanderSettings #monitorHint{grid-column:1/-1}
@@ -446,20 +447,22 @@ dialog h1{font-size:23px;margin-bottom:16px;overflow-wrap:anywhere}
 #body .commanderSettings #monitorHint{padding-left:24px}
 #body .commanderSettings p,#body #sidebarEditor p{color:var(--dim);font-size:13px;margin:0;line-height:1.4}
 .companionSetting{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:8px;padding-top:10px;border-top:1px solid var(--stroke)}
-.companionSetting b{color:#e4e8ef;font-size:15px;font-weight:600}
-.companionSetting>div{flex:1}
-.companionSetting button{flex:none}
+.companionSetting b,#companionConfirm b{color:#e4e8ef;font-size:15px;font-weight:600}
+.companionSetting>div:first-child{flex:1 1 240px;min-width:0}
+.companionActions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+.companionActions button{flex:none}
+#companionUninstall{color:#ffb6ad}
+#companionConfirm{grid-column:1/-1;background:rgba(12,19,28,.55);border-left:3px solid #d8655d;padding:12px 15px;margin-top:5px}
+#body .commanderSettings #companionKeep{margin:5px 0 12px;color:#c4cdda}
+@media(max-width:680px){.companionSetting{flex-wrap:wrap;gap:8px}.companionSetting .companionActions{margin-left:auto}}
 #companionOffer small{display:block;color:var(--dim);font-size:13px;border-top:1px solid var(--stroke);padding-top:12px}
 #dialog:has(#companionOffer) .dialogbar{flex-wrap:wrap}
-#body:has(#sidebarEditor){overflow-y:auto;margin:-3px;padding:3px}
-#sidebarEditor{border-top:1px solid var(--stroke);margin-top:17px;padding-top:13px;user-select:none;white-space:normal}
-#body #sidebarEditor{min-height:208px}
+#sidebarEditor{user-select:none;white-space:normal}
 .shortcutTitle,.shortcutHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.shortcutTitle h2{color:#e4e8ef;font-size:17px;letter-spacing:normal;text-transform:none;margin:0}
-#resetMenu{gap:6px;color:var(--light);font-size:13px}
+#resetMenu{flex:none;gap:6px;color:var(--light);font-size:13px}
 #resetMenu svg{width:15px}
 #resetMenu:hover{color:white}
-.shortcutColumns{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(104px,1fr);gap:18px;margin-top:12px}
+.shortcutColumns{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:18px;margin-top:12px}
 .shortcutHeading{font-size:14px;color:#e4e8ef;font-weight:600;height:31px;margin-bottom:6px;white-space:nowrap}
 #linkCount{margin-right:auto;font-size:12px;color:#9eb4c9}
 .shortcutHeading .search{width:48%;min-width:60px;height:29px;font-size:13px;font-weight:400;gap:6px}
@@ -491,13 +494,17 @@ dialog h1{font-size:23px;margin-bottom:16px;overflow-wrap:anywhere}
   #dialog:has(#sidebarEditor){padding:17px 22px}
   #dialog:has(#sidebarEditor) h1{margin-bottom:10px}
   #dialog:has(#sidebarEditor) .dialogbar{margin-top:12px}
-  #sidebarEditor{margin-top:11px;padding-top:9px}
+  #body:has(#sidebarEditor) .sectionTabs{margin-bottom:10px}
   #body .commanderSettings p{font-size:12px}
   .shortcutRow{height:34px}
 }
 @media(max-height:520px){
   #dialog:has(#sidebarEditor){padding:12px 18px}
-  #dialog:has(#sidebarEditor) h1{font-size:20px}
+  #dialog:has(#sidebarEditor) h1{font-size:20px;margin-bottom:6px}
+  #dialog:has(#sidebarEditor) .dialogbar{margin-top:8px}
+  #body:has(#sidebarEditor) .sectionTabs{margin-bottom:7px}
+  #body #sidebarEditor p{font-size:12px}
+  .shortcutRow{height:31px}
   .shortcutColumns{margin-top:5px}
   .shortcutGroup{padding:5px 8px}
   #body .commanderSettings p{line-height:1.26}
@@ -505,10 +512,18 @@ dialog h1{font-size:23px;margin-bottom:16px;overflow-wrap:anywhere}
 @media(max-width:700px){
   .shortcutColumns{gap:10px}
   .shortcutHeading{font-size:13px}
-  .shortcutHeading .search{width:42%}
+  .shortcutHeading .search{flex:1;max-width:48%;padding:0 6px}
+  .shortcutHeading .search svg{display:none}
   .shortcutRow{padding:0 3px;gap:4px;font-size:13px}
   .shortcutRow button{width:23px}
   .shortcutRow button+button{margin-left:0}
+}
+@media(max-width:560px){
+  .shortcutHeading{height:52px;align-items:flex-end}
+  .shortcutHeading:has(.search){flex-direction:column;align-items:stretch;gap:4px}
+  .shortcutHeading .search{width:100%;max-width:none;flex:none}
+  .commanderSettings{grid-template-columns:minmax(0,1fr);gap:6px}
+  .commanderSettings select{grid-area:auto}
 }
 #aboutBanner:not([hidden]){display:block;width:100%;height:auto;margin-bottom:16px}
 #aboutBanner:not([hidden])~#body{text-wrap:pretty}
@@ -799,7 +814,7 @@ article time{color:var(--light);font-size:12px;margin-right:12px}
 .sectionTabs{display:flex;flex-wrap:wrap;gap:6px 22px;border-bottom:1px solid #ffffff24;margin-bottom:18px}
 .sectionTabs button{color:#c6d4df;padding:0 0 9px;border-bottom:3px solid transparent}
 .sectionTabs button:hover{color:white}
-.sectionTabs button.selected{color:var(--blue);border-color:currentColor}
+.sectionTabs button.selected,.sectionTabs button[aria-selected=true]{color:var(--blue);border-color:currentColor}
 #control .filters{justify-content:flex-start}
 #control .search{width:clamp(170px,27vw,400px)}
 #settingsGroup{width:auto;height:32px}

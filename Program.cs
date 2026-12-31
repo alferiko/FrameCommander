@@ -755,12 +755,12 @@ internal sealed partial class MainForm
         try
         {
             if (session != device || !device.Connected) throw new IOException(L10n.T("native.headsetDisconnected"));
-            if (op is "companionStatus" or "companionDecline" or "companionInstall" or "companionUpdate" or "companionStart" or "companionAutoStart" or "companionAutoUpdate")
+            if (op is "companionStatus" or "companionDecline" or "companionInstall" or "companionUpdate" or "companionStart" or "companionAutoStart" or "companionAutoUpdate" or "companionUninstall")
             {
-                if (op is not ("companionInstall" or "companionUpdate" or "companionAutoUpdate")) return await Companion(device, op, S("key"));
+                if (op is not ("companionInstall" or "companionUpdate" or "companionAutoUpdate" or "companionUninstall")) return await Companion(device, op, S("key"));
                 if (editingFiles || job != null) throw new IOException(L10n.T("native.finishTheCurrentFileOperationFirst"));
                 editingFiles = true;
-                try { return await Companion(device, op, S("key")); }
+                try { return await Companion(device, op, S("key"), S("previous")); }
                 finally { editingFiles = false; }
             }
             if (op=="speedTest")
